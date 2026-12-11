@@ -1,0 +1,66 @@
+class_name TriviaLab
+extends Control
+## Laboratorio para probar cada formato de trivia por separado con datos ficticios.
+
+const ROUND_SCENE: PackedScene = preload("res://scenes/trivia/trivia_round.tscn")
+
+## Ejemplos ficticios del laboratorio. No es contenido de la EBV.
+@export var samples: Array[TriviaExerciseData] = []
+
+var _round: TriviaRound
+
+@onready var _back_button: Button = %BackButton
+@onready var _catalog: Control = %Catalog
+@onready var _sample_list: VBoxContainer = %SampleList
+@onready var _status_label: Label = %StatusLabel
+@onready var _round_host: Control = %RoundHost
+
+
+func _ready() -> void:
+	_back_button.pressed.connect(_show_catalog)
+	for sample in samples:
+		_sample_list.add_child(_create_sample_button(sample))
+	_show_catalog()
+
+
+func open_sample(sample: TriviaExerciseData) -> void:
+	_close_round()
+	_round = ROUND_SCENE.instantiate() as TriviaRound
+	_round_host.add_child(_round)
+	_round.completed.connect(_on_round_completed)
+	_round.start(sample)
+	_set_catalog_visible(false)
+
+
+func _create_sample_button(sample: TriviaExerciseData) -> Button:
+	var button := Button.new()
+	button.text = "%s\n%s" % [sample.get_format_name(), sample.prompt]
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.custom_minimum_size = Vector2(0, 120)
+	button.focus_mode = Control.FOCUS_NONE
+	button.pressed.connect(open_sample.bind(sample))
+	return button
+
+
+func _show_catalog() -> void:
+	_close_round()
+	_set_catalog_visible(true)
+
+
+func _set_catalog_visible(is_visible: bool) -> void:
+	_catalog.visible = is_visible
+	_round_host.visible = not is_visible
+	_back_button.visible = not is_visible
+
+
+func _close_round() -> void:
+	if _round == null:
+		return
+	_round_host.remove_child(_round)
+	_round.queue_free()
+	_round = null
+
+
+func _on_round_completed(used_help: bool) -> void:
+	_status_label.text = "Último resultado: ejercicio superado %s." % ("con ayuda" if used_help else "sin ayuda")
+	_show_catalog()

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+options = PackedStringArray("El color de la linterna", "Las pilas", "La correa de la mochila")
+correct_index = 1
+prompt = "[Prueba] La linterna del campamento no enciende. ¿Qué revisas primero?"
+hint = "Piensa en lo que le da energía."
+explanation = "Sin pilas con carga, la linterna no puede encender."

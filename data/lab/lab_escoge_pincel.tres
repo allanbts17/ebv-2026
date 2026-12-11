@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+options = PackedStringArray("Un martillo", "Un pincel suave")
+correct_index = 1
+prompt = "[Prueba] ¿Qué usa un arqueólogo para limpiar con cuidado una pieza antigua?"
+hint = "Busca lo que quita el polvo sin romper nada."
+explanation = "El pincel quita la tierra sin dañar la pieza."
