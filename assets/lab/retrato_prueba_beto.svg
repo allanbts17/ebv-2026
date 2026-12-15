@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Beto, con una lupa. -->
+  <rect width="200" height="200" rx="24" fill="#cfdcef"/>
+  <path d="M40 200 Q40 130 100 130 Q160 130 160 200 Z" fill="#3f6aa6"/>
+  <circle cx="100" cy="88" r="34" fill="#c98f62"/>
+  <path d="M68 74 Q100 40 132 74 Z" fill="#3b2a1a"/>
+  <line x1="150" y1="150" x2="176" y2="182" stroke="#5a3b1c" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="140" cy="136" r="22" fill="#eef6ff" stroke="#5a3b1c" stroke-width="8"/>
+</svg>

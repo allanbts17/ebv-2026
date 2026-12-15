@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" path="res://scenes/trivia/choice/choice_exercise.gd" id="1_choice"]
 
-[node name="ChoiceExercise" type="VBoxContainer"]
+[node name="ChoiceExercise" type="MarginContainer"]
 size_flags_horizontal = 3
-theme_override_constants/separation = 20
 script = ExtResource("1_choice")
+
+[node name="Cards" type="BoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+vertical = true

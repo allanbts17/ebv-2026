@@ -62,10 +62,12 @@ func _run() -> void:
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible(), "vuelve al catálogo")
 	_check(_label_text("StatusLabel").contains("sin ayuda"), "registra que el reinicio borró la ayuda")
+	await _click(_sample_list().get_child(0))
+	_check(_is_catalog_visible(), "el catálogo ignora un toque inmediato tras volver")
 	await _screenshot("06_catalogo_resultado")
 
 	# Segundo ejemplo con dos opciones y diseño en ventana ancha.
-	await _click(_sample_list().get_child(1))
+	await _open_sample(1)
 	_check(_cards().size() == 2, "el segundo ejemplo tiene dos tarjetas")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
@@ -82,7 +84,7 @@ func _run() -> void:
 
 func _cards() -> Array[ChoiceCard]:
 	var cards: Array[ChoiceCard] = []
-	var view := _lab.find_child("ChoiceExercise", true, false)
+	var view := _lab.find_child("Cards", true, false)
 	for child in view.get_children():
 		if child is ChoiceCard and not child.is_queued_for_deletion():
 			cards.append(child)

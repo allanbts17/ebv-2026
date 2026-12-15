@@ -8,6 +8,7 @@ const WORD_ORDER_VIEW: PackedScene = preload("res://scenes/trivia/word_order/wor
 
 
 static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
+	# Incluye «¿Quién es?» (WhoIsExerciseData), que reutiliza la escena de selección.
 	if data is ChoiceExerciseData:
 		return CHOICE_VIEW.instantiate() as TriviaExerciseView
 	if data is PairingExerciseData:

@@ -56,4 +56,4 @@ Si consultas Escalando, toma como referencia la experiencia del jugador: el avan
 
 ## Próximo trabajo
 
-«Escoge la mejor opción», «Pareo» y «Ordena la palabra» están cerrados (ver `docs/BITACORA.md`). Sigue con **¿Quién es?** en el laboratorio. Primero haz desplazable el catálogo del laboratorio, que ya llena la pantalla vertical. Según la guía, «¿Quién es?» puede reutilizar la escena de selección con retratos: extiende los datos y la tarjeta de «Escoge» en lugar de duplicarlos. Usa figuras de prueba como retratos, añade un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.
+«Escoge la mejor opción», «Pareo», «Ordena la palabra» y «¿Quién es?» están cerrados (ver `docs/BITACORA.md`). Sigue con **Ordena la historia** en el laboratorio (GDD §6): tres o cuatro viñetas que se colocan en una fila, se pueden retirar o cambiar antes de «Listo», y al fallar se señala la primera posición que conviene revisar. Puede compartir el modelo de casillas de «Ordena la palabra» (`WordSlots`) si encaja sin forzarlo. Usa figuras de prueba como viñetas, añade un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.

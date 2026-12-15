@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Ana, con sombrero de ala ancha. -->
+  <rect width="200" height="200" rx="24" fill="#cfe3c0"/>
+  <path d="M40 200 Q40 130 100 130 Q160 130 160 200 Z" fill="#5f8f4e"/>
+  <circle cx="100" cy="95" r="34" fill="#e8b98f"/>
+  <ellipse cx="100" cy="66" rx="62" ry="12" fill="#8a5a2b"/>
+  <rect x="72" y="36" width="56" height="30" rx="10" fill="#8a5a2b"/>
+</svg>

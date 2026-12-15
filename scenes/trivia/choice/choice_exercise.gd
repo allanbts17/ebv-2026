@@ -1,17 +1,21 @@
 class_name ChoiceExerciseView
 extends TriviaExerciseView
-## «Escoge la mejor opción»: muestra las tarjetas y comprueba la elección al tocar.
+## «Escoge la mejor opción» y «¿Quién es?»: muestra las tarjetas y comprueba la elección al tocar.
+## Con texto, las tarjetas van en columna; con dibujos o retratos, en una fila.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 
 var _data: ChoiceExerciseData
 var _cards: Array[ChoiceCard] = []
 
+@onready var _card_box: BoxContainer = %Cards
+
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as ChoiceExerciseData
-	assert(_data != null and _data.is_valid(), "Datos de «Escoge la mejor opción» no válidos.")
+	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	_remove_cards()
+	_card_box.vertical = not _data.has_images()
 	for option_index in _data.options.size():
 		_add_card(option_index)
 
@@ -34,15 +38,15 @@ func reveal_help() -> void:
 
 func _add_card(option_index: int) -> void:
 	var card := CARD_SCENE.instantiate() as ChoiceCard
-	add_child(card)
-	card.setup(_data.options[option_index])
+	_card_box.add_child(card)
+	card.setup(_data.options[option_index], _data.get_option_image(option_index))
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
 
 
 func _remove_cards() -> void:
 	for card in _cards:
-		remove_child(card)
+		_card_box.remove_child(card)
 		card.queue_free()
 	_cards.clear()
 

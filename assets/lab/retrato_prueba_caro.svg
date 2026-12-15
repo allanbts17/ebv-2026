@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Caro, con una pala. -->
+  <rect width="200" height="200" rx="24" fill="#f1d2bf"/>
+  <path d="M40 200 Q40 130 100 130 Q160 130 160 200 Z" fill="#b5532f"/>
+  <circle cx="100" cy="90" r="34" fill="#f0c9a2"/>
+  <path d="M64 92 Q62 48 100 48 Q138 48 136 92 Q128 66 100 64 Q72 66 64 92 Z" fill="#6b3a1e"/>
+  <line x1="30" y1="60" x2="40" y2="170" stroke="#7a4a22" stroke-width="8" stroke-linecap="round"/>
+  <path d="M22 40 L48 38 L46 66 Q36 74 26 66 Z" fill="#8c8c8c"/>
+</svg>

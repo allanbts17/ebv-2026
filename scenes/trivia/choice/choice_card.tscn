@@ -23,6 +23,15 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
+[node name="PortraitImage" type="TextureRect" parent="Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="OptionText" type="Label" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -35,3 +44,4 @@ visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+autowrap_mode = 3

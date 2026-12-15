@@ -30,7 +30,11 @@ func _run() -> void:
 
 ## Abre un ejemplo del catálogo y cuenta los avances de su ronda.
 func _open_sample(sample_index: int) -> void:
-	await _click(_sample_list().get_child(sample_index))
+	await get_tree().create_timer(TriviaLab.TAP_GUARD_SECONDS).timeout
+	var button := _sample_list().get_child(sample_index) as Control
+	(_lab.find_child("CatalogScroll", true, false) as ScrollContainer).ensure_control_visible(button)
+	await _frames()
+	await _click(button)
 	if _round() != null:
 		_round().completed.connect(func(_used_help: bool) -> void: _completed_count += 1)
 

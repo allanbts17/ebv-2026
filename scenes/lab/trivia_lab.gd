@@ -3,11 +3,15 @@ extends Control
 ## Laboratorio para probar cada formato de trivia por separado con datos ficticios.
 
 const ROUND_SCENE: PackedScene = preload("res://scenes/trivia/trivia_round.tscn")
+## Al volver de una ronda, el catálogo ignora toques durante este tiempo para que el segundo
+## toque de un doble toque en «Continuar» no abra otro ejemplo.
+const TAP_GUARD_SECONDS := 0.4
 
 ## Ejemplos ficticios del laboratorio. No es contenido de la EBV.
 @export var samples: Array[TriviaExerciseData] = []
 
 var _round: TriviaRound
+var _ignore_taps_until_msec: int = 0
 
 @onready var _back_button: Button = %BackButton
 @onready var _catalog: Control = %Catalog
@@ -38,7 +42,7 @@ func _create_sample_button(sample: TriviaExerciseData) -> Button:
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.custom_minimum_size = Vector2(0, 120)
 	button.focus_mode = Control.FOCUS_NONE
-	button.pressed.connect(open_sample.bind(sample))
+	button.pressed.connect(_on_sample_pressed.bind(sample))
 	return button
 
 
@@ -61,6 +65,12 @@ func _close_round() -> void:
 	_round = null
 
 
+func _on_sample_pressed(sample: TriviaExerciseData) -> void:
+	if Time.get_ticks_msec() >= _ignore_taps_until_msec:
+		open_sample(sample)
+
+
 func _on_round_completed(used_help: bool) -> void:
+	_ignore_taps_until_msec = Time.get_ticks_msec() + int(TAP_GUARD_SECONDS * 1000.0)
 	_status_label.text = "Último resultado: ejercicio superado %s." % ("con ayuda" if used_help else "sin ayuda")
 	_show_catalog()
