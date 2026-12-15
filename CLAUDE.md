@@ -9,6 +9,7 @@ Trabaja desde `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`, donde está 
 | Recurso | Ruta | Uso |
 |---|---|---|
 | GDD editable | `D:\OneDrive\Documentos\ChatGPT\GameDesign\El cofre del tesoro - Reglas de trivia.docx` | Referencia de diseño para reglas, flujo y arte. Lee las secciones pertinentes antes de implementar. Las propuestas del GDD, como el número de ejercicios o el mapa en fragmentos, quedan abiertas. |
+| Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Texto del GDD para sesiones sin acceso a GameDesign. Si difiere del .docx, manda el .docx. |
 | Bitácora | `BITACORA.md` | Registra hitos, decisiones de alcance y pruebas en la raíz del proyecto. |
 | Referencia anterior | `D:\Documentos\Godot_Proyects\Custom_Games\Escalando` | Consulta `montanas.gd` y `trivia_handle.gd` para entender el flujo de etapas, puntos y formatos. Es un proyecto de referencia. |
 | Proyecto Godot | `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026` | Código, escenas, bitácora y copias de los gráficos que se usan en el juego. |

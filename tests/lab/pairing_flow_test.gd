@@ -16,14 +16,14 @@ func _run() -> void:
 	await _frames()
 	await _open_sample(THREE_PAIR_SAMPLE)
 	_check(_view() != null, "abre el Pareo desde el catálogo")
-	_check(_left(0) != null and _items("RightColumn").size() == 3, "muestra tres elementos por columna")
-	_check(PackedInt32Array(_display_order("RightColumn")) != PackedInt32Array([0, 1, 2]), "mezcla la columna derecha")
-	_check(_check_button().disabled and _check_button().text == PairingExerciseView.INCOMPLETE_TEXT,
-			"«Comprobar» espera a que estén todas las parejas")
+	_check(_items("LeftColumn").size() == 3 and _items("RightColumn").size() == 3, "muestra tres tarjetas por grupo")
+	_check(PackedInt32Array(_display_order("RightColumn")) != PackedInt32Array([0, 1, 2]), "mezcla el grupo derecho")
+	_check(_progress() == "Parejas unidas: 0 de 3", "muestra el contador en 0")
 	await _screenshot("pareo_01_inicio")
 
 	await _walk_selection()
-	await _walk_first_error()
+	await _walk_correct_pair()
+	await _walk_wrong_pair()
 	await _walk_retry_and_help()
 	await _walk_success()
 	await _walk_restart_and_continue()
@@ -33,94 +33,79 @@ func _run() -> void:
 
 func _walk_selection() -> void:
 	await _click(_left(0))
-	_check(_left(0).state == S.SELECTED, "toca un elemento y queda elegido")
+	_check(_left(0).state == S.SELECTED, "toca una tarjeta y queda elegida")
 	await _click(_left(1))
-	_check(_left(1).state == S.SELECTED and _left(0).state == S.NORMAL, "otro de la misma columna cambia la elección")
+	_check(_left(1).state == S.SELECTED and _left(0).state == S.NORMAL, "otra del mismo grupo cambia la elección")
 	await _click(_left(1))
-	_check(_left(1).state == S.NORMAL, "tocar el elegido lo suelta")
-
-	await _click(_right(1))
-	await _click(_left(1))
-	_check(_is_pair(1, 1, S.PAIRED), "se puede empezar por la columna derecha")
-	await _click(_left(0))
-	await _click(_right(1))
-	_check(_is_pair(0, 1, S.PAIRED) and _left(1).state == S.NORMAL, "una nueva pareja deshace la anterior")
-	await _click(_left(0))
-	_check(_left(0).state == S.SELECTED and _right(1).state == S.NORMAL, "tocar un elemento unido lo separa y lo elige")
-	await _click(_left(0))
+	_check(_left(1).state == S.NORMAL, "tocar la elegida la suelta")
+	_check(not _feedback().visible, "elegir no cuenta como intento")
 
 
-## Parejas 0-1 y 1-0 equivocadas; 2-2 correcta.
-func _walk_first_error() -> void:
+## Empieza por el grupo derecho para comprobar que el orden no importa.
+func _walk_correct_pair() -> void:
+	await _pair_from_right(2, 2)
+	_check(_is_pair(2, 2, S.JOINED) and _left(2).pair_number == 3, "una pareja correcta queda unida")
+	_check(_left(2).disabled and _right(2).disabled, "las tarjetas unidas ya no se pueden tocar")
+	_check(_progress() == "Parejas unidas: 1 de 3", "el contador avanza")
+	_check(not _feedback().visible, "una pareja correcta no termina el ejercicio")
+	await _click(_right(2))
+	await _click(_left(0))
+	_check(_is_pair(2, 2, S.JOINED) and _left(0).state == S.SELECTED, "tocar una unida no la separa")
+	await _click(_left(0))
+
+
+func _walk_wrong_pair() -> void:
 	await _pair(0, 1)
-	await _pair(1, 0)
-	await _pair(2, 2)
-	_check(not _check_button().disabled and _check_button().text == PairingExerciseView.CHECK_TEXT,
-			"habilita «Comprobar» con todas las parejas")
-	await _screenshot("pareo_02_parejas")
-
-	await _click(_check_button())
-	_check(_is_pair(0, 1, S.WRONG) and _is_pair(1, 0, S.WRONG), "marca las parejas equivocadas")
-	_check(_is_pair(2, 2, S.CORRECT), "marca la pareja correcta")
+	_check(_left(0).state == S.WRONG and _right(1).state == S.WRONG, "marca la combinación equivocada")
 	_check(_feedback().visible and _button("RetryButton").visible, "ofrece reintentar tras el error")
 	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
 	_check(_label_text("Message").contains(_sample().hint), "muestra la pista")
-	_check(_check_button().disabled, "bloquea «Comprobar» tras el error")
-	await _screenshot("pareo_03_error")
-
-	await _click(_left(0))
-	_check(_left(0).state == S.WRONG, "ignora toques antes de reintentar")
+	_check(_is_pair(2, 2, S.JOINED), "el error no deshace las parejas unidas")
+	await _screenshot("pareo_02_error")
+	await _click(_left(1))
+	_check(_left(1).state == S.NORMAL, "ignora toques antes de reintentar")
 
 
 func _walk_retry_and_help() -> void:
 	await _click(_button("RetryButton"))
 	_check(not _feedback().visible, "oculta el panel al reintentar")
-	_check(_left(0).state == S.NORMAL and _right(1).state == S.NORMAL, "deshace las parejas equivocadas")
-	_check(_is_pair(2, 2, S.CORRECT) and _right(2).disabled, "conserva fija la pareja correcta")
-	await _click(_right(2))
-	await _click(_left(0))
-	_check(_is_pair(2, 2, S.CORRECT) and _left(0).state == S.SELECTED, "la pareja fija no se puede tocar")
-	await _click(_left(0))
+	_check(_left(0).state == S.NORMAL and _right(1).state == S.NORMAL, "suelta la combinación equivocada")
 
-	await _pair(0, 1)
 	await _pair(1, 0)
-	await _click(_check_button())
 	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
 	await _click(_button("HelpButton"))
-	_check(_label_text("Message").contains("mismo número"), "explica cómo seguir la ayuda del Pareo")
-	_check(_left(0).state == S.HINTED and _right(0).state == S.HINTED and _right(0).pair_number == 1,
-			"la ayuda numera la primera pareja que falta")
-	_check(_left(1).pair_number == 2 and _right(1).state == S.HINTED and _right(1).pair_number == 2,
-			"la ayuda numera la segunda pareja que falta")
-	_check(_is_pair(2, 2, S.CORRECT), "la ayuda respeta la pareja fija")
-	await _screenshot("pareo_04_ayuda")
+	_check(_label_text("Message") == _view().get_help_message(), "explica cómo seguir la ayuda del Pareo")
+	_check(_left(0).state == S.HINTED and _right(0).state == S.HINTED, "la ayuda marca la siguiente pareja")
+	_check(_left(1).state == S.NORMAL and _right(1).state == S.NORMAL, "la ayuda resuelve un solo paso")
+	await _screenshot("pareo_03_ayuda")
 
 
 func _walk_success() -> void:
 	await _pair(0, 0)
+	_check(_is_pair(0, 0, S.JOINED), "une la pareja marcada por la ayuda")
+	_check(_progress() == "Parejas unidas: 2 de 3", "el contador sigue avanzando")
 	await _pair(1, 1)
-	await _click(_check_button())
-	_check(_is_pair(0, 0, S.CORRECT) and _is_pair(1, 1, S.CORRECT), "marca todas las parejas como correctas")
-	_check(_button("ContinueButton").visible, "habilita «Continuar» tras el acierto")
+	_check(_is_pair(1, 1, S.JOINED) and _progress() == "Parejas unidas: 3 de 3", "une la última pareja")
+	_check(_button("ContinueButton").visible, "habilita «Continuar» al unir todas")
 	_check(_label_text("Message") == _sample().explanation, "muestra la explicación")
-	await _click(_left(0))
-	_check(_left(0).state == S.CORRECT, "ignora toques después del acierto")
-	await _screenshot("pareo_05_acierto")
+	await _screenshot("pareo_04_acierto")
 
 
 func _walk_restart_and_continue() -> void:
 	await _click(_button("RestartButton"))
 	_check(not _feedback().visible, "el reinicio oculta el panel")
-	_check(_items("LeftColumn").size() == 3 and _items("RightColumn").size() == 3, "el reinicio no duplica elementos")
+	_check(_items("LeftColumn").size() == 3 and _items("RightColumn").size() == 3, "el reinicio no duplica tarjetas")
 	var all_clean := true
 	for item in _items("LeftColumn") + _items("RightColumn"):
 		all_clean = all_clean and item.state == S.NORMAL and not item.disabled
-	_check(all_clean, "el reinicio deja todos los elementos libres y activos")
-	_check(_check_button().disabled, "el reinicio vuelve a bloquear «Comprobar»")
+	_check(all_clean, "el reinicio deja todas las tarjetas libres y activas")
+	_check(_progress() == "Parejas unidas: 0 de 3", "el reinicio pone el contador en 0")
 
-	for index in 3:
-		await _pair(index, index)
-	await _click(_check_button())
+	await _pair(0, 0)
+	await _pair(1, 1)
+	await _click(_left(2))
+	_double_click(_right(2))
+	await _frames()
 	_check(_button("ContinueButton").visible, "acierto directo tras reiniciar")
 	_double_click(_button("ContinueButton"))
 	await _frames()
@@ -133,17 +118,16 @@ func _walk_restart_and_continue() -> void:
 func _walk_layout() -> void:
 	await _open_sample(FOUR_PAIR_SAMPLE)
 	_check(_items("LeftColumn").size() == 4, "el segundo ejemplo tiene cuatro parejas")
-	for index in 4:
-		await _pair(index, (index + 1) % 4)
-	await _click(_check_button())
+	await _pair(0, 0)
+	await _pair(1, 2)
 	var viewport_height := get_viewport().get_visible_rect().size.y
 	_check(_feedback().get_global_rect().end.y <= viewport_height, "el panel de error cabe en vertical con cuatro parejas")
 	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 1.0,
 			"la columna conserva su margen superior con cuatro parejas")
-	await _screenshot("pareo_06_cuatro_parejas")
+	await _screenshot("pareo_05_cuatro_parejas")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
-	await _screenshot("pareo_07_ventana_ancha")
+	await _screenshot("pareo_06_ventana_ancha")
 	await _click(_button("BackButton"))
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
@@ -156,18 +140,17 @@ func _check_data_and_board() -> void:
 	data.right_items = PackedStringArray(["a", "b"])
 	_check(data.is_valid(), "datos con dos parejas son válidos")
 	data.right_items = PackedStringArray(["a"])
-	_check(not data.is_valid(), "rechaza columnas de distinto tamaño")
+	_check(not data.is_valid(), "rechaza grupos de distinto tamaño")
 	data.right_items = PackedStringArray(["a", " "])
-	_check(not data.is_valid(), "rechaza elementos vacíos")
+	_check(not data.is_valid(), "rechaza tarjetas vacías")
 
 	var board := PairingBoard.new(3)
-	board.link(0, 1)
-	board.link(2, 1)
-	_check(board.right_for(0) == PairingBoard.NONE and board.left_for(1) == 2, "el tablero mueve un elemento a su nueva pareja")
-	board.lock_left(2)
-	board.link(0, 1)
-	board.unlink_right(1)
-	_check(board.left_for(1) == 2, "el tablero no deshace parejas fijas")
+	board.join(1, 1)
+	_check(board.first_free_left() == 0 and board.get_joined_count() == 1, "el tablero cuenta las parejas unidas")
+	board.join(0, 0)
+	_check(board.first_free_left() == 2 and board.left_for(0) == 0, "el tablero señala la siguiente pareja libre")
+	board.join(2, 2)
+	_check(board.is_complete() and board.first_free_left() == PairingBoard.NONE, "el tablero se completa")
 
 
 # --- Ayudantes ---------------------------------------------------------------
@@ -177,10 +160,19 @@ func _pair(left_index: int, right_index: int) -> void:
 	await _click(_right(right_index))
 
 
+func _pair_from_right(right_index: int, left_index: int) -> void:
+	await _click(_right(right_index))
+	await _click(_left(left_index))
+
+
 func _is_pair(left_index: int, right_index: int, state: PairingItem.State) -> bool:
 	var left := _left(left_index)
 	var right := _right(right_index)
 	return left.state == state and right.state == state and left.pair_number == right.pair_number
+
+
+func _progress() -> String:
+	return _label_text("ProgressLabel")
 
 
 func _sample() -> PairingExerciseData:
@@ -189,10 +181,6 @@ func _sample() -> PairingExerciseData:
 
 func _view() -> PairingExerciseView:
 	return _lab.find_child("PairingExercise", true, false) as PairingExerciseView
-
-
-func _check_button() -> Button:
-	return _button("CheckAnswerButton")
 
 
 func _left(item_index: int) -> PairingItem:

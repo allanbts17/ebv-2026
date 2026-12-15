@@ -1,12 +1,10 @@
 class_name PairingExerciseView
 extends TriviaExerciseView
-## «Pareo»: el niño toca un elemento de cada columna para unirlos y pulsa «Comprobar» cuando
-## todas las parejas están formadas. Tras un error, las parejas correctas quedan fijas y solo
-## se rehacen las equivocadas.
+## «Pareo» (GDD §5): el niño toca una tarjeta de cada grupo. Cada combinación se comprueba al
+## formarla: las parejas correctas quedan unidas y una equivocada cuenta como error y se suelta
+## al reintentar. El ejercicio se resuelve al unir todas las parejas.
 
 const ITEM_SCENE: PackedScene = preload("res://scenes/trivia/pairing/pairing_item.tscn")
-const CHECK_TEXT := "Comprobar"
-const INCOMPLETE_TEXT := "Une todas las parejas"
 
 var _data: PairingExerciseData
 var _board: PairingBoard
@@ -14,17 +12,13 @@ var _board: PairingBoard
 var _left_items: Array[PairingItem] = []
 var _right_items: Array[PairingItem] = []
 var _selected: PairingItem = null
+var _wrong_items: Array[PairingItem] = []
+var _hinted_pair: int = PairingBoard.NONE
 var _is_interactive: bool = false
-var _is_checked: bool = false
-var _is_hinted: bool = false
 
 @onready var _left_column: VBoxContainer = %LeftColumn
 @onready var _right_column: VBoxContainer = %RightColumn
-@onready var _check_button: Button = %CheckAnswerButton
-
-
-func _ready() -> void:
-	_check_button.pressed.connect(_on_check_pressed)
+@onready var _progress_label: Label = %ProgressLabel
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -33,8 +27,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_remove_items()
 	_board = PairingBoard.new(_data.get_pair_count())
 	_selected = null
-	_is_checked = false
-	_is_hinted = false
+	_wrong_items.clear()
+	_hinted_pair = PairingBoard.NONE
 	_left_items = _create_column(_left_column, _data.left_items, _identity_order())
 	_right_items = _create_column(_right_column, _data.right_items, _shuffled_order())
 	_refresh()
@@ -46,22 +40,21 @@ func set_interactive(enabled: bool) -> void:
 	_refresh()
 
 
+## Suelta la combinación equivocada. Las parejas unidas se conservan.
 func clear_marks() -> void:
-	for left_index in _board.get_pair_count():
-		_board.unlink_left(left_index)
-	_is_checked = false
-	_selected = null
+	_wrong_items.clear()
 	_refresh()
 
 
+## Resuelve el siguiente paso: marca la próxima pareja para que el niño la una.
 func reveal_help() -> void:
 	clear_marks()
-	_is_hinted = true
+	_hinted_pair = _board.first_free_left()
 	set_interactive(true)
 
 
 func get_help_message() -> String:
-	return "Las parejas que faltan tienen el mismo número. Únelas y pulsa «%s»." % CHECK_TEXT
+	return "Las dos tarjetas marcadas van juntas. Tócalas para unirlas."
 
 
 # --- Construcción --------------------------------------------------------------
@@ -105,78 +98,70 @@ func _remove_items() -> void:
 # --- Interacción ---------------------------------------------------------------
 
 func _on_item_pressed(item: PairingItem) -> void:
-	if not _is_interactive:
+	if not _is_interactive or _is_joined(item):
 		return
 	if _selected != null and _is_left(_selected) != _is_left(item):
-		_link(_selected, item)
-		_selected = null
-	elif _selected == item:
-		_selected = null
-	else:
-		_unlink(item)
-		_selected = item
-	_refresh()
-
-
-func _on_check_pressed() -> void:
-	if not _is_interactive or not _board.is_complete():
+		_try_pair(_selected, item)
 		return
-	_is_interactive = false
-	_is_checked = true
-	var is_all_correct := true
-	for left_index in _board.get_pair_count():
-		if _data.is_correct_pair(left_index, _board.right_for(left_index)):
-			_board.lock_left(left_index)
-		else:
-			is_all_correct = false
+	_selected = null if _selected == item else item
 	_refresh()
-	answered.emit(is_all_correct)
 
 
-func _link(first: PairingItem, second: PairingItem) -> void:
+func _try_pair(first: PairingItem, second: PairingItem) -> void:
 	var left := first if _is_left(first) else second
 	var right := second if left == first else first
-	_board.link(left.item_index, right.item_index)
-
-
-func _unlink(item: PairingItem) -> void:
-	if _is_left(item):
-		_board.unlink_left(item.item_index)
+	_selected = null
+	if not _data.is_correct_pair(left.item_index, right.item_index):
+		_wrong_items.assign([left, right])
+		_finish_attempt(false)
+		return
+	_board.join(left.item_index, right.item_index)
+	if left.item_index == _hinted_pair:
+		_hinted_pair = PairingBoard.NONE
+	if _board.is_complete():
+		_finish_attempt(true)
 	else:
-		_board.unlink_right(item.item_index)
+		_refresh()
+
+
+func _finish_attempt(is_correct: bool) -> void:
+	_is_interactive = false
+	_refresh()
+	answered.emit(is_correct)
 
 
 func _is_left(item: PairingItem) -> bool:
 	return _left_items.has(item)
 
 
+func _is_joined(item: PairingItem) -> bool:
+	if _is_left(item):
+		return _board.is_left_joined(item.item_index)
+	return _board.is_right_joined(item.item_index)
+
+
 # --- Representación ------------------------------------------------------------
 
 func _refresh() -> void:
 	for item in _left_items:
-		_show_item_state(item, item.item_index, _board.right_for(item.item_index))
+		_show_item_state(item, item.item_index)
 	for item in _right_items:
-		_show_item_state(item, _board.left_for(item.item_index), item.item_index)
-	var can_check := _is_interactive and _board.is_complete()
-	_check_button.disabled = not can_check
-	_check_button.text = CHECK_TEXT if _board.is_complete() else INCOMPLETE_TEXT
+		var left_index := _board.left_for(item.item_index)
+		_show_item_state(item, left_index if left_index != PairingBoard.NONE else item.item_index)
+	_progress_label.text = "Parejas unidas: %d de %d" % [_board.get_joined_count(), _board.get_pair_count()]
 
 
-## Muestra un elemento según la pareja (left_index, right_index) a la que pertenece.
-## Uno de los dos índices es el del propio elemento; el otro es NONE si no está unido.
-func _show_item_state(item: PairingItem, left_index: int, right_index: int) -> void:
-	var is_paired := left_index != PairingBoard.NONE and right_index != PairingBoard.NONE
-	var is_locked := is_paired and _board.is_left_locked(left_index)
-	item.disabled = not _is_interactive or is_locked
-	if is_locked:
-		item.set_state(PairingItem.State.CORRECT, left_index + 1)
-	elif is_paired and _is_checked:
-		item.set_state(PairingItem.State.WRONG, left_index + 1)
-	elif is_paired:
-		item.set_state(PairingItem.State.PAIRED, left_index + 1)
+## `pair_index` es el índice de la pareja a la que pertenece o pertenecería la tarjeta.
+func _show_item_state(item: PairingItem, pair_index: int) -> void:
+	var is_joined := _is_joined(item)
+	item.disabled = not _is_interactive or is_joined
+	if is_joined:
+		item.set_state(PairingItem.State.JOINED, pair_index + 1)
+	elif _wrong_items.has(item):
+		item.set_state(PairingItem.State.WRONG)
 	elif item == _selected:
 		item.set_state(PairingItem.State.SELECTED)
-	elif _is_hinted:
-		item.set_state(PairingItem.State.HINTED, item.item_index + 1)
+	elif pair_index == _hinted_pair:
+		item.set_state(PairingItem.State.HINTED)
 	else:
 		item.set_state(PairingItem.State.NORMAL)
