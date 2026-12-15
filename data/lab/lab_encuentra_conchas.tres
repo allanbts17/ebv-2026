@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/escena_prueba_dunas.svg" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+scene_image = ExtResource("2_scene")
+target_names = PackedStringArray("concha", "concha", "concha")
+target_areas = Array[Rect2]([Rect2(0.1833, 0.755, 0.0667, 0.0425), Rect2(0.7167, 0.58, 0.0667, 0.0425), Rect2(0.3833, 0.2925, 0.0667, 0.0425)])
+prompt = "[Prueba] Encuentra las tres conchas escondidas en la arena."
+hint = "Las conchas son rosadas, pequeñas y tienen rayas."
+explanation = "Encontraste las tres conchas, aunque eran muy pequeñas."

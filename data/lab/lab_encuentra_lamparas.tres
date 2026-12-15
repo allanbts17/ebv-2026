@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/escena_prueba_campamento.svg" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+scene_image = ExtResource("2_scene")
+target_names = PackedStringArray("lámpara", "lámpara")
+target_areas = Array[Rect2]([Rect2(0.1438, 0.3917, 0.075, 0.1833), Rect2(0.7563, 0.4583, 0.075, 0.1833)])
+prompt = "[Prueba] Toca las dos lámparas del campamento."
+hint = "Las lámparas son amarillas y tienen un asa arriba."
+explanation = "Encontraste las dos lámparas que alumbran la excavación."

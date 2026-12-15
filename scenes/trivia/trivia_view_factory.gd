@@ -6,6 +6,7 @@ const CHOICE_VIEW: PackedScene = preload("res://scenes/trivia/choice/choice_exer
 const PAIRING_VIEW: PackedScene = preload("res://scenes/trivia/pairing/pairing_exercise.tscn")
 const WORD_ORDER_VIEW: PackedScene = preload("res://scenes/trivia/word_order/word_order_exercise.tscn")
 const STORY_ORDER_VIEW: PackedScene = preload("res://scenes/trivia/story_order/story_order_exercise.tscn")
+const SCENE_SEARCH_VIEW: PackedScene = preload("res://scenes/trivia/scene_search/scene_search_exercise.tscn")
 
 
 static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
@@ -18,5 +19,7 @@ static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
 		return WORD_ORDER_VIEW.instantiate() as TriviaExerciseView
 	if data is StoryOrderExerciseData:
 		return STORY_ORDER_VIEW.instantiate() as TriviaExerciseView
+	if data is SceneSearchExerciseData:
+		return SCENE_SEARCH_VIEW.instantiate() as TriviaExerciseView
 	push_error("No hay escena para el formato «%s»." % data.get_format_name())
 	return null

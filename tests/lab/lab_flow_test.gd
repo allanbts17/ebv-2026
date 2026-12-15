@@ -42,8 +42,13 @@ func _open_sample(sample_index: int) -> void:
 # --- Entrada -------------------------------------------------------------------
 
 func _click(target: Control) -> void:
+	await _click_at(target.get_global_rect().get_center())
+
+
+## Clic en un punto de la pantalla, para tocar zonas que no son un control propio.
+func _click_at(position: Vector2) -> void:
 	for is_pressed: bool in [true, false]:
-		_push_mouse_button(target, is_pressed)
+		_push_mouse_button_at(position, is_pressed)
 		await get_tree().process_frame
 	await _frames()
 
@@ -55,7 +60,10 @@ func _double_click(target: Control) -> void:
 
 
 func _push_mouse_button(target: Control, is_pressed: bool) -> void:
-	var position := target.get_global_rect().get_center()
+	_push_mouse_button_at(target.get_global_rect().get_center(), is_pressed)
+
+
+func _push_mouse_button_at(position: Vector2, is_pressed: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT
 	event.pressed = is_pressed
