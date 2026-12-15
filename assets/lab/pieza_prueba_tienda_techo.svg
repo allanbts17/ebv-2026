@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Techo de la tienda. -->
+  <path d="M8 142 L220 10 L432 142 Z" fill="#c0392b" stroke="#7a2318" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M120 142 L220 50 L320 142" fill="none" stroke="#e57361" stroke-width="8"/>
+</svg>

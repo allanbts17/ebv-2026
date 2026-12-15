@@ -115,6 +115,7 @@ func _walk_restart_and_continue() -> void:
 	_double_click(_ready_button())
 	await _frames()
 	_check(_button("ContinueButton").visible, "acierto directo tras reiniciar")
+	await _wait_feedback_guard()
 	_double_click(_button("ContinueButton"))
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)

@@ -1,13 +1,18 @@
 class_name TriviaFeedback
 extends PanelContainer
 ## Panel de respuesta común a todos los formatos: acierto, error con pista y ayuda.
-## Cada botón se desactiva al pulsarlo para que un toque repetido no avance dos veces.
+## Cada botón se desactiva al pulsarlo para que un toque repetido no avance dos veces. Además,
+## los botones ignoran los toques durante un instante tras aparecer el panel: así el segundo
+## toque de un doble toque en el ejercicio no cae en un botón que acaba de aparecer debajo.
 
 signal retry_requested
 signal help_requested
 signal continue_requested
 
 const PANEL_MARGIN := 24.0
+const INPUT_GUARD_SECONDS := 0.35
+
+var _shown_msec: int = 0
 
 @onready var _title_label: Label = %Title
 @onready var _message_label: Label = %Message
@@ -52,10 +57,16 @@ func _show(title: String, message: String, colors: Dictionary, buttons: Array[Bu
 		button.visible = button in buttons
 		button.disabled = false
 	visible = true
+	_shown_msec = Time.get_ticks_msec()
+
+
+## Falso durante el instante que sigue a la aparición del panel.
+func is_accepting_input() -> bool:
+	return Time.get_ticks_msec() - _shown_msec >= int(INPUT_GUARD_SECONDS * 1000.0)
 
 
 func _on_button_pressed(button: Button, request: Signal) -> void:
-	if button.disabled:
+	if button.disabled or not is_accepting_input():
 		return
 	button.disabled = true
 	request.emit()

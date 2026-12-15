@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Base de una tienda (paredes). -->
+  <rect x="10" y="10" width="380" height="220" rx="10" fill="#d9894f" stroke="#7a4a22" stroke-width="8"/>
+  <path d="M200 10 L150 230 L250 230 Z" fill="#8a4a24"/>
+  <rect x="10" y="200" width="380" height="30" rx="8" fill="#b06a37"/>
+</svg>

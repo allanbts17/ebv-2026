@@ -13,9 +13,22 @@ var _lab: TriviaLab
 var _failures: Array[String] = []
 var _completed_count: int = 0
 var _run_finished: bool = false
+var _error_counter := ScriptErrorCounter.new()
+
+
+## Cuenta los errores de script. Un error dentro de una función con `await` no detiene el
+## recorrido, así que sin este contador una prueba podría terminar «pasando».
+class ScriptErrorCounter extends Logger:
+	var count: int = 0
+
+	func _log_error(_function: String, _file: String, _line: int, _code: String, _rationale: String,
+			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == ERROR_TYPE_SCRIPT:
+			count += 1
 
 
 func _ready() -> void:
+	OS.add_logger(_error_counter)
 	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
 	get_window().size = PORTRAIT_SIZE
 	_lab = LAB_SCENE.instantiate() as TriviaLab
@@ -41,8 +54,17 @@ func _open_sample(sample_index: int) -> void:
 
 # --- Entrada -------------------------------------------------------------------
 
+## Un botón del panel de respuesta solo acepta toques un instante después de aparecer; el clic
+## espera ese instante, como haría un niño que lee el panel.
 func _click(target: Control) -> void:
+	if _feedback() != null and _feedback().is_ancestor_of(target):
+		await _wait_feedback_guard()
 	await _click_at(target.get_global_rect().get_center())
+
+
+func _wait_feedback_guard() -> void:
+	while not _feedback().is_accepting_input():
+		await get_tree().process_frame
 
 
 ## Clic en un punto de la pantalla, para tocar zonas que no son un control propio.
@@ -92,7 +114,8 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _report() -> void:
-	_check(_run_finished, "el recorrido llega al final sin errores de script")
+	_check(_run_finished, "el recorrido llega al final")
+	_check(_error_counter.count == 0, "sin errores de script (errores: %d)" % _error_counter.count)
 	print("Capturas: %s" % ProjectSettings.globalize_path(SCREENSHOT_DIR))
 	print("Resultado: %s" % ("TODO PASA" if _failures.is_empty() else "%d fallas" % _failures.size()))
 	get_tree().quit(_failures.size())

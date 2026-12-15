@@ -1,9 +1,10 @@
 class_name OrderBox
 extends Button
-## Ficha o casilla de los formatos de ordenar. Muestra un dibujo opcional, un texto (una letra o
-## el pie de una viñeta) y, debajo, un estado breve.
+## Ficha o casilla de los formatos que colocan fichas, incluida la bandeja de «Arma la escena».
+## Muestra un dibujo opcional, un texto (una letra, el pie de una viñeta o el nombre de una pieza)
+## y, debajo, un estado breve.
 
-enum State { EMPTY, FILLED, USED, CORRECT, WRONG, HINTED }
+enum State { EMPTY, FILLED, USED, CORRECT, WRONG, HINTED, SELECTED }
 
 const EMPTY_COLORS := {"fill": Color("fffdf6"), "border": Color("c9b18f")}
 const USED_COLORS := {"fill": Color("eadfca"), "border": Color("d8c6a8")}
@@ -15,6 +16,8 @@ const STATE_LOOKS := {
 	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "bien"},
 	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "revisa"},
 	State.HINTED: {"colors": TriviaPalette.HELP, "status": ""},
+	## Pieza elegida en la bandeja, a la espera de que se toque su lugar.
+	State.SELECTED: {"colors": TriviaPalette.SELECTED, "status": "elegida"},
 }
 
 var state: State = State.EMPTY

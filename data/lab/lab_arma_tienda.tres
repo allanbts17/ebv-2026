@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/pieza_prueba_tienda_base.svg" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/lab/pieza_prueba_tienda_techo.svg" id="3_techo"]
+[ext_resource type="Texture2D" path="res://assets/lab/pieza_prueba_bandera_amarilla.svg" id="4_bandera"]
+
+[resource]
+script = ExtResource("1_data")
+base_image = ExtResource("2_base")
+piece_names = PackedStringArray("Techo", "Bandera", "Bandera")
+piece_images = Array[Texture2D]([ExtResource("3_techo"), ExtResource("4_bandera"), ExtResource("4_bandera")])
+piece_kinds = PackedStringArray("techo", "bandera", "bandera")
+slot_areas = Array[Rect2]([Rect2(-0.25, -0.1667, 0.2, 0.5833), Rect2(-0.05, -0.5833, 1.1, 0.625), Rect2(1.05, -0.1667, 0.2, 0.5833)])
+slot_kinds = PackedStringArray("bandera", "techo", "bandera")
+prompt = "[Prueba] Arma la tienda: pon el techo y una bandera a cada lado."
+hint = "El techo va arriba de la tienda y las banderas, a los lados."
+explanation = "La tienda quedó armada, con una bandera a cada lado."

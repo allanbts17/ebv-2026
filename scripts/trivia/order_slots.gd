@@ -1,8 +1,9 @@
 class_name OrderSlots
 extends RefCounted
-## Casillas de los formatos de ordenar (palabra e historia): qué ficha ocupa cada casilla.
-## Una ficha se coloca siempre en la primera casilla libre. Las casillas bloqueadas (ya
-## confirmadas como correctas) no se vacían.
+## Casillas de los formatos que colocan fichas (ordenar palabra e historia, armar la escena):
+## qué ficha ocupa cada casilla. Los formatos de ordenar usan `place()` (primera casilla libre);
+## «Arma la escena» elige la casilla con `place_at()`. Las casillas bloqueadas (ya confirmadas
+## como correctas) no se vacían ni se reemplazan.
 
 const EMPTY := -1
 
@@ -44,6 +45,21 @@ func place(tile_index: int) -> int:
 		return EMPTY
 	_tile_for_slot[slot_index] = tile_index
 	return slot_index
+
+
+## Pone la ficha en una casilla concreta. Si estaba ocupada, devuelve la ficha desplazada (que
+## vuelve a quedar libre); si no, EMPTY. No hace nada con una casilla bloqueada o una ficha ya
+## colocada.
+func place_at(tile_index: int, slot_index: int) -> int:
+	if is_locked(slot_index) or is_tile_placed(tile_index):
+		return EMPTY
+	var displaced := tile_at(slot_index)
+	_tile_for_slot[slot_index] = tile_index
+	return displaced
+
+
+func slot_of(tile_index: int) -> int:
+	return _tile_for_slot.find(tile_index)
 
 
 func remove(slot_index: int) -> void:
