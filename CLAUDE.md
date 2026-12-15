@@ -53,4 +53,4 @@ Si consultas Escalando, toma como referencia la experiencia del jugador: el avan
 
 ## Próximo trabajo
 
-La primera entrega está cerrada (ver `BITACORA.md`). Sigue con **Pareo** en el laboratorio: añade su recurso de datos, una vista que extienda `TriviaExerciseView` y su entrada en `TriviaViewFactory`, un ejemplo en `data/lab/` y su recorrido en `tests/lab/`.
+«Escoge la mejor opción» y «Pareo» están cerrados (ver `BITACORA.md`). Sigue con **Ordena la palabra** en el laboratorio: añade su recurso de datos, una vista que extienda `TriviaExerciseView` (y `get_help_message()` si su ayuda se sigue de otra forma) y su entrada en `TriviaViewFactory`, un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.

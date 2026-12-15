@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+left_items = PackedStringArray("Brújula", "Mapa", "Linterna", "Cuaderno")
+right_items = PackedStringArray("Señala el norte", "Muestra el camino", "Alumbra la cueva", "Guarda las notas")
+prompt = "[Prueba] Une cada objeto de la mochila con lo que hace."
+hint = "La linterna sirve cuando está oscuro."
+explanation = "Con la mochila lista, la expedición puede empezar."

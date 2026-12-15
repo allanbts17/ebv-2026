@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+left_items = PackedStringArray("Pincel", "Lupa", "Pala")
+right_items = PackedStringArray("Quita el polvo", "Ve lo pequeño", "Cava la tierra")
+prompt = "[Prueba] Une cada herramienta del arqueólogo con su uso."
+hint = "Piensa qué harías con cada herramienta en una excavación."
+explanation = "Cada herramienta ayuda a descubrir el tesoro sin dañarlo."

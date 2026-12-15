@@ -1,0 +1,112 @@
+class_name LabFlowTest
+extends Node
+## Base de los recorridos del laboratorio: abre la escena, envía clics de ratón al viewport,
+## guarda capturas en user://test_screenshots y termina con el número de fallas como código.
+## Cada prueba implementa `_run()`.
+
+const LAB_SCENE: PackedScene = preload("res://scenes/lab/trivia_lab.tscn")
+const SCREENSHOT_DIR := "user://test_screenshots"
+const PORTRAIT_SIZE := Vector2i(540, 960)
+const WIDE_SIZE := Vector2i(1280, 720)
+
+var _lab: TriviaLab
+var _failures: Array[String] = []
+var _completed_count: int = 0
+var _run_finished: bool = false
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
+	get_window().size = PORTRAIT_SIZE
+	_lab = LAB_SCENE.instantiate() as TriviaLab
+	add_child(_lab)
+	await _run()
+	_report()
+
+
+func _run() -> void:
+	push_error("La prueba debe implementar _run().")
+
+
+## Abre un ejemplo del catálogo y cuenta los avances de su ronda.
+func _open_sample(sample_index: int) -> void:
+	await _click(_sample_list().get_child(sample_index))
+	if _round() != null:
+		_round().completed.connect(func(_used_help: bool) -> void: _completed_count += 1)
+
+
+# --- Entrada -------------------------------------------------------------------
+
+func _click(target: Control) -> void:
+	for is_pressed: bool in [true, false]:
+		_push_mouse_button(target, is_pressed)
+		await get_tree().process_frame
+	await _frames()
+
+
+## Dos pulsaciones completas dentro del mismo fotograma.
+func _double_click(target: Control) -> void:
+	for is_pressed: bool in [true, false, true, false]:
+		_push_mouse_button(target, is_pressed)
+
+
+func _push_mouse_button(target: Control, is_pressed: bool) -> void:
+	var position := target.get_global_rect().get_center()
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = is_pressed
+	event.position = position
+	event.global_position = position
+	get_viewport().push_input(event, true)
+
+
+func _frames(count: int = 3) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+# --- Resultados ----------------------------------------------------------------
+
+func _screenshot(file_name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	image.save_png("%s/%s.png" % [SCREENSHOT_DIR, file_name])
+
+
+func _check(condition: bool, description: String) -> void:
+	print(("  ok   " if condition else "  FALLA ") + description)
+	if not condition:
+		_failures.append(description)
+
+
+func _report() -> void:
+	_check(_run_finished, "el recorrido llega al final sin errores de script")
+	print("Capturas: %s" % ProjectSettings.globalize_path(SCREENSHOT_DIR))
+	print("Resultado: %s" % ("TODO PASA" if _failures.is_empty() else "%d fallas" % _failures.size()))
+	get_tree().quit(_failures.size())
+
+
+# --- Búsqueda de nodos ---------------------------------------------------------
+
+func _round() -> TriviaRound:
+	return _lab.find_child("TriviaRound", true, false) as TriviaRound
+
+
+func _sample_list() -> Node:
+	return _lab.find_child("SampleList", true, false)
+
+
+func _feedback() -> TriviaFeedback:
+	return _lab.find_child("Feedback", true, false) as TriviaFeedback
+
+
+func _button(node_name: String) -> Button:
+	return _lab.find_child(node_name, true, false) as Button
+
+
+func _label_text(node_name: String) -> String:
+	return (_lab.find_child(node_name, true, false) as Label).text
+
+
+func _is_catalog_visible() -> bool:
+	return (_lab.find_child("Catalog", true, false) as Control).visible

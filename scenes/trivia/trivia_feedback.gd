@@ -7,9 +7,7 @@ signal retry_requested
 signal help_requested
 signal continue_requested
 
-const SUCCESS_COLORS := {"fill": Color("d8efd3"), "border": Color("2e7d32")}
-const ERROR_COLORS := {"fill": Color("f6d5cf"), "border": Color("b23a2a")}
-const HELP_COLORS := {"fill": Color("fff1b8"), "border": Color("c99a00")}
+const PANEL_MARGIN := 24.0
 
 @onready var _title_label: Label = %Title
 @onready var _message_label: Label = %Message
@@ -26,18 +24,19 @@ func _ready() -> void:
 
 
 func show_success(explanation: String) -> void:
-	_show("¡Correcto!", explanation, SUCCESS_COLORS, [_continue_button])
+	_show("¡Correcto!", explanation, TriviaPalette.SUCCESS, [_continue_button])
 
 
 func show_error(hint: String, is_help_available: bool) -> void:
 	var buttons: Array[Button] = [_retry_button]
 	if is_help_available:
 		buttons.append(_help_button)
-	_show("Revisa tu respuesta", "Pista: %s" % hint, ERROR_COLORS, buttons)
+	_show("Revisa tu respuesta", "Pista: %s" % hint, TriviaPalette.ERROR, buttons)
 
 
-func show_help() -> void:
-	_show("Ayuda", "La respuesta está marcada. Tócala para continuar.", HELP_COLORS, [])
+## Cada formato explica cómo seguir la ayuda (ver TriviaExerciseView.get_help_message()).
+func show_help(message: String) -> void:
+	_show("Ayuda", message, TriviaPalette.HELP, [])
 
 
 func hide_feedback() -> void:
@@ -48,21 +47,11 @@ func _show(title: String, message: String, colors: Dictionary, buttons: Array[Bu
 	_title_label.text = title
 	_title_label.add_theme_color_override("font_color", colors.border)
 	_message_label.text = message
-	add_theme_stylebox_override("panel", _make_panel_box(colors.fill, colors.border))
+	add_theme_stylebox_override("panel", TriviaPalette.make_box(colors.fill, colors.border, PANEL_MARGIN))
 	for button: Button in [_retry_button, _help_button, _continue_button]:
 		button.visible = button in buttons
 		button.disabled = false
 	visible = true
-
-
-func _make_panel_box(fill: Color, border: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.border_color = border
-	box.set_border_width_all(4)
-	box.set_corner_radius_all(18)
-	box.set_content_margin_all(24)
-	return box
 
 
 func _on_button_pressed(button: Button, request: Signal) -> void:

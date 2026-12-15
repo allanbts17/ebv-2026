@@ -73,7 +73,7 @@ func _on_retry_requested() -> void:
 
 func _on_help_requested() -> void:
 	_used_help = true
-	_feedback.show_help()
+	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
 
 

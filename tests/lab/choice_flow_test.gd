@@ -1,26 +1,7 @@
-extends Node
+extends LabFlowTest
 ## Recorre «Escoge la mejor opción» en el laboratorio con clics de ratón enviados al viewport.
 ## Ejecutar: godot --path . res://tests/lab/choice_flow_test.tscn
 ## Guarda capturas en user://test_screenshots y termina con código 0 si todo pasa.
-
-const LAB_SCENE: PackedScene = preload("res://scenes/lab/trivia_lab.tscn")
-const SCREENSHOT_DIR := "user://test_screenshots"
-const PORTRAIT_SIZE := Vector2i(540, 960)
-const WIDE_SIZE := Vector2i(1280, 720)
-
-var _lab: TriviaLab
-var _failures: Array[String] = []
-var _completed_count: int = 0
-var _run_finished: bool = false
-
-
-func _ready() -> void:
-	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
-	get_window().size = PORTRAIT_SIZE
-	_lab = LAB_SCENE.instantiate() as TriviaLab
-	add_child(_lab)
-	await _run()
-	_report()
 
 
 func _run() -> void:
@@ -29,9 +10,8 @@ func _run() -> void:
 	var sample := _lab.samples[0] as ChoiceExerciseData
 	var wrong_index := 0 if sample.correct_index != 0 else 1
 
-	await _click(_sample_list().get_child(0))
+	await _open_sample(0)
 	_check(_round() != null, "abre la ronda desde el catálogo")
-	_round().completed.connect(func(_used_help: bool) -> void: _completed_count += 1)
 	_check(_cards().size() == sample.options.size(), "muestra una tarjeta por opción")
 	await _screenshot("01_ronda")
 
@@ -80,7 +60,7 @@ func _run() -> void:
 	_double_click(_button("ContinueButton"))
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_lab.find_child("Catalog", true, false).visible, "vuelve al catálogo")
+	_check(_is_catalog_visible(), "vuelve al catálogo")
 	_check(_label_text("StatusLabel").contains("sin ayuda"), "registra que el reinicio borró la ayuda")
 	await _screenshot("06_catalogo_resultado")
 
@@ -94,78 +74,11 @@ func _run() -> void:
 	_check(center_offset < 1.0, "centra la columna en ventana ancha")
 	await _screenshot("07_ventana_ancha")
 	await _click(_button("BackButton"))
-	_check(_lab.find_child("Catalog", true, false).visible, "«Volver» regresa al catálogo")
+	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 	_run_finished = true
 
 
 # --- Ayudantes ---------------------------------------------------------------
-
-func _click(target: Control) -> void:
-	for is_pressed: bool in [true, false]:
-		_push_mouse_button(target, is_pressed)
-		await get_tree().process_frame
-	await _frames()
-
-
-## Dos pulsaciones completas dentro del mismo fotograma.
-func _double_click(target: Control) -> void:
-	for is_pressed: bool in [true, false, true, false]:
-		_push_mouse_button(target, is_pressed)
-
-
-func _push_mouse_button(target: Control, is_pressed: bool) -> void:
-	var position := target.get_global_rect().get_center()
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = is_pressed
-	event.position = position
-	event.global_position = position
-	get_viewport().push_input(event, true)
-
-
-func _frames(count: int = 3) -> void:
-	for i in count:
-		await get_tree().process_frame
-
-
-func _screenshot(file_name: String) -> void:
-	await RenderingServer.frame_post_draw
-	var image := get_viewport().get_texture().get_image()
-	image.save_png("%s/%s.png" % [SCREENSHOT_DIR, file_name])
-
-
-func _check(condition: bool, description: String) -> void:
-	print(("  ok   " if condition else "  FALLA ") + description)
-	if not condition:
-		_failures.append(description)
-
-
-func _report() -> void:
-	_check(_run_finished, "el recorrido llega al final sin errores de script")
-	print("Capturas: %s" % ProjectSettings.globalize_path(SCREENSHOT_DIR))
-	print("Resultado: %s" % ("TODO PASA" if _failures.is_empty() else "%d fallas" % _failures.size()))
-	get_tree().quit(_failures.size())
-
-
-func _round() -> TriviaRound:
-	return _lab.find_child("TriviaRound", true, false) as TriviaRound
-
-
-func _sample_list() -> Node:
-	return _lab.find_child("SampleList", true, false)
-
-
-func _feedback() -> TriviaFeedback:
-	return _lab.find_child("Feedback", true, false) as TriviaFeedback
-
-
-func _button(node_name: String) -> Button:
-	return _lab.find_child(node_name, true, false) as Button
-
-
-func _label_text(node_name: String) -> String:
-	return (_lab.find_child(node_name, true, false) as Label).text
-
 
 func _cards() -> Array[ChoiceCard]:
 	var cards: Array[ChoiceCard] = []

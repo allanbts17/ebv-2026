@@ -23,3 +23,8 @@ func clear_marks() -> void:
 ## Señala la respuesta para que el niño la reproduzca.
 func reveal_help() -> void:
 	push_error("%s debe implementar reveal_help()." % name)
+
+
+## Texto del panel de ayuda: cómo reproducir la respuesta marcada.
+func get_help_message() -> String:
+	return "La respuesta está marcada. Tócala para continuar."
