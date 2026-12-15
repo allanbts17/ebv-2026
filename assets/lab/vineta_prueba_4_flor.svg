@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <!-- Viñeta de prueba del laboratorio: no es arte de la EBV. Se abre la flor. -->
+  <rect width="160" height="120" rx="14" fill="#e3eef2"/><rect y="84" width="160" height="36" fill="#9a6a3c"/>
+  <path d="M80 98 L80 40" stroke="#3f8f3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80 72 Q58 56 52 68 Q66 82 80 72 Z" fill="#5fae4e"/>
+  <path d="M80 60 Q102 44 108 56 Q94 70 80 60 Z" fill="#5fae4e"/>
+  <g fill="#e5677d"><circle cx="80" cy="22" r="10"/><circle cx="68" cy="32" r="10"/><circle cx="92" cy="32" r="10"/><circle cx="72" cy="45" r="10"/><circle cx="88" cy="45" r="10"/></g>
+  <circle cx="80" cy="35" r="8" fill="#f2c14e"/>
+</svg>

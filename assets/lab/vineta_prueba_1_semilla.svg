@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <!-- Viñeta de prueba del laboratorio: no es arte de la EBV. Una semilla bajo la tierra. -->
+  <rect width="160" height="120" rx="14" fill="#e3eef2"/><rect y="84" width="160" height="36" fill="#9a6a3c"/>
+  <ellipse cx="80" cy="100" rx="10" ry="6" fill="#5b3a1a"/>
+  <circle cx="132" cy="24" r="12" fill="#f2c14e"/>
+</svg>

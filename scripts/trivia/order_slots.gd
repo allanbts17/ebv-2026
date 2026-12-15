@@ -1,7 +1,8 @@
-class_name WordSlots
+class_name OrderSlots
 extends RefCounted
-## Casillas de «Ordena la palabra»: qué ficha ocupa cada casilla. Una ficha se coloca siempre en
-## la primera casilla libre. Las casillas bloqueadas (ya confirmadas como correctas) no se vacían.
+## Casillas de los formatos de ordenar (palabra e historia): qué ficha ocupa cada casilla.
+## Una ficha se coloca siempre en la primera casilla libre. Las casillas bloqueadas (ya
+## confirmadas como correctas) no se vacían.
 
 const EMPTY := -1
 

@@ -46,3 +46,12 @@ Una entrada por hito. Anota el resultado, la verificación, las decisiones que a
 - **Pendiente.** Narración opcional de la pista y de los nombres (el GDD dice «escucha o lee»). Retratos reales cuando haya arte. Prueba en navegador y toque real en Android.
 - **Siguiente paso.** «Ordena la historia», en el mismo laboratorio.
 
+## 2026-12-15 · Quinta mecánica: «Ordena la historia»
+
+- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_historia_*.tres`), con cuatro y con tres viñetas de prueba (`assets/lab/vineta_prueba_*.svg`, la historia de una planta). Sigue el GDD §6: tocar una viñeta la pone en la primera casilla libre de la fila y tocar una casilla la devuelve a la bandeja, así que se puede retirar o cambiar antes de «Listo». Las casillas vacías muestran su posición (1, 2, 3, 4).
+- **Reglas.** Al fallar se señala solo la primera posición que conviene revisar («revisa»); las anteriores se dan por buenas («bien») y las posteriores no se marcan. Al reintentar, las viñetas anteriores quedan fijas y desde la posición señalada vuelven a la bandeja. La ayuda resuelve el siguiente paso: marca la casilla libre («aquí») y la viñeta que va en ella («toca»).
+- **Arquitectura.** «Ordena la palabra» y «Ordena la historia» comparten ahora `OrderingExerciseView`, que maneja bandeja, fila, «Listo», reintento y ayuda. Cada formato solo carga sus datos, dice qué elemento va en cada casilla, cómo se ve y qué casillas se marcan y se fijan tras un error. `WordSlots` pasó a llamarse `OrderSlots` y `LetterBox` pasó a ser `OrderBox`, con dibujo opcional. `StoryOrderExerciseData` guarda los pies (y dibujos opcionales) en el orden correcto.
+- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/story_order_flow_test.tscn` recorre 46 comprobaciones: validación de datos, posiciones numeradas, viñetas mezcladas con dibujo, colocar, retirar y cambiar, error que señala solo la primera posición, bloqueo hasta reintentar, viñetas fijas, ayuda de un solo paso, acierto, reinicio, doble pulsación con un solo avance, y que cuatro viñetas con el panel de error quepan en vertical. Tras la refactorización, «Ordena la palabra» sigue pasando sus 54 comprobaciones, y «Escoge» (28), «Pareo» (49) y «¿Quién es?» (27) también pasan. Capturas con prefijo `historia_` revisadas a ojo.
+- **Pendiente.** Viñetas reales cuando haya arte. Prueba en navegador y toque real en Android.
+- **Siguiente paso.** «Encuentra en la escena», con la ilustración del Arca o una figura de prueba.
+

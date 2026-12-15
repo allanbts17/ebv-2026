@@ -1,14 +1,15 @@
-class_name LetterBox
+class_name OrderBox
 extends Button
-## Ficha o casilla de «Ordena la palabra». Muestra una letra grande y, debajo, un estado breve.
+## Ficha o casilla de los formatos de ordenar. Muestra un dibujo opcional, un texto (una letra o
+## el pie de una viñeta) y, debajo, un estado breve.
 
-enum State { EMPTY, LETTER, USED, CORRECT, WRONG, HINTED }
+enum State { EMPTY, FILLED, USED, CORRECT, WRONG, HINTED }
 
 const EMPTY_COLORS := {"fill": Color("fffdf6"), "border": Color("c9b18f")}
 const USED_COLORS := {"fill": Color("eadfca"), "border": Color("d8c6a8")}
 const STATE_LOOKS := {
 	State.EMPTY: {"colors": EMPTY_COLORS, "status": ""},
-	State.LETTER: {"colors": TriviaPalette.NEUTRAL, "status": ""},
+	State.FILLED: {"colors": TriviaPalette.NEUTRAL, "status": ""},
 	## Ficha que ya está en una casilla: su hueco queda en la bandeja.
 	State.USED: {"colors": USED_COLORS, "status": ""},
 	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "bien"},
@@ -17,25 +18,34 @@ const STATE_LOOKS := {
 }
 
 var state: State = State.EMPTY
-var letter: String = ""
+var shown_text: String = ""
 
-@onready var _letter_label: Label = %LetterText
+@onready var _image: TextureRect = %ItemImage
+@onready var _text_label: Label = %ItemText
 @onready var _status_label: Label = %StatusText
 
 
-func setup(box_size: Vector2) -> void:
+func setup(box_size: Vector2, font_size: int) -> void:
 	custom_minimum_size = box_size
+	_text_label.add_theme_font_size_override("font_size", font_size)
 	show_state(State.EMPTY)
 
 
 ## `status` reemplaza el texto por defecto del estado; HINTED lo necesita («aquí», «toca»).
-func show_state(new_state: State, shown_letter: String = "", status: String = "") -> void:
+## En una casilla vacía, `text` es una guía discreta, como el número de la posición.
+func show_state(new_state: State, text: String = "", image: Texture2D = null, status: String = "") -> void:
 	state = new_state
-	letter = shown_letter
+	shown_text = text
 	var look: Dictionary = STATE_LOOKS[new_state]
 	var colors: Dictionary = look.colors
 	TriviaPalette.apply_to_button(self, colors.fill, colors.border)
-	_letter_label.text = shown_letter
+	_image.texture = image
+	_image.visible = image != null
+	_text_label.text = text
+	if new_state == State.EMPTY:
+		_text_label.add_theme_color_override("font_color", colors.border)
+	else:
+		_text_label.remove_theme_color_override("font_color")
 	var status_text: String = status if not status.is_empty() else look.status
 	_status_label.text = status_text
 	_status_label.add_theme_color_override("font_color", colors.border)

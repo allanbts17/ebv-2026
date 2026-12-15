@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/vineta_prueba_1_semilla.svg" id="2_img"]
+[ext_resource type="Texture2D" path="res://assets/lab/vineta_prueba_3_hojas.svg" id="3_img"]
+[ext_resource type="Texture2D" path="res://assets/lab/vineta_prueba_4_flor.svg" id="4_img"]
+
+[resource]
+script = ExtResource("1_data")
+captions = PackedStringArray("Se siembra la semilla", "Crecen las hojas", "Se abre la flor")
+images = Array[Texture2D]([ExtResource("2_img"), ExtResource("3_img"), ExtResource("4_img")])
+prompt = "[Prueba] Ordena la historia en tres viñetas."
+hint = "Lo primero que pasa ocurre bajo la tierra."
+explanation = "La semilla crece y al final florece."

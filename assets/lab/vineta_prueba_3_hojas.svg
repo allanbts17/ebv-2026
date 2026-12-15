@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <!-- Viñeta de prueba del laboratorio: no es arte de la EBV. La planta tiene hojas. -->
+  <rect width="160" height="120" rx="14" fill="#e3eef2"/><rect y="84" width="160" height="36" fill="#9a6a3c"/>
+  <path d="M80 98 L80 40" stroke="#3f8f3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80 70 Q58 54 52 66 Q66 80 80 70 Z" fill="#5fae4e"/>
+  <path d="M80 58 Q102 42 108 54 Q94 68 80 58 Z" fill="#5fae4e"/>
+  <path d="M80 46 Q64 32 58 42 Q70 54 80 46 Z" fill="#5fae4e"/>
+  <circle cx="132" cy="24" r="12" fill="#f2c14e"/>
+</svg>

@@ -1,8 +1,8 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scenes/trivia/word_order/letter_box.gd" id="1_box"]
+[ext_resource type="Script" path="res://scenes/trivia/ordering/order_box.gd" id="1_box"]
 
-[node name="LetterBox" type="Button"]
+[node name="OrderBox" type="Button"]
 custom_minimum_size = Vector2(72, 104)
 focus_mode = 0
 script = ExtResource("1_box")
@@ -12,17 +12,31 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 alignment = 1
 
-[node name="LetterText" type="Label" parent="Content"]
+[node name="ItemImage" type="TextureRect" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemText" type="Label" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="StatusText" type="Label" parent="Content"]
 unique_name_in_owner = true

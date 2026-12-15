@@ -8,7 +8,7 @@ const BRUJULA_SAMPLE := 5
 ## Margen superior de la columna del laboratorio (trivia_lab.tscn).
 const COLUMN_TOP_MARGIN := 40.0
 
-const S := LetterBox.State
+const S := OrderBox.State
 
 ## Letra de cada ficha en el orden de la bandeja, leída al abrir o reiniciar.
 var _tile_letters: Array[String] = []
@@ -39,15 +39,15 @@ func _walk_placing_and_returning() -> void:
 	var m := _tile("M")
 	var p := _tile("P")
 	await _click(_tile_boxes()[m])
-	_check(_slot(0).letter == "M" and _tile_boxes()[m].state == S.USED, "una ficha va a la primera casilla libre")
+	_check(_slot(0).shown_text == "M" and _tile_boxes()[m].state == S.USED, "una ficha va a la primera casilla libre")
 	_check(_tile_boxes()[m].disabled, "una ficha colocada no se puede volver a tocar")
 	await _click(_tile_boxes()[p])
-	_check(_slot(1).letter == "P", "la siguiente ficha ocupa la siguiente casilla")
+	_check(_slot(1).shown_text == "P", "la siguiente ficha ocupa la siguiente casilla")
 	await _click(_slot(0))
-	_check(_slot(0).state == S.EMPTY and _tile_boxes()[m].state == S.LETTER, "tocar una casilla devuelve su letra a la bandeja")
-	_check(_slot(1).letter == "P", "las demás casillas no se mueven")
+	_check(_slot(0).state == S.EMPTY and _tile_boxes()[m].state == S.FILLED, "tocar una casilla devuelve su letra a la bandeja")
+	_check(_slot(1).shown_text == "P", "las demás casillas no se mueven")
 	await _click(_tile_boxes()[m])
-	_check(_slot(0).letter == "M", "una ficha llena el primer hueco")
+	_check(_slot(0).shown_text == "M", "una ficha llena el primer hueco")
 	_check(not _feedback().visible, "colocar y quitar no cuenta como intento")
 	await _click(_slot(0))
 	await _click(_slot(1))
@@ -75,7 +75,7 @@ func _walk_retry_and_help() -> void:
 	_check(_slot(0).state == S.EMPTY and _slot(1).state == S.EMPTY, "devuelve a la bandeja las letras mal colocadas")
 	_check(_slot(2).state == S.CORRECT and _slot(3).state == S.CORRECT, "conserva fijas las letras bien colocadas")
 	await _click(_slot(2))
-	_check(_slot(2).letter == "P", "una letra fija no se puede quitar")
+	_check(_slot(2).shown_text == "P", "una letra fija no se puede quitar")
 
 	await _type_word("AM")
 	await _click(_ready_button())
@@ -90,7 +90,7 @@ func _walk_retry_and_help() -> void:
 
 func _walk_success() -> void:
 	await _click(_tile_boxes()[_hinted_tiles()[0]])
-	_check(_slot(0).letter == "M" and _hinted_tiles().is_empty(), "coloca la ficha marcada y quita la ayuda")
+	_check(_slot(0).shown_text == "M" and _hinted_tiles().is_empty(), "coloca la ficha marcada y quita la ayuda")
 	await _type_word("A")
 	await _click(_ready_button())
 	_check(_all_slots_are(S.CORRECT), "marca la palabra completa como correcta")
@@ -110,7 +110,7 @@ func _walk_restart_and_continue() -> void:
 	_check(_all_slots_are(S.EMPTY) and _ready_button().disabled, "el reinicio vacía las casillas")
 	var all_tiles_free := true
 	for box in _tile_boxes():
-		all_tiles_free = all_tiles_free and box.state == S.LETTER and not box.disabled
+		all_tiles_free = all_tiles_free and box.state == S.FILLED and not box.disabled
 	_check(all_tiles_free, "el reinicio devuelve todas las fichas a la bandeja")
 
 	var a_tiles := _tiles_with("A")
@@ -169,15 +169,15 @@ func _check_data_and_slots() -> void:
 	data.word = "LA FE"
 	_check(not data.is_valid(), "rechaza espacios")
 
-	var slots := WordSlots.new(3)
+	var slots := OrderSlots.new(3)
 	slots.place(2)
 	slots.place(0)
 	slots.remove(0)
 	_check(slots.first_empty_slot() == 0 and slots.place(1) == 0, "las casillas se llenan por el primer hueco")
-	_check(slots.place(1) == WordSlots.EMPTY, "una ficha no ocupa dos casillas")
+	_check(slots.place(1) == OrderSlots.EMPTY, "una ficha no ocupa dos casillas")
 	slots.lock(1)
 	slots.clear_unlocked()
-	_check(slots.tile_at(1) == 0 and slots.tile_at(0) == WordSlots.EMPTY, "vaciar respeta las casillas fijas")
+	_check(slots.tile_at(1) == 0 and slots.tile_at(0) == OrderSlots.EMPTY, "vaciar respeta las casillas fijas")
 
 
 # --- Ayudantes ---------------------------------------------------------------
@@ -191,7 +191,7 @@ func _type_word(letters: String) -> void:
 func _read_tile_letters() -> void:
 	_tile_letters.clear()
 	for box in _tile_boxes():
-		_tile_letters.append(box.letter)
+		_tile_letters.append(box.shown_text)
 
 
 ## Primera ficha libre con esa letra.
@@ -218,7 +218,7 @@ func _hinted_tiles() -> Array[int]:
 	return indices
 
 
-func _all_slots_are(state: LetterBox.State) -> bool:
+func _all_slots_are(state: OrderBox.State) -> bool:
 	for box in _slot_boxes():
 		if box.state != state:
 			return false
@@ -237,21 +237,21 @@ func _ready_button() -> Button:
 	return _button("ReadyButton")
 
 
-func _slot(slot_index: int) -> LetterBox:
+func _slot(slot_index: int) -> OrderBox:
 	return _slot_boxes()[slot_index]
 
 
-func _slot_boxes() -> Array[LetterBox]:
+func _slot_boxes() -> Array[OrderBox]:
 	return _boxes_in("SlotRow")
 
 
-func _tile_boxes() -> Array[LetterBox]:
+func _tile_boxes() -> Array[OrderBox]:
 	return _boxes_in("Tray")
 
 
-func _boxes_in(container_name: String) -> Array[LetterBox]:
-	var boxes: Array[LetterBox] = []
+func _boxes_in(container_name: String) -> Array[OrderBox]:
+	var boxes: Array[OrderBox] = []
 	for child in _view().find_child(container_name, true, false).get_children():
-		if child is LetterBox and not child.is_queued_for_deletion():
+		if child is OrderBox and not child.is_queued_for_deletion():
 			boxes.append(child)
 	return boxes

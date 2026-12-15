@@ -5,6 +5,7 @@ extends RefCounted
 const CHOICE_VIEW: PackedScene = preload("res://scenes/trivia/choice/choice_exercise.tscn")
 const PAIRING_VIEW: PackedScene = preload("res://scenes/trivia/pairing/pairing_exercise.tscn")
 const WORD_ORDER_VIEW: PackedScene = preload("res://scenes/trivia/word_order/word_order_exercise.tscn")
+const STORY_ORDER_VIEW: PackedScene = preload("res://scenes/trivia/story_order/story_order_exercise.tscn")
 
 
 static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
@@ -15,5 +16,7 @@ static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
 		return PAIRING_VIEW.instantiate() as TriviaExerciseView
 	if data is WordOrderExerciseData:
 		return WORD_ORDER_VIEW.instantiate() as TriviaExerciseView
+	if data is StoryOrderExerciseData:
+		return STORY_ORDER_VIEW.instantiate() as TriviaExerciseView
 	push_error("No hay escena para el formato «%s»." % data.get_format_name())
 	return null
