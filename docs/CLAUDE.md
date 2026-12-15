@@ -1,5 +1,7 @@
 # El cofre del tesoro · Instrucciones para Claude Code
 
+Este archivo y `docs/BITACORA.md` son la versión vigente. El `CLAUDE.md` de la raíz solo lo importa para que Claude Code lo cargue al iniciar.
+
 Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos. Exploran cinco niveles inspirados en el Arca del Pacto. Cada nivel contiene puntos y cada punto combina varios ejercicios de trivia. Completar un nivel revela una pista. Las cinco pistas habilitan la búsqueda del cofre, que revela un mensaje, versículo o enseñanza. En la interfaz usa «nivel», «punto» y «ejercicio».
 
 ## Dónde trabajar y qué leer
@@ -9,7 +11,8 @@ Trabaja desde `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`, donde está 
 | Recurso | Ruta | Uso |
 |---|---|---|
 | GDD editable | `D:\OneDrive\Documentos\ChatGPT\GameDesign\El cofre del tesoro - Reglas de trivia.docx` | Referencia de diseño para reglas, flujo y arte. Lee las secciones pertinentes antes de implementar. Las propuestas del GDD, como el número de ejercicios o el mapa en fragmentos, quedan abiertas. |
-| Bitácora | `BITACORA.md` | Registra hitos, decisiones de alcance y pruebas en la raíz del proyecto. |
+| Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Texto del GDD para sesiones sin acceso a GameDesign. Si difiere del .docx, manda el .docx. |
+| Bitácora | `docs/BITACORA.md` | Registra hitos, decisiones de alcance y pruebas. |
 | Referencia anterior | `D:\Documentos\Godot_Proyects\Custom_Games\Escalando` | Consulta `montanas.gd` y `trivia_handle.gd` para entender el flujo de etapas, puntos y formatos. Es un proyecto de referencia. |
 | Proyecto Godot | `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026` | Código, escenas, bitácora y copias de los gráficos que se usan en el juego. |
 
@@ -49,8 +52,8 @@ Si consultas Escalando, toma como referencia la experiencia del jugador: el avan
 - Mantén nombres descriptivos, métodos cortos y tipos explícitos donde ayuden a leer. Usa una escena por interacción distinta y reutiliza variantes que tienen el mismo comportamiento. Por ejemplo, «¿Quién es?» puede usar la escena de selección con retratos. Empieza con los datos mínimos de la primera mecánica y extiende su representación a partir de los siguientes casos.
 - Prueba cada trivia por su entrada normal. Recorre acierto, error, reintento y reinicio. En mecánicas de varios toques, verifica corrección de selecciones y confirmación. Comprueba que las pulsaciones repetidas no provoquen un segundo avance.
 - Usa botones grandes, toque simple y controles visibles. Conserva estados identificables por ícono o texto. Mantén los ejercicios sin temporizador y coloca los datos de prueba en recursos o archivos distinguibles del contenido de la EBV.
-- Actualiza `BITACORA.md` al cerrar un hito. Resume el resultado, cómo se verificó y el siguiente paso. Agrupa las trivias por entregas cuando corresponda. Deja los detalles de archivos, cambios menores y depuración en el historial de código.
+- Actualiza `docs/BITACORA.md` al cerrar un hito. Resume el resultado, cómo se verificó y el siguiente paso. Agrupa las trivias por entregas cuando corresponda. Deja los detalles de archivos, cambios menores y depuración en el historial de código.
 
 ## Próximo trabajo
 
-La primera entrega está cerrada (ver `BITACORA.md`). Sigue con **Pareo** en el laboratorio: añade su recurso de datos, una vista que extienda `TriviaExerciseView` y su entrada en `TriviaViewFactory`, un ejemplo en `data/lab/` y su recorrido en `tests/lab/`.
+«Escoge la mejor opción» y «Pareo» están cerrados (ver `docs/BITACORA.md`). Sigue con **Ordena la palabra** en el laboratorio: añade su recurso de datos, una vista que extienda `TriviaExerciseView` (y `get_help_message()` si su ayuda se sigue de otra forma) y su entrada en `TriviaViewFactory`, un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.
