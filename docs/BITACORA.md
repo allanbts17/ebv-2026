@@ -27,3 +27,13 @@ Una entrada por hito. Anota el resultado, la verificación, las decisiones que a
 - **Decisiones.** El tamaño admitido es de 2 a 4 parejas para que quepan en vertical. Como en «Escoge», tras un error las tarjetas se bloquean hasta pulsar «Intentar de nuevo» para que el niño lea la pista.
 - **Pendiente.** Prueba en navegador y toque real en Android.
 - **Siguiente paso.** «Ordena la palabra», en el mismo laboratorio.
+
+## 2026-12-15 · Tercera mecánica: «Ordena la palabra»
+
+- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_ordena_*.tres`): MAPA, con letras repetidas, y BRÚJULA, con tilde y siete letras. Sigue el GDD §7: tocar una ficha la pone en la primera casilla libre y tocar una casilla ocupada devuelve su letra a la bandeja. La ficha usada deja su hueco en la bandeja para que las demás no se muevan. «Listo» se activa con todas las casillas llenas y comprueba la palabra. Las letras repetidas son intercambiables y las tildes van en las fichas. Las fichas se mezclan en cada inicio sin mostrar ya la palabra.
+- **Reglas.** Se aplican las comunes. Al fallar, cada casilla dice «bien» o «revisa». Al reintentar, las letras bien colocadas quedan fijas y las demás vuelven a la bandeja. La ayuda resuelve el siguiente paso: marca la primera casilla libre («aquí») y una ficha con su letra («toca»).
+- **Arquitectura.** `WordOrderExerciseData` guarda la palabra (de 2 a 8 letras, sin espacios). `WordSlots` registra qué ficha ocupa cada casilla y cuáles están fijas, sin interfaz. `WordOrderExerciseView` maneja bandeja, casillas y «Listo». `LetterBox` representa tanto fichas como casillas.
+- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/word_order_flow_test.tscn` recorre 54 comprobaciones con clics de ratón: colocar y devolver letras, llenar huecos, «Listo» bloqueado hasta llenar, error con marcas por casilla, bloqueo hasta reintentar, letras fijas intocables, ayuda de un solo paso, acierto, letras repetidas en cualquier orden, reinicio limpio, doble pulsación de «Listo» y de «Continuar» con un solo avance, validación de datos y de las casillas, y diseño con siete y ocho letras. Las pruebas de «Escoge» y «Pareo» siguen pasando. Las capturas (prefijo `ordena_`) se revisaron a ojo.
+- **Pendiente.** El catálogo del laboratorio llena ya la pantalla vertical con seis ejemplos; el próximo formato necesita una lista desplazable. Prueba en navegador y toque real en Android.
+- **Siguiente paso.** «¿Quién es?», reutilizando la escena de selección con retratos.
+

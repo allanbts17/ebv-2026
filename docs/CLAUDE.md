@@ -56,4 +56,4 @@ Si consultas Escalando, toma como referencia la experiencia del jugador: el avan
 
 ## Próximo trabajo
 
-«Escoge la mejor opción» y «Pareo» están cerrados (ver `docs/BITACORA.md`). Sigue con **Ordena la palabra** en el laboratorio: añade su recurso de datos, una vista que extienda `TriviaExerciseView` (y `get_help_message()` si su ayuda se sigue de otra forma) y su entrada en `TriviaViewFactory`, un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.
+«Escoge la mejor opción», «Pareo» y «Ordena la palabra» están cerrados (ver `docs/BITACORA.md`). Sigue con **¿Quién es?** en el laboratorio. Primero haz desplazable el catálogo del laboratorio, que ya llena la pantalla vertical. Según la guía, «¿Quién es?» puede reutilizar la escena de selección con retratos: extiende los datos y la tarjeta de «Escoge» en lugar de duplicarlos. Usa figuras de prueba como retratos, añade un ejemplo en `data/lab/` y su recorrido en `tests/lab/`, extendiendo `LabFlowTest`.

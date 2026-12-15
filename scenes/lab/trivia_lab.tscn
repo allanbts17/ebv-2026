@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/lab/trivia_lab.gd" id="1_lab"]
 [ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="2_data_type"]
@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://data/lab/lab_escoge_pincel.tres" id="4_pincel"]
 [ext_resource type="Resource" path="res://data/lab/lab_pareo_herramientas.tres" id="5_herramientas"]
 [ext_resource type="Resource" path="res://data/lab/lab_pareo_mochila.tres" id="6_mochila"]
+[ext_resource type="Resource" path="res://data/lab/lab_ordena_mapa.tres" id="7_mapa"]
+[ext_resource type="Resource" path="res://data/lab/lab_ordena_brujula.tres" id="8_brujula"]
 
 [node name="TriviaLab" type="Control"]
 layout_mode = 3
@@ -15,7 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
-samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila")])
+samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula")])
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
