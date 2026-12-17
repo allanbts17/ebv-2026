@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.6 · 17 de diciembre de 2026**
+**Versión 0.7 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -138,6 +138,8 @@ Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles
 
 **Cuatro niveles restantes y flujo principal.** Se aprueban las ilustraciones de Galería de la Tapa, Terraza de las Tablas, Sendero de los Brotes y Dunas del Maná, ubicadas en `assets/mapa/mapa-{galeria,terraza,sendero,dunas}.webp`. Son WebP de 1024 × 1536 generados para este proyecto tomando como referencia el Patio de las Alas. Los medallones se superponen como controles; el fondo conserva proporción. Se aprueba la referencia de punto/nivel completado, cuaderno, búsqueda y cofre. El rompecabezas y el texto final siguen sujetos a definición de contenido; el HTML simula progreso y no implementa Godot.
 
+**Recompensas, progreso y desenlace.** Aprobación visual de los once estados en [recompensas.html](docs/design/prototypes/recompensas.html): punto normal/final, pista guardada automática, siguiente nivel desbloqueado, cuaderno (0/2/5 pistas y tesoro revelado), búsqueda desbloqueada, mapa en fragmentos, localización, cofre, mensaje, resumen de los cinco temas. Mantener la recompensa ligada al aprendizaje, sin monedas ni puntuación adicional. La pista se entrega una sola vez; el mensaje puede consultarse de nuevo desde el cuaderno. Las pruebas del prototipo verificaron bloqueo, colocación incorrecta y corrección, regreso al mapa editable, localización incorrecta y correcta, apertura y consulta posterior. El progreso es simulado; persiste únicamente el ajuste de sonido. No se da por implementada la persistencia ni la voz de producción de Godot. El contenido definitivo del mensaje y la mecánica exacta de búsqueda requieren definición del equipo.
+
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
 - [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/): revisión de composición; muestra las nuevas pantallas a medida que se diseñan. Los HTML archivados en `docs/design/prototypes/` conservan las referencias aprobadas.
@@ -168,3 +170,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.5 (2026-12-17):** se aprueban los diez formatos de trivia y se archiva la galería interactiva. Próxima revisión: cuatro niveles restantes, progreso, cuaderno y desenlace.
 
 - **0.6 (2026-12-17):** Allan aprueba las nueve pantallas principales; se incorporan los cuatro fondos y la referencia HTML al repositorio. Próxima revisión: estados detallados de progreso, recompensas y desenlace.
+
+- **0.7 (2026-12-17):** avance autorizado a pantallas auxiliares. Se archiva y valida el prototipo de recompensas, progreso y desenlace. Se corrige regreso al modo de ensamblaje del mapa. Las pantallas auxiliares quedan pendientes de aprobación.

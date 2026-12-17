@@ -1,0 +1,247 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EBV 2026 · Recompensas, progreso y desenlace</title><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#594332;--cream:#FFF7E6;--gold:#F5B83D;--blue:#176C91}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at center,#557066,#263f3b 58%,#192d2c);min-height:100svh;display:flex;justify-content:center;align-items:center;gap:24px;padding:10px 14px}
+button,select{font-family:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #176C91;outline-offset:3px}
+.game{width:min(100%,470px);height:min(96svh,905px);min-height:660px;background:#F8DDA6;border:2px solid #b88945;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 15px 55px #0b242c80;position:relative}
+.header{position:relative;flex-shrink:0;display:grid;grid-template-columns:48px 1fr 48px;gap:9px;align-items:center;background:linear-gradient(#FFF8E7,#F5DCA8);border-bottom:2px solid #D8BB8A;padding:12px 12px 10px;box-shadow:0 4px 8px #7f542124;z-index:1}
+.header h1{font:400 clamp(22px,5.8vw,28px)/1.05 'Lilita One',sans-serif;margin:0;text-align:center;color:#594332}
+.header .progress-label{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.1;margin-top:5px;gap:6px}
+.progress-track{display:flex;gap:4px;margin-left:2px}.progress-track span{height:9px;width:16px;border:1px solid #B89A67;background:#FFFFFF80;border-radius:5px}.progress-track span.filled{background:#397D32;border-color:#22551F}
+.icon-btn{width:48px;height:48px;border:2px solid #B78B52;background:linear-gradient(#FFF9E9,#F5DFB9);border-radius:14px;box-shadow:0 3px 0 #9e7546;display:grid;place-items:center;color:#594332;padding:0}.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9e7546}.icon-btn svg{width:27px;height:27px}.icon-btn[aria-pressed="false"] .wave{display:none}.icon-btn[aria-pressed="true"] .mute{display:none}
+.map-region{min-height:0;flex:1;display:grid;place-items:center;container-type:size;background:#EEC88B;overflow:hidden}
+.map-board{position:relative;width:min(100cqw,62.58675cqh);aspect-ratio:992/1585;isolation:isolate;overflow:hidden}
+.map-art{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;z-index:-1}
+.level{position:absolute;display:flex;align-items:center;gap:4px;border:0;padding:0;background:transparent;text-align:left;min-height:49px;color:var(--ink);transform:translateY(-50%);z-index:1;font-weight:700}
+.level.left-zone{left:36%;right:2.4%;flex-direction:row}
+.level.right-zone{right:36%;left:2.4%;flex-direction:row-reverse}
+.level .medal{width:clamp(41px,12.6cqw,59px);height:clamp(50px,15.4cqw,72px);background-size:100% 100%;background-repeat:no-repeat;flex-shrink:0;position:relative;filter:drop-shadow(0 3px 2px #5C3B2865)}
+.level[data-state="available"] .medal{background-image:url('../../../assets/ui/markers/medal-open-blank.svg')}
+.level[data-state="done"] .medal{background-image:url('../../../assets/ui/markers/medal-done.svg')}
+.level[data-state="locked"] .medal{background-image:url('../../../assets/ui/markers/medal-locked.svg')}
+.medal-number{display:none;position:absolute;inset:0;text-align:center;top:17%;font:400 clamp(19px,5.3cqw,26px)/1.05 'Lilita One';color:white;text-shadow:0 1px 2px #15526c}
+.level[data-state="available"] .medal-number{display:block}
+.level .sign{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;padding:7px 9px 6px;min-height:53px;background:#FFF6DE;border:1.8px solid #B79463;border-radius:12px;box-shadow:0 3px 0 #9973446b;line-height:1.02}
+.level .title{font-size:clamp(14px,4.1cqw,18px);font-weight:700}
+.level .status{font-size:clamp(12px,3.1cqw,13px);font-weight:700;margin-top:4px;line-height:1.05;color:#715B40}
+.level[data-state="available"] .sign{background:#176C91;border-color:#104B68;box-shadow:0 3px 0 #104B68;color:#fff}
+.level[data-state="available"] .status{color:#FFDF91}
+.level[data-state="done"] .sign{background:#E1F3D4;border-color:#65B957;color:#173B19;box-shadow:0 3px 0 #397D3266}
+.level[data-state="done"] .status{color:#22551F}
+.level:active{transform:translateY(calc(-50% + 2px))}
+.camp{position:absolute;left:50%;bottom:1.1%;transform:translateX(-50%);font:700 15px/1 'Baloo 2';background:#FFF7E6;border:1.5px solid #B79463;border-radius:20px;padding:5px 14px;white-space:nowrap}
+.footer{flex-shrink:0;background:linear-gradient(#fff6e0,#efd19a);border-top:2px solid #D6AF73;padding:9px 12px 13px;display:grid;grid-template-columns:1fr 1fr;gap:9px;z-index:1}
+.foot-btn{height:61px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 5px 10px;background-size:100% 100%;background-color:transparent;color:var(--ink);min-width:0}
+.foot-btn:active{transform:translateY(2px)}.foot-btn img{width:40px;height:40px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 1px #42301d40)}
+.foot-btn .foot-label{display:flex;flex-direction:column;text-align:left;line-height:1.02;font-weight:700;font-size:16px}.foot-btn small{font-size:13px;margin-top:4px;font-weight:600}
+#book{background-image:url('../../../assets/ui/buttons/blue.svg');color:white}#treasure{background-image:url('../../../assets/ui/buttons/neutral.svg')}#treasure[data-unlocked="true"]{background-image:url('../../../assets/ui/buttons/gold.svg')}
+.review-panel{width:246px;flex-shrink:0;background:#1e3633;border:1px solid #ffffff22;border-radius:18px;color:#fff8e7;padding:18px;align-self:center}
+.review-panel label{display:block;font:400 23px 'Lilita One';margin-bottom:10px}
+.review-panel select{width:100%;font:700 17px 'Baloo 2';padding:8px;border:2px solid #e7b758;border-radius:10px;background:#fff5df;color:#594332}
+.review-panel p{font-size:14px;line-height:1.4;color:#d2dfd5;margin:10px 0 0}
+dialog{width:min(calc(100% - 42px),365px);border:3px solid #B77B23;border-radius:24px;background:#FFF6E1;color:var(--ink);padding:22px;box-shadow:0 8px 0 #79552b,0 20px 50px #31211150;text-align:center}
+dialog::backdrop{background:#30261699}dialog h2{font:400 29px/1.15 'Lilita One';margin:0 0 8px}dialog p{font:600 18px/1.35 'Baloo 2';margin:0 0 18px}dialog .close{border:none;background:#176C91;color:white;font-size:20px;font-weight:700;padding:8px 25px;border-radius:13px;min-height:45px}
+@media(max-width:730px){body{display:flex;flex-direction:column;gap:0;padding:0;background:#263f3b}.review-panel{width:min(100%,470px);order:-1;border:0;border-radius:0;padding:8px 12px;display:flex;gap:9px;align-items:center}.review-panel label{font-size:17px;margin:0;white-space:nowrap}.review-panel select{font-size:15px;padding:4px;min-width:0}.review-panel p{display:none}.game{height:calc(100svh - 49px);min-height:660px;border-radius:0;border-width:0}}
+@media(max-width:345px){.header{grid-template-columns:41px 1fr 41px;padding:9px 8px;gap:5px}.icon-btn{width:41px;height:43px}.header h1{font-size:23px}.footer{padding:7px 6px 10px;gap:5px}.foot-btn{gap:4px}.foot-btn img{width:34px;height:34px}.foot-btn .foot-label{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Propuesta de vista de nivel, basada en la UI del mapa aprobada. */
+.game{background:#F7D9A2}
+.header h1{font-size:clamp(23px,5.8vw,29px)}
+.level-caption{font-size:13px;font-weight:700;line-height:1.05;text-align:center;margin-bottom:4px;color:#79552B}
+.map-board{width:min(100cqw,63.96684cqh);aspect-ratio:1003/1568}
+.map-region{background:#F0CB8A}
+.point{width:clamp(84px,27cqw,121px);position:absolute;display:flex;flex-direction:column;align-items:center;gap:0;border:0;padding:0;background:transparent;text-align:center;color:var(--ink);transform:translate(-50%,-50%);z-index:1;font-weight:700}
+.point .medal{width:clamp(51px,15.7cqw,73px);height:clamp(62px,19.2cqw,89px);background-size:100% 100%;background-repeat:no-repeat;flex-shrink:0;position:relative;filter:drop-shadow(0 4px 3px #5c3b2866)}
+.point[data-state="available"] .medal,.point[data-state="current"] .medal{background-image:url('../../../assets/ui/markers/medal-open-blank.svg')}
+.point[data-state="done"] .medal{background-image:url('../../../assets/ui/markers/medal-done.svg')}
+.point[data-state="locked"] .medal{background-image:url('../../../assets/ui/markers/medal-locked.svg')}
+.point .medal-number{font-size:clamp(23px,6cqw,32px);top:19%}
+.point[data-state="available"] .medal-number,.point[data-state="current"] .medal-number{display:block}
+.point[data-state="current"] .medal{filter:drop-shadow(0 0 5px #FFF3A9) drop-shadow(0 3px 2px #5c3b2866)}
+.point .point-label{position:relative;margin-top:-10px;min-width:76px;max-width:100%;padding:5px 9px;border:1.8px solid #B79463;border-radius:13px;background:#FFF6DE;box-shadow:0 3px 0 #9973446b;line-height:1.02}
+.point .point-name{display:block;font-size:clamp(15px,4.2cqw,20px);font-weight:700}
+.point .point-state{display:block;font-size:clamp(11px,3cqw,13px);font-weight:700;margin-top:4px;color:#715B40}
+.point[data-state="available"] .point-label,.point[data-state="current"] .point-label{background:#176C91;color:white;border-color:#104B68;box-shadow:0 3px 0 #104B68}
+.point[data-state="available"] .point-state,.point[data-state="current"] .point-state{color:#FFDF91}
+.point[data-state="done"] .point-label{background:#E1F3D4;border-color:#65B957;color:#173B19;box-shadow:0 3px 0 #397D3266}
+.point[data-state="done"] .point-state{color:#22551F}
+.point:active{transform:translate(-50%,calc(-50% + 3px))}
+.footer{grid-template-columns:1fr 1.05fr;gap:9px;padding:9px 12px 13px}
+#clue{background-image:url('../../../assets/ui/buttons/neutral.svg');position:relative}
+#clue[data-unlocked="true"]{background-image:url('../../../assets/ui/buttons/green.svg');background-color:#397D32;color:white}
+#play-next{background-image:url('../../../assets/ui/buttons/gold.svg');color:#594332;font:400 clamp(18px,4.7vw,23px) 'Lilita One';gap:0}
+#play-next .next-content{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#play-next small{font:700 13px/1.1 'Baloo 2'}
+#clue img{width:46px;height:46px}
+#clue .lock-badge{position:absolute;width:20px;height:20px;object-fit:contain;left:31px;bottom:10px;filter:drop-shadow(0 1px 1px #6b5137)}
+#clue[data-unlocked="true"] .lock-badge{display:none}
+.review-panel{width:246px}
+@media(max-width:730px){.review-panel{width:min(100%,470px)}.game{min-height:680px}}
+@media(max-width:345px){.footer{padding:7px 6px 10px}.foot-btn .foot-label{font-size:14px}#clue img{width:36px;height:36px}#clue .lock-badge{left:23px;bottom:12px;width:17px;height:17px}.point{width:91px}.point .point-label{min-width:75px;padding:5px 6px}}
+
+body{gap:24px}
+.game{width:min(100%,470px);height:min(96svh,905px);min-height:710px;flex-shrink:0}
+.header h1{font-size:clamp(22px,5.5vw,28px);line-height:1.03}
+.map-board{width:min(100cqw,66.6667cqh);aspect-ratio:2/3}
+.map-board[data-map="1"]{width:min(100cqw,63.96684cqh);aspect-ratio:1003/1568}
+.map-art{object-fit:cover}
+#clue[data-unlocked="true"]{background-color:transparent}
+.point{width:clamp(78px,27cqw,119px)}
+.review-panel{width:300px;padding:16px;max-height:96svh;overflow:auto}
+.review-panel h2{font:400 23px/1.1 'Lilita One';margin:0 0 7px}
+.review-panel p{font-size:15px;margin:5px 0 11px;line-height:1.3}
+.review-panel nav{display:grid;gap:5px;margin:10px 0}
+.nav-item{display:flex;align-items:center;gap:9px;text-align:left;min-height:39px;padding:6px 10px;border-radius:10px;background:#2a4843;border:1px solid #ffffff20;color:#fff8e7;font:700 16px/1.1 'Baloo 2'}
+.nav-item.active{color:#594332;background:#FFF2D6;border-color:#E8B75D}
+.nav-item span{background:#ffffff19;min-width:24px;height:24px;border-radius:8px;display:grid;place-items:center}
+.nav-item.active span{background:#F5B83D}
+.review-panel label{font:700 15px 'Baloo 2';margin:10px 0 4px}
+.menu-select{display:none}
+.gallery-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.gallery-actions button{background:#2a4843;border:1px solid #ffffff30;border-radius:9px;color:#fff8e7;padding:6px;font:700 16px 'Baloo 2'}
+.gallery-actions button:disabled{opacity:.4;cursor:default}
+.gallery-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.gallery-links a{font:700 14px 'Baloo 2';color:#FFE1A0;text-decoration:underline}
+.content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 15px;background:radial-gradient(ellipse at 50% 40%,#FFF6DD,#F6D9A1)}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:0}
+.hero h2{font:400 clamp(29px,7vw,37px)/1.03 'Lilita One';margin:0;color:#594332}
+.hero p{font:600 19px/1.25 'Baloo 2';margin:0;max-width:360px}
+.celebrate{position:relative;display:grid;place-items:center;width:230px;max-width:95%;height:220px;isolation:isolate}
+.celebrate:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#FFF9DE 15%,#FFDC7B88 45%,transparent 72%);z-index:-1}
+.celebrate img{width:185px;height:185px;object-fit:contain;filter:drop-shadow(0 7px 5px #80501d35)}
+.celebrate .spark{position:absolute;color:#B87D2A;font-size:30px;line-height:1}.spark.s1{left:9%;top:23%}.spark.s2{right:5%;top:40%;font-size:40px}.spark.s3{left:18%;bottom:18%;font-size:23px}
+.panel{border:2px solid #D8BB8A;border-radius:18px;background:#FFF9E9;box-shadow:0 3px 0 #b795604a;padding:14px}
+.panel h3{font:400 22px/1.1 'Lilita One';margin:0 0 6px}.panel p{font:600 17px/1.25 'Baloo 2';margin:0}
+.panel.green{background:#E1F3D4;border-color:#65B957;color:#173B19}.panel.blue{background:#D9F3FF;border-color:#36A5CE;color:#123347}
+.panel-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-row img{width:53px;height:53px;object-fit:contain}
+.pill{font:700 15px 'Baloo 2';background:#397D32;color:white;border-radius:12px;padding:4px 10px;white-space:nowrap}.pill.locked{background:#E7D5B5;color:#594332}
+.point-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 0}
+.point-progress span{display:grid;place-items:center;font:400 22px 'Lilita One';height:44px;border-radius:12px;border:2px solid #B79560;background:#fff6df}
+.point-progress span.done{background:#397D32;border-color:#22551F;color:white}.point-progress span.next{background:#D9F3FF;border-color:#36A5CE;color:#123347}
+.reward-footer{display:grid;grid-template-columns:1fr 1.55fr;gap:10px;padding:10px 12px 14px}
+.action{min-height:62px;border:0;border-radius:15px;background:transparent url('../../../assets/ui/buttons/gold.svg') center/100% 100%;color:#594332;padding:5px 8px 10px;font:400 22px/1.04 'Lilita One';cursor:pointer}
+.action.secondary{background-image:url('../../../assets/ui/buttons/blue.svg');color:#fff;font-size:17px}
+.action.neutral,.action:disabled{background-image:url('../../../assets/ui/buttons/neutral.svg');color:#594332;cursor:default}
+.action:active:not(:disabled){transform:translateY(2px)}
+.fragment{position:relative;isolation:isolate;overflow:hidden;border:2px solid #B79560;border-radius:11px;background:#F3D8A7;box-shadow:0 3px 0 #9e754650}
+.fragment-art{position:absolute;inset:0;background-image:url('../../../assets/mapa/mapa-general-v2.webp');background-size:100% 500%;background-repeat:no-repeat}
+.fragment-symbol{position:absolute;right:4px;bottom:4px;width:28px;height:28px;border:1px solid #BD8A42;border-radius:50%;display:grid;place-items:center;background:#FFF4D8;color:#79552b;font:bold 18px 'Baloo 2';box-shadow:0 2px 3px #6c482333}
+.fragment-symbol svg{width:22px;height:22px}
+.fragment-large{width: min(100%,320px);aspect-ratio:3.13;transform:rotate(-3deg);margin:18px auto}
+.fragment-large .fragment-symbol{width:45px;height:45px;bottom:8px;right:8px}.fragment-large .fragment-symbol svg{width:35px;height:35px}
+.clue-hero{position:relative;min-height:230px;justify-content:center}
+.clue-hero .scroll{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 5px 4px #78552250)}
+.clue-hero p{max-width:325px}
+.journal{background:#FFFAE8;border:2px solid #B58B55;border-radius:17px;padding:10px;display:grid;gap:9px;box-shadow:inset 5px 0 0 #D9B67C,0 4px 0 #98704255}
+.journal-row{display:grid;grid-template-columns:82px 1fr 35px;gap:9px;align-items:center;padding:8px 7px;border:1.5px solid #D8BB8A;border-radius:12px;background:#fff7e5;text-align:left;color:#594332;min-height:68px}
+.journal-row .fragment{aspect-ratio:2.08;box-shadow:none}.journal-row .fragment-art{background-size:100% 500%}.journal-row .fragment-symbol{width:22px;height:22px}.journal-row .fragment-symbol svg{width:17px;height:17px}
+.journal-row strong{font:700 18px/1.05 'Baloo 2';display:block}.journal-row small{font:600 13px/1.05 'Baloo 2';display:block;margin-top:4px}
+.journal-row .row-mark{height:32px;width:32px;object-fit:contain}.journal-row .check{display:grid;place-items:center;font-size:23px;line-height:1;color:#fff;background:#397D32;border-radius:50%;height:28px;width:28px}
+.journal-row[data-locked="true"] .fragment-art{opacity:.16;filter:grayscale(1)}.journal-row[data-locked="true"] .fragment-symbol{display:none}
+.journal-top{display:flex;align-items:center;gap:11px}.journal-top img{width:64px;height:64px;object-fit:contain}.journal-top h2{font:400 25px 'Lilita One';margin:0}.journal-top p{font-weight:600;font-size:17px;margin:2px 0}
+.journal-count{display:flex;gap:5px;margin-top:5px}.journal-count span{width:28px;height:9px;border:1px solid #B79560;border-radius:5px;background:#fff9e8}.journal-count .filled{background:#397D32;border-color:#22551F}
+.puzzle{width:min(100%,280px);margin:0 auto;aspect-ratio:992/1585;border:2px solid #9D7547;border-radius:13px;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#FFF9E9;box-shadow:0 4px 0 #9C754450}
+.puzzle .slot{flex:1;min-height:0;border:1.5px dashed #C49C60;width:100%;border-radius:0;background:#fff4db;color:#79552B;position:relative;display:grid;place-items:center;font:700 17px 'Baloo 2'}
+.puzzle .slot.filled{border-color:#fff6db;border-style:solid}.puzzle .slot .fragment{position:absolute;inset:0;border-radius:0;border:0;box-shadow:none}
+.puzzle .slot .fragment-symbol{display:none}.puzzle .slot.hint{border:3px dashed #176C91;z-index:1}
+.puzzle .slot.incorrect{outline:3px solid #EF7957;outline-offset:-3px;z-index:1}
+.puzzle.trail-revealed .slot{border:0;cursor:initial}
+.location{position:absolute;border:3px solid #fff;background:#176C91;color:white;width:49px;height:49px;display:grid;place-items:center;border-radius:50%;font:400 24px 'Lilita One';box-shadow:0 3px 5px #59433280;z-index:3;transform:translate(-50%,-50%)}
+.location.target{background:#F5B83D;color:#594332;border-color:#fff7d9}
+.pieces{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:center}
+.piece-select{height:57px;border:2px solid #B79560;border-radius:9px;background:#fff7e5;padding:3px;position:relative}.piece-select .fragment{width:100%;height:100%;border-radius:6px;box-shadow:none}.piece-select .fragment-symbol{width:21px;height:21px;bottom:1px;right:1px}.piece-select .fragment-symbol svg{width:17px;height:17px}
+.piece-select.selected{outline:3px solid #176C91;outline-offset:1px}.piece-select.used{opacity:.35}.piece-select.selected.used{opacity:1}.piece-select:disabled{cursor:default}
+.puzzle-text{text-align:center;font:700 18px/1.15 'Baloo 2';margin:0}
+.puzzle-content{gap:9px;padding:10px 14px;justify-content:space-around}
+.puzzle-content .panel{padding:9px 12px}.puzzle-content .panel p{font-size:16px}
+.chest-scene{background:radial-gradient(ellipse at center,#FFEDB0,#D49A48 65%,#A26938);border:2px solid #B08047;border-radius:22px;display:grid;place-items:center;position:relative;min-height:250px;overflow:hidden;isolation:isolate}
+.chest-scene:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 9deg at 50% 50%,#fff5c530 0deg 9deg,transparent 9deg 24deg);z-index:-1;mask-image:radial-gradient(#000,transparent 72%)}
+.chest-scene img{width:min(85%,265px);height:225px;object-fit:contain;filter:drop-shadow(0 9px 5px #5d39175c)}
+.chest-scene.open{background:radial-gradient(ellipse at 50% 36%,#FFFDF4,#FFF1CC 68%,#F5D69C)}
+.chest-scene.open img{height:auto;max-height:255px;max-width:90%;width:305px;mix-blend-mode:multiply;filter:drop-shadow(0 5px 4px #83562830)}
+.message-card{text-align:center;background:#FFFDF4;border:2px solid #D8BB8A;border-radius:18px;padding:19px 14px;box-shadow:0 4px 0 #B7956050}
+.message-card h2{font:400 31px/1.04 'Lilita One';margin:0 0 12px}.message-card p{font:700 22px/1.18 'Baloo 2';margin:0}
+.message-card .listen{margin-top:13px;min-height:45px;border:2px solid #104B68;background:#176C91;color:white;border-radius:12px;padding:6px 13px;font:700 16px "Baloo 2"}.message-card small{display:block;margin-top:10px;color:#79552b;font:600 15px 'Baloo 2'}
+@media(max-width:810px){body{flex-direction:column;gap:0;padding:0}.review-panel{width:min(100%,470px);order:-1;display:block;border:0;max-height:none;border-radius:0;padding:9px 12px}.review-panel h2,.review-panel nav,.review-panel p{display:none}.review-panel .menu-select{display:block}.review-panel label{font-size:14px;margin:5px 0 3px}.review-panel select{font-size:15px;padding:4px 6px}.review-panel .gallery-actions{margin-top:5px}.gallery-links{margin-top:5px}.game{height:calc(100svh - 150px);min-height:710px;border:0;border-radius:0}.hero h2{font-size:30px}.content{padding:13px 12px}.celebrate{height:170px}.celebrate img{height:150px;width:150px}.puzzle{width:min(100%,240px)}}
+@media(max-height:800px) and (min-width:811px){.game{min-height:710px}.content{gap:10px;padding:10px 14px}.celebrate{height:170px}.celebrate img{height:145px;width:145px}.puzzle{width:min(100%,235px)}.journal-row{min-height:61px;padding:5px}.journal{gap:6px}.fragment-large{margin:8px auto}.clue-hero{min-height:190px}}
+@media(max-width:350px){.header h1{font-size:21px}.journal-row{grid-template-columns:65px 1fr 28px}.journal-row strong{font-size:16px}.journal-row small{font-size:12px}.action{font-size:19px}}
+
+.review-panel{width:310px}.review-panel nav{gap:4px}.nav-item{min-height:35px;padding:4px 9px;font-size:16px}.review-panel .group-label{color:#D2DFD5;font-weight:700;font-size:13px;margin:9px 2px 0;text-transform:uppercase;letter-spacing:.04em}
+.flow-card{position:relative;overflow:hidden;border:2px solid #B79560;border-radius:23px;min-height:235px;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#FFFAE1,#ECC27B)}
+.flow-card.map-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%;z-index:-2}.flow-card.map-preview:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#513616b0);z-index:-1}.flow-card.map-preview .unlocked-badge{position:absolute;bottom:18px;text-align:center;background:#176C91;border:2px solid #104B68;color:white;border-radius:14px;padding:10px 16px;box-shadow:0 4px 0 #104B68;font:400 24px 'Lilita One'}
+.flow-card .large-icon{width:185px;height:185px;object-fit:contain;filter:drop-shadow(0 6px 6px #67421a55)}
+.collection-grid{display:grid;gap:7px;grid-template-columns:repeat(5,1fr);margin:12px 0}.collection-tile{display:grid;place-items:center;position:relative;min-height:76px;background:#FFF6DE;border:2px solid #B79560;border-radius:12px;gap:2px;padding:6px}.collection-tile svg{width:34px;height:34px}.collection-tile .ok{font-weight:700;color:#22551F;font-size:18px}.collection-tile.pending{background:#E7D5B5}.collection-tile.pending svg{opacity:.38}.collection-tile.pending .ok{color:#594332}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{text-align:center;background:#fff9e9;border:2px solid #D8BB8A;border-radius:17px;padding:12px}.stat strong{display:block;font:400 31px 'Lilita One';color:#22551F}.stat span{font:700 16px 'Baloo 2'}
+.theme-list{display:grid;gap:6px}.theme-row{display:flex;align-items:center;gap:9px;font:700 16px/1.15 'Baloo 2';padding:7px 8px;border-radius:9px;background:#fff6de;border:1px solid #d8bb8a}.theme-row svg{width:32px;height:32px;flex-shrink:0}.theme-row .tick{margin-left:auto;color:#22551F;font-size:21px}
+.finish-logo{width:min(100%,170px);height:158px;object-fit:contain;mix-blend-mode:multiply}.content.recap{justify-content:flex-start;gap:10px;padding:13px 15px}.recap .hero{flex-shrink:0;gap:4px}.recap .hero h2{font-size:32px}.recap .hero p{font-size:17px;line-height:1.18}.recap .stat{padding:8px}.recap .panel{padding:10px}.recap .theme-row{padding:5px 8px}.recap .theme-row svg{width:28px;height:28px}.recap .theme-list{gap:5px}.content>.panel,.content>.flow-card,.content>.stats,.content>.chest-scene{flex-shrink:0}.content>.hero{flex-shrink:0}
+#game .message-card small{display:none}.puzzle.trail-revealed .slot{pointer-events:none}
+@media(max-width:810px){.review-panel{width:min(100%,470px)}.review-panel .group-label{display:none}.flow-card{min-height:190px}.flow-card .large-icon{width:150px;height:150px}.game{height:calc(100svh - 145px);min-height:710px}}
+@media(max-height:800px) and (min-width:811px){.flow-card{min-height:190px}.flow-card .large-icon{width:150px;height:150px}.finish-logo{width:150px;height:132px}.theme-row{padding:4px 8px}}
+</style></head><body>
+<main class="game" id="game" aria-label="Pantalla del juego"></main>
+<aside class="review-panel" aria-label="Galería de pantallas"><h2>Recompensas y desenlace</h2><p>Revisa cada estado o sigue el recorrido desde el último punto hasta el mensaje final.</p><nav id="nav" aria-label="Pantallas de revisión"></nav><select id="format" class="menu-select" aria-label="Pantalla de revisión"></select><div id="state-wrap"><label for="state">Estado de muestra</label><select id="state"></select></div><div class="gallery-actions"><button id="previous">Anterior</button><button id="following">Siguiente</button></div><div class="gallery-links"><a href="principales.html">Pantallas principales</a><a href="inicio.html">Inicio</a><a href="mapa.html">Mapa general</a><a href="nivel-1.html">Patio de las Alas</a><a href="trivias.html">Trivias</a></div></aside>
+<dialog id="info" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-text"></p><button class="close">Entendido</button></dialog>
+<script>
+const $=s=>document.querySelector(s),app=$('#game'),state=$('#state');
+const A={patio:'../../../assets/mapa/patio-de-las-alas.webp',galeria:'../../../assets/mapa/mapa-galeria.webp',terraza:'../../../assets/mapa/mapa-terraza.webp',sendero:'../../../assets/mapa/mapa-sendero.webp',dunas:'../../../assets/mapa/mapa-dunas.webp',done:'../../../assets/ui/markers/medal-done.svg',scroll:'../../../assets/ui/rewards/scroll.png',book:'../../../assets/ui/rewards/book.png',lock:'../../../assets/ui/rewards/padlock.png',compass:'../../../assets/ui/rewards/compass.png',chest:'../../../assets/ui/rewards/treasure-chest.png',logo:'../../../assets/branding/logo-exploradores.webp'};
+const levels=[{name:'Patio de las Alas',theme:'Reverencia',symbol:'Querubines',key:'patio'},{name:'Galería de la Tapa',theme:'Perdón',symbol:'Propiciatorio',key:'galeria'},{name:'Terraza de las Tablas',theme:'Amor y respeto',symbol:'Tablas de la Ley',key:'terraza'},{name:'Sendero de los Brotes',theme:'Servicio y liderazgo',symbol:'Vara de Aarón',key:'sendero'},{name:'Dunas del Maná',theme:'Confianza y gratitud',symbol:'Maná',key:'dunas'}];
+const screens=['Punto completado','Último punto','Pista guardada','Nivel desbloqueado','Mi cuaderno','Búsqueda desbloqueada','Armar el mapa','Localizar el tesoro','Cofre encontrado','Mensaje del tesoro','Expedición completada'];
+const icons=['<path d="M3 20Q2 4 15 4Q13 13 6 15q5 1 1 4ZM37 20Q38 4 25 4Q27 13 34 15q-5 1-1 4Z" fill="#E7AE49" stroke="#99632C" stroke-width="1.7"/>','<path d="M4 12 10 7h20l6 5v14H4Z" fill="#F1BD58" stroke="#99632C" stroke-width="2"/><path d="M4 19h32M10 7v5h20V7" fill="none" stroke="#99632C" stroke-width="2"/>','<path d="M4 31V11Q4 4 12 4t8 7v20ZM23 31V11q0-7 7-7t7 7v20Z" fill="#D9C4A0" stroke="#79552B" stroke-width="1.7"/><path d="M9 14h7m-7 5h7m-7 5h7m11-10h6m-6 5h6m-6 5h6" stroke="#79552B" stroke-width="1.5"/>','<path d="M7 32 32 5" stroke="#946333" stroke-width="4" stroke-linecap="round"/><path d="M13 25Q1 25 5 10q13 1 8 15ZM22 17q-4-13 8-14 3 9-8 14" fill="#70A85A" stroke="#397D32" stroke-width="1"/><g fill="#fff4da" stroke="#B67D62"><circle cx="32" cy="7" r="5"/><circle cx="25" cy="18" r="5"/></g>','<path d="M8 17Q8 3 20 3t12 14M3 15q0 19 17 19t17-19Z" fill="#D9A661" stroke="#8B5A2E" stroke-width="2"/><ellipse cx="20" cy="15" rx="17" ry="5" fill="#F1D197" stroke="#8B5A2E" stroke-width="2"/><path d="M7 23q13 5 26 0M9 28q11 5 22 0" stroke="#8B5A2E" fill="none" stroke-width="1.5"/>'];
+const icon=i=>'<svg viewBox="0 0 40 40" aria-hidden="true">'+icons[i]+'</svg>';
+const img=(key,alt='')=>'<img src="'+A[key]+'" alt="'+alt+'">';
+const checkSVG='<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m21 8-11 10 11 10M11 18h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const soundSVG='<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 14h6l8-7v22l-8-7H6Z" fill="#36A5CE" stroke="#594332" stroke-width="2.5" stroke-linejoin="round"/><path class="wave" d="M25 12q9 6 0 12m4-16q13 10 0 20" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/><path class="mute" d="m25 15 7 9m0-9-7 9" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg>';
+const fragment=(level,extra='')=>'<div class="fragment '+extra+'"><div class="fragment-art" style="background-position: center '+(4-level)*25+'%"></div><span class="fragment-symbol">'+icon(level)+'</span></div>';
+let view=0,activeLevel=1,progress=2,inCourse=false,clues=2,puzzleSlots=[null,null,null,null,null],picked=null,wrongSlot=-1,assembled=false,chestOpen=false,sound=true,puzzleNotice='';
+try{sound=localStorage.getItem('ebv-sound')!=='off'}catch{}
+function header(title,subtitle,extras=''){return '<header class="header"><button class="icon-btn" data-action="back" aria-label="Volver">'+checkSVG+'</button><div><div class="level-caption">'+subtitle+'</div><h1>'+title+'</h1>'+extras+'</div><button class="icon-btn" data-action="sound" aria-label="Sonido '+(sound?'activado':'desactivado')+'" aria-pressed="'+sound+'">'+soundSVG+'</button></header>'}
+function footer(a,b){return '<footer class="footer reward-footer">'+a+b+'</footer>'}
+function btn(label,act,kind='',disabled=false){return '<button class="action '+kind+'" data-action="'+act+'"'+(disabled?' disabled':'')+'>'+label+'</button>'}
+function show(title,detail,clueId=null){$('#info-title').textContent=title;$('#info-text').textContent=detail;const before=$('#info').querySelector('.dialog-fragment');if(before)before.remove();if(clueId!==null)$('#info-text').insertAdjacentHTML('afterend','<div class="dialog-fragment">'+fragment(clueId,'fragment-large')+'</div>');$('#info').showModal()}
+function pointGrid(p){return '<div class="point-progress" aria-label="'+p+' de 5 puntos">'+Array.from({length:5},(_,i)=>'<span class="'+(i<p?'done':i===p?'next':'')+'">'+(i<p?'✓':i+1)+'</span>').join('')+'</div>'}
+function levelScreen(){const L=levels[activeLevel];let status=progress===5;let coords=[[28,76],[72,65],[29,53],[72,39],[29,27]];const points=coords.map(([x,y],i)=>{let n=i+1,st=n<=progress?'done':n===progress+1?(inCourse?'current':'available'):'locked';return '<button class="point" data-action="point" data-id="'+n+'" data-state="'+st+'" style="left:'+x+'%;top:'+y+'%" aria-label="Punto '+n+', '+({done:'Completado',current:'En curso',available:'Disponible',locked:'Bloqueado'}[st])+'"><span class="medal" aria-hidden="true"><span class="medal-number">'+n+'</span></span><span class="point-label"><span class="point-name">Punto '+n+'</span><span class="point-state">'+({done:'Completado',current:'En curso',available:'Disponible',locked:'Bloqueado'}[st])+'</span></span></button>'}).join('');return header(L.name,'NIVEL '+(activeLevel+1)+' · '+L.theme.toUpperCase(),'<div class="progress-label">'+progress+' de 5 puntos <div class="progress-track" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<span class="'+(i<progress?'filled':'')+'"></span>').join('')+'</div></div>')+'<section class="map-region" aria-label="Recorrido de cinco puntos"><div class="map-board" data-map="'+(activeLevel+1)+'">'+img(L.key,L.name).replace('<img','<img class="map-art"')+points+'</div></section><footer class="footer"><button class="foot-btn" id="clue" data-action="clue" data-unlocked="'+status+'">'+img('scroll')+img('lock').replace('<img','<img class="lock-badge"')+'<span class="foot-label">Pista del nivel<small>'+(status?'Disponible':'Bloqueada')+'</small></span></button><button class="foot-btn" id="play-next" data-action="play"><span class="next-content">'+(status?'¡Ver pista!':inCourse?'¡Continuar!':'¡A explorar!')+'<small>'+(status?'Nivel completado':'Punto '+(progress+1))+'</small></span></button></footer>'}
+function pointComplete(){const L=levels[activeLevel],last=progress===5;return header('¡Punto completado!','NIVEL '+(activeLevel+1)+' · PUNTO '+progress)+'<section class="content"><div class="hero"><div class="celebrate">'+img('done','Medallón de punto completado')+'<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div><h2>¡Gran trabajo!</h2><p>Resolviste los ejercicios del punto '+progress+'.</p></div><div class="panel green panel-row"><div><h3>Ejercicios completados</h3><p>3 de 3 · ¡Lo lograste!</p></div><span class="pill">✓</span></div><div class="panel"><h3>'+L.name+'</h3><p>'+progress+' de 5 puntos completados</p>'+pointGrid(progress)+'</div><div class="panel blue panel-row">'+img(last?'scroll':'compass')+'<div><h3>'+(last?'¡Tu pista está lista!':'Siguiente punto disponible')+'</h3><p>'+(last?'Descubre el fragmento de este nivel.':'Punto '+(progress+1)+' · Continúa la expedición.')+'</p></div></div></section>'+footer(btn('Volver al nivel','levelMap','secondary'),btn(last?'¡Ver pista!':'¡Continuar!','pointNext'))}
+function levelComplete(){const L=levels[activeLevel];return header('¡Nivel completado!','NIVEL '+(activeLevel+1)+' · '+L.theme.toUpperCase())+'<section class="content"><div class="hero clue-hero">'+img('scroll','Pergamino de la pista').replace('<img','<img class="scroll"')+'<h2>¡Encontraste una pista!</h2><p>Completaste '+L.name+'.</p></div><div class="panel" style="text-align:center"><h3>Fragmento de '+L.symbol+'</h3>'+fragment(activeLevel,'fragment-large')+'<p>¡Ya está guardado en tu cuaderno!</p></div><div class="panel green panel-row"><div><h3>5 de 5 puntos</h3><p>'+(activeLevel===4?'Las cinco pistas abren la búsqueda final.':'Se desbloqueó '+levels[activeLevel+1].name+'.')+'</p></div><span class="pill">✓</span></div></section>'+footer(btn('Mi cuaderno','journal','secondary'),btn(activeLevel===4?'¡Buscar tesoro!':'¡Continuar!','afterClue'))}
+function journal(){let rows=levels.map((L,i)=>'<button class="journal-row" data-action="journalRow" data-id="'+i+'" data-locked="'+(i>=clues)+'">'+fragment(i)+'<span><strong>'+L.symbol+'</strong><small>'+L.name+'</small></span>'+(i<clues?'<span class="check">✓</span>':img('lock','Bloqueada').replace('<img','<img class="row-mark"'))+'</button>').join('');return header('Mi cuaderno','CUADERNO DE EXPLORACIÓN')+'<section class="content"><div class="journal-top">'+img('book','Cuaderno de campo')+'<div><h2>'+clues+' de 5 pistas</h2><p>'+(clues===5?'¡Mapa completo!':'Reúne los cinco fragmentos.')+'</p><div class="journal-count" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<span class="'+(i<clues?'filled':'')+'"></span>').join('')+'</div></div></div><div class="journal">'+rows+'</div><div class="panel '+(clues===5?'green':'')+' panel-row">'+img(clues===5?'compass':'chest')+'<div><h3>'+(finished?'¡Tesoro descubierto!':clues===5?'¡La búsqueda te espera!':'Tesoro final bloqueado')+'</h3><p>'+(finished?'Puedes volver a escuchar la enseñanza.':clues===5?'Une tus fragmentos y busca el cofre.':'Faltan '+(5-clues)+' pistas para descubrirlo.')+'</p></div></div></section>'+footer(btn('Mapa','map','secondary'),btn(finished?'Ver mensaje':'Buscar tesoro',finished?'revisit':'search','',clues!==5))}
+const shuffled=[2,4,0,3,1];
+function search(){let placed=puzzleSlots.filter(x=>x!==null).length;let board=puzzleSlots.map((v,i)=>'<button class="slot '+(v!==null?'filled ':'')+(wrongSlot===i?'incorrect ':'')+(picked!==null&&v===null?'hint':'')+'" data-action="slot" data-id="'+i+'" aria-label="Espacio '+(i+1)+(v!==null?', fragmento de '+levels[v].symbol:' vacío')+'">'+(v!==null?fragment(v):i+1)+'</button>').join('');let marks=assembled?'<button class="location" style="top:20%;left:18%" data-action="spot" data-id="0" aria-label="Canastas">?</button><button class="location" style="top:56%;left:77%" data-action="spot" data-id="1" aria-label="Galería">?</button><button class="location" style="top:70%;left:20%" data-action="spot" data-id="2" aria-label="Relieves de alas">?</button>':'';let tray=shuffled.map(v=>'<button class="piece-select '+(puzzleSlots.includes(v)?'used ':'')+(picked===v?'selected':'')+'" data-action="piece" data-id="'+v+'" aria-label="Fragmento de '+levels[v].symbol+'" '+(assembled?'disabled':'')+'>'+fragment(v)+'</button>').join('');return header('Búsqueda del tesoro','EXPEDICIÓN FINAL','<div class="progress-label">'+placed+' de 5 fragmentos</div>')+'<section class="content puzzle-content"><p class="puzzle-text">'+(assembled?'¡Mapa unido! Busca los relieves de alas.':'Toca una pieza y después su lugar en el mapa.')+'</p><div class="puzzle '+(assembled?'trail-revealed':'')+'">'+board+marks+'</div>'+(assembled?'':'<div class="pieces">'+tray+'</div>')+'<div class="panel '+(assembled?'green':'')+'"><p>'+(puzzleNotice|| (assembled?'La pista indica los relieves de alas. Toca ese lugar.':picked!==null?'Fragmento seleccionado. Ahora toca un espacio.':'Arma el camino desde las dunas hasta el campamento.'))+'</p></div></section>'+footer(btn('Cuaderno','journal','secondary'),btn(assembled?'Ver pista':'Listo',assembled?'spotHint':'checkPuzzle','',!assembled&&placed!==5))}
+function chest(){return header(chestOpen?'¡Tesoro descubierto!':'¡Encontraste el cofre!','EXPEDICIÓN FINAL')+'<section class="content"><div class="hero"><h2>'+(chestOpen?'¡Una promesa de amor!':'¡Lo encontraste!')+'</h2><p>'+(chestOpen?'Completaste la expedición.':'Llegaste al final de la aventura.')+'</p></div><div class="chest-scene '+(chestOpen?'open':'')+'">'+img(chestOpen?'logo':'chest',chestOpen?'El Cofre de los Tesoros con los exploradores':'Cofre del tesoro')+'</div>'+(chestOpen?'<div class="message-card"><h2>El verdadero tesoro</h2><p>El amor de Dios y las enseñanzas de su Palabra son un tesoro que podemos llevar siempre con nosotros.</p><small>Mensaje final propuesto</small><button class="listen" data-action="listen">Escuchar mensaje</button></div>':'<div class="panel green panel-row"><div><h3>5 pistas encontradas</h3><p>¡Las cinco pistas te guiaron hasta el tesoro!</p></div><span class="pill">✓</span></div>')+'</section>'+footer(btn(chestOpen?'Mi cuaderno':'Volver al mapa',chestOpen?'journal':'map','secondary'),btn(chestOpen?'¡Terminar!':'¡Abrir cofre!','openChest'))}
+
+let finished=false;
+const feedback='El amor de Dios y las enseñanzas de su Palabra son un tesoro que podemos llevar siempre con nosotros.';
+const symbols=['✓','✓','✦','⌖','▤','✦','▤','⌖','★','♥','✓'];
+function collection(n){return '<div class="collection-grid" aria-label="'+n+' de 5 pistas">'+levels.map((l,i)=>'<div class="collection-tile '+(i>=n?'pending':'')+'" aria-label="'+l.symbol+(i<n?', encontrada':', pendiente')+'">'+icon(i)+'<span class="ok">'+(i<n?'✓':'—')+'</span></div>').join('')+'</div>'}
+function unlocked(){const next=levels[activeLevel+1];return header('¡Nuevo nivel!','PISTA GUARDADA')+'<section class="content"><div class="hero"><h2>¡Tu aventura continúa!</h2><p>Ahora puedes explorar '+next.name+'.</p></div><div class="flow-card map-preview">'+img(next.key,next.name)+'<span class="unlocked-badge">Nivel '+(activeLevel+2)+' disponible</span></div><div class="panel green panel-row">'+img('book')+'<div><h3>'+clues+' de 5 pistas</h3><p>Tu fragmento quedó guardado.</p></div><span class="pill">✓</span></div><div class="panel">'+collection(clues)+'<p>Completa el siguiente nivel para encontrar otra pista.</p></div></section>'+footer(btn('Mi cuaderno','journal','secondary'),btn('¡Explorar nivel!','nextLevel'))}
+function ready(){return header('¡Las cinco pistas!','EXPEDICIÓN FINAL')+'<section class="content"><div class="hero"><h2>¡Ya puedes buscar el tesoro!</h2><p>Reuniste todos los fragmentos del mapa.</p></div><div class="flow-card">'+img('compass','Brújula de exploración').replace('<img','<img class="large-icon"')+'</div><div class="panel">'+collection(5)+'<p>Une las cinco piezas para descubrir dónde está escondido el cofre.</p></div><div class="panel green panel-row">'+img('book')+'<div><h3>5 de 5 pistas encontradas</h3><p>Tu cuaderno está completo.</p></div></div></section>'+footer(btn('Mi cuaderno','journal','secondary'),btn('¡Buscar tesoro!','search'))}
+function complete(){return header('¡Expedición completada!','EL COFRE DE LOS TESOROS')+'<section class="content recap"><div class="hero">'+img('logo','Logo con los niños exploradores').replace('<img','<img class="finish-logo"')+'<h2>¡Lo lograste!</h2><p>Recuerda lo que aprendiste durante tu aventura.</p></div><div class="stats"><div class="stat"><strong>5 / 5</strong><span>Niveles completados</span></div><div class="stat"><strong>5 / 5</strong><span>Pistas encontradas</span></div></div><div class="panel"><h3>Mis descubrimientos</h3><div class="theme-list">'+levels.map((l,i)=>'<div class="theme-row">'+icon(i)+'<span>'+l.theme+'</span><span class="tick">✓</span></div>').join('')+'</div></div></section>'+footer(btn('Mi cuaderno','journal','secondary'),btn('Volver al inicio','home'))}
+function render(){app.innerHTML=[pointComplete,pointComplete,levelComplete,unlocked,journal,ready,search,search,chest,chest,complete][view]();$('#previous').disabled=view===0;$('#following').disabled=view===screens.length-1;document.querySelectorAll('.nav-item').forEach(el=>{let yes=Number(el.dataset.view)===view;el.classList.toggle('active',yes);el.setAttribute('aria-current',yes?'true':'false')});$('#format').value=view;}
+function stateOptions(){const options=view<=3?levels.slice(0,view===3?4:5).map((l,i)=>[i,l.name]):view===4?[[0,'Sin pistas'],[2,'2 pistas'],[5,'5 pistas'],[6,'Tesoro encontrado']]:view===6?[[0,'Sin piezas'],[3,'Tres piezas colocadas']]:[];$('#state-wrap').hidden=options.length===0;state.innerHTML=options.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');state.value=view<=3?activeLevel:view===4?(finished?6:clues):view===6?(puzzleSlots.filter(v=>v!==null).length===3?3:0):0;}
+function change(i,preserve=false){if(i<0||i>=screens.length)return;view=i;if(!preserve){activeLevel=1;progress=i===0?3:5;clues=i===4?2:i>=5?5:i>=2?2:1;finished=i>=9;chestOpen=i>=9;assembled=i>=7;puzzleSlots=assembled?[4,3,2,1,0]:[null,null,null,null,null];picked=null;wrongSlot=-1;puzzleNotice=''}if(i===2){clues=Math.max(clues,activeLevel+1)}if(i===3){activeLevel=Math.min(activeLevel,3);clues=Math.max(clues,activeLevel+1)}if(i===5){clues=5}if(i===6){assembled=false;chestOpen=false;}if(i===7){assembled=true;puzzleSlots=[4,3,2,1,0]}if(i===9||i===10){clues=5;finished=true;chestOpen=true}stateOptions();render()}
+function setState(v){v=Number(v);if(view<=3){activeLevel=v;if(view>=2)clues=v+1;else clues=v;progress=view===0?3:5}else if(view===4){finished=v===6;clues=Math.min(v,5)}else if(view===6){assembled=false;puzzleSlots=v===3?[4,3,null,1,null]:[null,null,null,null,null];picked=null;wrongSlot=-1;puzzleNotice=''}render()}
+function action(a,id){
+ if(a==='back'){if(view===0||view===1)action('levelMap');else if(view===4){if(finished)change(10,true);else action('map')}else if(view===9)change(10,true);else if(view===10)action('home');else change(view-1,true)}
+ else if(a==='sound'){sound=!sound;try{localStorage.setItem('ebv-sound',sound?'on':'off')}catch{}render()}
+ else if(a==='home')location.href='inicio.html';
+ else if(a==='map')location.href='mapa.html';
+ else if(a==='levelMap')location.href=activeLevel===0?'nivel-1.html':'principales.html?screen='+(activeLevel-1);
+ else if(a==='pointNext'){if(progress===5)change(2,true);else action('levelMap')}
+ else if(a==='afterClue')change(activeLevel===4?5:3,true);
+ else if(a==='nextLevel')location.href='principales.html?screen='+activeLevel;
+ else if(a==='journal')change(4,true);
+ else if(a==='journalRow'){if(id>=clues)show('Pista bloqueada','Completa '+levels[id].name+' para encontrarla.');else show(levels[id].symbol,'Pista obtenida en '+levels[id].name+'. Puedes usarla en la búsqueda final.',id)}
+ else if(a==='search'){if(clues!==5)return;puzzleSlots=[null,null,null,null,null];assembled=false;picked=null;wrongSlot=-1;puzzleNotice='';change(6,true)}
+ else if(a==='piece'){if(assembled)return;picked=picked===id?null:id;wrongSlot=-1;puzzleNotice='';render()}
+ else if(a==='slot'){if(assembled)return;if(picked!==null){let prev=puzzleSlots.indexOf(picked);if(prev!==-1)puzzleSlots[prev]=null;puzzleSlots[id]=picked;picked=null}else if(puzzleSlots[id]!==null){picked=puzzleSlots[id];puzzleSlots[id]=null}wrongSlot=-1;puzzleNotice='';render()}
+ else if(a==='checkPuzzle'){if(assembled||puzzleSlots.includes(null))return;wrongSlot=puzzleSlots.findIndex((v,i)=>v!==4-i);if(wrongSlot===-1){puzzleNotice='¡El camino está completo! Busca los relieves de alas.';change(7,true)}else{puzzleNotice='Todavía hay piezas fuera de lugar. Revisa el espacio destacado.';render()}}
+ else if(a==='spotHint')show('Los relieves de alas','Busca las dos alas talladas en las piedras del mapa.');
+ else if(a==='spot'){if(id===2){chestOpen=false;change(8,true)}else{puzzleNotice='¡Casi! Busca las dos alas talladas en las piedras.';render()}}
+ else if(a==='openChest'){if(view===8)change(9,true);else change(10,true)}
+ else if(a==='revisit')change(9,true)
+ else if(a==='listen'){if(!('speechSynthesis' in window)){show('Escuchar mensaje','El audio no está disponible en este navegador. Puedes leer el mensaje.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(feedback);u.lang='es-PA';u.rate=.92;speechSynthesis.speak(u)}
+}
+$('#nav').innerHTML=screens.map((t,i)=> (i===0?'<div class="group-label">Recompensa y progreso</div>':i===5?'<div class="group-label">Desenlace</div>':'')+'<button class="nav-item" data-view="'+i+'"><span>'+symbols[i]+'</span>'+t+'</button>').join('');
+$('#format').innerHTML=screens.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b)change(Number(b.dataset.view))});$('#format').addEventListener('change',e=>change(Number(e.target.value)));state.addEventListener('change',e=>setState(e.target.value));$('#previous').addEventListener('click',()=>change(view-1));$('#following').addEventListener('click',()=>change(view+1));app.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b)action(b.dataset.action,Number(b.dataset.id))});$('.close').addEventListener('click',()=>$('#info').close());
+const param=Number(new URLSearchParams(location.search).get('screen'));change(Number.isInteger(param)&&param>=0&&param<screens.length?param:0);
+</script></body></html>
