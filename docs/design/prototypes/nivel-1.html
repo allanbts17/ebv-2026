@@ -130,7 +130,7 @@ function update(){
  document.querySelector('#next-detail').textContent=progress===5?'Nivel completado':'Punto '+(progress+1);
 }
 review.addEventListener('change',update);update();
-function openPoint(n){show('Punto '+n,n>progress+1?'Completa el punto '+(n-1)+' para desbloquear este desafío.':n<=progress?'¡Punto completado! Puedes volver a jugarlo.':'Los ejercicios de este punto serán la siguiente propuesta visual.')}
+function openPoint(n){if(n===1 && n<=progress+1){location.href='trivia.html';return}show('Punto '+n,n>progress+1?'Completa el punto '+(n-1)+' para desbloquear este desafío.':n<=progress?'¡Punto completado! Puedes volver a jugarlo.':'Los ejercicios de este punto serán la siguiente propuesta visual.')}
 for(const point of points)point.addEventListener('click',()=>openPoint(Number(point.dataset.point)));
 function openClue(){show('Pista del nivel',progress===5?'¡Completaste Patio de las Alas! La entrega de la pista tendrá su propia pantalla.':'Completa los cinco puntos para descubrir la pista de Patio de las Alas.')}
 document.querySelector('#clue').addEventListener('click',openClue);

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Cofre de los Tesoros · Encuentra en la escena</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box} :root{--ink:#594332;--cream:#FFF7E6;--blue:#176C91;--green:#22551F;--border:#D8BB8A;--paper:#FFFDF4}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at center,#557066,#263f3b 58%,#192d2c);min-height:100svh;display:flex;justify-content:center;align-items:center;gap:24px;padding:10px 14px}
+button,select{font-family:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #176C91;outline-offset:3px}
+.game{width:min(100%,470px);min-height:710px;height:min(96svh,905px);border:2px solid #b88945;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;background:#F9E5BE;box-shadow:0 15px 55px #0b242c80}
+.header{display:grid;grid-template-columns:48px 1fr 48px;gap:9px;align-items:center;background:linear-gradient(#FFF8E7,#F5DCA8);border-bottom:2px solid #D8BB8A;padding:12px}
+.icon-btn{width:48px;height:48px;border:2px solid #B78B52;background:linear-gradient(#FFF9E9,#F5DFB9);border-radius:14px;box-shadow:0 3px 0 #9e7546;display:grid;place-items:center;color:var(--ink);padding:0}
+.icon-btn svg{width:26px;height:26px}.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9e7546}
+.caption{text-align:center;font-size:14px;font-weight:700;line-height:1.15}.header h1{font:400 25px/1.1 'Lilita One';margin:3px 0;text-align:center}.progress{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:14px;line-height:1.2}.steps{display:flex;gap:4px}.steps span{width:21px;height:9px;background:#FFFFFFB0;border:1px solid #B89A67;border-radius:7px}.steps span:first-child{background:#176C91;border-color:#104B68}
+.body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:13px;padding:20px 15px 15px;min-height:0}
+.question{position:relative;display:grid;grid-template-columns:1fr 48px;gap:8px;align-items:center;background:#FFFDF4;border:2px solid var(--border);border-radius:19px;padding:14px 12px;box-shadow:0 4px 0 #D0AD7355}
+.question h2{font:700 clamp(23px,5.4vw,28px)/1.13 'Baloo 2';margin:0}.question .icon-btn{background-image:url('../../../assets/ui/buttons/blue.svg');background-size:100% 100%;border:0;box-shadow:none;color:#fff;background-color:transparent}.question .icon-btn:active{box-shadow:none}
+.scene-wrap{flex:1;display:flex;flex-direction:column;min-height:265px;justify-content:center;gap:15px}
+.scene{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#FFFCED,#F2D39B 82%);border:2px solid #D5B27C;border-radius:22px;overflow:hidden;padding:26px 6px 20px;box-shadow:inset 0 0 0 5px #FFF7E64d}
+.scene:after{content:'';position:absolute;left:10%;right:10%;height:12%;bottom:7%;background:#88532432;filter:blur(12px);border-radius:50%;z-index:-1}
+.art{position:relative;aspect-ratio:3/2;isolation:isolate;width:100%;margin:0 auto}
+.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.hit{position:absolute;border:0;background:transparent;border-radius:30%;padding:0;touch-action:manipulation}.hit[data-target="1"]{left:14%;top:0;width:36%;height:49%}.hit[data-target="2"]{left:50%;top:0;width:36%;height:49%}.hit.wrong{left:14%;top:51%;width:72%;height:46%;border-radius:12px}
+.hit.found{border:3px solid #397D32;background:#E1F3D42e;box-shadow:0 0 0 3px #fff9;cursor:default}.hit.hint{outline:3px dashed #176C91;outline-offset:1px;background:#D9F3FF38}
+.check{display:none;position:absolute;top:4px;left:4px;background:#397D32;color:#fff;border:2px solid white;border-radius:50%;width:36px;height:36px;line-height:32px;font-size:24px;font-weight:700;box-shadow:0 2px 4px #59433255}.found .check{display:block}
+.count-area{display:flex;justify-content:center;align-items:center;gap:10px;font-size:19px;font-weight:700}.slots{display:flex;gap:6px}.slot{width:37px;height:37px;border:2px solid #C49C60;background:#FFF9E9;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;color:#8E6D43}.slot.filled{background:#397D32;border-color:#22551F;color:#fff}
+.feedback{min-height:106px;border:2px solid #D8BB8A;border-radius:17px;background:#FFF7E6;display:grid;grid-template-columns:36px 1fr;align-items:start;gap:9px;padding:12px;line-height:1.17}
+.feedback-symbol{width:35px;height:35px;border-radius:50%;background:#E7D5B5;display:grid;place-items:center;font:400 24px 'Lilita One'}.feedback h3{font:400 21px 'Lilita One';margin:0 0 4px}.feedback p{font-weight:600;font-size:17px;margin:0;line-height:1.25}
+.feedback[data-state="wrong"]{background:#FFE1D5;border-color:#EF7957;color:#542218}.feedback[data-state="wrong"] .feedback-symbol{background:#B3452B;color:white}
+.feedback[data-state="correct"]{background:#E1F3D4;border-color:#65B957;color:#173B19}.feedback[data-state="correct"] .feedback-symbol{background:#397D32;color:white}
+.feedback[data-state="help"]{background:#FFF1B3;border-color:#E8A72B}.feedback[data-state="help"] .feedback-symbol{background:#F5B83D}
+.footer{padding:12px 15px 15px;background:linear-gradient(#fff6e0,#efd19a);border-top:2px solid #D6AF73;display:grid;grid-template-columns:1fr 1.55fr;gap:9px}
+.action{height:66px;border:0;border-radius:15px;background-size:100% 100%;background-color:transparent;font:400 23px 'Lilita One';padding:0 5px 6px;color:var(--ink)}.action:active:not(:disabled){transform:translateY(3px)}
+#help{background-image:url('../../../assets/ui/buttons/blue.svg');color:#fff;font-size:20px}#help:disabled,#next:disabled{background-image:url('../../../assets/ui/buttons/neutral.svg');color:#594332;cursor:default}#next{background-image:url('../../../assets/ui/buttons/gold.svg')}
+.review{width:246px;flex-shrink:0;background:#1e3633;border:1px solid #ffffff22;border-radius:18px;color:#fff8e7;padding:18px}.review label{display:block;font:400 23px 'Lilita One';margin-bottom:10px}.review select{width:100%;font:700 17px 'Baloo 2';padding:8px;border:2px solid #e7b758;border-radius:10px;background:#fff5df;color:#594332}.review p{font-size:15px;line-height:1.4;color:#d2dfd5;margin:10px 0 0}
+dialog{width:min(calc(100% - 42px),365px);border:3px solid #B77B23;border-radius:24px;background:#FFF6E1;color:var(--ink);padding:22px;text-align:center}dialog::backdrop{background:#30261699}dialog h2{font:400 27px 'Lilita One';margin:0 0 8px}dialog p{font:600 18px/1.35 'Baloo 2'}dialog button{border:0;background:#176C91;color:white;font-weight:700;font-size:19px;padding:10px 20px;border-radius:12px}
+@media(max-width:730px){body{flex-direction:column;gap:0;padding:0}.review{width:min(100%,470px);order:-1;display:flex;align-items:center;gap:9px;border:0;border-radius:0;padding:8px 12px}.review label{font-size:17px;white-space:nowrap;margin:0}.review select{font-size:15px;padding:4px;min-width:0}.review p{display:none}.game{height:calc(100svh - 49px);min-height:695px;border-radius:0;border:0}}
+@media(max-width:350px){.header{gap:5px;padding:8px;grid-template-columns:43px 1fr 43px}.header h1{font-size:23px}.icon-btn{width:43px;height:43px}.body{padding:12px 9px;gap:9px}.question{padding:12px 10px}.scene-wrap{min-height:230px}.footer{padding:9px}.feedback p{font-size:16px}.action{font-size:21px}}
+</style></head><body>
+<main class="game" aria-label="Ejercicio de trivia">
+<header class="header">
+<button class="icon-btn" id="back" aria-label="Volver al patio"><svg viewBox="0 0 36 36" fill="none"><path d="m21 8-11 10 11 10M11 18h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div><div class="caption">Nivel 1 · Punto 1</div><h1>Encuentra en la escena</h1><div class="progress">Ejercicio 1 de 3 <span class="steps" aria-hidden="true"><span></span><span></span><span></span></span></div></div>
+<button class="icon-btn" id="reset" aria-label="Reiniciar ejercicio" title="Reiniciar ejercicio"><svg viewBox="0 0 36 36" fill="none"><path d="M9 14a11 11 0 1 1-1 12M9 5v10h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="body">
+<section class="question"><h2 id="prompt">Toca los dos querubines del Arca.</h2><button class="icon-btn" id="audio" aria-label="Escuchar consigna"><svg viewBox="0 0 36 36" fill="none"><path d="M6 14h6l8-7v22l-8-7H6Z" fill="#fff"/><path d="M25 12q9 6 0 12m4-16q13 10 0 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></button></section>
+<section class="scene-wrap" aria-label="Ilustración interactiva del Arca"><div class="scene"><div class="art"><img src="../../../assets/arca/arca-ilustracion.webp" alt="El Arca del Pacto dorada, coronada por dos querubines con las alas extendidas"><button class="hit" data-target="1" aria-label="Figura de la izquierda"><span class="check" aria-hidden="true">✓</span></button><button class="hit" data-target="2" aria-label="Figura de la derecha"><span class="check" aria-hidden="true">✓</span></button><button class="hit wrong" id="wrong" aria-label="Base del Arca"></button></div></div>
+<div class="count-area" aria-live="polite"><span class="slots" aria-hidden="true"><span class="slot">1</span><span class="slot">2</span></span><span id="counter">0 de 2 encontrados</span></div></section>
+<section class="feedback" data-state="normal" aria-live="polite"><span class="feedback-symbol" aria-hidden="true">?</span><div><h3 id="feedback-title">¡Observa con atención!</h3><p id="feedback-text">Toca cada querubín para marcarlo.</p></div></section>
+</div>
+<footer class="footer"><button class="action" id="help" disabled>Ver ayuda</button><button class="action" id="next" disabled>Continuar</button></footer>
+</main>
+<aside class="review" aria-label="Controles de revisión"><label for="review">Estado de muestra</label><select id="review"><option value="start">Jugar ejercicio</option><option value="partial">Un querubín encontrado</option><option value="wrong">Primer error</option><option value="help">Ayuda disponible</option><option value="done">Respuesta correcta</option></select><p>Prueba tocando la ilustración o elige un estado. Este selector es solo para revisar el diseño.</p></aside>
+<dialog id="dialog"><h2>¡Ejercicio completado!</h2><p>El siguiente reto será armar el Arca. Su diseño se mostrará en otra propuesta.</p><button id="close">Volver al ejercicio</button></dialog>
+<script>
+const $=s=>document.querySelector(s),targets=[...document.querySelectorAll('[data-target]')],slots=[...document.querySelectorAll('.slot')];let found=new Set(),mistakes=0;
+function feedback(state,symbol,title,text){$('.feedback').dataset.state=state;$('.feedback-symbol').textContent=symbol;$('#feedback-title').textContent=title;$('#feedback-text').textContent=text}
+function render(){targets.forEach((b,i)=>{b.classList.toggle('found',found.has(i));b.setAttribute('aria-pressed',String(found.has(i)))});slots.forEach((s,i)=>{s.classList.toggle('filled',i<found.size);s.textContent=i<found.size?'✓':i+1});$('#counter').textContent=found.size+' de 2 encontrados';$('#next').disabled=found.size!==2;$('#help').disabled=mistakes<2||found.size===2;if(found.size===2){targets.forEach(b=>b.classList.remove('hint'));feedback('correct','✓','¡Muy bien!','Los dos querubines tenían sus alas extendidas sobre la tapa del Arca.')}}
+function reset(){found.clear();mistakes=0;targets.forEach(b=>b.classList.remove('hint'));feedback('normal','?','¡Observa con atención!','Toca cada querubín para marcarlo.');render()}
+targets.forEach((b,i)=>b.addEventListener('click',()=>{if(found.has(i))return;found.add(i);b.classList.remove('hint');if(found.size<2)feedback('normal','✓','¡Encontraste uno!','Busca el otro querubín en la ilustración.');render()}));
+function wrong(){if(found.size===2)return;mistakes++;feedback('wrong','!','¡Inténtalo otra vez!','Busca las figuras con alas que están sobre la tapa.');render()}
+$('#wrong').addEventListener('click',wrong);$('#help').addEventListener('click',()=>{let i=targets.findIndex((_,i)=>!found.has(i));if(i<0)return;targets[i].classList.add('hint');feedback('help','?','Mira aquí','Toca la figura que tiene el contorno azul.');});
+$('#reset').addEventListener('click',()=>{$('#review').value='start';reset()});$('#back').addEventListener('click',()=>location.href='nivel-1.html');$('#next').addEventListener('click',()=>$('#dialog').showModal());$('#close').addEventListener('click',()=>$('#dialog').close());
+$('#audio').addEventListener('click',()=>{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#prompt').textContent);u.lang='es-PA';u.rate=.92;speechSynthesis.speak(u)}});
+$('#review').addEventListener('change',e=>{reset();const v=e.target.value;if(v==='partial'){targets[0].click()}if(v==='wrong')wrong();if(v==='help'){wrong();wrong()}if(v==='done'){targets[0].click();targets[1].click()}});reset();
+</script></body></html>

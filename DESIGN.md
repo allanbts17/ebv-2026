@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.3 · 17 de diciembre de 2026**
+**Versión 0.4 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -24,7 +24,8 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
 | Mapa general | Aprobado el 17 de diciembre de 2026 |
 | Patio de las Alas (vista de nivel) | Aprobado el 17 de diciembre de 2026 |
-| Ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
+| Encuentra en la escena (primera trivia) | Aprobada el 17 de diciembre de 2026 |
+| Otros ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
 
 ## 2. Identidad, arte y logo
 
@@ -116,7 +117,7 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | Inicio | Logo original, dos guías, acción principal «¡A explorar!», sonido y «Cómo jugar» en el prototipo | Aprobada. [Referencia de inicio](docs/design/prototypes/inicio.html) |
 | Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Aprobada. [Referencia de mapa](docs/design/prototypes/mapa.html) |
 | Vista de nivel | Escenario ampliado, puntos interactivos, avance | Aprobada. [Patio de las Alas](docs/design/prototypes/nivel-1.html) |
-| Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Pendiente de diseño final; prototipo de componentes y laboratorio existentes |
+| Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Plantilla común y «Encuentra en la escena» aprobadas. [Trivia](docs/design/prototypes/trivia.html); otros nueve formatos pendientes |
 | Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Pendiente |
 | Cuaderno de pistas | Consultar pistas obtenidas y progreso | Pendiente |
 | Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Pendiente |
@@ -130,6 +131,8 @@ Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles
 **Mapa general.** Cabecera crema con volver, título «Mapa de la aventura», progreso de 0 a 5 niveles y sonido. El mapa original ocupa el espacio central sin deformación. Las zonas se recorren desde el campamento inferior hacia Dunas del Maná en la parte superior. Los botones alternan a ambos lados, con medallón junto a la zona y tarjeta con nombre y estado. Centros verticales aproximados (porcentaje sobre imagen visible, de nivel 1 a 5): 71.5, 55.7, 41.4, 27.2 y 13.5. Disponible: azul, número blanco dinámico; completado: verde, check; bloqueado: crema/neutro y candado gris. `medal-open-blank.svg` deriva del medallón aprobado, sin número fijo. Pie fijo: «Mi cuaderno» azul con contador de pistas, «Tesoro final» neutro bloqueado o dorado al reunir cinco pistas. El selector de progreso es externo al juego, exclusivamente para revisión. La navegación y los estados del HTML son simulados; no se consideran implementación de lógica o persistencia.
 
 **Patio de las Alas.** Cabecera crema con título, nivel y tema, contador y cinco segmentos de progreso, volver y sonido. Ilustración original completa sin deformación; centros de los cinco controles en porcentajes relativos al arte (x,y): (28,73), (71,65), (29,53), (72,39), (29,29). Medallones con etiqueta de estado; disponible azul, en curso azul con resplandor y etiqueta, completado verde, bloqueado neutro. Pie fijo con «Pista del nivel» bloqueada hasta cinco puntos y acción dorada «¡A explorar!»/«¡Continuar!»/«¡Ver pista!». Selector externo de revisión, no parte del juego. El HTML simula estados y navegación; no modifica lógica de Godot.
+
+**Trivia: Encuentra en la escena.** Cabecera crema con nivel, punto, ejercicio y tres segmentos de ejemplo; acción volver y reiniciar. Tarjeta de consigna con audio opcional; ilustración original del Arca con dos áreas táctiles relativas a la imagen. Cada objetivo descubierto queda marcado con borde y check verde y aumenta el contador. Feedback neutro, coral suave (error con pista) y verde suave (acierto con explicación); ayuda habilitada tras dos errores con contorno azul en el siguiente objetivo. Botón «Continuar» dorado habilitado tras encontrar los dos. Selector de revisión externo. Audio del HTML mediante síntesis del navegador, sujeto a disponibilidad; continuación provisional y sin persistencia. Tres ejercicios por punto es un ejemplo, no una decisión definitiva. Se aprueba esta referencia visual, no la implementación Godot ni la solución final de audio.
 
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
@@ -155,3 +158,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.2 (2026-12-17):** se aprueban inicio y mapa general; se archivan sus referencias HTML. Se establece la regla de no modificar GitHub hasta la aprobación expresa o el avance a la pantalla siguiente.
 
 - **0.3 (2026-12-17):** se aprueba Patio de las Alas y se archiva su referencia HTML. Siguiente propuesta: ejercicios de trivia.
+
+- **0.4 (2026-12-17):** se aprueba y archiva la primera trivia «Encuentra en la escena», incluida la plantilla visual común y sus estados. Las demás pantallas y formatos continúan pendientes de revisión.
