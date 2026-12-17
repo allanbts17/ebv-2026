@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.5 · 17 de diciembre de 2026**
+**Versión 0.6 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -25,7 +25,7 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Mapa general | Aprobado el 17 de diciembre de 2026 |
 | Patio de las Alas (vista de nivel) | Aprobado el 17 de diciembre de 2026 |
 | Diez formatos de trivia | Aprobados el 17 de diciembre de 2026 |
-| Cuatro vistas de nivel restantes, cuaderno, pistas y final | Pendientes de diseño y revisión |
+| Cuatro vistas de nivel restantes, cuaderno, pistas y final | Aprobados visualmente el 17 de diciembre de 2026 |
 
 ## 2. Identidad, arte y logo
 
@@ -118,9 +118,9 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Aprobada. [Referencia de mapa](docs/design/prototypes/mapa.html) |
 | Vista de nivel | Escenario ampliado, puntos interactivos, avance | Aprobada. [Patio de las Alas](docs/design/prototypes/nivel-1.html) |
 | Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Los diez formatos aprobados. [Galería](docs/design/prototypes/trivias.html) |
-| Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Pendiente |
-| Cuaderno de pistas | Consultar pistas obtenidas y progreso | Pendiente |
-| Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Pendiente |
+| Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Aprobado visualmente. [Referencia](docs/design/prototypes/principales.html) |
+| Cuaderno de pistas | Consultar pistas obtenidas y progreso | Aprobado visualmente. [Referencia](docs/design/prototypes/principales.html) |
+| Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Aprobado visualmente. Mecánica y contenido de ejemplo; ver [referencia](docs/design/prototypes/principales.html). |
 
 Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles propuestas, no requisitos confirmados. Mantener el selector de comparación de logos fuera de la UI final del juego; es solo herramienta de revisión.
 
@@ -135,6 +135,8 @@ Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles
 **Trivia: Encuentra en la escena.** Cabecera crema con nivel, punto, ejercicio y tres segmentos de ejemplo; acción volver y reiniciar. Tarjeta de consigna con audio opcional; ilustración original del Arca con dos áreas táctiles relativas a la imagen. Cada objetivo descubierto queda marcado con borde y check verde y aumenta el contador. Feedback neutro, coral suave (error con pista) y verde suave (acierto con explicación); ayuda habilitada tras dos errores con contorno azul en el siguiente objetivo. Botón «Continuar» dorado habilitado tras encontrar los dos. Selector de revisión externo. Audio del HTML mediante síntesis del navegador, sujeto a disponibilidad; continuación provisional y sin persistencia. Tres ejercicios por punto es un ejemplo, no una decisión definitiva. Se aprueba esta referencia visual, no la implementación Godot ni la solución final de audio.
 
 **Galería de trivias.** Los diez formatos quedan aprobados como referencia visual: encuentra, arma, escoge, pareo, ordena palabra, identifica personaje, ordena historia, selección múltiple, completa frase, cuenta y reparte. Mantener cabecera, consigna, área interactiva, feedback y pie comunes; confirmar con «Listo» en ejercicios de varios pasos que así lo requieren. En la muestra se usaron piezas originales del Arca y SVG editables provisionales para personajes, viñetas y objetos: su arte y contenido final siguen pendientes. La galería es de revisión, no flujo definitivo ni código Godot.
+
+**Cuatro niveles restantes y flujo principal.** Se aprueban las ilustraciones de Galería de la Tapa, Terraza de las Tablas, Sendero de los Brotes y Dunas del Maná, ubicadas en `assets/mapa/mapa-{galeria,terraza,sendero,dunas}.webp`. Son WebP de 1024 × 1536 generados para este proyecto tomando como referencia el Patio de las Alas. Los medallones se superponen como controles; el fondo conserva proporción. Se aprueba la referencia de punto/nivel completado, cuaderno, búsqueda y cofre. El rompecabezas y el texto final siguen sujetos a definición de contenido; el HTML simula progreso y no implementa Godot.
 
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
@@ -164,3 +166,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.4 (2026-12-17):** se aprueba y archiva la primera trivia «Encuentra en la escena», incluida la plantilla visual común y sus estados. Las demás pantallas y formatos continúan pendientes de revisión.
 
 - **0.5 (2026-12-17):** se aprueban los diez formatos de trivia y se archiva la galería interactiva. Próxima revisión: cuatro niveles restantes, progreso, cuaderno y desenlace.
+
+- **0.6 (2026-12-17):** Allan aprueba las nueve pantallas principales; se incorporan los cuatro fondos y la referencia HTML al repositorio. Próxima revisión: estados detallados de progreso, recompensas y desenlace.
