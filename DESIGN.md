@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.2 · 17 de diciembre de 2026**
+**Versión 0.3 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -23,7 +23,8 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Composición de la pantalla de inicio | Aprobada al avanzar a la siguiente pantalla |
 | Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
 | Mapa general | Aprobado el 17 de diciembre de 2026 |
-| Pantallas de nivel, ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
+| Patio de las Alas (vista de nivel) | Aprobado el 17 de diciembre de 2026 |
+| Ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
 
 ## 2. Identidad, arte y logo
 
@@ -85,7 +86,7 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | `licenses/` | Licencias y procedencia de recursos externos |
 
 - Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección provisional combina medallones vectoriales y objetos de Grab3D. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
-- Marcadores: disponible, completado y bloqueado deben distinguirse por icono/forma/etiqueta. El estado «en curso» requerido por el GDD queda pendiente de diseño específico. Los números de nivel/punto son datos de UI, no dibujarlos dentro de una copia de la imagen.
+- Marcadores: disponible, completado y bloqueado deben distinguirse por icono/forma/etiqueta. El estado «en curso» emplea el medallón disponible con resplandor suave y etiqueta explícita. Los números de nivel/punto son datos de UI, no dibujarlos dentro de una copia de la imagen.
 - Botones: normal, presionado, foco y deshabilitado. Añadir respuesta visual al toque, mantener texto legible y evitar activar un control deshabilitado.
 - Tarjetas de respuesta: normal, seleccionada, correcta, incorrecta y ayuda. Usar mensajes alentadores; el error no debe avergonzar ni detener permanentemente el avance.
 - Conservar archivos fuente y licencias; si se incorpora otro recurso, registrar autor, URL, licencia, formato y adaptaciones. No asumir que un recurso gratuito permite uso comercial o redistribución.
@@ -114,7 +115,7 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 |---|---|---|
 | Inicio | Logo original, dos guías, acción principal «¡A explorar!», sonido y «Cómo jugar» en el prototipo | Aprobada. [Referencia de inicio](docs/design/prototypes/inicio.html) |
 | Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Aprobada. [Referencia de mapa](docs/design/prototypes/mapa.html) |
-| Vista de nivel | Escenario ampliado, puntos interactivos, avance | Siguiente propuesta: Patio de las Alas; aún no aprobada |
+| Vista de nivel | Escenario ampliado, puntos interactivos, avance | Aprobada. [Patio de las Alas](docs/design/prototypes/nivel-1.html) |
 | Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Pendiente de diseño final; prototipo de componentes y laboratorio existentes |
 | Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Pendiente |
 | Cuaderno de pistas | Consultar pistas obtenidas y progreso | Pendiente |
@@ -127,6 +128,8 @@ Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles
 **Inicio.** Logo original con los dos niños, sobre fondo crema con el mapa suavizado; EBV 2026 y botón de sonido arriba; acciones inferiores dorada «¡A explorar!» (abre mapa) y azul «Cómo jugar». Mantener la composición vertical y eliminar el selector de logos de la experiencia final. El sonido del prototipo es únicamente un estado visual.
 
 **Mapa general.** Cabecera crema con volver, título «Mapa de la aventura», progreso de 0 a 5 niveles y sonido. El mapa original ocupa el espacio central sin deformación. Las zonas se recorren desde el campamento inferior hacia Dunas del Maná en la parte superior. Los botones alternan a ambos lados, con medallón junto a la zona y tarjeta con nombre y estado. Centros verticales aproximados (porcentaje sobre imagen visible, de nivel 1 a 5): 71.5, 55.7, 41.4, 27.2 y 13.5. Disponible: azul, número blanco dinámico; completado: verde, check; bloqueado: crema/neutro y candado gris. `medal-open-blank.svg` deriva del medallón aprobado, sin número fijo. Pie fijo: «Mi cuaderno» azul con contador de pistas, «Tesoro final» neutro bloqueado o dorado al reunir cinco pistas. El selector de progreso es externo al juego, exclusivamente para revisión. La navegación y los estados del HTML son simulados; no se consideran implementación de lógica o persistencia.
+
+**Patio de las Alas.** Cabecera crema con título, nivel y tema, contador y cinco segmentos de progreso, volver y sonido. Ilustración original completa sin deformación; centros de los cinco controles en porcentajes relativos al arte (x,y): (28,73), (71,65), (29,53), (72,39), (29,29). Medallones con etiqueta de estado; disponible azul, en curso azul con resplandor y etiqueta, completado verde, bloqueado neutro. Pie fijo con «Pista del nivel» bloqueada hasta cinco puntos y acción dorada «¡A explorar!»/«¡Continuar!»/«¡Ver pista!». Selector externo de revisión, no parte del juego. El HTML simula estados y navegación; no modifica lógica de Godot.
 
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
@@ -150,3 +153,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.1 (2026-12-17):** se consolida la identidad visual, recursos, tipografías y reglas de contraste; se registra la preferencia por el logo original con los dos exploradores. Próximo diseño: mapa general, tras validar la portada.
 
 - **0.2 (2026-12-17):** se aprueban inicio y mapa general; se archivan sus referencias HTML. Se establece la regla de no modificar GitHub hasta la aprobación expresa o el avance a la pantalla siguiente.
+
+- **0.3 (2026-12-17):** se aprueba Patio de las Alas y se archiva su referencia HTML. Siguiente propuesta: ejercicios de trivia.
