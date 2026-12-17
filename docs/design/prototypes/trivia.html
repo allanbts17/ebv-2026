@@ -52,7 +52,7 @@ dialog{width:min(calc(100% - 42px),365px);border:3px solid #B77B23;border-radius
 </div>
 <footer class="footer"><button class="action" id="help" disabled>Ver ayuda</button><button class="action" id="next" disabled>Continuar</button></footer>
 </main>
-<aside class="review" aria-label="Controles de revisión"><label for="review">Estado de muestra</label><select id="review"><option value="start">Jugar ejercicio</option><option value="partial">Un querubín encontrado</option><option value="wrong">Primer error</option><option value="help">Ayuda disponible</option><option value="done">Respuesta correcta</option></select><p>Prueba tocando la ilustración o elige un estado. Este selector es solo para revisar el diseño.</p></aside>
+<aside class="review" aria-label="Controles de revisión"><label for="review">Estado de muestra</label><select id="review"><option value="start">Jugar ejercicio</option><option value="partial">Un querubín encontrado</option><option value="wrong">Primer error</option><option value="help">Ayuda disponible</option><option value="done">Respuesta correcta</option></select><p>Prueba tocando la ilustración o elige un estado. Este selector es solo para revisar el diseño.</p><a href="trivias.html" style="display:block;margin-top:12px;color:#FFE5A3;font-weight:700">Ver todos los formatos de trivia</a></aside>
 <dialog id="dialog"><h2>¡Ejercicio completado!</h2><p>El siguiente reto será armar el Arca. Su diseño se mostrará en otra propuesta.</p><button id="close">Volver al ejercicio</button></dialog>
 <script>
 const $=s=>document.querySelector(s),targets=[...document.querySelectorAll('[data-target]')],slots=[...document.querySelectorAll('.slot')];let found=new Set(),mistakes=0;
