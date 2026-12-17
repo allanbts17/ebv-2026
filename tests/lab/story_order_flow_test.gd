@@ -5,8 +5,6 @@ extends LabFlowTest
 
 const FOUR_PANEL_SAMPLE := 7
 const THREE_PANEL_SAMPLE := 8
-## Margen superior de la columna del laboratorio (trivia_lab.tscn).
-const COLUMN_TOP_MARGIN := 40.0
 
 const S := OrderBox.State
 
@@ -41,7 +39,7 @@ func _walk_placing_and_changing() -> void:
 	_check(_slot(0).state == S.EMPTY and _tile_boxes()[_tile(0)].state == S.FILLED, "tocar una casilla devuelve la viñeta")
 	await _place(1)
 	_check(_slot_panel(0) == 1 and _slot_panel(1) == 2, "se puede cambiar una viñeta antes de «Listo»")
-	_check(not _feedback().visible, "colocar y retirar no cuenta como intento")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and _help().disabled, "colocar y retirar no cuenta como intento")
 	await _click(_slot(0))
 	await _click(_slot(1))
 
@@ -51,35 +49,34 @@ func _walk_first_error() -> void:
 	for panel in [0, 2, 1, 3]:
 		await _place(panel)
 	_check(not _ready_button().disabled, "habilita «Listo» con la fila llena")
-	await _click(_ready_button())
+	await _press_primary()
 	_check(_slot(1).state == S.WRONG, "señala la primera posición que conviene revisar")
 	_check(_slot(0).state == S.CORRECT, "las viñetas anteriores se dan por buenas")
 	_check(_slot(2).state == S.FILLED and _slot(3).state == S.FILLED, "no marca las posiciones posteriores")
-	_check(_feedback().visible and _button("RetryButton").visible, "ofrece reintentar tras el error")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
-	_check(_label_text("Message").contains(_sample().hint), "muestra la pista")
+	_check(_feedback_state() == TriviaFeedback.State.WRONG and _button("RetryButton") == null, "muestra el error sin botón de reintento")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista")
 	await _screenshot("historia_02_error")
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	_check(_feedback().get_global_rect().end.y <= viewport_height, "el panel de error cabe en vertical con cuatro viñetas")
-	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 1.0, "la columna conserva su margen superior")
-	await _click(_slot(2))
-	_check(_slot(2).state == S.FILLED, "ignora toques antes de reintentar")
+	_check_round_fits("cuatro viñetas con el panel de error")
 
 
 func _walk_retry_and_help() -> void:
-	await _click(_button("RetryButton"))
-	_check(not _feedback().visible, "oculta el panel al reintentar")
+	await _click(_slot(3))
+	_check(_slot(3).state == S.EMPTY and _slot(1).state == S.FILLED, "tocar una casilla devuelve la viñeta y quita las marcas")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el panel vuelve a la instrucción")
 	_check(_slot(0).state == S.CORRECT and _slot(0).disabled, "la viñeta confirmada queda fija")
+	await _click(_slot(2))
+	await _click(_slot(1))
 	var rest_empty := _slot(1).state == S.EMPTY and _slot(2).state == S.EMPTY and _slot(3).state == S.EMPTY
-	_check(rest_empty, "desde la posición señalada, las viñetas vuelven a la bandeja")
+	_check(rest_empty, "las viñetas no fijas vuelven a la bandeja al tocarlas")
 
 	for panel in [2, 1, 3]:
 		await _place(panel)
-	await _click(_ready_button())
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
-	await _click(_button("HelpButton"))
-	_check(_label_text("Message") == _view().get_help_message(), "explica cómo seguir la ayuda")
-	_check(_slot(1).state == S.HINTED and _slot(2).state == S.EMPTY, "la ayuda señala la siguiente casilla")
+	await _press_primary()
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
+	await _press_help()
+	_check(_feedback().get_message() == _view().get_help_message(), "explica cómo seguir la ayuda")
+	_check(_slot(1).state == S.HINTED and _slot(2).state == S.EMPTY, "la ayuda devuelve las viñetas no fijas y señala la siguiente casilla")
 	_check(_hinted_tiles() == [_tile(1)], "la ayuda marca la viñeta que va ahí")
 	await _screenshot("historia_03_ayuda")
 
@@ -89,20 +86,21 @@ func _walk_success() -> void:
 	_check(_hinted_tiles().is_empty(), "colocar la viñeta marcada quita la ayuda")
 	await _place(2)
 	await _place(3)
-	await _click(_ready_button())
+	await _press_primary()
 	var all_correct := true
 	for box in _slot_boxes():
 		all_correct = all_correct and box.state == S.CORRECT
 	_check(all_correct, "marca la historia completa como correcta")
-	_check(_button("ContinueButton").visible and _label_text("Message") == _sample().explanation, "muestra la explicación y «Continuar»")
+	_check(_round().is_solved() and not _primary().disabled and _feedback().get_message() == _sample().explanation,
+			"muestra la explicación y «Continuar»")
 	await _click(_slot(3))
 	_check(_slot(3).state == S.CORRECT, "ignora toques después del acierto")
 	await _screenshot("historia_04_acierto")
 
 
 func _walk_restart_and_continue() -> void:
-	await _click(_button("RestartButton"))
-	_check(not _feedback().visible, "el reinicio oculta el panel")
+	await _click(_restart_button())
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el reinicio vuelve a la instrucción")
 	_check(_slot_boxes().size() == 4 and _tile_boxes().size() == 4, "el reinicio no duplica viñetas ni casillas")
 	var all_clean := true
 	for box in _slot_boxes():
@@ -112,11 +110,12 @@ func _walk_restart_and_continue() -> void:
 	_check(all_clean and _ready_button().disabled, "el reinicio vacía la fila y devuelve las viñetas")
 	for panel in 4:
 		await _place(panel)
+	await _wait_round_guard()
 	_double_click(_ready_button())
 	await _frames()
-	_check(_button("ContinueButton").visible, "acierto directo tras reiniciar")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	_check(_round().is_solved() and _completed_count == 0, "acierto directo tras reiniciar")
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
@@ -127,13 +126,14 @@ func _walk_layout() -> void:
 	_check(_slot_boxes().size() == 3, "el segundo ejemplo tiene tres viñetas")
 	for panel in [0, 2, 1]:
 		await _place(panel)
-	await _click(_ready_button())
+	await _press_primary()
 	_check(_slot(1).state == S.WRONG and _slot(2).state == S.FILLED, "con tres viñetas también se señala solo la primera")
 	await _screenshot("historia_05_tres_vinetas")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
+	_check_round_fits("«Ordena la historia» ancho")
 	await _screenshot("historia_06_ventana_ancha")
-	await _click(_button("BackButton"))
+	await _click(_back())
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 
@@ -203,7 +203,7 @@ func _view() -> StoryOrderExerciseView:
 
 
 func _ready_button() -> Button:
-	return _button("ReadyButton")
+	return _primary()
 
 
 func _slot(slot_index: int) -> OrderBox:

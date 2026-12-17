@@ -9,11 +9,10 @@ extends LabFlowTest
 
 const TENT_SAMPLE := 11
 const FLAGS_SAMPLE := 12
+const ARCA_SAMPLE := 20
 const LEFT := 0
 const ROOF := 1
 const RIGHT := 2
-## Margen superior de la columna del laboratorio (trivia_lab.tscn).
-const COLUMN_TOP_MARGIN := 40.0
 
 const SS := BuildSlot.State
 const TS := OrderBox.State
@@ -23,7 +22,7 @@ func _run() -> void:
 	_check_data_and_slots()
 	await _frames()
 	await _open_sample(TENT_SAMPLE)
-	_check(_view() != null and _label_text("FormatLabel") == "Arma la escena", "abre «Arma la escena» desde el catálogo")
+	_check(_view() != null and _round().get_title() == "Arma la escena", "abre «Arma la escena» desde el catálogo")
 	_check(_slots().size() == 3 and _tiles().size() == 3, "muestra tres lugares y tres piezas")
 	_check(_slot(LEFT).state == SS.EMPTY and _number(_slot(LEFT)) == "1" and _number(_slot(RIGHT)) == "3", "los lugares vacíos muestran su número")
 	_check(_tiles()[0].state == TS.FILLED and _tiles()[0].shown_text == "Techo", "cada pieza muestra su nombre y dibujo")
@@ -37,10 +36,12 @@ func _run() -> void:
 	await _walk_retry_and_help()
 	await _walk_restart_and_double_taps()
 	await _walk_distinct_pieces_and_layout()
+	await _walk_arca_sample()
 	get_window().size = WIDE_SIZE
 	await _open_sample(TENT_SAMPLE)
 	await _frames(6)
 	_check_layout()
+	_check_round_fits("«Arma la escena» ancho")
 	await _screenshot("arma_08_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
 	_run_finished = true
@@ -49,7 +50,7 @@ func _run() -> void:
 ## La base conserva su proporción, todo cabe en el escenario y cada pieza ocupa su zona real.
 func _check_layout() -> void:
 	var base := _view().get_shown_base_rect()
-	var image_size := _sample(TENT_SAMPLE).base_image.get_size()
+	var image_size := _view()._data.base_image.get_size()
 	_check(is_equal_approx(base.size.x / base.size.y, image_size.x / image_size.y), "la base conserva su proporción")
 	var stage := Rect2(Vector2.ZERO, _stage().size).grow(0.5)
 	var inside := true
@@ -69,7 +70,7 @@ func _check_layout() -> void:
 
 func _walk_selection() -> void:
 	await _click(_slot(LEFT))
-	_check(_slot(LEFT).state == SS.EMPTY and not _feedback().visible, "tocar un lugar sin pieza elegida no hace nada")
+	_check(_slot(LEFT).state == SS.EMPTY and _feedback_state() == TriviaFeedback.State.NEUTRAL, "tocar un lugar sin pieza elegida no hace nada")
 	await _click(_tiles()[1])
 	_check(_tiles()[1].state == TS.SELECTED, "tocar una pieza la elige")
 	_check(_slot(LEFT).state == SS.TARGETABLE and _slot(ROOF).state == SS.TARGETABLE, "con una pieza elegida, los lugares libres se resaltan")
@@ -104,48 +105,48 @@ func _walk_place_replace_and_move() -> void:
 
 ## Techo a la izquierda y bandera en el techo: dos lugares mal, la bandera de la derecha bien.
 func _walk_first_error() -> void:
-	await _click(_ready_button())
-	_check(_feedback().visible and _label_text("Message").contains(_sample(TENT_SAMPLE).hint), "un error muestra la pista")
+	await _press_primary()
+	_check(_feedback_state() == TriviaFeedback.State.WRONG and _feedback().get_message().contains(_sample(TENT_SAMPLE).hint),
+			"un error muestra la pista")
 	_check(_slot(LEFT).state == SS.WRONG and _slot(ROOF).state == SS.WRONG and _status(_slot(LEFT)) == "revisa", "marca los lugares mal ocupados")
 	_check(_slot(RIGHT).state == SS.CORRECT and _status(_slot(RIGHT)) == "bien", "marca el lugar bien ocupado")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
+	_check(_slot(RIGHT).disabled, "la pieza bien puesta queda fija")
 	await _screenshot("arma_04_error")
-	await _click(_slot(LEFT))
-	await _click(_tiles()[0])
-	_check(_slot(LEFT).state == SS.WRONG and _tiles()[0].state == TS.USED, "ignora toques antes de reintentar")
 
 
 func _walk_retry_and_help() -> void:
-	await _click(_button("RetryButton"))
-	_check(_slot(LEFT).state == SS.EMPTY and _slot(ROOF).state == SS.EMPTY, "reintentar vacía los lugares mal ocupados")
-	_check(_tiles()[0].state == TS.FILLED and _tiles()[1].state == TS.FILLED, "las piezas mal puestas vuelven a la bandeja")
-	_check(_slot(RIGHT).state == SS.CORRECT and _slot(RIGHT).disabled, "la pieza bien puesta queda fija")
+	await _click(_slot(LEFT))
+	_check(_slot(LEFT).state == SS.TARGETABLE and _tiles()[0].state == TS.SELECTED, "tocar un lugar «revisa» devuelve su pieza ya elegida")
+	_check(_slot(ROOF).state == SS.FILLED, "el siguiente toque quita las marcas")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el panel vuelve a la instrucción")
 	await _click(_slot(RIGHT))
 	_check(_piece_in(RIGHT) == _piece_image(2), "tocar una pieza fija no la retira")
-	await _place(1, ROOF)
-	await _place(0, LEFT)
-	await _click(_ready_button())
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
-	await _click(_button("HelpButton"))
-	_check(_slot(LEFT).state == SS.HINTED and _status(_slot(LEFT)) == "aquí", "la ayuda señala el primer lugar libre")
+	await _click(_slot(LEFT))
+	_check(_piece_in(LEFT) == _piece_image(0), "la pieza elegida vuelve al lugar tocado")
+	await _press_primary()
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
+	await _press_help()
+	_check(_slot(LEFT).state == SS.HINTED and _status(_slot(LEFT)) == "aquí", "la ayuda vacía los lugares no fijos y señala el primero libre")
 	_check(_tiles()[1].state == TS.HINTED and _tiles()[0].state == TS.FILLED, "la ayuda señala una pieza que encaja")
 	await _screenshot("arma_05_ayuda")
-	await _place(1, LEFT)
+	await _click(_tiles()[1])
+	await _click(_slot(LEFT))
 	_check(_slot(LEFT).state == SS.FILLED and _tiles()[1].state == TS.USED, "la ayuda se sigue con dos toques")
 	await _place(0, ROOF)
-	await _click(_ready_button())
-	_check(_label_text("Message") == _sample(TENT_SAMPLE).explanation, "muestra la explicación al acertar")
-	_check(_button("ContinueButton").visible and _slot(LEFT).state == SS.CORRECT, "habilita «Continuar» y marca todo bien")
+	await _press_primary()
+	_check(_feedback().get_message() == _sample(TENT_SAMPLE).explanation, "muestra la explicación al acertar")
+	_check(_round().is_solved() and not _primary().disabled and _slot(LEFT).state == SS.CORRECT, "habilita «Continuar» y marca todo bien")
 	await _screenshot("arma_06_acierto")
 
 
 ## Las banderas son intercambiables: aquí cada una va en el lado contrario al de antes.
 func _walk_restart_and_double_taps() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	var all_empty := true
 	for slot in _slots():
 		all_empty = all_empty and slot.state == SS.EMPTY and not slot.disabled
-	_check(not _feedback().visible and all_empty and _tiles().size() == 3, "el reinicio deja los lugares vacíos y activos")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and all_empty and _tiles().size() == 3, "el reinicio deja los lugares vacíos y activos")
 	await _click(_tiles()[2])
 	_double_click(_slot(RIGHT))
 	await _frames()
@@ -156,18 +157,19 @@ func _walk_restart_and_double_taps() -> void:
 	await _click(_slot(LEFT))
 	await _place(0, ROOF)
 	# «Continuar» aparece donde estaba «Listo»: el segundo toque no debe saltar la explicación.
+	await _wait_round_guard()
 	_double_click(_ready_button())
 	await _frames()
 	_check(_completed_count == 0 and _round() != null, "doble toque en «Listo» no pulsa «Continuar»")
 	if _round() == null:
 		return
-	_check(_button("ContinueButton").visible, "acepta las banderas intercambiadas")
-	_push_mouse_button(_button("ContinueButton"), true)
-	_push_mouse_button(_button("ContinueButton"), false)
+	_check(_round().is_solved(), "acepta las banderas intercambiadas")
+	_push_mouse_button(_primary(), true)
+	_push_mouse_button(_primary(), false)
 	await _frames()
 	_check(_completed_count == 0, "«Continuar» ignora un toque justo al aparecer")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
@@ -179,14 +181,35 @@ func _walk_distinct_pieces_and_layout() -> void:
 	await _place(0, ROOF)
 	await _place(2, RIGHT)
 	await _place(1, LEFT)
-	await _click(_ready_button())
+	await _press_primary()
 	await _frames(4)
 	_check(_slot(LEFT).state == SS.WRONG and _slot(RIGHT).state == SS.WRONG and _slot(ROOF).state == SS.CORRECT, "las banderas cambiadas de lado no valen")
 	_check_layout()
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	_check(_feedback().get_global_rect().end.y <= viewport_height + 0.5, "la escena, la bandeja y el panel de error caben en vertical")
-	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 0.5, "el contenido no empuja el margen superior")
+	_check_round_fits("escena, bandeja y panel de error")
 	await _screenshot("arma_07_vertical_error")
+	await _click(_back())
+
+
+## Piezas aprobadas del Arca (datos de prueba): tapa y un querubín a cada lado.
+func _walk_arca_sample() -> void:
+	await _open_sample(ARCA_SAMPLE)
+	var sample := _sample(ARCA_SAMPLE)
+	_check(sample.base_image.resource_path == "res://assets/arca/arca-base.webp", "usa la base aprobada del Arca")
+	_check(_slots().size() == 3 and _tiles()[0].shown_text == "Tapa", "muestra la tapa y los dos querubines")
+	_check_layout()
+	await _place(2, 1)
+	await _place(1, 2)
+	await _place(0, 0)
+	await _press_primary()
+	_check(_feedback_state() == TriviaFeedback.State.WRONG and _slot(0).state == SS.CORRECT, "los querubines no son intercambiables")
+	await _click(_slot(1))
+	await _click(_slot(2))
+	_check(_piece_in(2) == _piece_image(2) and _tiles()[1].state == TS.FILLED, "mover un querubín devuelve el otro a la bandeja")
+	await _place(1, 1)
+	await _press_primary()
+	_check(_round().is_solved(), "arma el Arca con cada querubín en su lado")
+	await _screenshot("arma_09_arca")
+	await _click(_back())
 
 
 func _check_data_and_slots() -> void:
@@ -241,7 +264,7 @@ func _stage() -> Control:
 
 
 func _ready_button() -> Button:
-	return _view().find_child("ReadyButton", true, false) as Button
+	return _primary()
 
 
 func _slots() -> Array[BuildSlot]:

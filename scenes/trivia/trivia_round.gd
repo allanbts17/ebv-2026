@@ -1,10 +1,22 @@
 class_name TriviaRound
 extends VBoxContainer
-## Presenta un ejercicio y aplica las reglas comunes del GDD: un acierto muestra la explicación
-## y «Continuar»; un error muestra la pista y permite reintentar; tras dos fallos se ofrece
-## «Ver ayuda». «Reiniciar» vuelve a empezar la ronda.
+## Presenta un ejercicio con la plantilla aprobada: cabecera (volver, nivel y punto, formato,
+## avance y reiniciar), consigna con audio opcional, ejercicio, panel de respuesta y pie con
+## «Ver ayuda» y la acción principal. Aplica las reglas comunes del GDD:
+## - Un error muestra la pista y el niño sigue jugando, sin botón de reintento.
+## - Tras dos errores se habilita «Ver ayuda», que resuelve el siguiente paso.
+## - Los formatos de varios toques se comprueban con «Listo»; tras el acierto, la misma acción
+##   pasa a «Continuar» y avisa `completed` una sola vez.
+## - «Reiniciar» vuelve a empezar el ejercicio.
 
 signal completed(used_help: bool)
+signal back_requested
+
+## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
+## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
+const INPUT_GUARD_SECONDS := 0.35
+const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
+const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
 var _data: TriviaExerciseData
 var _view: TriviaExerciseView
@@ -12,73 +24,148 @@ var _attempts := AttemptTracker.new()
 var _used_help: bool = false
 var _is_solved: bool = false
 var _has_completed: bool = false
+var _actions_changed_msec: int = -100000
+## Invalida las esperas pendientes al reiniciar.
+var _generation: int = 0
+var _caption: String = ""
+var _exercise_index: int = 0
+var _exercise_total: int = 1
 
-@onready var _format_label: Label = %FormatLabel
+@onready var _header: ScreenHeader = %Header
 @onready var _prompt_label: Label = %PromptLabel
-@onready var _restart_button: Button = %RestartButton
+@onready var _audio_button: Button = %AudioButton
 @onready var _exercise_holder: Container = %ExerciseHolder
 @onready var _feedback: TriviaFeedback = %Feedback
+@onready var _help_button: Button = %HelpButton
+@onready var _primary_button: Button = %PrimaryButton
 
 
 func _ready() -> void:
-	_restart_button.pressed.connect(restart)
-	_feedback.retry_requested.connect(_on_retry_requested)
-	_feedback.help_requested.connect(_on_help_requested)
-	_feedback.continue_requested.connect(_on_continue_requested)
+	_header.set_left_action(BACK_ICON, "Volver")
+	_header.set_right_action(RESET_ICON, "Reiniciar ejercicio")
+	_header.left_pressed.connect(back_requested.emit)
+	_header.right_pressed.connect(restart)
+	_help_button.pressed.connect(_on_help_pressed)
+	_primary_button.pressed.connect(_on_primary_pressed)
+	_audio_button.pressed.connect(_on_audio_pressed)
+
+
+## `caption` ubica el ejercicio («Nivel 1 · Punto 1»); `exercise_index` empieza en 0.
+## Llamar antes de `start()`.
+func set_context(caption: String, exercise_index: int, exercise_total: int) -> void:
+	_caption = caption
+	_exercise_index = exercise_index
+	_exercise_total = maxi(exercise_total, 1)
 
 
 func start(data: TriviaExerciseData) -> void:
 	_data = data
-	_format_label.text = data.get_format_name()
+	_header.set_texts(_caption, data.get_format_name())
+	var number := _exercise_index + 1
+	_header.set_progress("Ejercicio %d de %d" % [number, _exercise_total], number, _exercise_total)
 	_prompt_label.text = data.prompt
 	_replace_view(TriviaViewFactory.create_view(data))
 	restart()
 
 
 func restart() -> void:
+	_generation += 1
 	_attempts.reset()
 	_used_help = false
 	_is_solved = false
 	_has_completed = false
-	_feedback.hide_feedback()
 	_view.show_exercise(_data)
 	_view.set_interactive(true)
+	_feedback.show_intro(_view.get_intro_message())
+	_refresh_actions()
+
+
+func get_title() -> String:
+	return _header.get_title()
+
+
+func is_solved() -> bool:
+	return _is_solved
+
+
+## Falso durante el instante que sigue a un cambio de la acción principal o a un error.
+func is_accepting_input() -> bool:
+	return Time.get_ticks_msec() - _actions_changed_msec >= int(INPUT_GUARD_SECONDS * 1000.0)
 
 
 func _replace_view(new_view: TriviaExerciseView) -> void:
 	if _view != null:
+		_exercise_holder.remove_child(_view)
 		_view.queue_free()
 	_view = new_view
 	_exercise_holder.add_child(_view)
 	_view.answered.connect(_on_answered)
+	_view.interacted.connect(_on_interacted)
 
 
 func _on_answered(is_correct: bool) -> void:
 	if _is_solved:
 		return
-	_view.set_interactive(false)
+	_mark_input_guard()
 	if is_correct:
 		_is_solved = true
+		_view.set_interactive(false)
 		_feedback.show_success(_data.explanation)
 	else:
 		_attempts.register_failure()
-		_feedback.show_error(_data.hint, _attempts.is_help_available(), _view.get_error_detail())
+		_feedback.show_error(_data.hint, _view.get_error_detail())
+		_resume_after_guard()
+	_refresh_actions()
 
 
-func _on_retry_requested() -> void:
-	_feedback.hide_feedback()
-	_view.clear_marks()
-	_view.set_interactive(true)
+## Tras un error la vista sigue activa, pero no en el mismo instante: un doble toque sobre la
+## misma tarjeta no cuenta como dos errores.
+func _resume_after_guard() -> void:
+	_view.set_interactive(false)
+	var generation := _generation
+	await get_tree().create_timer(INPUT_GUARD_SECONDS).timeout
+	if generation == _generation and not _is_solved and is_instance_valid(_view):
+		_view.set_interactive(true)
+		_refresh_actions()
 
 
-func _on_help_requested() -> void:
+func _on_interacted() -> void:
+	if _feedback.state == TriviaFeedback.State.WRONG:
+		_feedback.show_neutral(_view.get_intro_message())
+	_refresh_actions()
+
+
+func _on_help_pressed() -> void:
+	if _is_solved or not _attempts.is_help_available() or not is_accepting_input():
+		return
 	_used_help = true
 	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
+	_refresh_actions()
 
 
-func _on_continue_requested() -> void:
-	if not _is_solved or _has_completed:
+func _on_primary_pressed() -> void:
+	if not is_accepting_input() or _has_completed:
 		return
-	_has_completed = true
-	completed.emit(_used_help)
+	if _is_solved:
+		_has_completed = true
+		_refresh_actions()
+		completed.emit(_used_help)
+	elif _view.needs_confirmation() and _view.is_ready_to_confirm():
+		_view.confirm()
+
+
+func _on_audio_pressed() -> void:
+	PromptNarrator.speak(_prompt_label.text)
+
+
+func _mark_input_guard() -> void:
+	_actions_changed_msec = Time.get_ticks_msec()
+
+
+func _refresh_actions() -> void:
+	var is_confirming := not _is_solved and _view.needs_confirmation()
+	_primary_button.text = "Listo" if is_confirming else "Continuar"
+	var can_press := _is_solved or (is_confirming and _view.is_ready_to_confirm())
+	_primary_button.disabled = _has_completed or not can_press
+	_help_button.disabled = _is_solved or not _attempts.is_help_available()

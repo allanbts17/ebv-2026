@@ -1,46 +1,93 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/trivia_round.gd" id="1_round"]
-[ext_resource type="PackedScene" path="res://scenes/trivia/trivia_feedback.tscn" id="2_feedback"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_header.tscn" id="2_header"]
+[ext_resource type="PackedScene" path="res://scenes/trivia/trivia_feedback.tscn" id="3_feedback"]
+[ext_resource type="Texture2D" path="res://assets/theme/icons/audio_light.svg" id="4_audio"]
 
 [node name="TriviaRound" type="VBoxContainer"]
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 24
+theme_override_constants/separation = 0
 script = ExtResource("1_round")
 
-[node name="Header" type="HBoxContainer" parent="."]
+[node name="Header" parent="." instance=ExtResource("2_header")]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 16
 
-[node name="FormatLabel" type="Label" parent="Header"]
+[node name="Body" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="PromptPanel" type="PanelContainer" parent="Body/Layout"]
+layout_mode = 2
+
+[node name="PromptRow" type="HBoxContainer" parent="Body/Layout/PromptPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PromptLabel" type="Label" parent="Body/Layout/PromptPanel/PromptRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.478, 0.29, 0.133, 1)
-theme_override_font_sizes/font_size = 26
-text = "Ejercicio"
+theme_type_variation = &"PromptLabel"
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="RestartButton" type="Button" parent="Header"]
+[node name="AudioButton" type="Button" parent="Body/Layout/PromptPanel/PromptRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
+custom_minimum_size = Vector2(76, 78)
 layout_mode = 2
+size_flags_vertical = 4
 focus_mode = 0
-text = "Reiniciar"
+tooltip_text = "Escuchar consigna"
+theme_type_variation = &"BlueButton"
+theme_override_constants/icon_max_width = 40
+icon = ExtResource("4_audio")
+icon_alignment = 1
 
-[node name="PromptLabel" type="Label" parent="."]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-autowrap_mode = 3
-
-[node name="ExerciseHolder" type="MarginContainer" parent="."]
+[node name="ExerciseHolder" type="MarginContainer" parent="Body/Layout"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Feedback" parent="." instance=ExtResource("2_feedback")]
+[node name="Feedback" parent="Body/Layout" instance=ExtResource("3_feedback")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Footer" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"FooterPanel"
+
+[node name="Actions" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HelpButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"BlueButton"
+disabled = true
+text = "Ver ayuda"
+
+[node name="PrimaryButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.55
+focus_mode = 0
+theme_type_variation = &"GoldButton"
+disabled = true
+text = "Continuar"

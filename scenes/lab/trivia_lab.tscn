@@ -1,6 +1,7 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/lab/trivia_lab.gd" id="1_lab"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_header.tscn" id="40_header"]
 [ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="2_data_type"]
 [ext_resource type="Resource" path="res://data/lab/lab_escoge_linterna.tres" id="3_linterna"]
 [ext_resource type="Resource" path="res://data/lab/lab_escoge_pincel.tres" id="4_pincel"]
@@ -21,6 +22,11 @@
 [ext_resource type="Resource" path="res://data/lab/lab_completa_tienda.tres" id="19_completa_tienda"]
 [ext_resource type="Resource" path="res://data/lab/lab_cuenta_mochila.tres" id="20_cuenta_mochila"]
 [ext_resource type="Resource" path="res://data/lab/lab_cuenta_galletas.tres" id="21_cuenta_galletas"]
+[ext_resource type="Resource" path="res://data/lab/lab_encuentra_querubines.tres" id="22_querubines"]
+[ext_resource type="Resource" path="res://data/lab/lab_arma_arca.tres" id="23_arma_arca"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
+bg_color = Color(0.976, 0.898, 0.745, 1)
 
 [node name="TriviaLab" type="Control"]
 layout_mode = 3
@@ -30,18 +36,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
-samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas")])
+samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas"), ExtResource("22_querubines"), ExtResource("23_arma_arca")])
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Letterbox" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.953, 0.89, 0.765, 1)
+color = Color(0.149, 0.247, 0.231, 1)
 
-[node name="Column" type="MarginContainer" parent="."]
+[node name="Column" type="Panel" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -51,65 +58,63 @@ offset_left = -360.0
 offset_right = 360.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 40
+theme_override_styles/panel = SubResource("StyleBoxFlat_sand")
 
-[node name="Layout" type="VBoxContainer" parent="Column"]
+[node name="Catalog" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="CatalogHeader" parent="Column/Catalog" instance=ExtResource("40_header")]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 24
 
-[node name="TopBar" type="HBoxContainer" parent="Column/Layout"]
+[node name="CatalogBody" type="MarginContainer" parent="Column/Catalog"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Column/Catalog/CatalogBody"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="BackButton" type="Button" parent="Column/Layout/TopBar"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-focus_mode = 0
-text = "Volver"
-
-[node name="TitleLabel" type="Label" parent="Column/Layout/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 36
-text = "Laboratorio de trivias"
-vertical_alignment = 1
-
-[node name="Catalog" type="VBoxContainer" parent="Column/Layout"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 20
-
-[node name="Intro" type="Label" parent="Column/Layout/Catalog"]
+[node name="Intro" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
 layout_mode = 2
 text = "Elige un ejercicio de prueba. El contenido es ficticio."
 autowrap_mode = 3
 
-[node name="StatusLabel" type="Label" parent="Column/Layout/Catalog"]
+[node name="StatusLabel" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.18, 0.49, 0.196, 1)
+theme_override_colors/font_color = Color(0.0902, 0.2314, 0.098, 1)
 autowrap_mode = 3
 
-[node name="CatalogScroll" type="ScrollContainer" parent="Column/Layout/Catalog"]
+[node name="CatalogScroll" type="ScrollContainer" parent="Column/Catalog/CatalogBody/Layout"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="SampleList" type="VBoxContainer" parent="Column/Layout/Catalog/CatalogScroll"]
+[node name="SampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
-[node name="RoundHost" type="MarginContainer" parent="Column/Layout"]
+[node name="RoundHost" type="MarginContainer" parent="Column"]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

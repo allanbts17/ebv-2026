@@ -1,44 +1,17 @@
 class_name LabFlowTest
-extends Node
-## Base de los recorridos del laboratorio: abre la escena, envía clics de ratón al viewport,
-## guarda capturas en user://test_screenshots y termina con el número de fallas como código.
-## Cada prueba implementa `_run()`.
+extends FlowTestBase
+## Base de los recorridos del laboratorio: abre la escena del laboratorio y cuenta los avances
+## de cada ronda. Cada prueba implementa `_run()`.
 
 const LAB_SCENE: PackedScene = preload("res://scenes/lab/trivia_lab.tscn")
-const SCREENSHOT_DIR := "user://test_screenshots"
-const PORTRAIT_SIZE := Vector2i(540, 960)
-const WIDE_SIZE := Vector2i(1280, 720)
 
 var _lab: TriviaLab
-var _failures: Array[String] = []
 var _completed_count: int = 0
-var _run_finished: bool = false
-var _error_counter := ScriptErrorCounter.new()
 
 
-## Cuenta los errores de script. Un error dentro de una función con `await` no detiene el
-## recorrido, así que sin este contador una prueba podría terminar «pasando».
-class ScriptErrorCounter extends Logger:
-	var count: int = 0
-
-	func _log_error(_function: String, _file: String, _line: int, _code: String, _rationale: String,
-			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
-		if error_type == ERROR_TYPE_SCRIPT:
-			count += 1
-
-
-func _ready() -> void:
-	OS.add_logger(_error_counter)
-	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
-	get_window().size = PORTRAIT_SIZE
+func _setup() -> void:
 	_lab = LAB_SCENE.instantiate() as TriviaLab
 	add_child(_lab)
-	await _run()
-	_report()
-
-
-func _run() -> void:
-	push_error("La prueba debe implementar _run().")
 
 
 ## Abre un ejemplo del catálogo y cuenta los avances de su ronda.
@@ -52,73 +25,38 @@ func _open_sample(sample_index: int) -> void:
 		_round().completed.connect(func(_used_help: bool) -> void: _completed_count += 1)
 
 
-# --- Entrada -------------------------------------------------------------------
-
-## Un botón del panel de respuesta solo acepta toques un instante después de aparecer; el clic
-## espera ese instante, como haría un niño que lee el panel.
+## Tras un error o un cambio de la acción principal, la ronda ignora los toques un instante; el
+## clic espera ese instante, como haría un niño que lee el panel. `_double_click` no espera.
 func _click(target: Control) -> void:
-	if _feedback() != null and _feedback().is_ancestor_of(target):
-		await _wait_feedback_guard()
+	if _round() != null and _round().is_ancestor_of(target):
+		await _wait_round_guard()
 	await _click_at(target.get_global_rect().get_center())
 
 
-func _wait_feedback_guard() -> void:
-	while not _feedback().is_accepting_input():
+func _wait_round_guard() -> void:
+	while not _round().is_accepting_input():
 		await get_tree().process_frame
-
-
-## Clic en un punto de la pantalla, para tocar zonas que no son un control propio.
-func _click_at(position: Vector2) -> void:
-	for is_pressed: bool in [true, false]:
-		_push_mouse_button_at(position, is_pressed)
-		await get_tree().process_frame
+	# La vista se reactiva al terminar la espera de la ronda, en el mismo instante.
 	await _frames()
 
 
-## Dos pulsaciones completas dentro del mismo fotograma.
-func _double_click(target: Control) -> void:
-	for is_pressed: bool in [true, false, true, false]:
-		_push_mouse_button(target, is_pressed)
+## Pulsa la acción principal del pie («Listo» o «Continuar»).
+func _press_primary() -> void:
+	await _click(_primary())
 
 
-func _push_mouse_button(target: Control, is_pressed: bool) -> void:
-	_push_mouse_button_at(target.get_global_rect().get_center(), is_pressed)
+func _press_help() -> void:
+	await _click(_help())
 
 
-func _push_mouse_button_at(position: Vector2, is_pressed: bool) -> void:
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = is_pressed
-	event.position = position
-	event.global_position = position
-	get_viewport().push_input(event, true)
-
-
-func _frames(count: int = 3) -> void:
-	for i in count:
-		await get_tree().process_frame
-
-
-# --- Resultados ----------------------------------------------------------------
-
-func _screenshot(file_name: String) -> void:
-	await RenderingServer.frame_post_draw
-	var image := get_viewport().get_texture().get_image()
-	image.save_png("%s/%s.png" % [SCREENSHOT_DIR, file_name])
-
-
-func _check(condition: bool, description: String) -> void:
-	print(("  ok   " if condition else "  FALLA ") + description)
-	if not condition:
-		_failures.append(description)
-
-
-func _report() -> void:
-	_check(_run_finished, "el recorrido llega al final")
-	_check(_error_counter.count == 0, "sin errores de script (errores: %d)" % _error_counter.count)
-	print("Capturas: %s" % ProjectSettings.globalize_path(SCREENSHOT_DIR))
-	print("Resultado: %s" % ("TODO PASA" if _failures.is_empty() else "%d fallas" % _failures.size()))
-	get_tree().quit(_failures.size())
+## Comprueba que el ejercicio y su plantilla caben en la ventana: la cabecera no sale por arriba
+## ni el pie por abajo.
+func _check_round_fits(context: String) -> void:
+	var viewport_height := get_viewport().get_visible_rect().size.y
+	var header := _lab.find_child("Header", true, false) as Control
+	var footer := _lab.find_child("Footer", true, false) as Control
+	_check(header.get_global_rect().position.y >= -0.5, "%s: la cabecera no sale por arriba" % context)
+	_check(footer.get_global_rect().end.y <= viewport_height + 0.5, "%s: el pie cabe en la ventana" % context)
 
 
 # --- Búsqueda de nodos ---------------------------------------------------------
@@ -133,6 +71,28 @@ func _sample_list() -> Node:
 
 func _feedback() -> TriviaFeedback:
 	return _lab.find_child("Feedback", true, false) as TriviaFeedback
+
+
+func _primary() -> Button:
+	return _button("PrimaryButton")
+
+
+func _help() -> Button:
+	return _button("HelpButton")
+
+
+## «Volver» de la cabecera de la ronda.
+func _back() -> Button:
+	return _round().find_child("LeftButton", true, false) as Button
+
+
+## «Reiniciar» de la cabecera de la ronda.
+func _restart_button() -> Button:
+	return _round().find_child("RightButton", true, false) as Button
+
+
+func _feedback_state() -> TriviaFeedback.State:
+	return _feedback().state
 
 
 func _button(node_name: String) -> Button:

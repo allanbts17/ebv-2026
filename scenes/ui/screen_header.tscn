@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/screen_header.gd" id="1_header"]
+[ext_resource type="Script" path="res://scenes/ui/step_progress.gd" id="2_steps"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/back.svg" id="3_back"]
+
+[node name="ScreenHeader" type="PanelContainer"]
+theme_type_variation = &"HeaderPanel"
+script = ExtResource("1_header")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LeftButton" type="Button" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+tooltip_text = "Volver"
+theme_type_variation = &"IconButton"
+icon = ExtResource("3_back")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Texts" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TitleLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ScreenTitle"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ProgressRow" type="HBoxContainer" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="Row/Texts/ProgressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+
+[node name="Steps" type="Control" parent="Row/Texts/ProgressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_steps")
+
+[node name="RightButton" type="Button" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true

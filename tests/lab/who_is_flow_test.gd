@@ -14,13 +14,14 @@ func _run() -> void:
 	await _frames()
 	await _check_scrollable_catalog()
 	await _open_sample(WHO_IS_SAMPLE)
-	_check(_round() != null and _label_text("FormatLabel") == "¿Quién es?", "abre «¿Quién es?» desde el catálogo")
+	_check(_round() != null and _round().get_title() == "¿Quién es?", "abre «¿Quién es?» desde el catálogo")
 	await _check_portrait_row()
 	await _walk_error_help_and_success()
 	await _walk_restart_and_continue()
 	get_window().size = WIDE_SIZE
 	await _open_sample(WHO_IS_SAMPLE)
 	await _frames(6)
+	_check_round_fits("«¿Quién es?» ancho")
 	await _screenshot("quien_06_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
 	_run_finished = true
@@ -60,37 +61,37 @@ func _walk_error_help_and_success() -> void:
 	var correct := _sample().correct_index
 	await _click(_cards()[0])
 	_check(_cards()[0].state == S.WRONG, "marca el retrato equivocado")
-	_check(_label_text("Message").contains(_sample().hint), "muestra la pista")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
 	await _screenshot("quien_03_error")
-	await _click(_cards()[correct])
-	_check(_cards()[correct].state == S.NORMAL, "ignora toques antes de reintentar")
 
-	await _click(_button("RetryButton"))
 	await _click(_cards()[2])
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
-	await _click(_button("HelpButton"))
+	_check(_cards()[0].state == S.NORMAL and _cards()[2].state == S.WRONG, "el siguiente toque cambia la marca de error")
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
+	await _press_help()
 	_check(_cards()[correct].state == S.HINTED, "la ayuda señala el retrato correcto")
 	await _screenshot("quien_04_ayuda")
 
 	await _click(_cards()[correct])
 	_check(_cards()[correct].state == S.CORRECT, "marca el acierto")
-	_check(_label_text("Message") == _sample().explanation, "muestra la explicación")
-	_check(_button("ContinueButton").visible, "habilita «Continuar» tras el acierto")
+	_check(_feedback().get_message() == _sample().explanation, "muestra la explicación")
+	_check(not _primary().disabled, "habilita «Continuar» tras el acierto")
 	await _screenshot("quien_05_acierto")
 
 
 func _walk_restart_and_continue() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	var all_clean := true
 	for card in _cards():
 		all_clean = all_clean and card.state == S.NORMAL and not card.disabled
-	_check(not _feedback().visible and all_clean and _cards().size() == 3, "el reinicio deja los retratos limpios y activos")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and all_clean and _cards().size() == 3,
+			"el reinicio deja los retratos limpios y activos")
+	await _wait_round_guard()
 	_double_click(_cards()[_sample().correct_index])
 	await _frames()
-	_check(_button("ContinueButton").visible, "acierto directo tras reiniciar")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	_check(not _primary().disabled, "acierto directo tras reiniciar")
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")

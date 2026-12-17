@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/arca/arca-base.webp" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/arca/arca-tapa.webp" id="3_tapa"]
+[ext_resource type="Texture2D" path="res://assets/arca/querubin-izquierdo.webp" id="4_izquierdo"]
+[ext_resource type="Texture2D" path="res://assets/arca/querubin-derecho.webp" id="5_derecho"]
+
+[resource]
+script = ExtResource("1_data")
+base_image = ExtResource("2_base")
+piece_names = PackedStringArray("Tapa", "Querubín izquierdo", "Querubín derecho")
+piece_images = Array[Texture2D]([ExtResource("3_tapa"), ExtResource("4_izquierdo"), ExtResource("5_derecho")])
+piece_kinds = PackedStringArray("tapa", "querubin_izquierdo", "querubin_derecho")
+slot_areas = Array[Rect2]([Rect2(0, -0.2243, 1, 0.5004), Rect2(-0.1, -0.6902, 0.6, 0.6385), Rect2(0.5, -0.6902, 0.6, 0.6385)])
+slot_kinds = PackedStringArray("tapa", "querubin_izquierdo", "querubin_derecho")
+prompt = "[Prueba] Arma el Arca: pon la tapa y un querubín a cada lado."
+hint = "La tapa va sobre la caja y los querubines, encima de la tapa."
+explanation = "El Arca quedó armada, con un querubín a cada lado."

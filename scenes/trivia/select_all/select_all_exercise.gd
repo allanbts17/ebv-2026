@@ -1,12 +1,13 @@
 class_name SelectAllExerciseView
 extends TriviaExerciseView
-## «Elige todas las que encajan»: tocar una tarjeta la marca o la desmarca y «Listo» comprueba la
-## selección. Tras un error, el panel dice cuántas tarjetas faltan o sobran, sin señalar cuáles,
+## «Elige todas las que encajan»: tocar una tarjeta la marca o la desmarca y «Listo» (en el pie
+## común) comprueba la selección. Tras un error, el panel dice cuántas tarjetas faltan o sobran, sin señalar cuáles,
 ## y la selección se conserva para corregirla. La ayuda resuelve el siguiente paso: señala una
 ## tarjeta que sobra («Quita esta») o, si no sobra ninguna, una que falta («Elige esta»).
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
-const CARD_HEIGHT := 100.0
+const CARD_HEIGHT := 112.0
+const CARD_TEXT_SIZE := 28
 ## Un segundo toque sobre la misma tarjeta dentro de este tiempo se ignora: un doble toque no
 ## debe dejarla como estaba.
 const TOGGLE_GUARD_MSEC := 300
@@ -22,11 +23,6 @@ var _hinted_card: int = NO_CARD
 
 @onready var _card_grid: GridContainer = %Cards
 @onready var _count_label: Label = %CountLabel
-@onready var _ready_button: Button = %ReadyButton
-
-
-func _ready() -> void:
-	_ready_button.pressed.connect(_on_ready_pressed)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -55,6 +51,27 @@ func clear_marks() -> void:
 func reveal_help() -> void:
 	_hinted_card = _find_next_step()
 	set_interactive(true)
+
+
+func get_intro_message() -> String:
+	return "Marca todas las tarjetas que encajan y pulsa «Listo»."
+
+
+func needs_confirmation() -> bool:
+	return true
+
+
+func is_ready_to_confirm() -> bool:
+	return _is_interactive and not _selected.is_empty()
+
+
+func confirm() -> void:
+	if not is_ready_to_confirm():
+		return
+	_is_interactive = false
+	_is_solved = _data.is_selection_correct(_selected)
+	_refresh()
+	answered.emit(_is_solved)
 
 
 func get_selected() -> Array[int]:
@@ -91,6 +108,7 @@ func _add_card(option_index: int) -> void:
 	_card_grid.add_child(card)
 	card.setup(_data.options[option_index])
 	card.custom_minimum_size.y = CARD_HEIGHT
+	card.set_text_size(CARD_TEXT_SIZE)
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
 
@@ -115,19 +133,11 @@ func _on_card_pressed(option_index: int) -> void:
 	if option_index == _hinted_card:
 		_hinted_card = NO_CARD
 	_refresh()
+	interacted.emit()
 
 
 func _is_toggle_guarded(option_index: int) -> bool:
 	return Time.get_ticks_msec() - _last_toggle_msec.get(option_index, -TOGGLE_GUARD_MSEC) < TOGGLE_GUARD_MSEC
-
-
-func _on_ready_pressed() -> void:
-	if not _is_interactive or _selected.is_empty():
-		return
-	_is_interactive = false
-	_is_solved = _data.is_selection_correct(_selected)
-	_refresh()
-	answered.emit(_is_solved)
 
 
 ## Primero una tarjeta que sobra; si no hay, una que falta.
@@ -147,7 +157,6 @@ func _refresh() -> void:
 	for option_index in _cards.size():
 		_show_card(option_index)
 	_count_label.text = _count_text()
-	_ready_button.disabled = not _is_interactive or _selected.is_empty()
 
 
 func _show_card(option_index: int) -> void:

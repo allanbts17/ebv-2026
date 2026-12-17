@@ -1,57 +1,380 @@
-[gd_resource type="Theme" load_steps=5 format=3]
+[gd_resource type="Theme" format=3]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 12.0
-bg_color = Color(0.478, 0.29, 0.133, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-600.ttf" id="f_baloo600"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="f_baloo700"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/lilita-one-400.ttf" id="f_lilita"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/luckiest-guy-400.ttf" id="f_luckiest"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/gold.svg" id="t_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/blue.svg" id="t_blue"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/green.svg" id="t_green"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/coral.svg" id="t_coral"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/neutral.svg" id="t_neutral"]
+[ext_resource type="Texture2D" path="res://assets/theme/icon_button.svg" id="t_icon"]
+[ext_resource type="Texture2D" path="res://assets/theme/header_panel.svg" id="t_header"]
+[ext_resource type="Texture2D" path="res://assets/theme/footer_panel.svg" id="t_footer"]
+[ext_resource type="Texture2D" path="res://assets/theme/scene_stage.svg" id="t_scene"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 12.0
-bg_color = Color(0.58, 0.369, 0.188, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+; Botones: SVG aprobados de 280 × 64 importados a escala 1,5 (420 × 96). Los márgenes de
+; nueve segmentos conservan las esquinas (radio 19) y el relieve inferior (8 px en el SVG).
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
-content_margin_left = 20.0
+[sub_resource type="StyleBoxTexture" id="gold_normal"]
+content_margin_left = 24.0
 content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 12.0
-bg_color = Color(0.361, 0.212, 0.09, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_gold")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disabled"]
-content_margin_left = 20.0
+[sub_resource type="StyleBoxTexture" id="gold_pressed"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_gold")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+expand_margin_top = -4.0
+
+[sub_resource type="StyleBoxTexture" id="blue_normal"]
+content_margin_left = 24.0
 content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_blue")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+
+[sub_resource type="StyleBoxTexture" id="blue_pressed"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_blue")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+expand_margin_top = -4.0
+
+[sub_resource type="StyleBoxTexture" id="green_normal"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_green")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+
+[sub_resource type="StyleBoxTexture" id="green_pressed"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_green")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+expand_margin_top = -4.0
+
+[sub_resource type="StyleBoxTexture" id="coral_normal"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_coral")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+
+[sub_resource type="StyleBoxTexture" id="coral_pressed"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_coral")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+expand_margin_top = -4.0
+
+[sub_resource type="StyleBoxTexture" id="neutral_normal"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_neutral")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+
+[sub_resource type="StyleBoxTexture" id="neutral_pressed"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_neutral")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+expand_margin_top = -4.0
+
+; Deshabilitado: fondo neutro con texto chocolate, como «Ver ayuda» y «Continuar» bloqueados
+; en los prototipos.
+[sub_resource type="StyleBoxTexture" id="neutral_disabled"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_neutral")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 44.0
+modulate_color = Color(1, 1, 1, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="focus_ring"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0902, 0.4235, 0.5686, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+; Botón de ícono (volver, reiniciar, sonido): 48 × 52 a escala 1,5.
+
+[sub_resource type="StyleBoxTexture" id="icon_normal"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+texture = ExtResource("t_icon")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 28.0
+
+[sub_resource type="StyleBoxTexture" id="icon_pressed"]
+content_margin_left = 12.0
+content_margin_top = 13.0
+content_margin_right = 12.0
+content_margin_bottom = 11.0
+texture = ExtResource("t_icon")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 28.0
+expand_margin_top = -3.0
+
+[sub_resource type="StyleBoxTexture" id="icon_disabled"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+texture = ExtResource("t_icon")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 28.0
+modulate_color = Color(1, 1, 1, 0.55)
+
+; Barras de cabecera y pie.
+
+[sub_resource type="StyleBoxTexture" id="header_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+texture = ExtResource("t_header")
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 0
+axis_stretch_vertical = 0
+
+[sub_resource type="StyleBoxTexture" id="footer_panel"]
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_footer")
+texture_margin_top = 3.0
+
+; Paneles de papel: consigna, recuadros y tarjetas de información.
+
+[sub_resource type="StyleBoxFlat" id="paper_panel"]
+content_margin_left = 20.0
+content_margin_top = 18.0
 content_margin_right = 20.0
-content_margin_bottom = 12.0
-bg_color = Color(0.659, 0.588, 0.522, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.9922, 0.9569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8471, 0.7333, 0.5412, 1)
+corner_radius_top_left = 29
+corner_radius_top_right = 29
+corner_radius_bottom_right = 29
+corner_radius_bottom_left = 29
+shadow_color = Color(0.8157, 0.6784, 0.451, 0.333)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="stage_panel"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.9725, 0.902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8471, 0.7333, 0.5412, 1)
+corner_radius_top_left = 29
+corner_radius_top_right = 29
+corner_radius_bottom_right = 29
+corner_radius_bottom_left = 29
+shadow_color = Color(0.7765, 0.6157, 0.3843, 0.333)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxTexture" id="scene_panel"]
+content_margin_left = 10.0
+content_margin_top = 30.0
+content_margin_right = 10.0
+content_margin_bottom = 24.0
+texture = ExtResource("t_scene")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
 
 [resource]
+default_font = ExtResource("f_baloo600")
 default_font_size = 30
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_disabled_color = Color(1, 1, 1, 0.8)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/styles/disabled = SubResource("StyleBoxFlat_disabled")
-Button/styles/hover = SubResource("StyleBoxFlat_hover")
-Button/styles/normal = SubResource("StyleBoxFlat_normal")
-Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
-Label/colors/font_color = Color(0.231, 0.149, 0.078, 1)
+Button/colors/font_color = Color(0.349, 0.2627, 0.1961, 1)
+Button/colors/font_disabled_color = Color(0.349, 0.2627, 0.1961, 0.6)
+Button/colors/font_focus_color = Color(0.349, 0.2627, 0.1961, 1)
+Button/colors/font_hover_color = Color(0.349, 0.2627, 0.1961, 1)
+Button/colors/font_hover_pressed_color = Color(0.349, 0.2627, 0.1961, 1)
+Button/colors/font_pressed_color = Color(0.349, 0.2627, 0.1961, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 12
+Button/constants/icon_max_width = 48
+Button/fonts/font = ExtResource("f_baloo700")
+Button/font_sizes/font_size = 30
+Button/styles/disabled = SubResource("neutral_disabled")
+Button/styles/focus = SubResource("focus_ring")
+Button/styles/hover = SubResource("neutral_normal")
+Button/styles/hover_pressed = SubResource("neutral_pressed")
+Button/styles/normal = SubResource("neutral_normal")
+Button/styles/pressed = SubResource("neutral_pressed")
+BlueButton/base_type = &"Button"
+BlueButton/colors/font_color = Color(1, 1, 1, 1)
+BlueButton/colors/font_focus_color = Color(1, 1, 1, 1)
+BlueButton/colors/font_hover_color = Color(1, 1, 1, 1)
+BlueButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BlueButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+BlueButton/fonts/font = ExtResource("f_lilita")
+BlueButton/font_sizes/font_size = 32
+BlueButton/styles/hover = SubResource("blue_normal")
+BlueButton/styles/hover_pressed = SubResource("blue_pressed")
+BlueButton/styles/normal = SubResource("blue_normal")
+BlueButton/styles/pressed = SubResource("blue_pressed")
+CaptionLabel/base_type = &"Label"
+CaptionLabel/fonts/font = ExtResource("f_baloo700")
+CaptionLabel/font_sizes/font_size = 22
+CelebrationLabel/base_type = &"Label"
+CelebrationLabel/fonts/font = ExtResource("f_luckiest")
+CelebrationLabel/font_sizes/font_size = 48
+CoralButton/base_type = &"Button"
+CoralButton/colors/font_color = Color(1, 1, 1, 1)
+CoralButton/colors/font_focus_color = Color(1, 1, 1, 1)
+CoralButton/colors/font_hover_color = Color(1, 1, 1, 1)
+CoralButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CoralButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+CoralButton/fonts/font = ExtResource("f_lilita")
+CoralButton/font_sizes/font_size = 32
+CoralButton/styles/hover = SubResource("coral_normal")
+CoralButton/styles/hover_pressed = SubResource("coral_pressed")
+CoralButton/styles/normal = SubResource("coral_normal")
+CoralButton/styles/pressed = SubResource("coral_pressed")
+FeedbackText/base_type = &"Label"
+FeedbackText/constants/line_spacing = -6
+FeedbackText/fonts/font = ExtResource("f_baloo600")
+FeedbackText/font_sizes/font_size = 27
+FeedbackTitle/base_type = &"Label"
+FeedbackTitle/fonts/font = ExtResource("f_lilita")
+FeedbackTitle/font_sizes/font_size = 31
+FooterPanel/base_type = &"PanelContainer"
+FooterPanel/styles/panel = SubResource("footer_panel")
+GoldButton/base_type = &"Button"
+GoldButton/fonts/font = ExtResource("f_lilita")
+GoldButton/font_sizes/font_size = 35
+GoldButton/styles/hover = SubResource("gold_normal")
+GoldButton/styles/hover_pressed = SubResource("gold_pressed")
+GoldButton/styles/normal = SubResource("gold_normal")
+GoldButton/styles/pressed = SubResource("gold_pressed")
+GreenButton/base_type = &"Button"
+GreenButton/colors/font_color = Color(1, 1, 1, 1)
+GreenButton/colors/font_focus_color = Color(1, 1, 1, 1)
+GreenButton/colors/font_hover_color = Color(1, 1, 1, 1)
+GreenButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+GreenButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+GreenButton/fonts/font = ExtResource("f_lilita")
+GreenButton/font_sizes/font_size = 32
+GreenButton/styles/hover = SubResource("green_normal")
+GreenButton/styles/hover_pressed = SubResource("green_pressed")
+GreenButton/styles/normal = SubResource("green_normal")
+GreenButton/styles/pressed = SubResource("green_pressed")
+HeaderPanel/base_type = &"PanelContainer"
+HeaderPanel/styles/panel = SubResource("header_panel")
+IconButton/base_type = &"Button"
+IconButton/constants/icon_max_width = 40
+IconButton/styles/disabled = SubResource("icon_disabled")
+IconButton/styles/hover = SubResource("icon_normal")
+IconButton/styles/hover_pressed = SubResource("icon_pressed")
+IconButton/styles/normal = SubResource("icon_normal")
+IconButton/styles/pressed = SubResource("icon_pressed")
+Label/colors/font_color = Color(0.349, 0.2627, 0.1961, 1)
+Label/constants/line_spacing = -6
+Label/fonts/font = ExtResource("f_baloo600")
+NeutralButton/base_type = &"Button"
+NeutralButton/fonts/font = ExtResource("f_lilita")
+NeutralButton/font_sizes/font_size = 32
+PanelContainer/styles/panel = SubResource("paper_panel")
+PromptLabel/base_type = &"Label"
+PromptLabel/constants/line_spacing = -10
+PromptLabel/fonts/font = ExtResource("f_baloo700")
+PromptLabel/font_sizes/font_size = 40
+RichTextLabel/colors/default_color = Color(0.349, 0.2627, 0.1961, 1)
+RichTextLabel/fonts/normal_font = ExtResource("f_baloo600")
+RichTextLabel/fonts/bold_font = ExtResource("f_baloo700")
+ScenePanel/base_type = &"PanelContainer"
+ScenePanel/styles/panel = SubResource("scene_panel")
+ScreenTitle/base_type = &"Label"
+ScreenTitle/fonts/font = ExtResource("f_lilita")
+ScreenTitle/font_sizes/font_size = 38
+StagePanel/base_type = &"PanelContainer"
+StagePanel/styles/panel = SubResource("stage_panel")

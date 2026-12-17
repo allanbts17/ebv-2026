@@ -1,9 +1,16 @@
 class_name TriviaExerciseView
 extends Control
 ## Base de las escenas de ejercicio. Cada formato representa sus datos, maneja su interacción
-## y avisa el resultado con `answered`. Las reglas de reintento y ayuda viven en TriviaRound.
+## y avisa el resultado con `answered`. Las reglas de ayuda y el avance viven en TriviaRound.
+##
+## Tras un error la vista sigue activa: muestra sus marcas («No es esta», «revisa») y las quita
+## ella misma al siguiente toque, sin botón de reintento. Los formatos de varios toques se
+## comprueban con «Listo», que está en el pie común: la vista dice si lo necesita
+## (`needs_confirmation`), si ya se puede pulsar (`is_ready_to_confirm`) y comprueba en `confirm`.
 
 signal answered(is_correct: bool)
+## El niño cambió el ejercicio sin responder (eligió, colocó o quitó algo).
+signal interacted
 
 
 ## Construye el ejercicio desde cero. También se usa al reiniciar la ronda.
@@ -15,12 +22,12 @@ func set_interactive(_enabled: bool) -> void:
 	push_error("%s debe implementar set_interactive()." % name)
 
 
-## Quita las marcas de error antes de reintentar.
+## Quita las marcas de error. La vista lo llama al siguiente toque tras un error.
 func clear_marks() -> void:
 	push_error("%s debe implementar clear_marks()." % name)
 
 
-## Señala la respuesta para que el niño la reproduzca.
+## Señala el siguiente paso para que el niño lo reproduzca.
 func reveal_help() -> void:
 	push_error("%s debe implementar reveal_help()." % name)
 
@@ -33,3 +40,23 @@ func get_error_detail() -> String:
 ## Texto del panel de ayuda: cómo reproducir la respuesta marcada.
 func get_help_message() -> String:
 	return "La respuesta está marcada. Tócala para continuar."
+
+
+## Texto del panel antes de responder: cómo se juega este formato.
+func get_intro_message() -> String:
+	return "Elige la mejor respuesta."
+
+
+## Verdadero en los formatos de varios toques, que se comprueban con «Listo».
+func needs_confirmation() -> bool:
+	return false
+
+
+## «Listo» se puede pulsar (por ejemplo, con todas las casillas llenas).
+func is_ready_to_confirm() -> bool:
+	return false
+
+
+## Comprueba la respuesta armada y emite `answered`.
+func confirm() -> void:
+	pass

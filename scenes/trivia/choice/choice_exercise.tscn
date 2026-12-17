@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/choice/choice_exercise.gd" id="1_choice"]
 
@@ -10,5 +10,5 @@ script = ExtResource("1_choice")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 20
+theme_override_constants/separation = 17
 vertical = true

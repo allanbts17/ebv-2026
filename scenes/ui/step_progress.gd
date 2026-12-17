@@ -1,0 +1,55 @@
+@tool
+class_name StepProgress
+extends Control
+## Segmentos de avance de las cabeceras («Ejercicio 2 de 3», «2 de 5 puntos»). Es solo un
+## refuerzo visual: el texto que lo acompaña dice el avance con palabras.
+
+@export_range(0, 10) var total: int = 3:
+	set(value):
+		total = maxi(value, 0)
+		filled = mini(filled, total)
+		_refresh()
+@export_range(0, 10) var filled: int = 0:
+	set(value):
+		filled = clampi(value, 0, total)
+		_refresh()
+@export var segment_size := Vector2(32, 14):
+	set(value):
+		segment_size = value
+		_refresh()
+@export var gap: float = 6.0:
+	set(value):
+		gap = value
+		_refresh()
+
+## Colores de la barra de los prototipos (.steps).
+@export var empty_fill := Color(1, 1, 1, 0.69)
+@export var empty_edge := Color("b89a67")
+@export var filled_fill := UiPalette.FOCUS
+@export var filled_edge := Color("104b68")
+
+const EDGE_WIDTH := 2.0
+
+
+func _refresh() -> void:
+	update_minimum_size()
+	queue_redraw()
+
+
+func _get_minimum_size() -> Vector2:
+	if total == 0:
+		return Vector2.ZERO
+	return Vector2(total * segment_size.x + (total - 1) * gap, segment_size.y)
+
+
+func _draw() -> void:
+	var origin_y := (size.y - segment_size.y) / 2.0
+	for index in total:
+		var rect := Rect2(Vector2(index * (segment_size.x + gap), origin_y), segment_size)
+		var box := StyleBoxFlat.new()
+		var is_filled := index < filled
+		box.bg_color = filled_fill if is_filled else empty_fill
+		box.border_color = filled_edge if is_filled else empty_edge
+		box.set_border_width_all(int(EDGE_WIDTH))
+		box.set_corner_radius_all(int(segment_size.y / 2.0))
+		draw_style_box(box, rect)

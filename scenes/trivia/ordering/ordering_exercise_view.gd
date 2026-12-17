@@ -2,13 +2,14 @@ class_name OrderingExerciseView
 extends TriviaExerciseView
 ## Base de los formatos de ordenar («Ordena la palabra», «Ordena la historia»). Tocar una ficha
 ## de la bandeja la pone en la primera casilla libre; tocar una casilla ocupada la devuelve.
-## «Listo» comprueba la fila. Tras un error, las casillas confirmadas quedan fijas y las demás
-## vuelven a la bandeja. La ayuda resuelve el siguiente paso: señala la primera casilla libre y
-## una ficha que va ahí.
+## «Listo» (en el pie común) comprueba la fila. Tras un error, las casillas confirmadas quedan
+## fijas y las demás conservan su ficha con la marca «revisa» hasta el siguiente toque; el niño
+## las devuelve a la bandeja tocándolas. La ayuda resuelve el siguiente paso: devuelve las fichas
+## no confirmadas, señala la primera casilla libre y una ficha que va ahí.
 ##
 ## Cada formato carga sus datos y decide qué elemento va en cada casilla, cómo se ve cada
 ## elemento y qué casillas se marcan y se fijan tras un error. La escena debe tener los nodos
-## únicos %SlotRow, %Tray y %ReadyButton.
+## únicos %SlotRow y %Tray.
 
 const BOX_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const MAX_SHUFFLE_TRIES := 20
@@ -26,11 +27,6 @@ var _hinted_tile: int = OrderSlots.EMPTY
 
 @onready var _slot_row: Container = %SlotRow
 @onready var _tray: Container = %Tray
-@onready var _ready_button: Button = %ReadyButton
-
-
-func _ready() -> void:
-	_ready_button.pressed.connect(_on_ready_pressed)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -41,8 +37,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_is_checked = false
 	_wrong_slots.clear()
 	_clear_hint()
-	_slot_boxes = _create_boxes(_slot_row, item_count, _get_slot_size(), _on_slot_pressed)
-	_tile_boxes = _create_boxes(_tray, item_count, _get_tile_size(), _on_tile_pressed)
+	_slot_boxes = _create_boxes(_slot_row, item_count, _get_slot_size(), _on_slot_pressed, true)
+	_tile_boxes = _create_boxes(_tray, item_count, _get_tile_size(), _on_tile_pressed, false)
 	_refresh()
 
 
@@ -51,20 +47,44 @@ func set_interactive(enabled: bool) -> void:
 	_refresh()
 
 
+## Quita las marcas «revisa»; las fichas se quedan donde están.
 func clear_marks() -> void:
-	_slots.clear_unlocked()
 	_is_checked = false
 	_wrong_slots.clear()
-	_clear_hint()
 	_refresh()
 
 
 func reveal_help() -> void:
+	_slots.clear_unlocked()
+	_clear_hint()
 	clear_marks()
 	_hinted_slot = _slots.first_empty_slot()
 	if _hinted_slot != OrderSlots.EMPTY:
 		_hinted_tile = _free_tile_for(_hinted_slot)
 	set_interactive(true)
+
+
+func needs_confirmation() -> bool:
+	return true
+
+
+func is_ready_to_confirm() -> bool:
+	return _is_interactive and _slots.is_full()
+
+
+func confirm() -> void:
+	if not is_ready_to_confirm():
+		return
+	_is_interactive = false
+	_is_checked = true
+	var correct_by_slot: Array[bool] = []
+	for slot_index in _slots.get_slot_count():
+		correct_by_slot.append(_is_item_correct_at(slot_index, _item_in(slot_index)))
+	for slot_index in _select_locked_slots(correct_by_slot):
+		_slots.lock(slot_index)
+	_wrong_slots = _select_wrong_slots(correct_by_slot)
+	_refresh()
+	answered.emit(not correct_by_slot.has(false))
 
 
 # --- Para cada formato ---------------------------------------------------------
@@ -105,6 +125,11 @@ func _get_font_size() -> int:
 	return 44
 
 
+## Letras con Lilita One; pies de viñeta con Baloo 2.
+func _uses_title_font() -> bool:
+	return false
+
+
 ## Casillas que se marcan con «revisa» tras un error. Por defecto, todas las equivocadas.
 func _select_wrong_slots(correct_by_slot: Array[bool]) -> Array[int]:
 	var wrong: Array[int] = []
@@ -125,12 +150,12 @@ func _select_locked_slots(correct_by_slot: Array[bool]) -> Array[int]:
 
 # --- Construcción --------------------------------------------------------------
 
-func _create_boxes(parent: Container, count: int, box_size: Vector2, on_pressed: Callable) -> Array[OrderBox]:
+func _create_boxes(parent: Container, count: int, box_size: Vector2, on_pressed: Callable, are_slots: bool) -> Array[OrderBox]:
 	var boxes: Array[OrderBox] = []
 	for index in count:
 		var box := BOX_SCENE.instantiate() as OrderBox
 		parent.add_child(box)
-		box.setup(box_size, _get_font_size())
+		box.setup(box_size, _get_font_size(), are_slots, _uses_title_font())
 		box.pressed.connect(on_pressed.bind(index))
 		boxes.append(box)
 	return boxes
@@ -166,34 +191,25 @@ func _remove_boxes() -> void:
 # --- Interacción ---------------------------------------------------------------
 
 func _on_tile_pressed(tile_index: int) -> void:
-	if not _is_interactive or _slots.is_tile_placed(tile_index):
+	if not _is_interactive or _slots.is_tile_placed(tile_index) or _slots.is_full():
 		return
+	_is_checked = false
+	_wrong_slots.clear()
 	_slots.place(tile_index)
 	if _hinted_slot != OrderSlots.EMPTY and _slots.tile_at(_hinted_slot) != OrderSlots.EMPTY:
 		_clear_hint()
 	_refresh()
+	interacted.emit()
 
 
 func _on_slot_pressed(slot_index: int) -> void:
 	if not _is_interactive or _slots.tile_at(slot_index) == OrderSlots.EMPTY or _slots.is_locked(slot_index):
 		return
+	_is_checked = false
+	_wrong_slots.clear()
 	_slots.remove(slot_index)
 	_refresh()
-
-
-func _on_ready_pressed() -> void:
-	if not _is_interactive or not _slots.is_full():
-		return
-	_is_interactive = false
-	_is_checked = true
-	var correct_by_slot: Array[bool] = []
-	for slot_index in _slots.get_slot_count():
-		correct_by_slot.append(_is_item_correct_at(slot_index, _item_in(slot_index)))
-	for slot_index in _select_locked_slots(correct_by_slot):
-		_slots.lock(slot_index)
-	_wrong_slots = _select_wrong_slots(correct_by_slot)
-	_refresh()
-	answered.emit(not correct_by_slot.has(false))
+	interacted.emit()
 
 
 func _item_in(slot_index: int) -> int:
@@ -220,7 +236,6 @@ func _refresh() -> void:
 		_show_slot(slot_index)
 	for tile_index in _tile_boxes.size():
 		_show_tile(tile_index)
-	_ready_button.disabled = not (_is_interactive and _slots.is_full())
 
 
 func _show_slot(slot_index: int) -> void:
@@ -248,7 +263,7 @@ func _show_tile(tile_index: int) -> void:
 	var is_placed := _slots.is_tile_placed(tile_index)
 	box.disabled = not _is_interactive or is_placed
 	if is_placed:
-		box.show_state(OrderBox.State.USED)
+		box.show_state(OrderBox.State.USED, _get_item_text(item), _get_item_image(item))
 	elif tile_index == _hinted_tile:
 		box.show_state(OrderBox.State.HINTED, _get_item_text(item), _get_item_image(item), "toca")
 	else:

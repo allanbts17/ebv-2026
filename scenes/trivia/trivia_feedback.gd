@@ -1,76 +1,76 @@
 class_name TriviaFeedback
 extends PanelContainer
-## Panel de respuesta común a todos los formatos: acierto, error con pista y ayuda.
-## Cada botón se desactiva al pulsarlo para que un toque repetido no avance dos veces. Además,
-## los botones ignoran los toques durante un instante tras aparecer el panel: así el segundo
-## toque de un doble toque en el ejercicio no cae en un botón que acaba de aparecer debajo.
+## Panel de respuesta común a todos los formatos, siempre visible bajo el ejercicio: orienta antes
+## de responder, muestra la pista tras un error, explica la ayuda y celebra el acierto. Cada
+## estado tiene título, símbolo y color propios; el texto basta para entenderlo.
 
-signal retry_requested
-signal help_requested
-signal continue_requested
+enum State { NEUTRAL, WRONG, HELP, CORRECT }
 
-const PANEL_MARGIN := 24.0
-const INPUT_GUARD_SECONDS := 0.35
+const LOOKS := {
+	State.NEUTRAL: {"fill": UiPalette.CREAM, "border": UiPalette.PAPER_EDGE, "text": UiPalette.INK,
+			"badge": StateBadge.Kind.NEUTRAL},
+	State.WRONG: {"fill": UiPalette.CARDS.wrong.fill, "border": UiPalette.CARDS.wrong.edge,
+			"text": UiPalette.CARDS.wrong.text, "badge": StateBadge.Kind.WRONG},
+	State.HELP: {"fill": UiPalette.CARDS.help.fill, "border": UiPalette.CARDS.help.edge,
+			"text": UiPalette.CARDS.help.text, "badge": StateBadge.Kind.HELP},
+	State.CORRECT: {"fill": UiPalette.CARDS.correct.fill, "border": UiPalette.CARDS.correct.edge,
+			"text": UiPalette.CARDS.correct.text, "badge": StateBadge.Kind.CORRECT},
+}
+const PANEL_RADIUS := 26
+const PANEL_MARGIN := 18.0
 
-var _shown_msec: int = 0
+var state: State = State.NEUTRAL
 
+@onready var _badge: StateBadge = %Badge
 @onready var _title_label: Label = %Title
 @onready var _message_label: Label = %Message
-@onready var _retry_button: Button = %RetryButton
-@onready var _help_button: Button = %HelpButton
-@onready var _continue_button: Button = %ContinueButton
 
 
-func _ready() -> void:
-	_retry_button.pressed.connect(_on_button_pressed.bind(_retry_button, retry_requested))
-	_help_button.pressed.connect(_on_button_pressed.bind(_help_button, help_requested))
-	_continue_button.pressed.connect(_on_button_pressed.bind(_continue_button, continue_requested))
-	hide_feedback()
+## Antes de responder: cómo se juega el formato.
+func show_intro(message: String) -> void:
+	_show(State.NEUTRAL, "¡Observa con atención!", message)
 
 
-func show_success(explanation: String) -> void:
-	_show("¡Correcto!", explanation, TriviaPalette.SUCCESS, [_continue_button])
+## Tras un cambio en el ejercicio, cuando el niño sigue armando su respuesta.
+func show_neutral(message: String) -> void:
+	_show(State.NEUTRAL, "¡Sigue explorando!", message)
 
 
 ## `detail` dice qué revisar en esta respuesta (ver TriviaExerciseView.get_error_detail()).
-func show_error(hint: String, is_help_available: bool, detail: String = "") -> void:
-	var buttons: Array[Button] = [_retry_button]
-	if is_help_available:
-		buttons.append(_help_button)
-	var message := "Pista: %s" % hint
-	if not detail.is_empty():
-		message = "%s\n%s" % [detail, message]
-	_show("Revisa tu respuesta", message, TriviaPalette.ERROR, buttons)
+func show_error(hint: String, detail: String = "") -> void:
+	var message := hint if detail.is_empty() else "%s\n%s" % [detail, hint]
+	_show(State.WRONG, "¡Inténtalo otra vez!", message)
 
 
 ## Cada formato explica cómo seguir la ayuda (ver TriviaExerciseView.get_help_message()).
 func show_help(message: String) -> void:
-	_show("Ayuda", message, TriviaPalette.HELP, [])
+	_show(State.HELP, "Una pequeña ayuda", message)
 
 
-func hide_feedback() -> void:
-	visible = false
+func show_success(explanation: String) -> void:
+	_show(State.CORRECT, "¡Muy bien!", explanation)
 
 
-func _show(title: String, message: String, colors: Dictionary, buttons: Array[Button]) -> void:
+func get_title() -> String:
+	return _title_label.text
+
+
+func get_message() -> String:
+	return _message_label.text
+
+
+func _show(new_state: State, title: String, message: String) -> void:
+	state = new_state
+	var look: Dictionary = LOOKS[new_state]
+	var box := StyleBoxFlat.new()
+	box.bg_color = look.fill
+	box.border_color = look.border
+	box.set_border_width_all(3)
+	box.set_corner_radius_all(PANEL_RADIUS)
+	box.set_content_margin_all(PANEL_MARGIN)
+	add_theme_stylebox_override("panel", box)
+	_badge.kind = look.badge
 	_title_label.text = title
-	_title_label.add_theme_color_override("font_color", colors.border)
 	_message_label.text = message
-	add_theme_stylebox_override("panel", TriviaPalette.make_box(colors.fill, colors.border, PANEL_MARGIN))
-	for button: Button in [_retry_button, _help_button, _continue_button]:
-		button.visible = button in buttons
-		button.disabled = false
-	visible = true
-	_shown_msec = Time.get_ticks_msec()
-
-
-## Falso durante el instante que sigue a la aparición del panel.
-func is_accepting_input() -> bool:
-	return Time.get_ticks_msec() - _shown_msec >= int(INPUT_GUARD_SECONDS * 1000.0)
-
-
-func _on_button_pressed(button: Button, request: Signal) -> void:
-	if button.disabled or not is_accepting_input():
-		return
-	button.disabled = true
-	request.emit()
+	for label: Label in [_title_label, _message_label]:
+		label.add_theme_color_override("font_color", look.text)

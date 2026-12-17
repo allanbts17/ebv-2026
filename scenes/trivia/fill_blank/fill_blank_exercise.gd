@@ -1,23 +1,17 @@
 class_name FillBlankExerciseView
 extends ChoiceExerciseView
-## «Completa la frase»: la frase con su espacio va sobre una fila de palabras. Tocar una palabra
-## la comprueba, como en «Escoge»; al acertar, la palabra llena el espacio y se lee la frase entera.
+## «Completa la frase»: la frase con su espacio va en un recuadro de papel sobre las palabras.
+## Tocar una palabra la comprueba, como en «Escoge»; al acertar, la palabra llena el espacio y
+## se lee la frase entera.
 
 ## El espacio por llenar, tal como se lee en pantalla.
 const BLANK_TEXT := "_______"
-const BLANK_LOOK := "[color=#7a4a22]" + BLANK_TEXT + "[/color]"
-const WORD_LOOK := "[color=#2e7d32][u]%s[/u][/color]"
-const WORD_CARD_HEIGHT := 120.0
-const SENTENCE_COLORS := {"fill": Color("fffdf6"), "border": Color("c9b18f")}
-const SENTENCE_MARGIN := 24.0
+## Azul del espacio en el prototipo (.blank).
+const BLANK_LOOK := "[color=#176c91]" + BLANK_TEXT + "[/color]"
+const WORD_LOOK := "[color=#176c91][u]%s[/u][/color]"
+const WORD_CARD_HEIGHT := 96.0
 
 @onready var _sentence: RichTextLabel = %SentenceText
-@onready var _sentence_panel: PanelContainer = %SentencePanel
-
-
-func _ready() -> void:
-	var box := TriviaPalette.make_box(SENTENCE_COLORS.fill, SENTENCE_COLORS.border, SENTENCE_MARGIN)
-	_sentence_panel.add_theme_stylebox_override("panel", box)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -27,13 +21,21 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_show_sentence("")
 
 
+func get_intro_message() -> String:
+	return "Elige la palabra que falta."
+
+
 ## Texto visible de la frase, sin formato.
 func get_sentence_text() -> String:
 	return _sentence.get_parsed_text()
 
 
 func _uses_row() -> bool:
-	return true
+	return false
+
+
+func _letter_for(_option_index: int) -> String:
+	return ""
 
 
 func _show_answer(option_index: int, is_correct: bool) -> void:

@@ -1,17 +1,22 @@
 class_name StoryOrderExerciseView
 extends OrderingExerciseView
 ## «Ordena la historia» (GDD §6): cada ficha es una viñeta. Tras un error se señala solo la
-## primera posición que conviene revisar; las viñetas anteriores quedan fijas y desde esa
-## posición en adelante vuelven a la bandeja.
+## primera posición que conviene revisar; las viñetas anteriores quedan fijas y las demás se
+## devuelven tocándolas.
 
-const PANEL_SIZE := Vector2(150, 190)
-const CAPTION_FONT_SIZE := 20
+const SLOT_SIZE := Vector2(150, 178)
+const PANEL_SIZE := Vector2(150, 156)
+const CAPTION_FONT_SIZE := 22
 
 var _data: StoryOrderExerciseData
 
 
 func get_help_message() -> String:
 	return "Toca la viñeta marcada para ponerla en la casilla «aquí». Luego completa la historia y pulsa «Listo»."
+
+
+func get_intro_message() -> String:
+	return "Toca las viñetas en orden. Puedes quitar y volver a colocar."
 
 
 func _load_data(data: TriviaExerciseData) -> int:
@@ -37,7 +42,7 @@ func _get_empty_slot_text(slot_index: int) -> String:
 
 
 func _get_slot_size() -> Vector2:
-	return PANEL_SIZE
+	return SLOT_SIZE
 
 
 func _get_tile_size() -> Vector2:

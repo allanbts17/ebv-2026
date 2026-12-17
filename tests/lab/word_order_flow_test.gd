@@ -5,8 +5,6 @@ extends LabFlowTest
 
 const MAPA_SAMPLE := 4
 const BRUJULA_SAMPLE := 5
-## Margen superior de la columna del laboratorio (trivia_lab.tscn).
-const COLUMN_TOP_MARGIN := 40.0
 
 const S := OrderBox.State
 
@@ -48,7 +46,7 @@ func _walk_placing_and_returning() -> void:
 	_check(_slot(1).shown_text == "P", "las demás casillas no se mueven")
 	await _click(_tile_boxes()[m])
 	_check(_slot(0).shown_text == "M", "una ficha llena el primer hueco")
-	_check(not _feedback().visible, "colocar y quitar no cuenta como intento")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and _help().disabled, "colocar y quitar no cuenta como intento")
 	await _click(_slot(0))
 	await _click(_slot(1))
 
@@ -58,32 +56,32 @@ func _walk_first_error() -> void:
 	await _type_word("AMPA")
 	_check(not _ready_button().disabled, "habilita «Listo» con todas las casillas llenas")
 	await _screenshot("ordena_02_llena")
-	await _click(_ready_button())
+	await _press_primary()
 	_check(_slot(0).state == S.WRONG and _slot(1).state == S.WRONG, "marca las letras mal colocadas")
 	_check(_slot(2).state == S.CORRECT and _slot(3).state == S.CORRECT, "marca las letras bien colocadas")
-	_check(_feedback().visible and _button("RetryButton").visible, "ofrece reintentar tras el error")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
-	_check(_label_text("Message").contains(_sample().hint), "muestra la pista")
+	_check(_feedback_state() == TriviaFeedback.State.WRONG and _button("RetryButton") == null, "muestra el error sin botón de reintento")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista")
+	_check(_slot(0).shown_text == "A" and _slot(1).shown_text == "M", "las letras mal colocadas se quedan en su casilla")
 	await _screenshot("ordena_03_error")
-	await _click(_slot(0))
-	_check(_slot(0).state == S.WRONG, "ignora toques antes de reintentar")
 
 
 func _walk_retry_and_help() -> void:
-	await _click(_button("RetryButton"))
-	_check(not _feedback().visible, "oculta el panel al reintentar")
-	_check(_slot(0).state == S.EMPTY and _slot(1).state == S.EMPTY, "devuelve a la bandeja las letras mal colocadas")
+	await _click(_slot(0))
+	_check(_slot(0).state == S.EMPTY and _slot(1).state == S.FILLED, "tocar una casilla «revisa» la devuelve y quita las marcas")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el panel vuelve a la instrucción")
+	await _click(_slot(1))
 	_check(_slot(2).state == S.CORRECT and _slot(3).state == S.CORRECT, "conserva fijas las letras bien colocadas")
 	await _click(_slot(2))
 	_check(_slot(2).shown_text == "P", "una letra fija no se puede quitar")
 
 	await _type_word("AM")
-	await _click(_ready_button())
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
-	await _click(_button("HelpButton"))
-	_check(_label_text("Message") == _view().get_help_message(), "explica cómo seguir la ayuda")
+	await _press_primary()
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
+	await _press_help()
+	_check(_feedback().get_message() == _view().get_help_message(), "explica cómo seguir la ayuda")
 	var hinted := _hinted_tiles()
-	_check(_slot(0).state == S.HINTED and _slot(1).state == S.EMPTY, "la ayuda señala la siguiente casilla")
+	_check(_slot(0).state == S.HINTED and _slot(1).state == S.EMPTY, "la ayuda devuelve las letras no fijas y señala la siguiente casilla")
 	_check(hinted.size() == 1 and _tile_letters[hinted[0]] == "M", "la ayuda marca la ficha que va ahí")
 	await _screenshot("ordena_04_ayuda")
 
@@ -92,10 +90,10 @@ func _walk_success() -> void:
 	await _click(_tile_boxes()[_hinted_tiles()[0]])
 	_check(_slot(0).shown_text == "M" and _hinted_tiles().is_empty(), "coloca la ficha marcada y quita la ayuda")
 	await _type_word("A")
-	await _click(_ready_button())
+	await _press_primary()
 	_check(_all_slots_are(S.CORRECT), "marca la palabra completa como correcta")
-	_check(_button("ContinueButton").visible, "habilita «Continuar» tras el acierto")
-	_check(_label_text("Message") == _sample().explanation, "muestra la explicación")
+	_check(_round().is_solved() and _primary().text == "Continuar" and not _primary().disabled, "habilita «Continuar» tras el acierto")
+	_check(_feedback().get_message() == _sample().explanation, "muestra la explicación")
 	await _click(_slot(1))
 	_check(_slot(1).state == S.CORRECT, "ignora toques después del acierto")
 	await _screenshot("ordena_05_acierto")
@@ -103,9 +101,9 @@ func _walk_success() -> void:
 
 ## Coloca las dos A en el orden contrario para comprobar que son intercambiables.
 func _walk_restart_and_continue() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	_read_tile_letters()
-	_check(not _feedback().visible, "el reinicio oculta el panel")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el reinicio vuelve a la instrucción")
 	_check(_slot_boxes().size() == 4 and _tile_boxes().size() == 4, "el reinicio no duplica fichas ni casillas")
 	_check(_all_slots_are(S.EMPTY) and _ready_button().disabled, "el reinicio vacía las casillas")
 	var all_tiles_free := true
@@ -118,11 +116,12 @@ func _walk_restart_and_continue() -> void:
 	await _click(_tile_boxes()[a_tiles[1]])
 	await _click(_tile_boxes()[_tile("P")])
 	await _click(_tile_boxes()[a_tiles[0]])
+	await _wait_round_guard()
 	_double_click(_ready_button())
 	await _frames()
-	_check(_button("ContinueButton").visible, "acepta las letras repetidas en cualquier orden")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	_check(_round().is_solved() and _completed_count == 0, "acepta las letras repetidas en cualquier orden")
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible(), "vuelve al catálogo")
@@ -134,11 +133,8 @@ func _walk_layout() -> void:
 	_read_tile_letters()
 	_check(_tile_letters.has("Ú"), "la tilde se muestra en la ficha")
 	await _type_word("BRÚJULA".reverse())
-	await _click(_ready_button())
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	_check(_feedback().get_global_rect().end.y <= viewport_height, "el panel de error cabe en vertical con siete letras")
-	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 1.0,
-			"la columna conserva su margen superior")
+	await _press_primary()
+	_check_round_fits("siete letras con el panel de error")
 	await _screenshot("ordena_06_siete_letras")
 
 	var longest := WordOrderExerciseData.new()
@@ -151,8 +147,9 @@ func _walk_layout() -> void:
 	await _screenshot("ordena_07_ocho_letras")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
+	_check_round_fits("«Ordena la palabra» ancho")
 	await _screenshot("ordena_08_ventana_ancha")
-	await _click(_button("BackButton"))
+	await _click(_back())
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 
@@ -235,7 +232,7 @@ func _view() -> WordOrderExerciseView:
 
 
 func _ready_button() -> Button:
-	return _button("ReadyButton")
+	return _primary()
 
 
 func _slot(slot_index: int) -> OrderBox:

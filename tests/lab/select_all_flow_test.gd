@@ -4,7 +4,6 @@ extends LabFlowTest
 
 const COUNTED_SAMPLE := 13
 const UNCOUNTED_SAMPLE := 14
-const COLUMN_TOP_MARGIN := 40.0
 
 const S := ChoiceCard.State
 
@@ -13,7 +12,7 @@ func _run() -> void:
 	_check_data()
 	await _frames()
 	await _open_sample(COUNTED_SAMPLE)
-	_check(_round() != null and _label_text("FormatLabel") == "Elige todas las que encajan", "abre el formato desde el catálogo")
+	_check(_round() != null and _round().get_title() == "Elige todas las que encajan", "abre el formato desde el catálogo")
 	await _check_layout()
 	await _walk_toggling()
 	await _walk_missing_then_extra()
@@ -31,18 +30,19 @@ func _check_layout() -> void:
 	_check(is_equal_approx(cards[0].global_position.y, cards[1].global_position.y)
 			and cards[2].global_position.y > cards[0].global_position.y, "las tarjetas van en dos columnas")
 	_check(_label_text("CountLabel") == "Elegidas: 0 de 3", "el contador dice cuántas elegir")
-	_check(_button("ReadyButton").disabled, "«Listo» espera al menos una tarjeta elegida")
+	_check(_primary().text == "Listo" and _primary().disabled, "«Listo» espera al menos una tarjeta elegida")
+	_check_round_fits("seis tarjetas en vertical")
 	await _screenshot("elige_01_ronda")
 
 
 func _walk_toggling() -> void:
 	await _click(_choice_cards()[0])
 	_check(_choice_cards()[0].state == S.SELECTED, "tocar una tarjeta la marca como elegida")
-	_check(_label_text("CountLabel") == "Elegidas: 1 de 3" and not _button("ReadyButton").disabled, "el contador avanza y «Listo» se activa")
+	_check(_label_text("CountLabel") == "Elegidas: 1 de 3" and not _primary().disabled, "el contador avanza y «Listo» se activa")
 	await _wait_toggle_guard()
 	await _click(_choice_cards()[0])
 	_check(_choice_cards()[0].state == S.NORMAL and _label_text("CountLabel") == "Elegidas: 0 de 3", "volver a tocarla la desmarca")
-	_check(_button("ReadyButton").disabled, "«Listo» se desactiva sin tarjetas elegidas")
+	_check(_primary().disabled, "«Listo» se desactiva sin tarjetas elegidas")
 	_double_click(_choice_cards()[1])
 	await _frames()
 	_check(_choice_cards()[1].state == S.SELECTED, "un doble toque deja la tarjeta elegida")
@@ -53,37 +53,35 @@ func _walk_toggling() -> void:
 
 func _walk_missing_then_extra() -> void:
 	await _select([0, 2])
-	await _click(_button("ReadyButton"))
-	_check(_feedback().visible and _button("RetryButton").visible, "comprueba con «Listo» y ofrece reintentar")
-	_check(_label_text("Message").contains("Falta 1 por elegir"), "la pista dice cuántas faltan")
-	_check(_label_text("Message").contains(_sample().hint), "muestra la pista del ejercicio")
+	await _press_primary()
+	_check(_feedback_state() == TriviaFeedback.State.WRONG and _button("RetryButton") == null, "comprueba con «Listo», sin botón de reintento")
+	_check(_feedback().get_message().contains("Falta 1 por elegir"), "la pista dice cuántas faltan")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista del ejercicio")
 	_check(_choice_cards()[0].state == S.SELECTED and _choice_cards()[2].state == S.SELECTED,
 			"el error no señala qué tarjetas están bien")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
+	_check(_view().get_selected() == [0, 2], "tras el error se conserva la selección")
 	await _screenshot("elige_02_falta")
-	await _click(_choice_cards()[4])
-	_check(_choice_cards()[4].state == S.NORMAL and _button("ReadyButton").disabled, "ignora toques antes de reintentar")
-
-	await _click(_button("RetryButton"))
-	_check(not _feedback().visible and _view().get_selected() == [0, 2], "al reintentar se conserva la selección")
 	await _select([1, 4])
-	await _click(_button("ReadyButton"))
-	_check(_label_text("Message").contains("Sobra 1 tarjeta"), "la pista dice cuántas sobran")
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "al seguir jugando el panel vuelve a la instrucción")
+	await _press_primary()
+	_check(_feedback().get_message().contains("Sobra 1 tarjeta"), "la pista dice cuántas sobran")
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
 	await _screenshot("elige_03_sobra")
 
 
 func _walk_help_removes_extra() -> void:
-	await _click(_button("HelpButton"))
+	await _press_help()
 	var hinted := _choice_cards()[1]
 	_check(hinted.state == S.HINTED and _status_of(hinted) == "Quita esta", "la ayuda señala la tarjeta que sobra")
-	_check(_label_text("Message").contains("no encaja"), "el panel explica que hay que quitarla")
+	_check(_feedback().get_message().contains("no encaja"), "el panel explica que hay que quitarla")
 	_check(_count_in_state(S.HINTED) == 1, "la ayuda resuelve un solo paso")
 	await _screenshot("elige_04_ayuda_quitar")
 	await _click(hinted)
 	_check(hinted.state == S.NORMAL and _count_in_state(S.HINTED) == 0, "al seguir la ayuda la marca desaparece")
-	await _click(_button("ReadyButton"))
-	_check(_button("ContinueButton").visible and _label_text("Message") == _sample().explanation, "acierta y muestra la explicación")
+	await _press_primary()
+	_check(_round().is_solved() and _primary().text == "Continuar" and _feedback().get_message() == _sample().explanation,
+			"acierta y muestra la explicación")
 	_check(_count_in_state(S.CORRECT) == 3 and _status_of(_choice_cards()[0]) == "Encaja", "marca las tarjetas que encajan")
 	await _screenshot("elige_05_acierto")
 	await _click(_choice_cards()[5])
@@ -91,40 +89,39 @@ func _walk_help_removes_extra() -> void:
 
 
 func _walk_help_adds_missing() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	await _select([0])
 	for attempt in 2:
-		if attempt > 0:
-			await _click(_button("RetryButton"))
-		await _click(_button("ReadyButton"))
-	_check(_label_text("Message").contains("Faltan 2 por elegir"), "cuenta en plural las que faltan")
-	await _click(_button("HelpButton"))
+		await _press_primary()
+	_check(_feedback().get_message().contains("Faltan 2 por elegir"), "cuenta en plural las que faltan")
+	await _press_help()
 	var hinted := _choice_cards()[2]
 	_check(hinted.state == S.HINTED and _status_of(hinted) == "Elige esta", "sin tarjetas que sobren, la ayuda señala una que falta")
-	_check(_label_text("Message").contains("también encaja"), "el panel explica que hay que elegirla")
+	_check(_feedback().get_message().contains("también encaja"), "el panel explica que hay que elegirla")
 	await _click(hinted)
 	_check(hinted.state == S.SELECTED, "la tarjeta señalada queda elegida")
-	await _click(_button("ReadyButton"))
-	_check(_label_text("Message").contains("Falta 1 por elegir"), "tras un paso de ayuda aún se puede fallar")
-	await _click(_button("RetryButton"))
+	await _press_primary()
+	_check(_feedback().get_message().contains("Falta 1 por elegir"), "tras un paso de ayuda aún se puede fallar")
 	await _select([4])
-	await _click(_button("ReadyButton"))
-	_check(_button("ContinueButton").visible, "acierta al completar la selección")
+	await _press_primary()
+	_check(_round().is_solved(), "acierta al completar la selección")
 
 
 func _walk_restart_and_double_taps() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	var all_clean := true
 	for card in _choice_cards():
 		all_clean = all_clean and card.state == S.NORMAL and not card.disabled
-	_check(not _feedback().visible and all_clean and _choice_cards().size() == 6, "el reinicio deja las tarjetas limpias y activas")
-	_check(_label_text("CountLabel") == "Elegidas: 0 de 3" and _button("ReadyButton").disabled, "el reinicio vacía la selección")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and all_clean and _choice_cards().size() == 6,
+			"el reinicio deja las tarjetas limpias y activas")
+	_check(_label_text("CountLabel") == "Elegidas: 0 de 3" and _primary().disabled, "el reinicio vacía la selección")
 	await _select([0, 2, 4])
-	_double_click(_button("ReadyButton"))
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
-	_check(_button("ContinueButton").visible and _feedback().visible, "doble toque en «Listo»: acierto")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	_check(_round().is_solved() and _completed_count == 0, "doble toque en «Listo»: acierto sin avanzar")
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
@@ -133,16 +130,13 @@ func _walk_restart_and_double_taps() -> void:
 func _check_error_panel_fits() -> void:
 	await _open_sample(COUNTED_SAMPLE)
 	await _select([0, 1, 3])
-	await _click(_button("ReadyButton"))
-	await _click(_button("RetryButton"))
-	await _click(_button("ReadyButton"))
-	_check(_label_text("Message").contains("Sobran 2 tarjetas y faltan 2 por elegir"), "combina las que sobran y las que faltan")
+	await _press_primary()
+	await _press_primary()
+	_check(_feedback().get_message().contains("Sobran 2 tarjetas y faltan 2 por elegir"), "combina las que sobran y las que faltan")
 	await _frames(4)
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	_check(_feedback().get_global_rect().end.y <= viewport_height + 0.5, "seis tarjetas y el panel de error caben en vertical")
-	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 0.5, "el contenido no empuja el margen superior")
+	_check_round_fits("seis tarjetas y el panel de error")
 	await _screenshot("elige_06_vertical_error")
-	await _click(_button("BackButton"))
+	await _click(_back())
 
 
 func _check_uncounted_sample() -> void:
@@ -151,13 +145,14 @@ func _check_uncounted_sample() -> void:
 	_check(_choice_cards().size() == 4 and _label_text("CountLabel") == "Elegidas: 0", "sin cantidad anunciada solo cuenta las elegidas")
 	await _select(Array(sample.correct_indices))
 	_check(_label_text("CountLabel") == "Elegidas: 2", "el contador sigue la selección")
-	await _click(_button("ReadyButton"))
-	_check(_button("ContinueButton").visible, "acierta el segundo ejemplo")
+	await _press_primary()
+	_check(_round().is_solved(), "acierta el segundo ejemplo")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
+	_check_round_fits("«Elige todas» ancho")
 	await _screenshot("elige_07_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
-	await _click(_button("BackButton"))
+	await _click(_back())
 
 
 func _check_data() -> void:

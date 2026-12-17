@@ -1,10 +1,14 @@
 class_name ChoiceExerciseView
 extends TriviaExerciseView
 ## «Escoge la mejor opción» y «¿Quién es?»: muestra las tarjetas y comprueba la elección al tocar.
-## Con texto, las tarjetas van en columna; con dibujos o retratos, en una fila.
+## Con texto, las tarjetas van en columna con su letra (A, B, C); con dibujos o retratos, en una
+## fila. Tras un error, la marca se quita al tocar otra tarjeta.
 ## «Completa la frase» la extiende (FillBlankExerciseView). La escena debe tener el nodo único %Cards.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
+const LETTERS := "ABCDEF"
+const TEXT_SIZE := 32
+const CAPTION_SIZE := 27
 
 var _data: ChoiceExerciseData
 var _cards: Array[ChoiceCard] = []
@@ -37,9 +41,22 @@ func reveal_help() -> void:
 	set_interactive(true)
 
 
+func get_intro_message() -> String:
+	if _data is WhoIsExerciseData:
+		return "Toca el retrato del personaje."
+	if _data.has_images():
+		return "Toca el dibujo con la mejor respuesta."
+	return "Elige la mejor respuesta."
+
+
 ## Las tarjetas van en fila en lugar de en columna.
 func _uses_row() -> bool:
 	return _data.has_images()
+
+
+## Letra que acompaña a la opción; vacía si no se usa.
+func _letter_for(option_index: int) -> String:
+	return "" if _uses_row() else LETTERS[option_index]
 
 
 ## Marca la tarjeta elegida. Las subclases pueden mostrar algo más, como la frase completa.
@@ -50,7 +67,8 @@ func _show_answer(option_index: int, is_correct: bool) -> void:
 func _add_card(option_index: int) -> void:
 	var card := CARD_SCENE.instantiate() as ChoiceCard
 	_card_box.add_child(card)
-	card.setup(_data.options[option_index], _data.get_option_image(option_index))
+	card.setup(_data.options[option_index], _data.get_option_image(option_index), _letter_for(option_index))
+	card.set_text_size(CAPTION_SIZE if _data.has_images() else TEXT_SIZE)
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
 
@@ -64,6 +82,7 @@ func _remove_cards() -> void:
 
 func _on_card_pressed(option_index: int) -> void:
 	set_interactive(false)
+	clear_marks()
 	var is_correct := _data.is_correct(option_index)
 	_show_answer(option_index, is_correct)
 	answered.emit(is_correct)

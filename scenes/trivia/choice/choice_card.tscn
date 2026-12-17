@@ -1,47 +1,90 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/choice/choice_card.gd" id="1_card"]
+[ext_resource type="Script" path="res://scenes/ui/state_badge.gd" id="2_badge"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/lilita-one-400.ttf" id="3_lilita"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="4_baloo700"]
 
 [node name="ChoiceCard" type="Button"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 112)
 size_flags_horizontal = 3
 focus_mode = 0
 script = ExtResource("1_card")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 12.0
-offset_right = -24.0
-offset_bottom = -12.0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = -18.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 14
+
+[node name="LetterBox" type="PanelContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="LetterText" type="Label" parent="Content/LetterBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lilita")
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Texts" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
 alignment = 1
 
-[node name="PortraitImage" type="TextureRect" parent="Content"]
+[node name="PortraitImage" type="TextureRect" parent="Content/Texts"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 170)
 layout_mode = 2
+size_flags_vertical = 3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="OptionText" type="Label" parent="Content"]
+[node name="OptionText" type="Label" parent="Content/Texts"]
 unique_name_in_owner = true
 layout_mode = 2
-horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4_baloo700")
+theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
-[node name="StatusText" type="Label" parent="Content"]
+[node name="StatusText" type="Label" parent="Content/Texts"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("4_baloo700")
+theme_override_font_sizes/font_size = 22
 autowrap_mode = 3
+
+[node name="Badge" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = 46.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("2_badge")
+outlined = true

@@ -3,9 +3,10 @@ extends TriviaExerciseView
 ## «Arma la escena» (GDD §2): el niño toca una pieza de la bandeja y luego su lugar sobre la
 ## ilustración. Tocar una pieza colocada la devuelve a la bandeja ya elegida, así que el
 ## siguiente toque en un lugar la mueve; si no se toca ningún lugar, se queda en la bandeja.
-## Poner una pieza en un lugar ocupado devuelve la anterior. «Listo» comprueba cuando todos los lugares
-## tienen pieza; las bien puestas quedan fijas y las demás vuelven a la bandeja al reintentar.
-## La ayuda resuelve el siguiente paso: señala un lugar libre y una pieza que encaja en él.
+## Poner una pieza en un lugar ocupado devuelve la anterior. «Listo» (en el pie común) comprueba
+## cuando todos los lugares tienen pieza; las bien puestas quedan fijas y las demás conservan la
+## marca «revisa» hasta el siguiente toque. La ayuda resuelve el siguiente paso: devuelve las
+## piezas no fijas, señala un lugar libre y una pieza que encaja en él.
 
 const TILE_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const SLOT_SCENE: PackedScene = preload("res://scenes/trivia/scene_build/build_slot.tscn")
@@ -35,12 +36,11 @@ var _last_placed_msec: int = 0
 @onready var _base_image: TextureRect = %BaseImage
 @onready var _slot_layer: Control = %Slots
 @onready var _tray: Container = %Tray
-@onready var _ready_button: Button = %ReadyButton
+@onready var _placed_label: Label = %PlacedLabel
 
 
 func _ready() -> void:
 	_stage.resized.connect(_layout)
-	_ready_button.pressed.connect(_on_ready_pressed)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -64,16 +64,16 @@ func set_interactive(enabled: bool) -> void:
 	_refresh()
 
 
-## Devuelve a la bandeja las piezas mal puestas; las fijas se quedan.
+## Quita las marcas «revisa»; las piezas se quedan donde están.
 func clear_marks() -> void:
-	_slots.clear_unlocked()
 	_is_checked = false
-	_selected_piece = NONE
-	_clear_hint()
 	_refresh()
 
 
 func reveal_help() -> void:
+	_slots.clear_unlocked()
+	_selected_piece = NONE
+	_clear_hint()
 	clear_marks()
 	_hinted_slot = _slots.first_empty_slot()
 	if _hinted_slot != NONE:
@@ -83,6 +83,34 @@ func reveal_help() -> void:
 
 func get_help_message() -> String:
 	return "Toca la pieza marcada «toca» y luego el lugar marcado «aquí». Después coloca las demás y pulsa «Listo»."
+
+
+func get_intro_message() -> String:
+	return "Toca una pieza y luego el lugar donde va."
+
+
+func needs_confirmation() -> bool:
+	return true
+
+
+func is_ready_to_confirm() -> bool:
+	return _is_interactive and _slots.is_full()
+
+
+func confirm() -> void:
+	if not is_ready_to_confirm():
+		return
+	_is_interactive = false
+	_is_checked = true
+	_selected_piece = NONE
+	var all_correct := true
+	for slot_index in _slots.get_slot_count():
+		if _data.fits(_slots.tile_at(slot_index), slot_index):
+			_slots.lock(slot_index)
+		else:
+			all_correct = false
+	_refresh()
+	answered.emit(all_correct)
 
 
 ## Rectángulo de la ilustración base tal como se ve, en coordenadas del escenario.
@@ -99,19 +127,23 @@ func get_shown_base_rect() -> Rect2:
 func _on_tile_pressed(piece_index: int) -> void:
 	if not _is_interactive or _slots.is_tile_placed(piece_index):
 		return
+	_is_checked = false
 	_selected_piece = piece_index
 	_refresh()
+	interacted.emit()
 
 
 func _on_slot_pressed(slot_index: int) -> void:
 	if not _is_interactive or _slots.is_locked(slot_index):
 		return
+	_is_checked = false
 	if _selected_piece != NONE:
 		_place_selected(slot_index)
 	elif _slots.tile_at(slot_index) != NONE and not _was_just_placed(slot_index):
 		_selected_piece = _slots.tile_at(slot_index)
 		_slots.remove(slot_index)
 	_refresh()
+	interacted.emit()
 
 
 func _place_selected(slot_index: int) -> void:
@@ -125,22 +157,6 @@ func _place_selected(slot_index: int) -> void:
 
 func _was_just_placed(slot_index: int) -> bool:
 	return slot_index == _last_placed_slot and Time.get_ticks_msec() - _last_placed_msec < REMOVE_GUARD_MSEC
-
-
-func _on_ready_pressed() -> void:
-	if not _is_interactive or not _slots.is_full():
-		return
-	_is_interactive = false
-	_is_checked = true
-	_selected_piece = NONE
-	var all_correct := true
-	for slot_index in _slots.get_slot_count():
-		if _data.fits(_slots.tile_at(slot_index), slot_index):
-			_slots.lock(slot_index)
-		else:
-			all_correct = false
-	_refresh()
-	answered.emit(all_correct)
 
 
 func _free_piece_for(slot_index: int) -> int:
@@ -188,8 +204,17 @@ func _refresh() -> void:
 		_show_slot(slot)
 	for piece_index in _tiles.size():
 		_show_tile(piece_index)
-	_ready_button.disabled = not (_is_interactive and _slots.is_full())
+	var placed := _data.get_piece_count() - _count_free_pieces()
+	_placed_label.text = "%d de %d piezas colocadas" % [placed, _data.get_piece_count()]
 	_layout()
+
+
+func _count_free_pieces() -> int:
+	var free := 0
+	for piece_index in _data.get_piece_count():
+		if not _slots.is_tile_placed(piece_index):
+			free += 1
+	return free
 
 
 func _show_slot(slot: BuildSlot) -> void:
@@ -215,7 +240,7 @@ func _show_tile(piece_index: int) -> void:
 	var name_text := _data.piece_names[piece_index]
 	var image := _data.piece_images[piece_index]
 	if is_placed:
-		tile.show_state(OrderBox.State.USED)
+		tile.show_state(OrderBox.State.USED, name_text, image)
 	elif piece_index == _selected_piece:
 		tile.show_state(OrderBox.State.SELECTED, name_text, image)
 	elif piece_index == _hinted_piece:

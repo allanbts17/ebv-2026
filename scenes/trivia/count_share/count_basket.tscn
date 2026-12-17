@@ -1,40 +1,101 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/count_share/count_basket.gd" id="1_basket"]
+[ext_resource type="Script" path="res://scenes/trivia/count_share/basket_tokens.gd" id="2_tokens"]
+[ext_resource type="Texture2D" path="res://assets/provisional/canasta-prueba.svg" id="3_art"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/lilita-one-400.ttf" id="4_lilita"]
 
 [node name="CountBasket" type="PanelContainer"]
 size_flags_horizontal = 3
+theme_type_variation = &"ScenePanel"
 script = ExtResource("1_basket")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Layout" type="VBoxContainer" parent="."]
 layout_mode = 2
-mouse_filter = 1
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="NameText" type="Label" parent="Content"]
+[node name="NameText" type="Label" parent="Layout"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Tokens" type="HFlowContainer" parent="Content"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+[node name="Art" type="Control" parent="Layout"]
+custom_minimum_size = Vector2(0, 170)
 layout_mode = 2
-mouse_filter = 1
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+mouse_filter = 2
+
+[node name="BasketImage" type="TextureRect" parent="Layout/Art"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_art")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tokens" type="Control" parent="Layout/Art"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_tokens")
+
+[node name="Counter" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
 alignment = 1
 
-[node name="CountText" type="Label" parent="Content"]
+[node name="MinusButton" type="Button" parent="Layout/Counter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Quitar ficha"
+theme_type_variation = &"BlueButton"
+theme_override_font_sizes/font_size = 46
+text = "−"
+
+[node name="NumberText" type="Label" parent="Layout/Counter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 47
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlusButton" type="Button" parent="Layout/Counter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Añadir ficha"
+theme_type_variation = &"BlueButton"
+theme_override_font_sizes/font_size = 46
+text = "+"
+
+[node name="CountText" type="Label" parent="Layout"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 
-[node name="StatusText" type="Label" parent="Content"]
+[node name="StatusText" type="Label" parent="Layout"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 23
 horizontal_alignment = 1
+autowrap_mode = 3

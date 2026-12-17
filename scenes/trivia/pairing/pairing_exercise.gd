@@ -1,8 +1,8 @@
 class_name PairingExerciseView
 extends TriviaExerciseView
 ## «Pareo» (GDD §5): el niño toca una tarjeta de cada grupo. Cada combinación se comprueba al
-## formarla: las parejas correctas quedan unidas y una equivocada cuenta como error y se suelta
-## al reintentar. El ejercicio se resuelve al unir todas las parejas.
+## formarla: las parejas correctas quedan unidas y una equivocada cuenta como error, se suelta en
+## el acto y queda marcada hasta el siguiente toque. El ejercicio se resuelve al unir todas.
 
 const ITEM_SCENE: PackedScene = preload("res://scenes/trivia/pairing/pairing_item.tscn")
 
@@ -57,6 +57,10 @@ func get_help_message() -> String:
 	return "Las dos tarjetas marcadas van juntas. Tócalas para unirlas."
 
 
+func get_intro_message() -> String:
+	return "Toca una tarjeta de cada lado para unirlas."
+
+
 # --- Construcción --------------------------------------------------------------
 
 func _create_column(column: VBoxContainer, texts: PackedStringArray, order: Array[int]) -> Array[PairingItem]:
@@ -100,11 +104,14 @@ func _remove_items() -> void:
 func _on_item_pressed(item: PairingItem) -> void:
 	if not _is_interactive or _is_joined(item):
 		return
+	if not _wrong_items.is_empty():
+		clear_marks()
 	if _selected != null and _is_left(_selected) != _is_left(item):
 		_try_pair(_selected, item)
 		return
 	_selected = null if _selected == item else item
 	_refresh()
+	interacted.emit()
 
 
 func _try_pair(first: PairingItem, second: PairingItem) -> void:
@@ -122,6 +129,7 @@ func _try_pair(first: PairingItem, second: PairingItem) -> void:
 		_finish_attempt(true)
 	else:
 		_refresh()
+		interacted.emit()
 
 
 func _finish_attempt(is_correct: bool) -> void:

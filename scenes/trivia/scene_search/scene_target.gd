@@ -1,19 +1,21 @@
 class_name SceneTarget
 extends Button
 ## Zona táctil sobre la ilustración de «Encuentra en la escena». Sin marcar es invisible para no
-## delatar el objetivo. Los demás estados se leen en la etiqueta y se refuerzan con color.
-## La misma escena sirve para marcar dónde tocó el niño al equivocarse.
+## delatar el objetivo. Encontrada lleva borde verde y ✓; la ayuda, contorno azul punteado. Cada
+## estado se lee también en su etiqueta. La misma escena marca dónde tocó el niño al equivocarse.
 
 enum State { HIDDEN, FOUND, HINTED, MISSED }
 
 const STATE_LOOKS := {
-	State.HIDDEN: {"colors": {}, "status": ""},
-	State.FOUND: {"colors": TriviaPalette.SUCCESS, "status": "Hallazgo: %s"},
-	State.HINTED: {"colors": TriviaPalette.HELP, "status": "Toca aquí"},
-	State.MISSED: {"colors": TriviaPalette.ERROR, "status": "Aquí no"},
+	State.HIDDEN: {"zone": OverlayZoneStyle.Kind.NONE, "status": "", "badge": -1},
+	State.FOUND: {"zone": OverlayZoneStyle.Kind.CORRECT, "status": "Hallazgo: %s", "badge": StateBadge.Kind.CORRECT},
+	State.HINTED: {"zone": OverlayZoneStyle.Kind.HINT, "status": "Toca aquí", "badge": -1},
+	State.MISSED: {"zone": OverlayZoneStyle.Kind.WRONG, "status": "Aquí no", "badge": StateBadge.Kind.WRONG},
 }
-## Opacidad del relleno para que la ilustración se siga viendo debajo de la marca.
-const FILL_ALPHA := 0.35
+
+## Ancho mínimo de la etiqueta antes de partirla en líneas, aunque la zona sea más estrecha.
+const TAG_MIN_WIDTH := 150.0
+const TAG_GAP := 6.0
 
 ## Índice del objetivo en los datos; NONE para la marca de error.
 var target_index: int = SceneSearchProgress.NONE
@@ -22,6 +24,7 @@ var state: State = State.HIDDEN
 
 @onready var _tag: PanelContainer = %Tag
 @onready var _status_label: Label = %StatusText
+@onready var _badge: StateBadge = %Badge
 
 
 func setup(index: int, name_text: String) -> void:
@@ -36,15 +39,33 @@ func set_state(new_state: State) -> void:
 	var status: String = look.status
 	_status_label.text = status % target_name if status.contains("%s") else status
 	_tag.visible = not status.is_empty()
-	_apply_colors(look.colors)
+	OverlayZoneStyle.apply(self, look.zone)
+	OverlayZoneStyle.style_tag(_tag, _status_label, look.zone)
+	_badge.visible = look.badge != -1
+	if _badge.visible:
+		_badge.kind = look.badge
+	_fit_tag()
 
 
-func _apply_colors(colors: Dictionary) -> void:
-	var ring: StyleBox = StyleBoxEmpty.new()
-	if not colors.is_empty():
-		var fill: Color = colors.fill
-		ring = TriviaPalette.make_box(Color(fill, FILL_ALPHA), colors.border)
-		_tag.add_theme_stylebox_override("panel", TriviaPalette.make_box(fill, colors.border, 8.0))
-		_status_label.add_theme_color_override("font_color", colors.border)
-	for style_name: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-		add_theme_stylebox_override(style_name, ring)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _tag != null:
+		_fit_tag()
+
+
+## La etiqueta no pasa del ancho de su zona: dos zonas vecinas no se tapan los nombres.
+func _fit_tag() -> void:
+	if not _tag.visible:
+		return
+	var max_width := maxf(size.x, TAG_MIN_WIDTH)
+	var padding := _tag.get_combined_minimum_size().x - _status_label.get_combined_minimum_size().x
+	_status_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_status_label.custom_minimum_size.x = 0.0
+	if _status_label.get_combined_minimum_size().x + padding > max_width:
+		_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_status_label.custom_minimum_size.x = max_width - padding
+	_tag.reset_size()
+	_tag.position = Vector2((size.x - _tag.size.x) / 2.0, size.y + TAG_GAP)
+
+
+func _draw() -> void:
+	OverlayZoneStyle.draw_outline(self, STATE_LOOKS[state].zone)

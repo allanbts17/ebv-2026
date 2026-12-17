@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/arca/arca-ilustracion.webp" id="2_arca"]
+
+[resource]
+script = ExtResource("1_data")
+scene_image = ExtResource("2_arca")
+target_names = PackedStringArray("Querubín izquierdo", "Querubín derecho")
+target_areas = Array[Rect2]([Rect2(0.14, 0, 0.36, 0.49), Rect2(0.5, 0, 0.36, 0.49)])
+prompt = "[Prueba] Encuentra los dos querubines sobre el Arca."
+hint = "Los querubines están arriba, sobre la tapa del Arca."
+explanation = "Encontraste los dos querubines, uno a cada lado."

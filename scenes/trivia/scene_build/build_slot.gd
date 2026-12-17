@@ -1,22 +1,20 @@
 class_name BuildSlot
 extends Button
-## Lugar táctil de «Arma la escena» sobre la ilustración base. Vacío muestra su número; con una
-## pieza, la dibuja en su zona real. El estado se lee en la etiqueta y se refuerza con color.
+## Lugar táctil de «Arma la escena» sobre la ilustración base. Vacío se ve punteado con su
+## número; con una pieza, la dibuja en su zona real. El estado se lee en la etiqueta y se refuerza
+## con color (OverlayZoneStyle).
 
 enum State { EMPTY, TARGETABLE, FILLED, CORRECT, WRONG, HINTED }
 
-const EMPTY_COLORS := {"fill": Color("fffdf6"), "border": Color("c9b18f")}
 const STATE_LOOKS := {
-	State.EMPTY: {"colors": EMPTY_COLORS, "status": ""},
+	State.EMPTY: {"zone": OverlayZoneStyle.Kind.EMPTY, "status": ""},
 	## Hay una pieza elegida: el lugar invita a tocarlo.
-	State.TARGETABLE: {"colors": TriviaPalette.SELECTED, "status": ""},
-	State.FILLED: {"colors": {}, "status": ""},
-	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "bien"},
-	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "revisa"},
-	State.HINTED: {"colors": TriviaPalette.HELP, "status": "aquí"},
+	State.TARGETABLE: {"zone": OverlayZoneStyle.Kind.TARGETABLE, "status": ""},
+	State.FILLED: {"zone": OverlayZoneStyle.Kind.NONE, "status": ""},
+	State.CORRECT: {"zone": OverlayZoneStyle.Kind.CORRECT, "status": "bien"},
+	State.WRONG: {"zone": OverlayZoneStyle.Kind.WRONG, "status": "revisa"},
+	State.HINTED: {"zone": OverlayZoneStyle.Kind.HINT, "status": "aquí"},
 }
-## Opacidad del relleno para que la ilustración se vea debajo.
-const FILL_ALPHA := 0.45
 
 var slot_index: int = -1
 var state: State = State.EMPTY
@@ -45,7 +43,9 @@ func show_state(new_state: State, piece: Texture2D = null) -> void:
 	var status: String = look.status
 	_status_label.text = status
 	_tag.visible = not status.is_empty()
-	_apply_colors(look.colors)
+	OverlayZoneStyle.apply(self, look.zone)
+	OverlayZoneStyle.style_tag(_tag, _status_label, look.zone)
+	_number_label.add_theme_color_override("font_color", OverlayZoneStyle.text_color(look.zone))
 
 
 ## `touch_rect` es la zona táctil (agrandada si hace falta) y `piece_rect`, la zona real de la
@@ -57,13 +57,5 @@ func place(touch_rect: Rect2, piece_rect: Rect2) -> void:
 	_piece_image.size = piece_rect.size
 
 
-func _apply_colors(colors: Dictionary) -> void:
-	var ring: StyleBox = StyleBoxEmpty.new()
-	if not colors.is_empty():
-		var fill: Color = colors.fill
-		ring = TriviaPalette.make_box(Color(fill, FILL_ALPHA), colors.border)
-		_tag.add_theme_stylebox_override("panel", TriviaPalette.make_box(fill, colors.border, 6.0))
-		_status_label.add_theme_color_override("font_color", colors.border)
-		_number_label.add_theme_color_override("font_color", colors.border)
-	for style_name: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-		add_theme_stylebox_override(style_name, ring)
+func _draw() -> void:
+	OverlayZoneStyle.draw_outline(self, STATE_LOOKS[state].zone)

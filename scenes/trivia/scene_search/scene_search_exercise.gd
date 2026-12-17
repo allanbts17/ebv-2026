@@ -2,8 +2,8 @@ class_name SceneSearchExerciseView
 extends TriviaExerciseView
 ## «Encuentra en la escena» (GDD §1): el niño toca objetivos dentro de una ilustración. Cada
 ## objetivo encontrado queda marcado y el contador avanza; tocarlo de nuevo conserva el progreso.
-## Tocar otra parte de la imagen es un error: se marca el lugar y se muestra la pista. Los
-## objetivos encontrados se conservan al reintentar. Se resuelve al encontrar todos.
+## Tocar otra parte de la imagen es un error: se marca el lugar y se muestra la pista; la marca
+## se quita al siguiente toque y lo encontrado se conserva. Se resuelve al encontrar todos.
 
 const TARGET_SCENE: PackedScene = preload("res://scenes/trivia/scene_search/scene_target.tscn")
 ## Lado mínimo de una zona táctil, aunque el objetivo se vea pequeño.
@@ -20,6 +20,7 @@ var _hinted_target: int = SceneSearchProgress.NONE
 var _is_interactive: bool = false
 
 @onready var _progress_label: Label = %ProgressLabel
+@onready var _found_slots: FoundSlots = %FoundSlots
 @onready var _stage: Control = %Stage
 @onready var _scene_image: TextureRect = %SceneImage
 @onready var _target_layer: Control = %Targets
@@ -67,7 +68,11 @@ func reveal_help() -> void:
 
 
 func get_help_message() -> String:
-	return "La zona marcada en amarillo es un objetivo. Tócala para encontrarlo."
+	return "La zona con contorno azul es un objetivo. Tócala para encontrarlo."
+
+
+func get_intro_message() -> String:
+	return "Toca cada objetivo en la ilustración."
 
 
 ## Rectángulo de la ilustración tal como se ve, en coordenadas del escenario.
@@ -82,6 +87,7 @@ func get_shown_image_rect() -> Rect2:
 func _on_target_pressed(target: SceneTarget) -> void:
 	if not _is_interactive or _progress.is_found(target.target_index):
 		return
+	_miss_fraction = null
 	_progress.mark_found(target.target_index)
 	if target.target_index == _hinted_target:
 		_hinted_target = SceneSearchProgress.NONE
@@ -89,6 +95,7 @@ func _on_target_pressed(target: SceneTarget) -> void:
 		_finish_attempt(true)
 	else:
 		_refresh()
+		interacted.emit()
 
 
 ## Los toques que llegan a la imagen no cayeron en ningún objetivo.
@@ -126,7 +133,9 @@ func _remove_targets() -> void:
 
 
 func _refresh() -> void:
-	_progress_label.text = "Encontrados: %d de %d" % [_progress.found_count(), _progress.total()]
+	_progress_label.text = "%d de %d encontrados" % [_progress.found_count(), _progress.total()]
+	_found_slots.total = _progress.total()
+	_found_slots.found = _progress.found_count()
 	for target in _targets:
 		target.set_state(_target_state(target.target_index))
 		target.disabled = not _is_interactive or _progress.is_found(target.target_index)

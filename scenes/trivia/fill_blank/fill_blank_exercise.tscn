@@ -1,21 +1,23 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/fill_blank/fill_blank_exercise.gd" id="1_fill"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="2_baloo700"]
 
 [node name="FillBlankExercise" type="VBoxContainer"]
 size_flags_horizontal = 3
-theme_override_constants/separation = 32
+theme_override_constants/separation = 20
 script = ExtResource("1_fill")
 
 [node name="SentencePanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"StagePanel"
 
 [node name="SentenceText" type="RichTextLabel" parent="SentencePanel"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/default_color = Color(0.231, 0.149, 0.078, 1)
+theme_override_fonts/normal_font = ExtResource("2_baloo700")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
 fit_content = true
@@ -26,4 +28,5 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
+vertical = true

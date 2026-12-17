@@ -6,7 +6,6 @@ extends LabFlowTest
 
 const THREE_WORD_SAMPLE := 15
 const TWO_WORD_SAMPLE := 16
-const COLUMN_TOP_MARGIN := 40.0
 
 const S := ChoiceCard.State
 
@@ -15,7 +14,7 @@ func _run() -> void:
 	_check_data()
 	await _frames()
 	await _open_sample(THREE_WORD_SAMPLE)
-	_check(_round() != null and _label_text("FormatLabel") == "Completa la frase", "abre el formato desde el catálogo")
+	_check(_round() != null and _round().get_title() == "Completa la frase", "abre el formato desde el catálogo")
 	await _check_layout()
 	await _walk_error_help_and_success()
 	await _walk_restart_and_double_taps()
@@ -28,9 +27,9 @@ func _check_layout() -> void:
 	_check(cards.size() == 3, "muestra una tarjeta por palabra")
 	var blank_sentence := _sample().sentence.replace(FillBlankExerciseData.BLANK, FillBlankExerciseView.BLANK_TEXT)
 	_check(_sentence() == blank_sentence, "muestra la frase con el espacio por llenar")
-	_check(is_equal_approx(cards[0].global_position.y, cards[2].global_position.y), "las palabras van en una fila")
-	var row := _lab.find_child("Cards", true, false) as Control
-	_check(row.get_combined_minimum_size().x <= row.size.x + 0.5, "la fila de palabras cabe en vertical")
+	_check(cards[1].global_position.y > cards[0].global_position.y and is_equal_approx(cards[0].global_position.x, cards[2].global_position.x),
+			"las palabras van en una columna, como en el prototipo")
+	_check_round_fits("«Completa» vertical")
 	_check(_lab.find_child("SentenceText", true, false).get_global_rect().end.y < cards[0].global_position.y, "la frase va sobre las palabras")
 	await _screenshot("completa_01_ronda")
 
@@ -39,42 +38,41 @@ func _walk_error_help_and_success() -> void:
 	var correct := _sample().correct_index
 	await _click(_choice_cards()[1])
 	_check(_choice_cards()[1].state == S.WRONG, "marca la palabra equivocada")
-	_check(_label_text("Message").contains(_sample().hint), "muestra la pista")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista")
 	_check(_sentence().contains("___") and not _sentence().contains(_sample().options[1]), "el error no llena el espacio")
-	_check(not _button("HelpButton").visible, "no ofrece ayuda tras un solo error")
+	_check(_help().disabled, "no ofrece ayuda tras un solo error")
 	await _screenshot("completa_02_error")
-	await _click(_choice_cards()[correct])
-	_check(_choice_cards()[correct].state == S.NORMAL, "ignora toques antes de reintentar")
 
-	await _click(_button("RetryButton"))
-	_check(_choice_cards()[1].state == S.NORMAL, "limpia la marca al reintentar")
 	await _click(_choice_cards()[2])
-	_check(_button("HelpButton").visible, "ofrece ayuda tras dos errores")
-	await _click(_button("HelpButton"))
+	_check(_choice_cards()[1].state == S.NORMAL, "el siguiente toque limpia la marca anterior")
+	_check(not _help().disabled, "ofrece ayuda tras dos errores")
+	await _press_help()
 	_check(_choice_cards()[correct].state == S.HINTED, "la ayuda señala la palabra correcta")
 	await _screenshot("completa_03_ayuda")
 
 	await _click(_choice_cards()[correct])
 	_check(_choice_cards()[correct].state == S.CORRECT, "marca el acierto")
 	_check(_sentence() == _sample().get_filled_sentence(), "al acertar muestra la frase entera")
-	_check(_label_text("Message") == _sample().explanation and _button("ContinueButton").visible, "muestra la explicación y «Continuar»")
+	_check(_feedback().get_message() == _sample().explanation and not _primary().disabled, "muestra la explicación y «Continuar»")
 	await _screenshot("completa_04_acierto")
 	await _click(_choice_cards()[1])
 	_check(_choice_cards()[1].state == S.NORMAL, "ignora toques después del acierto")
 
 
 func _walk_restart_and_double_taps() -> void:
-	await _click(_button("RestartButton"))
+	await _click(_restart_button())
 	var all_clean := true
 	for card in _choice_cards():
 		all_clean = all_clean and card.state == S.NORMAL and not card.disabled
-	_check(not _feedback().visible and all_clean and _choice_cards().size() == 3, "el reinicio deja las palabras limpias y activas")
+	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and all_clean and _choice_cards().size() == 3,
+			"el reinicio deja las palabras limpias y activas")
 	_check(_sentence().contains("___"), "el reinicio vuelve a mostrar el espacio")
+	await _wait_round_guard()
 	_double_click(_choice_cards()[_sample().correct_index])
 	await _frames()
-	_check(_button("ContinueButton").visible, "acierto directo tras reiniciar")
-	await _wait_feedback_guard()
-	_double_click(_button("ContinueButton"))
+	_check(not _primary().disabled, "acierto directo tras reiniciar")
+	await _wait_round_guard()
+	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
@@ -87,18 +85,16 @@ func _check_two_words_and_fit() -> void:
 	var wrong := 1 - sample.correct_index
 	await _click(_choice_cards()[wrong])
 	await _frames(4)
-	var viewport_height := get_viewport().get_visible_rect().size.y
-	_check(_feedback().get_global_rect().end.y <= viewport_height + 0.5, "la frase, las palabras y el panel de error caben en vertical")
-	_check(_button("BackButton").get_global_rect().position.y >= COLUMN_TOP_MARGIN - 0.5, "el contenido no empuja el margen superior")
+	_check_round_fits("frase, palabras y panel de error")
 	await _screenshot("completa_05_vertical_error")
-	await _click(_button("RetryButton"))
 	await _click(_choice_cards()[sample.correct_index])
 	_check(_sentence() == sample.get_filled_sentence(), "el segundo ejemplo también muestra la frase entera")
 	get_window().size = WIDE_SIZE
 	await _frames(6)
+	_check_round_fits("«Completa» ancho")
 	await _screenshot("completa_06_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
-	await _click(_button("BackButton"))
+	await _click(_back())
 
 
 func _check_data() -> void:
