@@ -6,6 +6,8 @@ Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueó
 
 ## Dónde trabajar y qué leer
 
+Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) en la raíz del repositorio: contiene la identidad visual vigente, estados de aprobación, recursos y criterios de diseño. Mantén las propuestas no aprobadas como prototipos y no sustituyas decisiones visuales sin revisión.
+
 Trabaja desde `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`, donde está `project.godot`. GameDesign (`D:\OneDrive\Documentos\ChatGPT\GameDesign`) contiene el GDD y los gráficos fuente, incluidos los que se generen después.
 
 | Recurso | Ruta | Uso |

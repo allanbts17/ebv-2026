@@ -1,0 +1,143 @@
+# EBV 2026 · Guía de diseño visual
+
+**Versión 0.1 · 17 de diciembre de 2026**
+
+Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
+
+## 1. Alcance y decisiones
+
+- **Público:** niños de 6 a 12 años. Aventura bíblica de exploración arqueológica, alegre, cálida y accesible; ni demasiado infantil para los mayores ni intimidante para los pequeños.
+- **Dirección visual aprobada:** mezcla de ilustración de aventura (cuaderno arqueológico, pintura tipo gouache, arena y terracota) con UI de juego casual: botones redondeados, relieve, colores vivos y señales claras. La ilustración aporta ambiente; la interfaz debe priorizar claridad.
+- **Identidad:** dos niños exploradores como guías, no personajes adultos. Usar el material oficial aportado por Allan; no sustituirlo por personajes generados ni modificar sus rasgos sin aprobación.
+- **Plataformas:** Android y navegador/PWA; orientación vertical, con área de juego centrada en ventanas anchas.
+- **Proceso:** presentar una pantalla a la vez, validar con Allan y registrar los cambios aquí antes de integrar su versión definitiva. No dar por aprobada una pantalla solo porque existe un prototipo.
+
+### Estado de decisiones
+
+| Decisión | Estado |
+|---|---|
+| Paleta, contraste por tipo de fondo y familia de botones/tarjetas | Aprobados para avanzar |
+| Tipografías Lilita One, Baloo 2 y Luckiest Guy | Aprobadas para avanzar |
+| Recursos externos de marcadores y recompensas de la muestra | Aprobación provisional; sustituibles tras revisión |
+| Logo original con los dos niños exploradores | Preferido y seleccionado para portada |
+| Composición de la pantalla de inicio | Propuesta visible; aprobación integral pendiente |
+| Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
+| Pantallas de mapa, nivel, ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
+
+## 2. Identidad, arte y logo
+
+- Logo de portada: `res://assets/branding/logo-exploradores.webp`, que incluye a los dos niños y el lema «Una promesa de amor para ti». Conservar proporción, no deformar ni recortar los personajes o el lema. Usar en fondo claro que favorezca su lectura.
+- Cuando se necesiten los guías fuera del logo, procurar disponer de los originales individuales con transparencia. El recorte CSS usado en propuestas alternativas es únicamente provisional, no un recurso final. No crear versiones nuevas del personaje sin revisión.
+- Los logos alternativos aportados se muestran en el prototipo, pero no forman todavía parte del conjunto aprobado del repositorio. Su uso en carga, cabeceras u otras pantallas requiere revisión.
+- Arte ya disponible: `assets/mapa/mapa-general-v2.webp`, `assets/mapa/patio-de-las-alas.webp`; ilustración y piezas del Arca en `assets/arca/`. Mantener proporciones y la correspondencia de cada gráfico con su función.
+- Conservar los WebP originales del proyecto. No vectorizar artificialmente ilustraciones complejas. Usar SVG editable para componentes gráficos escalables y PNG/WebP para arte rasterizado. No ampliar un raster suponiendo que es vectorial.
+
+## 3. Sistema de color
+
+La fuente de valores exactos es [`assets/ui/palette.json`](assets/ui/palette.json). Los botones usan degradado de arriba a abajo, relieve y texto separado del dibujo.
+
+| Botón | Superior | Inferior | Borde/sombra | Texto | Contraste mínimo de extremos* |
+|---|---|---|---|---|---:|
+| Dorado | `#FFD988` | `#F5B83D` | `#B77B23` | `#594332` | 5.19:1 |
+| Azul | `#237DA2` | `#176C91` | `#104B68` | `#FFFFFF` | 4.64:1 |
+| Verde | `#397D32` | `#32772D` | `#22551F` | `#FFFFFF` | 5.06:1 |
+| Coral | `#B94E32` | `#B3452B` | `#80301D` | `#FFFFFF` | 5.00:1 |
+| Neutro | `#FFF2D6` | `#E7D5B5` | `#A68A62` | `#594332` | 6.41:1 |
+
+| Tarjeta | Fondo | Borde | Texto |
+|---|---|---|---|
+| Normal | `#FFFDF4` | `#D8BB8A` | `#594332` |
+| Seleccionada | `#D9F3FF` | `#36A5CE` | `#123347` |
+| Correcta | `#E1F3D4` | `#65B957` | `#173B19` |
+| Incorrecta | `#FFE1D5` | `#EF7957` | `#542218` |
+| Ayuda | `#FFF1B3` | `#E8A72B` | `#594332` |
+
+- **Regla explícita de Allan:** no usar chocolate sobre azul, verde o coral oscuros; usar blanco. Chocolate sobre dorado, crema y fondos arena claros. Para tarjetas coloreadas usar los tonos oscuros propios arriba.
+- Botón dorado: acción principal. Azul: continuar, información o navegación contextual. Verde: confirmación/acierto. Coral: error o acción que requiere atención. Neutro: secundario o deshabilitado según contexto. Evitar confundir error con una acción primaria.
+- No indicar un estado solo por color: incluir icono, texto o forma diferenciable. Una ilustración movida detrás del texto no debe comprometer su lectura.
+- *Los ratios anteriores se calcularon con los colores nominales; son referencia, no certificación de accesibilidad. Objetivo: al menos 4.5:1 para texto normal y 3:1 para texto grande e indicadores esenciales; verificar el render real, transparencias y estados deshabilitados. No aclarar los botones oscuros sin recalcular el contraste.*
+
+## 4. Tipografía
+
+Fuentes locales: `assets/ui/fonts/` (no depender de Google Fonts ni de internet durante el juego).
+
+| Familia | Uso | Archivos |
+|---|---|---|
+| Lilita One | Títulos, acciones principales y encabezados cortos | `lilita-one-400.ttf` |
+| Baloo 2 | Consignas, respuestas, botones secundarios, progreso y textos | `baloo-2-400.ttf`, `baloo-2-600.ttf`, `baloo-2-700.ttf` |
+| Luckiest Guy | Celebraciones breves y expresivas; uso moderado | `luckiest-guy-400.ttf` |
+
+Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes, ñ y signos de apertura del español. No usar fuentes decorativas para las preguntas largas. Evitar texto de interfaz incorporado a las imágenes; usar Label, RichTextLabel o Button.
+
+**Punto de partida recomendado (no medida aprobada):** en el viewport lógico 720 × 1280, títulos 44–56 px, consigna 34–42 px, respuestas 30–36 px, texto secundario 24–28 px. Ajustar en función del contenido real y revisar legibilidad al escalar. No reducir texto hasta volverlo ilegible para resolver desbordamientos.
+
+## 5. Componentes reutilizables
+
+| Directorio dentro de `assets/ui/` | Recurso |
+|---|---|
+| `buttons/` | Fondos SVG gold, blue, green, coral, neutral; no incluyen texto |
+| `cards/` | SVG normal, selected, correct, wrong, help |
+| `icons/` | Navegación y feedback SVG |
+| `markers/` | Medallones de punto disponible, completado y bloqueado; original editable |
+| `rewards/` | Cofre, estrella, pergamino, libro, candado y brújula; PNG originales transparentes 512 × 512; alternativas SVG para estrella y cofre |
+| `fonts/` | Fuentes locales |
+| `licenses/` | Licencias y procedencia de recursos externos |
+
+- Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección provisional combina medallones vectoriales y objetos de Grab3D. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
+- Marcadores: disponible, completado y bloqueado deben distinguirse por icono/forma/etiqueta. El estado «en curso» requerido por el GDD queda pendiente de diseño específico. Los números de nivel/punto son datos de UI, no dibujarlos dentro de una copia de la imagen.
+- Botones: normal, presionado, foco y deshabilitado. Añadir respuesta visual al toque, mantener texto legible y evitar activar un control deshabilitado.
+- Tarjetas de respuesta: normal, seleccionada, correcta, incorrecta y ayuda. Usar mensajes alentadores; el error no debe avergonzar ni detener permanentemente el avance.
+- Conservar archivos fuente y licencias; si se incorpora otro recurso, registrar autor, URL, licencia, formato y adaptaciones. No asumir que un recurso gratuito permite uso comercial o redistribución.
+
+## 6. Composición y adaptación a pantallas
+
+- Godot 4.8, 2D, Compatibility. Configuración actual en `project.godot`: viewport lógico 720 × 1280 (9:16), override 540 × 960, modo `canvas_items`, aspecto `expand`. No cambiar estos valores sin revisar el efecto en otras escenas.
+- Diseñar para retrato y centrar/limitar el área jugable en navegador ancho. Respetar áreas seguras, márgenes y barras del dispositivo. No estirar el mapa o el arte para llenar una relación de aspecto distinta.
+- Utilizar Control, contenedores, anclas, tamaños mínimos y Theme reutilizable. Evitar coordenadas de pantalla rígidas. Para botones y tarjetas, adaptar SVG con márgenes de nueve segmentos (StyleBoxTexture o equivalente) si se redimensionan; revisar el tamaño de rasterización e importaciones SVG en distintas densidades.
+- Mantener objetivos táctiles amplios y separados (recomendación: al menos 48 unidades CSS/dp en pantalla final, idealmente más para acciones principales; comprobar conversión desde las unidades lógicas de Godot). No hacer depender acciones esenciales de hover o de un gesto complejo.
+- Mapa e ilustraciones interactivas: calcular los hitboxes en relación con el rectángulo visible de la imagen, conservando la proporción. Los medallones y las áreas táctiles se superponen mediante nodos. No incrustar progreso ni estados en los fondos.
+- Una acción principal claramente reconocible por pantalla, navegación predecible y sin barras o rótulos redundantes. Texto breve, iconos con función clara.
+- Animaciones propuestas: relieve que se comprime al pulsar, transiciones breves de entrada/salida, celebraciones suaves, sin parpadeos ni movimientos que impidan leer. Definir duraciones y efectos definitivos durante la revisión; no introducir animaciones intensas ni audio obligatorio.
+
+## 7. Experiencia de juego y accesibilidad
+
+- Mantener la terminología del GDD: «nivel», «punto» y «ejercicio». Una expedición de cinco niveles; cada nivel contiene puntos y cada punto, ejercicios; completar un nivel revela una pista. Las cinco pistas activan la búsqueda final del cofre.
+- Consignas claras en español, audio opcional, sin cronómetro, ayudas tras equivocarse, reintento y repetición de puntos completados. Resolver con ayuda cuenta para avanzar según el GDD.
+- Acierto: mostrar estado claro y una acción «Continuar». Error: orientar para volver a intentar; no penalizar ni usar mensajes negativos. Evitar doble avance por pulsaciones repetidas.
+- No exigir distinguir verde/rojo para saber si se acertó; mostrar símbolos/texto. Mantener foco visible, usar nombres accesibles y probar ratón y toque.
+- No cambiar reglas, número de puntos, número de ejercicios o contenido bíblico desde este documento. Si hay decisiones abiertas o diferencias con el GDD, consultar antes de implementar.
+
+## 8. Pantallas y registro de revisión
+
+| Pantalla | Propósito | Estado / referencia |
+|---|---|---|
+| Inicio | Logo original, dos guías, acción principal «¡A explorar!», sonido y «Cómo jugar» en el prototipo | Logo seleccionado; layout y controles por confirmar. [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/) |
+| Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Siguiente pantalla a diseñar; gráfico existente |
+| Vista de nivel | Escenario ampliado, puntos interactivos, avance | Pendiente; Patio de las Alas disponible |
+| Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Pendiente de diseño final; prototipo de componentes y laboratorio existentes |
+| Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Pendiente |
+| Cuaderno de pistas | Consultar pistas obtenidas y progreso | Pendiente |
+| Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Pendiente |
+
+Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles propuestas, no requisitos confirmados. Mantener el selector de comparación de logos fuera de la UI final del juego; es solo herramienta de revisión.
+
+**Referencias vivas**
+- [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
+- [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/): revisión de composición; seleccionar «Original con los niños» para la portada preferida.
+- [README de recursos](assets/ui/README.md), [paleta JSON](assets/ui/palette.json), [instrucciones técnicas](docs/CLAUDE.md), [GDD](docs/El%20cofre%20del%20tesoro%20-%20Reglas%20de%20trivia.md) y [bitácora](docs/BITACORA.md).
+
+## 9. Validación y mantenimiento
+
+Antes de cerrar una pantalla:
+
+1. Comparar con la referencia aprobada y verificar tipografía, proporción, color y estados.
+2. Probar una pantalla vertical pequeña, la resolución lógica y una ventana web ancha; comprobar que todo es legible y que no hay recortes, solapamientos ni hitboxes incorrectos.
+3. Verificar contraste en el render final, interacción táctil, ratón, foco, estados de error/ayuda y ausencia de doble avance.
+4. Verificar que los recursos se importan correctamente y se incluyen en las exportaciones web/Android; revisión en dispositivo real antes de distribuir.
+5. Registrar aceptación de Allan, cambios de diseño y pruebas realizadas aquí y, si se cierra un hito técnico, en `docs/BITACORA.md`.
+
+No confundir la aprobación visual provisional con la integración de Godot. Al crear esta guía no se modifican escenas, tema ni lógica del juego. Mantener las pruebas del laboratorio independientes y coordinar cualquier cambio de interfaz con el orden técnico de `docs/CLAUDE.md`.
+
+### Historial
+
+- **0.1 (2026-12-17):** se consolida la identidad visual, recursos, tipografías y reglas de contraste; se registra la preferencia por el logo original con los dos exploradores. Próximo diseño: mapa general, tras validar la portada.
