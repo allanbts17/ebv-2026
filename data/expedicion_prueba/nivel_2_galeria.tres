@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/level_data.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/progress/point_data.gd" id="2_point"]
+[ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="3_exercise"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-galeria.webp" id="40_background"]
+[ext_resource type="Resource" path="res://data/lab/lab_escoge_pincel.tres" id="4_escoge_pincel"]
+[ext_resource type="Resource" path="res://data/lab/lab_pareo_mochila.tres" id="5_pareo_mochila"]
+[ext_resource type="Resource" path="res://data/lab/lab_quien_lupa.tres" id="6_quien_lupa"]
+[ext_resource type="Resource" path="res://data/lab/lab_completa_tienda.tres" id="7_completa_tienda"]
+[ext_resource type="Resource" path="res://data/lab/lab_elige_herramientas.tres" id="8_elige_herramientas"]
+[ext_resource type="Resource" path="res://data/lab/lab_ordena_brujula.tres" id="9_ordena_brujula"]
+[ext_resource type="Resource" path="res://data/lab/lab_historia_corta.tres" id="10_historia_corta"]
+[ext_resource type="Resource" path="res://data/lab/lab_escoge_linterna.tres" id="11_escoge_linterna"]
+
+[sub_resource type="Resource" id="Point_1"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("4_escoge_pincel"), ExtResource("5_pareo_mochila")])
+
+[sub_resource type="Resource" id="Point_2"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("6_quien_lupa"), ExtResource("7_completa_tienda")])
+
+[sub_resource type="Resource" id="Point_3"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("8_elige_herramientas")])
+
+[sub_resource type="Resource" id="Point_4"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("9_ordena_brujula")])
+
+[sub_resource type="Resource" id="Point_5"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("10_historia_corta"), ExtResource("11_escoge_linterna")])
+
+[resource]
+script = ExtResource("1_level")
+id = &"prueba_nivel_2"
+number = 2
+title = "Galería de la Tapa"
+theme = "Perdón"
+points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5")])
+background = ExtResource("40_background")
+point_positions = PackedVector2Array(0.28, 0.76, 0.72, 0.65, 0.29, 0.53, 0.72, 0.39, 0.29, 0.27)

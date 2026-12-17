@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/level/level_view.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_header.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/image_board.gd" id="3_board"]
+[ext_resource type="Script" path="res://scenes/ui/footer_action.gd" id="4_action"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_region"]
+bg_color = Color(0.9412, 0.7961, 0.5412, 1)
+
+[node name="LevelView" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_level")
+
+[node name="Header" parent="." instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MapRegion" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_region")
+
+[node name="Board" type="Container" parent="MapRegion"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+script = ExtResource("3_board")
+
+[node name="Footer" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"FooterPanel"
+
+[node name="Actions" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ClueButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+script = ExtResource("4_action")
+
+[node name="PlayButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_action")

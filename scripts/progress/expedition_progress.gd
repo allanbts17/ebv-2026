@@ -6,8 +6,10 @@ extends RefCounted
 ## - Un punto se desbloquea al completar el anterior del mismo nivel.
 ## - Un punto en curso se reanuda desde el siguiente ejercicio pendiente.
 ## - Un punto completado se puede repetir desde el primero sin perder su estado.
+## - Un nivel se completa con todos sus puntos y desbloquea el siguiente de la expedición.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
+enum LevelState { LOCKED, AVAILABLE, COMPLETED }
 
 const KEY_DONE := "done"
 const KEY_COMPLETED := "completed"
@@ -55,6 +57,39 @@ func count_completed_points(level: LevelData) -> int:
 	var count := 0
 	for point_index in level.get_point_count():
 		if is_point_completed(level, point_index):
+			count += 1
+	return count
+
+
+## Primer punto sin completar, que es el que sigue en el recorrido; -1 si están todos.
+func get_next_point(level: LevelData) -> int:
+	for point_index in level.get_point_count():
+		if not is_point_completed(level, point_index):
+			return point_index
+	return -1
+
+
+func is_level_completed(level: LevelData) -> bool:
+	return get_next_point(level) == -1
+
+
+## Un nivel se desbloquea al completar el anterior de la expedición.
+func get_level_state(expedition: ExpeditionData, level_index: int) -> LevelState:
+	if is_level_completed(expedition.get_level(level_index)):
+		return LevelState.COMPLETED
+	if level_index > 0 and not is_level_completed(expedition.get_level(level_index - 1)):
+		return LevelState.LOCKED
+	return LevelState.AVAILABLE
+
+
+func is_level_unlocked(expedition: ExpeditionData, level_index: int) -> bool:
+	return get_level_state(expedition, level_index) != LevelState.LOCKED
+
+
+func count_completed_levels(expedition: ExpeditionData) -> int:
+	var count := 0
+	for level in expedition.levels:
+		if is_level_completed(level):
 			count += 1
 	return count
 

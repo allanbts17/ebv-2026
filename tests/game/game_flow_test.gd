@@ -1,0 +1,511 @@
+extends FlowTestBase
+## Recorre el juego con clics de ratón: portada, mapa general y las cinco vistas de nivel con la
+## expedición de prueba. Comprueba los estados de niveles y puntos, los bloqueos, que los
+## medallones queden sobre la ilustración visible en vertical y en ancho, la reanudación de un
+## punto, el avance tras cerrar el juego, los dobles toques y el botón de sonido.
+## Ejecutar: godot --path . res://tests/game/game_flow_test.tscn
+
+const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
+const TEST_PROGRESS_PATH := "user://test_progreso.json"
+const TEST_SETTINGS_PATH := "user://test_ajustes.json"
+const State := ExpeditionProgress.PointState
+const LevelState := ExpeditionProgress.LevelState
+const Look := MedalBadge.Look
+## Un marcador debe ser cómodo de tocar (DESIGN.md §6, holgado en unidades lógicas).
+const MIN_TOUCH := 96.0
+
+var _game: GameFlow
+
+
+func _setup() -> void:
+	ProgressStore.new(TEST_PROGRESS_PATH).clear()
+	GameSettings.new(TEST_SETTINGS_PATH).clear()
+	await _open_game()
+
+
+func _run() -> void:
+	_check_data()
+	_check_level_rules()
+	await _walk_title()
+	await _walk_map_locked()
+	await _walk_level_locked()
+	await _walk_point_resume_and_finish()
+	await _walk_reload()
+	await _walk_level_completed()
+	await _walk_all_levels_layout()
+	await _walk_wide()
+	await _walk_treasure_unlocked()
+	await _walk_sound()
+	_cleanup()
+	_run_finished = true
+
+
+# --- Datos y reglas --------------------------------------------------------------
+
+func _check_data() -> void:
+	var expedition := _expedition()
+	_check(expedition.is_valid(), "la expedición de prueba es válida")
+	_check(expedition.get_level_count() == 5, "la expedición tiene cinco niveles")
+	var titles: Array[String] = []
+	for level in expedition.levels:
+		titles.append(level.title)
+		_check(String(level.id).begins_with("prueba_"), "el nivel %d se identifica como prueba" % level.number)
+	_check(titles == ["Patio de las Alas", "Galería de la Tapa", "Terraza de las Tablas", "Sendero de los Brotes", "Dunas del Maná"],
+		"los niveles siguen el orden aprobado")
+	_check(expedition.get_level(0).point_positions[0] == Vector2(0.28, 0.73), "el Patio usa los centros de DESIGN.md")
+	var level := LevelData.new()
+	level.id = &"x"
+	level.points = expedition.get_level(0).points.duplicate()
+	level.background = expedition.get_level(0).background
+	_check(not level.is_valid(), "un nivel con escenario necesita una posición por punto")
+	level.point_positions = expedition.get_level(0).point_positions.duplicate()
+	_check(level.is_valid(), "con las posiciones el nivel es válido")
+	level.point_positions[0] = Vector2(1.2, 0.5)
+	_check(not level.is_valid(), "una posición fuera de la ilustración no es válida")
+	_check(expedition.get_level(0).get_caption() == "NIVEL 1 · REVERENCIA", "el subtítulo une número y tema")
+
+
+func _check_level_rules() -> void:
+	var expedition := _expedition()
+	var progress := ExpeditionProgress.new()
+	_check(progress.get_level_state(expedition, 0) == LevelState.AVAILABLE, "el primer nivel empieza disponible")
+	_check(progress.get_level_state(expedition, 1) == LevelState.LOCKED, "el segundo nivel empieza bloqueado")
+	_check(progress.get_next_point(expedition.get_level(0)) == 0, "el siguiente punto es el primero")
+	_complete_points(progress, expedition.get_level(0), 4)
+	_check(progress.get_next_point(expedition.get_level(0)) == 4, "el siguiente punto es el primero sin completar")
+	_check(progress.get_level_state(expedition, 1) == LevelState.LOCKED, "con un punto pendiente el nivel sigue abierto")
+	_complete_points(progress, expedition.get_level(0), 5)
+	_check(progress.get_level_state(expedition, 0) == LevelState.COMPLETED, "con todos sus puntos el nivel se completa")
+	_check(progress.get_next_point(expedition.get_level(0)) == -1, "un nivel completo no tiene siguiente punto")
+	_check(progress.get_level_state(expedition, 1) == LevelState.AVAILABLE, "completar un nivel desbloquea el siguiente")
+	_check(progress.get_level_state(expedition, 2) == LevelState.LOCKED, "solo se desbloquea el nivel siguiente")
+	_check(progress.count_completed_levels(expedition) == 1, "cuenta los niveles completados")
+
+
+# --- Recorrido -------------------------------------------------------------------
+
+func _walk_title() -> void:
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el juego empieza en la portada")
+	var logo := _find(&"Logo") as TextureRect
+	_check(logo.texture.resource_path.ends_with("logo-exploradores.webp"), "la portada muestra el logo original")
+	_check(logo.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "el logo conserva su proporción")
+	_check_inside_screen(_find(&"PlayButton") as Control, "portada: «¡A explorar!»")
+	await _screenshot("juego_00_portada")
+
+	await _click(_find(&"HelpButton") as Control)
+	_check(_dialog().is_open() and _dialog().get_title() == "¡Exploradores!", "«Cómo jugar» abre el aviso de instrucciones")
+	await _screenshot("juego_01_como_jugar")
+	await _close_dialog()
+
+	await _wait_shield()
+	_double_click(_find(&"PlayButton") as Control)
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«¡A explorar!» abre el mapa")
+	_check(not _dialog().is_open(), "el segundo toque no toca nada en el mapa")
+
+
+func _walk_map_locked() -> void:
+	var map := _map()
+	_check(map.get_header().get_title() == "Mapa de la aventura", "el mapa tiene su título")
+	_check(map.get_header().get_progress_text() == "0 de 5 niveles", "el mapa empieza con 0 de 5 niveles")
+	_check(map.get_marker(0).get_look() == Look.AVAILABLE and map.get_marker(0).get_status_text() == "Nivel 1 · Disponible",
+		"el nivel 1 está disponible")
+	_check(map.get_marker(0).get_medal().is_number_visible(), "el medallón disponible muestra su número")
+	var all_locked := true
+	for level_index in range(1, 5):
+		all_locked = all_locked and map.get_marker(level_index).get_look() == Look.LOCKED
+	_check(all_locked and map.get_marker(1).get_status_text() == "Nivel 2 · Bloqueado", "los demás niveles están bloqueados")
+	_check(not map.get_marker(1).get_medal().is_number_visible(), "el medallón bloqueado muestra el candado sin número")
+	_check(map.get_notebook_button().get_detail() == "0 de 5 pistas", "el cuaderno muestra 0 de 5 pistas")
+	_check(map.get_treasure_button().look == FooterAction.Look.NEUTRAL and map.get_treasure_button().get_detail() == "Bloqueado",
+		"el tesoro final empieza bloqueado")
+	_check_map_layout("mapa vertical")
+	await _screenshot("juego_02_mapa")
+
+	await _click(map.get_marker(1))
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "un nivel bloqueado no se abre")
+	_check(_dialog().is_open() and _dialog().get_title() == "Galería de la Tapa"
+		and _dialog().get_text().contains("nivel 1"), "explica qué nivel hay que completar")
+	await _screenshot("juego_03_nivel_bloqueado")
+	await _close_dialog()
+	await _click(map.get_notebook_button())
+	_check(_dialog().get_title() == "Mi cuaderno" and _dialog().get_text().begins_with("Aún no tienes pistas"),
+		"el cuaderno avisa que no hay pistas")
+	await _close_dialog()
+	await _click(map.get_treasure_button())
+	_check(_dialog().get_title() == "Tesoro final" and _dialog().get_text().begins_with("Reúne"), "el tesoro pide las cinco pistas")
+	await _close_dialog()
+
+	await _click(map.get_header().find_child("LeftButton", true, false) as Control)
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver» del mapa lleva a la portada")
+	await _click(_find(&"PlayButton") as Control)
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "se vuelve a entrar al mapa")
+
+
+func _walk_level_locked() -> void:
+	await _wait_shield()
+	_double_click(_map().get_marker(0))
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "el nivel 1 se abre desde el mapa")
+	var view := _level_view()
+	_check(view.get_level() == _expedition().get_level(0), "abre el Patio de las Alas")
+	_check(view.get_board().texture.resource_path.ends_with("patio-de-las-alas.webp"), "usa el fondo aprobado del Patio")
+	_check(view.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and view.get_header().get_title() == "Patio de las Alas",
+		"la cabecera dice nivel, tema y nombre")
+	_check(view.get_header().get_progress_text() == "0 de 5 puntos", "el nivel empieza con 0 de 5 puntos")
+	_check(_point_looks(view) == [Look.AVAILABLE, Look.LOCKED, Look.LOCKED, Look.LOCKED, Look.LOCKED],
+		"el punto 1 está disponible y los demás bloqueados")
+	_check(view.get_clue_button().look == FooterAction.Look.NEUTRAL and view.get_clue_button().has_badge()
+		and view.get_clue_button().get_detail() == "Bloqueada", "la pista del nivel empieza bloqueada con candado")
+	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Punto 1",
+		"la acción principal invita a explorar el punto 1")
+	_check(_game.get_dialog().is_open() == false, "el segundo toque no abre un punto")
+	_check_level_layout(view, "nivel 1 vertical")
+	await _screenshot("juego_04_nivel_1")
+
+	await _click(view.get_marker(2))
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_title() == "Punto 3"
+		and _dialog().get_text().contains("punto 2"), "un punto bloqueado explica qué completar")
+	await _close_dialog()
+	await _click(view.get_clue_button())
+	_check(_dialog().get_text().begins_with("Completa los 5 puntos"), "la pista bloqueada pide los cinco puntos")
+	await _close_dialog()
+
+
+func _walk_point_resume_and_finish() -> void:
+	await _wait_shield()
+	_double_click(_level_view().get_marker(0))
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT, "el medallón disponible abre el punto")
+	_check(_session().get_point_index() == 0 and _session().get_exercise_index() == 0, "empieza en el primer ejercicio")
+	_check(_round().find_child("Header", true, false).get_caption() == "Nivel 1 · Punto 1", "la ronda se ubica en el nivel")
+	await _solve_and_continue()
+	_check(_session().get_exercise_index() == 1, "avanza al segundo ejercicio")
+	await _click(_round().find_child("LeftButton", true, false) as Control)
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Volver» del punto lleva al nivel")
+	var view := _level_view()
+	_check(view.get_marker(0).get_state() == State.IN_PROGRESS and view.get_marker(0).get_look() == Look.CURRENT
+		and view.get_marker(0).get_status_text() == "En curso", "el punto queda en curso con su resplandor")
+	_check(view.get_play_button().get_title() == "¡Continuar!" and view.get_play_button().get_detail() == "Punto 1",
+		"la acción principal invita a continuar el punto")
+	await _screenshot("juego_05_punto_en_curso")
+
+	await _wait_shield()
+	_double_click(view.get_play_button())
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT and _session().get_exercise_index() == 1,
+		"«¡Continuar!» reanuda en el ejercicio pendiente")
+	await _solve_and_continue()
+	await _solve_and_continue()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "al completar el punto se vuelve al nivel")
+	view = _level_view()
+	_check(_point_looks(view).slice(0, 3) == [Look.COMPLETED, Look.AVAILABLE, Look.LOCKED],
+		"el punto 1 queda completado y se desbloquea el 2")
+	_check(view.get_header().get_progress_text() == "1 de 5 puntos" and view.get_header().get_steps().filled == 1,
+		"la cabecera cuenta el punto completado")
+	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Punto 2",
+		"la acción principal pasa al punto 2")
+	_check(_saved().is_point_completed(_level(0), 0), "el punto completado queda guardado")
+	await _screenshot("juego_06_punto_completado")
+
+
+func _walk_reload() -> void:
+	await _reopen_game()
+	await _click(_find(&"PlayButton") as Control)
+	await _click(_map().get_marker(0))
+	_check(_point_looks(_level_view()).slice(0, 2) == [Look.COMPLETED, Look.AVAILABLE], "el avance sigue tras cerrar el juego")
+
+
+func _walk_level_completed() -> void:
+	_complete_points(_game.get_progress(), _level(0), 5)
+	_save()
+	_game.show_level(0)
+	await _wait_shield()
+	var view := _level_view()
+	_check(view.get_header().get_progress_text() == "5 de 5 puntos", "el nivel completo muestra 5 de 5 puntos")
+	_check(view.get_clue_button().look == FooterAction.Look.GREEN and not view.get_clue_button().has_badge()
+		and view.get_clue_button().get_detail() == "Disponible", "la pista del nivel queda disponible")
+	_check(view.get_play_button().get_title() == "¡Ver pista!" and view.get_play_button().get_detail() == "Nivel completado",
+		"la acción principal invita a ver la pista")
+	await _screenshot("juego_07_nivel_completado")
+	await _click(view.get_play_button())
+	_check(_dialog().get_title() == "Pista del nivel" and _dialog().get_text().begins_with("¡Completaste Patio de las Alas!"),
+		"«¡Ver pista!» abre el aviso de la pista")
+	await _close_dialog()
+	await _click(view.get_header().find_child("LeftButton", true, false) as Control)
+	var map := _map()
+	_check(map.get_marker(0).get_status_text() == "Nivel 1 · Completado" and map.get_marker(0).get_look() == Look.COMPLETED,
+		"el mapa marca el nivel 1 completado")
+	_check(map.get_marker(1).get_look() == Look.AVAILABLE and map.get_marker(2).get_look() == Look.LOCKED,
+		"se desbloquea el nivel 2")
+	_check(map.get_header().get_progress_text() == "1 de 5 niveles" and map.get_notebook_button().get_detail() == "1 de 5 pistas",
+		"el mapa cuenta el nivel y la pista")
+	await _screenshot("juego_08_mapa_nivel_2")
+	await _click(map.get_marker(1))
+	_check(_level_view().get_level() == _level(1) and _level_view().get_header().get_caption() == "NIVEL 2 · PERDÓN",
+		"el nivel 2 se abre con su tema")
+	_check(_level_view().get_board().texture.resource_path.ends_with("mapa-galeria.webp"), "usa el fondo de la Galería")
+
+
+## Cada nivel con su fondo y sus cinco medallones en la parte visible de la ilustración.
+func _walk_all_levels_layout() -> void:
+	for level_index in 5:
+		_game.show_level(level_index)
+		await _wait_shield()
+		_check_level_layout(_level_view(), "nivel %d vertical" % (level_index + 1))
+		await _screenshot("juego_10_nivel_%d" % (level_index + 1))
+
+
+func _walk_wide() -> void:
+	await _resize_window(WIDE_SIZE)
+	var column := _game.find_child("Column", true, false) as Control
+	_check(absf(column.get_global_rect().get_center().x - get_viewport().get_visible_rect().get_center().x) < 1.0
+		and column.size.x <= 720.5, "la columna de juego queda centrada en ventana ancha")
+	_game.show_level(0)
+	await _wait_shield()
+	_check_level_layout(_level_view(), "nivel 1 ancho")
+	await _screenshot("juego_11_nivel_ancho")
+	_game.show_map()
+	await _wait_shield()
+	_check_map_layout("mapa ancho")
+	await _screenshot("juego_12_mapa_ancho")
+	_game.show_title()
+	await _wait_shield()
+	_check_inside_screen(_find(&"PlayButton") as Control, "portada ancha: «¡A explorar!»")
+	await _screenshot("juego_13_portada_ancha")
+	await _resize_window(PORTRAIT_SIZE)
+
+
+func _walk_treasure_unlocked() -> void:
+	for level in _expedition().levels:
+		_complete_points(_game.get_progress(), level, level.get_point_count())
+	_save()
+	_game.show_map()
+	await _wait_shield()
+	var map := _map()
+	_check(map.get_header().get_progress_text() == "5 de 5 niveles", "el mapa cuenta los cinco niveles")
+	_check(map.get_treasure_button().look == FooterAction.Look.GOLD and map.get_treasure_button().get_detail() == "Disponible",
+		"con las cinco pistas el tesoro final se vuelve dorado")
+	await _screenshot("juego_14_mapa_completo")
+	await _click(map.get_treasure_button())
+	_check(_dialog().get_text().begins_with("¡Ya tienes todas las pistas!"), "el tesoro avisa que ya hay cinco pistas")
+	await _close_dialog()
+
+
+func _walk_sound() -> void:
+	_game.show_title()
+	await _wait_shield()
+	var master := AudioServer.get_bus_index(&"Master")
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el sonido empieza activado")
+	var sound := _find(&"SoundButton") as Button
+	await _click(sound)
+	_check(not _game.get_settings().sound_enabled and AudioServer.is_bus_mute(master), "el botón de sonido silencia el juego")
+	_check(sound.icon == ScreenSound.SOUND_OFF_ICON, "el botón muestra el sonido desactivado")
+	_check(not GameSettings.load_from(TEST_SETTINGS_PATH).sound_enabled, "el ajuste de sonido se guarda")
+	await _click(_find(&"PlayButton") as Control)
+	var right := _map().get_header().find_child("RightButton", true, false) as Button
+	_check(right.icon == ScreenSound.SOUND_OFF_ICON, "el mapa muestra el mismo ajuste de sonido")
+	await _reopen_game()
+	_check(not _game.get_settings().sound_enabled and (_find(&"SoundButton") as Button).icon == ScreenSound.SOUND_OFF_ICON,
+		"el ajuste de sonido sigue tras cerrar el juego")
+	await _click(_find(&"SoundButton") as Control)
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el botón vuelve a activar el sonido")
+
+
+func _cleanup() -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), false)
+	ProgressStore.new(TEST_PROGRESS_PATH).clear()
+	GameSettings.new(TEST_SETTINGS_PATH).clear()
+
+
+# --- Comprobaciones de composición ----------------------------------------------
+
+## Cada medallón queda centrado en su posición de la ilustración visible, dentro de ella, sin
+## tocar a los demás y con una zona táctil cómoda.
+func _check_level_layout(view: LevelView, context: String) -> void:
+	var level := view.get_level()
+	var board := view.get_board()
+	var shown := Rect2(board.get_global_transform() * board.get_shown_rect().position, board.get_shown_rect().size)
+	var centered := true
+	var inside := true
+	var comfortable := true
+	for point_index in level.get_point_count():
+		var rect := view.get_marker(point_index).get_global_rect()
+		centered = centered and rect.get_center().distance_to(board.fraction_to_global(level.point_positions[point_index])) < 1.0
+		inside = inside and shown.encloses(rect)
+		comfortable = comfortable and rect.size.x >= MIN_TOUCH and rect.size.y >= MIN_TOUCH
+	_check(centered, "%s: los medallones quedan en sus posiciones de la ilustración" % context)
+	_check(inside, "%s: los medallones caben en la ilustración visible" % context)
+	_check(comfortable, "%s: los medallones son cómodos de tocar" % context)
+	_check(_none_overlap(view.get_markers()), "%s: los medallones no se tocan" % context)
+	_check(_art_keeps_ratio(board), "%s: la ilustración conserva su proporción" % context)
+	_check_header_and_footer(view, context)
+
+
+func _check_map_layout(context: String) -> void:
+	var map := _map()
+	var board := map.get_board()
+	var shown := Rect2(board.get_global_transform() * board.get_shown_rect().position, board.get_shown_rect().size)
+	var placed := true
+	var inside := true
+	for level_index in 5:
+		var rect := map.get_marker(level_index).get_global_rect()
+		var anchor := board.fraction_to_global(Vector2(0.36 if level_index % 2 == 0 else 0.64, _expedition().map_heights[level_index]))
+		var edge_x := rect.position.x if level_index % 2 == 0 else rect.end.x
+		placed = placed and absf(edge_x - anchor.x) < 1.0 and absf(rect.get_center().y - anchor.y) < 1.0
+		inside = inside and shown.encloses(rect) and rect.size.y >= MIN_TOUCH
+	_check(placed, "%s: los niveles quedan a la altura aprobada y alternan de lado" % context)
+	_check(inside, "%s: los niveles caben en el mapa visible y son cómodos de tocar" % context)
+	_check(_none_overlap(map.get_markers()), "%s: los niveles no se tocan" % context)
+	_check(_art_keeps_ratio(board), "%s: el mapa conserva su proporción" % context)
+	_check_header_and_footer(map, context)
+
+
+func _check_header_and_footer(screen: Control, context: String) -> void:
+	var header := screen.find_child("Header", true, false) as Control
+	var footer := screen.find_child("Footer", true, false) as Control
+	_check(header.get_global_rect().position.y >= -0.5, "%s: la cabecera no sale por arriba" % context)
+	_check(footer.get_global_rect().end.y <= get_viewport().get_visible_rect().size.y + 0.5, "%s: el pie cabe en la ventana" % context)
+
+
+func _check_inside_screen(control: Control, context: String) -> void:
+	_check(get_viewport().get_visible_rect().encloses(control.get_global_rect()), "%s cabe en la ventana" % context)
+
+
+func _art_keeps_ratio(board: ImageBoard) -> bool:
+	var shown := board.get_shown_rect().size
+	var texture := board.texture.get_size()
+	return absf(shown.x / shown.y - texture.x / texture.y) < 0.01
+
+
+func _none_overlap(controls: Array) -> bool:
+	for i in controls.size():
+		for j in range(i + 1, controls.size()):
+			if (controls[i] as Control).get_global_rect().intersects((controls[j] as Control).get_global_rect()):
+				return false
+	return true
+
+
+# --- Ayudantes -------------------------------------------------------------------
+
+func _open_game() -> void:
+	_game = GAME_SCENE.instantiate() as GameFlow
+	_game.progress_path = TEST_PROGRESS_PATH
+	_game.settings_path = TEST_SETTINGS_PATH
+	add_child(_game)
+	await _frames()
+
+
+## Simula cerrar y volver a abrir el juego con los mismos archivos.
+func _reopen_game() -> void:
+	remove_child(_game)
+	_game.queue_free()
+	await _open_game()
+
+
+## Espera lo que esperaría un niño: que pase el instante tras cambiar de pantalla o de
+## ejercicio y que la ronda acepte toques.
+func _click(target: Control) -> void:
+	await _wait_shield()
+	await super(target)
+
+
+func _wait_shield() -> void:
+	while _game.get_tap_shield().is_blocking():
+		await get_tree().process_frame
+	var session := _session()
+	if session != null:
+		var shield := session.find_child("TapShield", true, false) as TapShield
+		while shield.is_blocking():
+			await get_tree().process_frame
+	var trivia_round := _round()
+	if trivia_round != null:
+		while not trivia_round.is_accepting_input():
+			await get_tree().process_frame
+	await _frames()
+
+
+func _close_dialog() -> void:
+	await get_tree().create_timer(InfoDialog.CLOSE_GUARD_MSEC / 1000.0).timeout
+	await _click(_dialog().get_close_button())
+	_check(not _dialog().is_open(), "el aviso se cierra")
+
+
+## Resuelve el ejercicio actual por su entrada normal y pulsa «Continuar».
+func _solve_and_continue() -> void:
+	var exercise := _session_exercise()
+	if exercise is SelectAllExerciseData:
+		for option_index in (exercise as SelectAllExerciseData).correct_indices:
+			await _click(_choice_cards()[option_index])
+		await _click(_find(&"PrimaryButton") as Control)
+	elif exercise is ChoiceExerciseData:
+		await _click(_choice_cards()[(exercise as ChoiceExerciseData).correct_index])
+	else:
+		_check(false, "la prueba sabe resolver «%s»" % exercise.get_format_name())
+	await _click(_find(&"PrimaryButton") as Control)
+	await _frames()
+
+
+func _complete_points(progress: ExpeditionProgress, level: LevelData, point_count: int) -> void:
+	for point_index in point_count:
+		for exercise_index in level.get_point(point_index).get_exercise_count():
+			progress.record_exercise(level, point_index, exercise_index)
+
+
+func _save() -> void:
+	ProgressStore.new(TEST_PROGRESS_PATH).save(_game.get_progress())
+
+
+func _saved() -> ExpeditionProgress:
+	return ProgressStore.new(TEST_PROGRESS_PATH).load_progress()
+
+
+func _point_looks(view: LevelView) -> Array:
+	return view.get_markers().map(func(marker: PointMarker) -> Look: return marker.get_look())
+
+
+func _choice_cards() -> Array[ChoiceCard]:
+	var cards: Array[ChoiceCard] = []
+	for child in _find(&"Cards").get_children():
+		if child is ChoiceCard and not child.is_queued_for_deletion():
+			cards.append(child)
+	return cards
+
+
+func _find(node_name: StringName) -> Node:
+	return _game.get_screen().find_child(node_name, true, false)
+
+
+func _expedition() -> ExpeditionData:
+	return _game.expedition
+
+
+func _level(level_index: int) -> LevelData:
+	return _expedition().get_level(level_index)
+
+
+func _dialog() -> InfoDialog:
+	return _game.get_dialog()
+
+
+func _map() -> WorldMap:
+	return _game.get_screen() as WorldMap
+
+
+func _level_view() -> LevelView:
+	return _game.get_screen() as LevelView
+
+
+func _session() -> PointSession:
+	return _game.get_screen() as PointSession
+
+
+func _round() -> TriviaRound:
+	var session := _session()
+	return session.get_round() if session != null else null
+
+
+func _session_exercise() -> TriviaExerciseData:
+	var session := _session()
+	return _level(0).get_point(session.get_point_index()).get_exercise(session.get_exercise_index())

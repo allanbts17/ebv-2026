@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-general-v2.webp" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/branding/logo-exploradores.webp" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
+[ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]
+[ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="7_baloo"]
+
+[sub_resource type="Gradient" id="Gradient_haze"]
+offsets = PackedFloat32Array(0, 0.13, 0.39, 0.6, 0.77, 1)
+colors = PackedColorArray(1, 0.9529, 0.8471, 1, 1, 0.9529, 0.8471, 1, 1, 0.9529, 0.8471, 0.9686, 1, 0.9529, 0.8471, 0.8706, 0.9608, 0.8471, 0.651, 0.4, 0.9451, 0.7569, 0.5059, 0.0941)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_haze"]
+gradient = SubResource("Gradient_haze")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6667, 0.4706, 0.2196, 0.349)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_multiply"]
+blend_mode = 3
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Base" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9804, 0.898, 0.7137, 1)
+
+[node name="Scenery" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("2_map")
+expand_mode = 1
+
+[node name="Haze" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_haze")
+expand_mode = 1
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 40
+
+[node name="Layout" type="VBoxContainer" parent="Margins"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Top" type="HBoxContainer" parent="Margins/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Rule" type="ColorRect" parent="Margins/Layout/Top"]
+custom_minimum_size = Vector2(38, 3)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.7176, 0.4824, 0.1373, 0.6)
+
+[node name="EbvLabel" type="Label" parent="Margins/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4745, 0.3333, 0.1686, 1)
+theme_override_fonts/font = ExtResource("7_baloo")
+theme_override_font_sizes/font_size = 24
+text = "EBV 2026"
+
+[node name="SoundButton" type="Button" parent="Margins/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Sonido activado"
+theme_type_variation = &"IconButton"
+icon = ExtResource("4_audio")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Logo" type="TextureRect" parent="Margins/Layout"]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_multiply")
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Actions" type="VBoxContainer" parent="Margins/Layout"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="Margins/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GoldButton"
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 42
+text = "¡A explorar!"
+icon = ExtResource("5_chest")
+
+[node name="HelpButton" type="Button" parent="Margins/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BlueButton"
+theme_override_constants/icon_max_width = 34
+theme_override_fonts/font = ExtResource("7_baloo")
+theme_override_font_sizes/font_size = 30
+text = "Cómo jugar"
+icon = ExtResource("6_help")

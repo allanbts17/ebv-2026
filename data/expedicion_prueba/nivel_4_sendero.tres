@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/level_data.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/progress/point_data.gd" id="2_point"]
+[ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="3_exercise"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-sendero.webp" id="40_background"]
+[ext_resource type="Resource" path="res://data/lab/lab_quien_lupa.tres" id="4_quien_lupa"]
+[ext_resource type="Resource" path="res://data/lab/lab_historia_planta.tres" id="5_historia_planta"]
+[ext_resource type="Resource" path="res://data/lab/lab_elige_herramientas.tres" id="6_elige_herramientas"]
+[ext_resource type="Resource" path="res://data/lab/lab_escoge_linterna.tres" id="7_escoge_linterna"]
+[ext_resource type="Resource" path="res://data/lab/lab_historia_corta.tres" id="8_historia_corta"]
+[ext_resource type="Resource" path="res://data/lab/lab_encuentra_lamparas.tres" id="9_encuentra_lamparas"]
+
+[sub_resource type="Resource" id="Point_1"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("4_quien_lupa"), ExtResource("5_historia_planta")])
+
+[sub_resource type="Resource" id="Point_2"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("6_elige_herramientas")])
+
+[sub_resource type="Resource" id="Point_3"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("7_escoge_linterna")])
+
+[sub_resource type="Resource" id="Point_4"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("8_historia_corta")])
+
+[sub_resource type="Resource" id="Point_5"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("9_encuentra_lamparas")])
+
+[resource]
+script = ExtResource("1_level")
+id = &"prueba_nivel_4"
+number = 4
+title = "Sendero de los Brotes"
+theme = "Servicio y liderazgo"
+points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5")])
+background = ExtResource("40_background")
+point_positions = PackedVector2Array(0.28, 0.76, 0.72, 0.65, 0.29, 0.53, 0.72, 0.39, 0.29, 0.27)

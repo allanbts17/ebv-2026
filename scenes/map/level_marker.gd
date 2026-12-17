@@ -1,0 +1,60 @@
+class_name LevelMarker
+extends MarkerButton
+## Botón de un nivel en el mapa general: medallón junto a la zona y rótulo con el nombre y el
+## estado («Nivel 1 · Disponible»). Alterna de lado para no tapar el camino (mapa.html).
+
+const MEDAL_SIZE := Vector2(84, 102)
+const TITLE_SIZE := 27
+const STATUS_SIZE := 21
+const STATE_NAMES: Dictionary[ExpeditionProgress.LevelState, String] = {
+	ExpeditionProgress.LevelState.LOCKED: "Bloqueado",
+	ExpeditionProgress.LevelState.AVAILABLE: "Disponible",
+	ExpeditionProgress.LevelState.COMPLETED: "Completado",
+}
+const LOOKS: Dictionary[ExpeditionProgress.LevelState, MedalBadge.Look] = {
+	ExpeditionProgress.LevelState.LOCKED: MedalBadge.Look.LOCKED,
+	ExpeditionProgress.LevelState.AVAILABLE: MedalBadge.Look.AVAILABLE,
+	ExpeditionProgress.LevelState.COMPLETED: MedalBadge.Look.COMPLETED,
+}
+
+var _sign: PanelContainer
+var _state: ExpeditionProgress.LevelState
+
+
+## Con `medal_first` el medallón queda a la izquierda del rótulo; si no, a la derecha.
+func _init(medal_first: bool = true) -> void:
+	super()
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override(&"separation", 6)
+	_content.add_child(row)
+	_medal.custom_minimum_size = MEDAL_SIZE
+	_medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_sign = PanelContainer.new()
+	_sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sign.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sign.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var texts := VBoxContainer.new()
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texts.add_theme_constant_override(&"separation", -4)
+	_sign.add_child(texts)
+	_title_label.add_theme_font_size_override(&"font_size", TITLE_SIZE)
+	_status_label.add_theme_font_size_override(&"font_size", STATUS_SIZE)
+	_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texts.add_child(_title_label)
+	texts.add_child(_status_label)
+	if medal_first:
+		row.add_child(_medal)
+		row.add_child(_sign)
+	else:
+		row.add_child(_sign)
+		row.add_child(_medal)
+
+
+func show_level(level: LevelData, state: ExpeditionProgress.LevelState) -> void:
+	_state = state
+	_show(LOOKS[state], level.number, level.title, "Nivel %d · %s" % [level.number, STATE_NAMES[state]], _sign)
+
+
+func get_state() -> ExpeditionProgress.LevelState:
+	return _state

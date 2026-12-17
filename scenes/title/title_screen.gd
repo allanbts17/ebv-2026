@@ -1,0 +1,36 @@
+class_name TitleScreen
+extends Control
+## Portada (inicio.html): logo original con los dos exploradores sobre el mapa suavizado,
+## «EBV 2026» y sonido arriba, y abajo «¡A explorar!» (abre el mapa) y «Cómo jugar».
+
+signal play_requested
+signal help_requested
+signal sound_toggled
+
+
+@onready var _scenery: TextureRect = %Scenery
+@onready var _sound_button: Button = %SoundButton
+@onready var _play_button: Button = %PlayButton
+@onready var _help_button: Button = %HelpButton
+
+
+func _ready() -> void:
+	_play_button.pressed.connect(play_requested.emit)
+	_help_button.pressed.connect(help_requested.emit)
+	_sound_button.pressed.connect(sound_toggled.emit)
+	resized.connect(_layout_scenery)
+	_layout_scenery()
+
+
+func set_sound_enabled(is_enabled: bool) -> void:
+	_sound_button.icon = ScreenSound.SOUND_ON_ICON if is_enabled else ScreenSound.SOUND_OFF_ICON
+	_sound_button.tooltip_text = "Sonido activado" if is_enabled else "Sonido desactivado"
+	_sound_button.accessibility_name = _sound_button.tooltip_text
+
+
+## El mapa ocupa todo el ancho, apoyado abajo y sin deformarse (background-size: 100% auto).
+func _layout_scenery() -> void:
+	var texture_size := _scenery.texture.get_size()
+	var shown_height := size.x * texture_size.y / texture_size.x
+	_scenery.position = Vector2(0, size.y - shown_height)
+	_scenery.size = Vector2(size.x, shown_height)
