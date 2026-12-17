@@ -4,13 +4,17 @@ extends FlowTestBase
 ## de cada ronda. Cada prueba implementa `_run()`.
 
 const LAB_SCENE: PackedScene = preload("res://scenes/lab/trivia_lab.tscn")
+## Las pruebas no tocan el avance de prueba del laboratorio que usa una persona.
+const TEST_PROGRESS_PATH := "user://test_progreso.json"
 
 var _lab: TriviaLab
 var _completed_count: int = 0
 
 
 func _setup() -> void:
+	ProgressStore.new(TEST_PROGRESS_PATH).clear()
 	_lab = LAB_SCENE.instantiate() as TriviaLab
+	_lab.progress_path = TEST_PROGRESS_PATH
 	add_child(_lab)
 
 

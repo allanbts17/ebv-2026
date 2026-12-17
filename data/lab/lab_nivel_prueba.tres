@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/level_data.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/progress/point_data.gd" id="2_point"]
+[ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="3_exercise"]
+[ext_resource type="Resource" path="res://data/lab/lab_escoge_linterna.tres" id="4_linterna"]
+[ext_resource type="Resource" path="res://data/lab/lab_quien_lupa.tres" id="5_lupa"]
+[ext_resource type="Resource" path="res://data/lab/lab_elige_desierto.tres" id="6_desierto"]
+[ext_resource type="Resource" path="res://data/lab/lab_completa_brujula.tres" id="7_brujula"]
+[ext_resource type="Resource" path="res://data/lab/lab_escoge_pincel.tres" id="8_pincel"]
+[ext_resource type="Resource" path="res://data/lab/lab_completa_tienda.tres" id="9_tienda"]
+
+[sub_resource type="Resource" id="Point_1"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("4_linterna"), ExtResource("5_lupa"), ExtResource("6_desierto")])
+
+[sub_resource type="Resource" id="Point_2"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("7_brujula"), ExtResource("8_pincel")])
+
+[sub_resource type="Resource" id="Point_3"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("9_tienda"), ExtResource("5_lupa")])
+
+[resource]
+script = ExtResource("1_level")
+id = &"lab_prueba"
+number = 1
+title = "[Prueba] Nivel de práctica"
+points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3")])

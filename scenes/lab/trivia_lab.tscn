@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/lab/lab_cuenta_galletas.tres" id="21_cuenta_galletas"]
 [ext_resource type="Resource" path="res://data/lab/lab_encuentra_querubines.tres" id="22_querubines"]
 [ext_resource type="Resource" path="res://data/lab/lab_arma_arca.tres" id="23_arma_arca"]
+[ext_resource type="Resource" path="res://data/lab/lab_nivel_prueba.tres" id="24_nivel_prueba"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
 bg_color = Color(0.976, 0.898, 0.745, 1)
@@ -37,6 +38,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
 samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas"), ExtResource("22_querubines"), ExtResource("23_arma_arca")])
+practice_level = ExtResource("24_nivel_prueba")
 
 [node name="Letterbox" type="ColorRect" parent="."]
 layout_mode = 1
@@ -88,7 +90,7 @@ theme_override_constants/separation = 16
 
 [node name="Intro" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
 layout_mode = 2
-text = "Elige un ejercicio de prueba. El contenido es ficticio."
+text = "Juega un punto o un ejercicio de prueba. El contenido es ficticio."
 autowrap_mode = 3
 
 [node name="StatusLabel" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
@@ -103,7 +105,36 @@ layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="SampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll"]
+[node name="CatalogList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="PointsTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Punto jugable"
+
+[node name="PointList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ClearProgressButton" type="Button" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"NeutralButton"
+text = "Borrar avance de prueba"
+
+[node name="SamplesTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Ejercicios sueltos"
+
+[node name="SampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

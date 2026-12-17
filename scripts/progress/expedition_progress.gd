@@ -1,0 +1,104 @@
+class_name ExpeditionProgress
+extends RefCounted
+## Avance del jugador, sin interfaz ni archivo. Por cada punto guarda cuántos ejercicios
+## completó en orden y si el punto quedó completado (GDD, «Reglas comunes»):
+## - El avance se registra al completar cada ejercicio, una sola vez y en orden.
+## - Un punto se desbloquea al completar el anterior del mismo nivel.
+## - Un punto en curso se reanuda desde el siguiente ejercicio pendiente.
+## - Un punto completado se puede repetir desde el primero sin perder su estado.
+
+enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
+
+const KEY_DONE := "done"
+const KEY_COMPLETED := "completed"
+
+## Clave «nivel/punto» → { "done": int, "completed": bool }.
+var _points: Dictionary[String, Dictionary] = {}
+
+
+static func point_key(level: LevelData, point_index: int) -> String:
+	return "%s/%d" % [level.id, point_index]
+
+
+func get_point_state(level: LevelData, point_index: int) -> PointState:
+	if is_point_completed(level, point_index):
+		return PointState.COMPLETED
+	if point_index > 0 and not is_point_completed(level, point_index - 1):
+		return PointState.LOCKED
+	if get_completed_exercises(level, point_index) > 0:
+		return PointState.IN_PROGRESS
+	return PointState.AVAILABLE
+
+
+func is_point_unlocked(level: LevelData, point_index: int) -> bool:
+	return get_point_state(level, point_index) != PointState.LOCKED
+
+
+func is_point_completed(level: LevelData, point_index: int) -> bool:
+	return bool(_entry(level, point_index).get(KEY_COMPLETED, false))
+
+
+## Ejercicios completados en orden en un punto que aún no se completó.
+func get_completed_exercises(level: LevelData, point_index: int) -> int:
+	return int(_entry(level, point_index).get(KEY_DONE, 0))
+
+
+## Ejercicio por el que empieza el punto: el siguiente pendiente, o el primero al repetir.
+func get_start_exercise(level: LevelData, point_index: int) -> int:
+	if is_point_completed(level, point_index):
+		return 0
+	var exercise_count := level.get_point(point_index).get_exercise_count()
+	return clampi(get_completed_exercises(level, point_index), 0, exercise_count - 1)
+
+
+func count_completed_points(level: LevelData) -> int:
+	var count := 0
+	for point_index in level.get_point_count():
+		if is_point_completed(level, point_index):
+			count += 1
+	return count
+
+
+## Registra el ejercicio completado. Solo avanza si es el siguiente pendiente de un punto
+## desbloqueado y sin completar; devuelve falso si no cambió nada (repetición, doble aviso o
+## punto bloqueado). El último ejercicio completa el punto.
+func record_exercise(level: LevelData, point_index: int, exercise_index: int) -> bool:
+	if not is_point_unlocked(level, point_index) or is_point_completed(level, point_index):
+		return false
+	var done := get_completed_exercises(level, point_index)
+	if exercise_index != done:
+		return false
+	done += 1
+	var is_completed := done >= level.get_point(point_index).get_exercise_count()
+	_points[point_key(level, point_index)] = {
+		KEY_DONE: 0 if is_completed else done,
+		KEY_COMPLETED: is_completed,
+	}
+	return true
+
+
+func is_empty() -> bool:
+	return _points.is_empty()
+
+
+func to_dict() -> Dictionary:
+	return _points.duplicate(true)
+
+
+## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
+static func from_dict(source: Dictionary) -> ExpeditionProgress:
+	var progress := ExpeditionProgress.new()
+	for key: Variant in source:
+		var entry: Variant = source[key]
+		if not (key is String and entry is Dictionary):
+			continue
+		var done: Variant = entry.get(KEY_DONE, 0)
+		var completed: Variant = entry.get(KEY_COMPLETED, false)
+		if not (done is int or done is float) or not completed is bool or int(done) < 0:
+			continue
+		progress._points[key] = { KEY_DONE: int(done), KEY_COMPLETED: completed }
+	return progress
+
+
+func _entry(level: LevelData, point_index: int) -> Dictionary:
+	return _points.get(point_key(level, point_index), {})
