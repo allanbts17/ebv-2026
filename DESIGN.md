@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.8 · 17 de diciembre de 2026**
+**Versión 0.9 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -32,7 +32,7 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 - Logo de portada: `res://assets/branding/logo-exploradores.webp`, que incluye a los dos niños y el lema «Una promesa de amor para ti». Conservar proporción, no deformar ni recortar los personajes o el lema. Usar en fondo claro que favorezca su lectura.
 - Cuando se necesiten los guías fuera del logo, procurar disponer de los originales individuales con transparencia. El recorte CSS usado en propuestas alternativas es únicamente provisional, no un recurso final. No crear versiones nuevas del personaje sin revisión.
 - Los logos alternativos aportados se muestran en el prototipo, pero no forman todavía parte del conjunto aprobado del repositorio. Su uso en carga, cabeceras u otras pantallas requiere revisión.
-- Arte ya disponible: `assets/mapa/mapa-general-v2.webp`, `assets/mapa/patio-de-las-alas.webp`; ilustración y piezas del Arca en `assets/arca/`. Mantener proporciones y la correspondencia de cada gráfico con su función.
+- Arte aprobado disponible: `assets/mapa/mapa-general-v2.webp`, `assets/mapa/patio-de-las-alas.webp`, `assets/mapa/mapa-galeria.webp`, `assets/mapa/mapa-terraza.webp`, `assets/mapa/mapa-sendero.webp` y `assets/mapa/mapa-dunas.webp`; ilustración y piezas del Arca en `assets/arca/`. Usar estos archivos del repositorio, sin reemplazarlos por fondos de prueba. Mantener proporciones y la correspondencia de cada gráfico con su función.
 - Conservar los WebP originales del proyecto. No vectorizar artificialmente ilustraciones complejas. Usar SVG editable para componentes gráficos escalables y PNG/WebP para arte rasterizado. No ampliar un raster suponiendo que es vectorial.
 
 ## 3. Sistema de color
@@ -177,3 +177,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.7 (2026-12-17):** avance autorizado a pantallas auxiliares. Se archiva y valida el prototipo de recompensas, progreso y desenlace. Se corrige regreso al modo de ensamblaje del mapa. Las pantallas auxiliares quedan pendientes de aprobación.
 
 - **0.8 (2026-12-17):** Allan aprueba expresamente recompensas, progreso, desenlace y las seis pantallas auxiliares. Se archivan y enlazan todas las referencias visuales aprobadas. Siguiente etapa propuesta: animaciones, efectos sonoros, inventario de arte pendiente y plan de integración con Godot. No se modifican escenas ni lógica del juego.
+
+- **0.9 (2026-12-17):** actualización documental para alinear `docs/CLAUDE.md` con la identidad y todos los diseños aprobados; confirma los cinco fondos en el repositorio y el orden de integración progresiva. No modifica decisiones visuales, contenido ni lógica de Godot.

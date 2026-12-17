@@ -6,9 +6,9 @@ Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueó
 
 ## Dónde trabajar y qué leer
 
-Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) en la raíz del repositorio: contiene la identidad visual vigente, estados de aprobación, recursos y criterios de diseño. Mantén las propuestas no aprobadas como prototipos y no sustituyas decisiones visuales sin revisión.
+Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). La identidad visual, los cinco niveles, las diez trivias, las recompensas, el progreso, el desenlace y las seis pantallas auxiliares ya tienen referencias aprobadas. `DESIGN.md` es la fuente vigente de decisiones visuales; el GDD rige las mecánicas y el contenido. Si una decisión de juego aún está abierta, consúltala antes de fijarla. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y los datos ficticios no deben formar parte de la UI final. No sustituyas recursos o decisiones visuales sin revisión.
 
-Trabaja desde `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`, donde está `project.godot`. GameDesign (`D:\OneDrive\Documentos\ChatGPT\GameDesign`) contiene el GDD y los gráficos fuente, incluidos los que se generen después.
+Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `project.godot`. En la PC original es `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`. GameDesign (`D:\OneDrive\Documentos\ChatGPT\GameDesign`) conserva materiales fuente, pero no es necesario para empezar a integrar los recursos visuales aprobados: todos los archivos utilizados por los prototipos están en el repositorio. En una sesión remota usa las rutas relativas del checkout y no presupongas acceso a OneDrive.
 
 | Recurso | Ruta | Uso |
 |---|---|---|
@@ -16,34 +16,46 @@ Trabaja desde `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`, donde está 
 | Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Texto del GDD para sesiones sin acceso a GameDesign. Si difiere del .docx, manda el .docx. |
 | Bitácora | `docs/BITACORA.md` | Registra hitos, decisiones de alcance y pruebas. |
 | Referencia anterior | `D:\Documentos\Godot_Proyects\Custom_Games\Escalando` | Consulta `montanas.gd` y `trivia_handle.gd` para entender el flujo de etapas, puntos y formatos. Es un proyecto de referencia. |
-| Proyecto Godot | `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026` | Código, escenas, bitácora y copias de los gráficos que se usan en el juego. |
+| Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, bitácora y recursos aprobados. |
+| Guía visual | `DESIGN.md` | Identidad visual y especificaciones de las pantallas aprobadas. |
+| Prototipos HTML | `docs/design/prototypes/` | Referencia de composición, estados e interacciones; no trasladar literalmente a Godot. |
+| Recursos visuales | `assets/ui/README.md`, `assets/mapa/`, `assets/arca/`, `assets/branding/` | Recursos locales, paleta, tipografías, licencias y arte aprobado. |
 
-Usa el skill instalado `alexmeckes/godot-claude-skills`. Selecciona `godot-code-gen` para GDScript y `godot-scene-design` para escenas e interfaz. Usa `godot-interactive` si está disponible para verificar la ejecución. Si Claude no carga los skills, sus archivos locales están en `C:\Users\allan\.claude\plugins\marketplaces\godot-claude-skills\skills\<nombre>\SKILL.md`.
+Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en tu entorno. Selecciona `godot-code-gen` para GDScript y `godot-scene-design` para escenas e interfaz. Usa `godot-interactive` si está disponible para verificar la ejecución. Si Claude no carga los skills, sus archivos locales están en `C:\Users\allan\.claude\plugins\marketplaces\godot-claude-skills\skills\<nombre>\SKILL.md`.
 
 ## Gráficos y uso en Godot
 
-Las fuentes de la tabla se resuelven desde GameDesign. Revisa `D:\OneDrive\Documentos\ChatGPT\GameDesign\Graficos` para encontrar las nuevas imágenes. Copia los WebP seleccionados a `assets/mapa/` y `assets/arca/` dentro de ebv-2026, según corresponda. En escenas y scripts usa `res://assets/...` para que Android, PWA y web incluyan los recursos. Conserva los originales en GameDesign y actualiza la copia del juego cuando se seleccione una revisión.
+Los recursos de la tabla **ya están disponibles en GitHub y aprobados para la integración visual**. Usa los archivos del checkout y las rutas `res://assets/...` en escenas y scripts, sin copiarlos de nuevo desde OneDrive ni reemplazarlos por fondos de prueba. Conserva los originales fuente cuando estén disponibles. Consulta `assets/ui/README.md`, `assets/ui/palette.json` y `assets/ui/licenses/` antes de integrar el tema; preserva los recursos y sus licencias.
 
-| Fuente relativa | Uso |
+| Recurso en el repositorio | Uso |
 |---|---|
-| `Graficos/Mapa/mapa-general-v2.webp` | Fondo vertical del mapa general con las cinco zonas. Esta es la versión seleccionada. |
-| `Graficos/Mapa/patio-de-las-alas.webp` | Fondo ampliado del nivel 1. Centros aproximados de los puntos, en porcentajes desde la esquina superior izquierda de la imagen: (28, 73), (71, 65), (29, 53), (72, 39) y (29, 29). |
-| `Graficos/Arca/arca-ilustracion.webp` | Arca completa para «Encuentra en la escena». Superpón dos áreas táctiles en los querubines de la imagen. |
-| `Graficos/Arca/arca-base.webp` | Base para «Arma la escena». |
-| `Graficos/Arca/arca-tapa.webp` | Pieza móvil que se coloca sobre la base. |
-| `Graficos/Arca/querubin-izquierdo.webp` y `Graficos/Arca/querubin-derecho.webp` | Piezas móviles, una por extremo. Usa este conjunto con su base y tapa. La ilustración completa tiene una silueta distinta. |
+| `assets/mapa/mapa-general-v2.webp` | Mapa general aprobado con las cinco zonas. |
+| `assets/mapa/patio-de-las-alas.webp` | Nivel 1, Patio de las Alas. Centros de ejemplo (x,y en % sobre imagen visible): (28,73), (71,65), (29,53), (72,39), (29,29). |
+| `assets/mapa/mapa-galeria.webp` | Nivel 2, Galería de la Tapa. |
+| `assets/mapa/mapa-terraza.webp` | Nivel 3, Terraza de las Tablas. |
+| `assets/mapa/mapa-sendero.webp` | Nivel 4, Sendero de los Brotes. |
+| `assets/mapa/mapa-dunas.webp` | Nivel 5, Dunas del Maná. |
+| `assets/arca/arca-ilustracion.webp` | Arca completa para «Encuentra en la escena». Superpón dos áreas táctiles en los querubines. |
+| `assets/arca/arca-base.webp`, `arca-tapa.webp`, `querubin-izquierdo.webp`, `querubin-derecho.webp` (todos en `assets/arca/`) | Piezas coordinadas para «Arma la escena». La ilustración completa tiene silueta distinta. |
+| `assets/branding/logo-exploradores.webp` | Logo original con los dos niños exploradores. |
+| `assets/ui/buttons/`, `cards/`, `icons/`, `markers/`, `rewards/`, `fonts/` | Componentes, recompensas, tipografías locales y estados aprobados. |
 
-Los PNG del mapa son archivos fuente. `mapa-general.webp` y `mapa-general.png` corresponden al borrador anterior. Las cuatro zonas restantes ya aparecen en el mapa general y pueden usar fondos de prueba en sus vistas ampliadas.
+Las cinco vistas ampliadas ya tienen sus fondos aprobados. Para los niveles 2–5, consulta `docs/design/prototypes/principales.html` y determina las posiciones de los medallones sobre la imagen visible. No uses las versiones antiguas del mapa como reemplazo ni inventes nuevas ilustraciones para estos escenarios. Las ilustraciones específicas de ejercicios que siguen pendientes deben mantenerse claramente diferenciadas de las definitivas.
 
 Muestra los fondos conservando su proporción. Calcula las posiciones de los botones y áreas táctiles con respecto al rectángulo visible de la imagen tras escalarla. Añade números, candados, selección y progreso con nodos de interfaz de Godot. Las piezas transparentes tienen zonas táctiles cómodas aunque su silueta sea pequeña.
 
 ## Orden de implementación
 
-1. **Primera entrega.** En el proyecto existente, crea un laboratorio de trivias que se pueda abrir al ejecutar. Implementa solo **Escoge la mejor opción** con datos ficticios. Incluye un acierto, un error, pista, reintento y reinicio de la ronda. Verifica el flujo con ratón y el diseño en formato vertical.
-2. **Una mecánica por vez.** Implementa y verifica cada formato en el laboratorio antes de pasar al siguiente. Orden sugerido tras Escoge: Pareo, Ordena la palabra, ¿Quién es?, Ordena la historia, Encuentra en la escena, Arma la escena, Elige todas las que encajan, Completa la frase y Cuenta y reparte. Para los formatos visuales puedes usar figuras de prueba y después incorporar los gráficos indicados. Mantén cada ejemplo disponible para repetir la prueba.
-3. **Punto jugable.** Encadena ejercicios de distintos tipos en un punto de prueba. El índice avanza al continuar después del acierto. El último ejercicio marca el punto como completado. Después integra desbloqueo, persistencia y repetición.
-4. **Nivel y expedición.** Integra Patio de las Alas, entrega y guardado de la pista, desbloqueo del siguiente nivel y mapa general. Completa luego los demás niveles y la búsqueda final según el GDD y las decisiones confirmadas.
-5. **Pruebas de plataforma.** Haz una prueba temprana del laboratorio en navegador cuando haya plantillas de exportación. Antes de distribuir, comprueba la exportación web/PWA, el arranque sin conexión después de una primera carga y la experiencia táctil en Android. Registra qué se probó y qué sigue pendiente.
+Las diez mecánicas ya están implementadas y comprobadas en el laboratorio, según `docs/BITACORA.md`. No volver a crear desde cero estas escenas ni perder sus pruebas. Antes de cambiar el código, inspecciona el estado real de tu rama y sincroniza los cambios aprobados de `main` conservando el trabajo existente. Presenta un plan de integración por fases y espera aprobación del plan.
+
+1. **Base visual compartida.** Inspecciona el Theme existente y crea o adapta un Theme de Godot y componentes reutilizables conforme a `DESIGN.md`. Usa fuentes locales, estilos escalables, estados y contraste aprobados. No incrustes texto ni medallones en los fondos. Mantén el laboratorio funcionando.
+2. **Trivias existentes.** Aplica la identidad visual a los diez formatos con la galería HTML como referencia. Conserva la lógica, los datos, las señales, el feedback y las reglas de ayuda. Ejecuta sus pruebas y revisa el render vertical y ancho.
+3. **Punto jugable.** Encadena ejercicios de distintos tipos en un punto de prueba. Avanza únicamente al continuar tras resolver el ejercicio; el último marca el punto completado. Después integra desbloqueo, persistencia, reanudación y repetición. Prueba el doble toque y la no duplicación de avance.
+4. **Inicio, mapa y niveles.** Integra la portada, mapa general y las cinco vistas ampliadas con los fondos aprobados y sus hitboxes relativos a la imagen. Mantén los escenarios y la navegación consistentes.
+5. **Recompensas y progreso.** Implementa fin de punto y nivel, entrega única de pista, cuaderno y desbloqueo de la búsqueda al reunir cinco pistas. Consulta `recompensas.html`. No añadas monedas ni puntuación ajena al GDD.
+6. **Desenlace.** Usa las referencias aprobadas para búsqueda del tesoro, apertura, mensaje, consulta posterior y resumen final. El contenido definitivo del mensaje y la mecánica exacta del rompecabezas siguen abiertos; usa datos de prueba identificables hasta su definición.
+7. **Auxiliares.** Integra instrucciones, pausa, salida con avance conservado, bloqueo, repetición y ajustes de audio conforme a `auxiliares.html`.
+8. **Pruebas de plataforma.** Valida cada fase antes de avanzar. Comprueba el laboratorio, navegación, persistencia y pruebas de regresión; luego exportación web/PWA, arranque sin conexión tras una primera carga, y toque real en Android. Registra en la bitácora las pruebas realizadas y las que no se pudieron ejecutar.
 
 ## Código y verificación
 
@@ -58,4 +70,4 @@ Si consultas Escalando, toma como referencia la experiencia del jugador: el avan
 
 ## Próximo trabajo
 
-Ya están cerrados en el laboratorio los diez formatos del GDD (ver `docs/BITACORA.md`). Sigue con el paso 3, **punto jugable**: encadena ejercicios de distintos tipos en un punto de prueba con datos ficticios. El índice avanza al pulsar «Continuar» tras el acierto, la interfaz muestra «Ejercicio N de M» y el último ejercicio marca el punto como completado. `TriviaRound` ya presenta un ejercicio y emite `completed`; el controlador del punto conoce la secuencia y el progreso. Después integra desbloqueo, persistencia y repetición. Cubre el recorrido en `tests/`, extendiendo `LabFlowTest` o con una base equivalente.
+La revisión visual de las pantallas está cerrada y sus recursos están organizados en el repositorio. Inspecciona el estado actual, verifica las diez pruebas del laboratorio, presenta el plan de integración y comienza después de su aprobación con la base visual compartida y la adaptación de las trivias. El siguiente hito funcional continúa siendo el **punto jugable** con datos ficticios: `TriviaRound` ya presenta un ejercicio y emite `completed`; el controlador del punto conoce la secuencia y el progreso. Cubre el recorrido en `tests/`, extendiendo `LabFlowTest` o usando una base equivalente. No des por implementadas las escenas aprobadas hasta verificarlas en Godot. Las animaciones, música, contenido bíblico específico y recursos pendientes de ejercicios podrán definirse posteriormente sin bloquear esta integración.
