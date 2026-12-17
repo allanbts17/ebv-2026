@@ -1,0 +1,5 @@
+EBV 2026 · propuesta de recursos
+- Medallones: Award Medal Badge (SVG Repo), CC0, https://www.svgrepo.com/svg/422988/award-medal-badge. Original incluido. Adaptaciones: color, gradientes, recorte de área, símbolos y número. Check y candado: Pocket Game UI, CC0, https://builtwithbumblevai.com/en/assets/pocket-game-ui/. 
+- Cofre, estrella, pergamino, libro, candado y brújula: Grab3D Cozy Item Icons, CC0, PNG transparentes originales de 512 x 512, https://grab3d.com/sprites/cozy-item-icons/. No son vectores.
+- Estrella alternativa: UI Pack Expansion, Photoshopwizard, CC0, https://opengameart.org/content/ui-pack-expansion. Separada de la hoja SVG original.
+- Cofre alternativo: SVG Repo, CC0, https://www.svgrepo.com/svg/275527/treasure-chest.

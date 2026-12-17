@@ -1,0 +1,67 @@
+{
+  "primary_text": "#594332",
+  "buttons": {
+    "gold": {
+      "bottom": "#F5B83D",
+      "top": "#FFD988",
+      "edge": "#B77B23",
+      "text": "#594332"
+    },
+    "blue": {
+      "bottom": "#176C91",
+      "top": "#237DA2",
+      "edge": "#104B68",
+      "text": "#FFFFFF"
+    },
+    "green": {
+      "bottom": "#32772D",
+      "top": "#397D32",
+      "edge": "#22551F",
+      "text": "#FFFFFF"
+    },
+    "coral": {
+      "bottom": "#B3452B",
+      "top": "#B94E32",
+      "edge": "#80301D",
+      "text": "#FFFFFF"
+    },
+    "neutral": {
+      "bottom": "#E7D5B5",
+      "top": "#FFF2D6",
+      "edge": "#A68A62",
+      "text": "#594332"
+    }
+  },
+  "cards": {
+    "normal": {
+      "fill": "#FFFDF4",
+      "edge": "#D8BB8A",
+      "text": "#594332"
+    },
+    "selected": {
+      "fill": "#D9F3FF",
+      "edge": "#36A5CE",
+      "text": "#123347"
+    },
+    "correct": {
+      "fill": "#E1F3D4",
+      "edge": "#65B957",
+      "text": "#173B19"
+    },
+    "wrong": {
+      "fill": "#FFE1D5",
+      "edge": "#EF7957",
+      "text": "#542218"
+    },
+    "help": {
+      "fill": "#FFF1B3",
+      "edge": "#E8A72B",
+      "text": "#594332"
+    }
+  },
+  "fonts": {
+    "title": "Lilita One",
+    "body": "Baloo 2",
+    "celebration": "Luckiest Guy"
+  }
+}
