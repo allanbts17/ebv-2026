@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scenes/lab/trivia_lab.gd" id="1_lab"]
 [ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="2_data_type"]
@@ -17,6 +17,10 @@
 [ext_resource type="Resource" path="res://data/lab/lab_arma_banderas.tres" id="15_banderas"]
 [ext_resource type="Resource" path="res://data/lab/lab_elige_herramientas.tres" id="16_elige_herramientas"]
 [ext_resource type="Resource" path="res://data/lab/lab_elige_desierto.tres" id="17_elige_desierto"]
+[ext_resource type="Resource" path="res://data/lab/lab_completa_brujula.tres" id="18_completa_brujula"]
+[ext_resource type="Resource" path="res://data/lab/lab_completa_tienda.tres" id="19_completa_tienda"]
+[ext_resource type="Resource" path="res://data/lab/lab_cuenta_mochila.tres" id="20_cuenta_mochila"]
+[ext_resource type="Resource" path="res://data/lab/lab_cuenta_galletas.tres" id="21_cuenta_galletas"]
 
 [node name="TriviaLab" type="Control"]
 layout_mode = 3
@@ -26,7 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
-samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto")])
+samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas")])
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1

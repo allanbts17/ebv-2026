@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CountShareExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/count_share_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+basket_names = PackedStringArray("Mochila")
+basket_targets = PackedInt32Array(4)
+extra_tokens = 2
+prompt = "[Prueba] Cada explorador lleva 2 cantimploras. Son 2 exploradores: pon sus cantimploras en la mochila."
+hint = "Cuenta de dos en dos: dos para cada explorador."
+explanation = "Dos exploradores con dos cantimploras cada uno suman cuatro."

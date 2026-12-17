@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+sentence = "La brújula siempre señala hacia el ___."
+options = PackedStringArray("norte", "río", "almuerzo")
+correct_index = 0
+prompt = "[Prueba] Toca la palabra que completa la frase."
+hint = "Es uno de los cuatro puntos cardinales."
+explanation = "La aguja de la brújula apunta al norte."
