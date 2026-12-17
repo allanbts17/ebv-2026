@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.7 · 17 de diciembre de 2026**
+**Versión 0.8 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -120,9 +120,10 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Los diez formatos aprobados. [Galería](docs/design/prototypes/trivias.html) |
 | Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Aprobado visualmente. [Referencia](docs/design/prototypes/principales.html) |
 | Cuaderno de pistas | Consultar pistas obtenidas y progreso | Aprobado visualmente. [Referencia](docs/design/prototypes/principales.html) |
-| Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Aprobado visualmente. Mecánica y contenido de ejemplo; ver [referencia](docs/design/prototypes/principales.html). |
+| Búsqueda final y cofre | Descubrir tesoro y revelar enseñanza | Aprobado visualmente. Mecánica y contenido de ejemplo; ver [referencia](docs/design/prototypes/recompensas.html). |
+| Auxiliares | Cómo jugar, pausa, salida, punto bloqueado, repetición y ajustes de audio | Aprobadas. [Galería](docs/design/prototypes/auxiliares.html) |
 
-Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles propuestas, no requisitos confirmados. Mantener el selector de comparación de logos fuera de la UI final del juego; es solo herramienta de revisión.
+Las seis auxiliares quedan aprobadas. Pantallas adicionales de carga u otras situaciones no son requisitos confirmados. Mantener el selector de comparación de logos fuera de la UI final del juego; es solo herramienta de revisión.
 
 ### Especificaciones de las pantallas aprobadas
 
@@ -139,6 +140,8 @@ Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles
 **Cuatro niveles restantes y flujo principal.** Se aprueban las ilustraciones de Galería de la Tapa, Terraza de las Tablas, Sendero de los Brotes y Dunas del Maná, ubicadas en `assets/mapa/mapa-{galeria,terraza,sendero,dunas}.webp`. Son WebP de 1024 × 1536 generados para este proyecto tomando como referencia el Patio de las Alas. Los medallones se superponen como controles; el fondo conserva proporción. Se aprueba la referencia de punto/nivel completado, cuaderno, búsqueda y cofre. El rompecabezas y el texto final siguen sujetos a definición de contenido; el HTML simula progreso y no implementa Godot.
 
 **Recompensas, progreso y desenlace.** Aprobación visual de los once estados en [recompensas.html](docs/design/prototypes/recompensas.html): punto normal/final, pista guardada automática, siguiente nivel desbloqueado, cuaderno (0/2/5 pistas y tesoro revelado), búsqueda desbloqueada, mapa en fragmentos, localización, cofre, mensaje, resumen de los cinco temas. Mantener la recompensa ligada al aprendizaje, sin monedas ni puntuación adicional. La pista se entrega una sola vez; el mensaje puede consultarse de nuevo desde el cuaderno. Las pruebas del prototipo verificaron bloqueo, colocación incorrecta y corrección, regreso al mapa editable, localización incorrecta y correcta, apertura y consulta posterior. El progreso es simulado; persiste únicamente el ajuste de sonido. No se da por implementada la persistencia ni la voz de producción de Godot. El contenido definitivo del mensaje y la mecánica exacta de búsqueda requieren definición del equipo.
+
+**Pantallas auxiliares.** Se aprueba la galería de seis diseños: instrucciones ilustradas con los cuatro pasos de la expedición; pausa sin cronómetro; confirmación para volver al nivel conservando ejercicios completados; aviso de punto bloqueado con acceso al disponible; repetición de un punto sin perder progreso; ajustes separados para efectos y lectura en voz alta. Usar los botones, tipografías, ilustraciones y recursos ya aprobados. La referencia HTML simula el regreso y la repetición; persiste preferencias locales de audio, no reproduce efectos definitivos ni guarda datos reales de avance. Los avisos deben usar el contexto real del nivel o ejercicio en Godot. Las seis propuestas fueron aprobadas expresamente junto con el flujo de recompensas y desenlace por Allan.
 
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
@@ -172,3 +175,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.6 (2026-12-17):** Allan aprueba las nueve pantallas principales; se incorporan los cuatro fondos y la referencia HTML al repositorio. Próxima revisión: estados detallados de progreso, recompensas y desenlace.
 
 - **0.7 (2026-12-17):** avance autorizado a pantallas auxiliares. Se archiva y valida el prototipo de recompensas, progreso y desenlace. Se corrige regreso al modo de ensamblaje del mapa. Las pantallas auxiliares quedan pendientes de aprobación.
+
+- **0.8 (2026-12-17):** Allan aprueba expresamente recompensas, progreso, desenlace y las seis pantallas auxiliares. Se archivan y enlazan todas las referencias visuales aprobadas. Siguiente etapa propuesta: animaciones, efectos sonoros, inventario de arte pendiente y plan de integración con Godot. No se modifican escenas ni lógica del juego.

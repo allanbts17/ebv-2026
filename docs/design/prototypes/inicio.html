@@ -95,6 +95,6 @@ try{enabled=localStorage.getItem('ebv-sound')!=='off'}catch{}
 function sync(){sound.setAttribute('aria-pressed',String(enabled));sound.setAttribute('aria-label',enabled?'Sonido activado':'Sonido desactivado')}
 sync();sound.addEventListener('click',()=>{enabled=!enabled;sync();try{localStorage.setItem('ebv-sound',enabled?'on':'off')}catch{}});
 document.querySelector('#play').addEventListener('click',()=>location.href='mapa.html');
-for(const [id,modal] of [['help','helpDialog']]){const dialog=document.getElementById(modal);document.getElementById(id).addEventListener('click',()=>dialog.showModal());dialog.querySelector('.close').addEventListener('click',()=>dialog.close())}
+document.querySelector('#help').addEventListener('click',()=>location.href='auxiliares.html');
 </script>
 </body></html>

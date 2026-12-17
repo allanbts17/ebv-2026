@@ -1,3 +1,16 @@
 # Referencias visuales aprobadas
 
-Prototipos HTML para consulta de diseño, no escenas de Godot. Abrir `inicio.html`, `mapa.html` o `nivel-1.html` o `trivia.html` o `trivias.html` o `principales.html` o `recompensas.html` desde una copia local completa del repositorio. Usan los recursos de `assets/` por rutas relativas. El mapa, la vista de nivel y la trivia conservan un selector externo de estados simulados para revisión; no forma parte de la pantalla final. Las pantallas pendientes no se archivan aquí hasta ser aprobadas.
+Prototipos HTML para consulta de diseño, **no escenas de Godot**. Abrir los archivos desde una copia local completa del repositorio. Usan los recursos de `assets/` y las fuentes locales mediante rutas relativas.
+
+| Referencia | Alcance |
+|---|---|
+| [inicio.html](inicio.html) | Portada y navegación de inicio |
+| [mapa.html](mapa.html) | Mapa general y estados |
+| [nivel-1.html](nivel-1.html) | Patio de las Alas |
+| [trivia.html](trivia.html) | Primera referencia de trivia |
+| [trivias.html](trivias.html) | Diez formatos de ejercicios |
+| [principales.html](principales.html) | Cuatro niveles restantes y recorrido principal |
+| [recompensas.html](recompensas.html) | Once estados de recompensa, progreso y desenlace |
+| [auxiliares.html](auxiliares.html) | Seis pantallas auxiliares aprobadas |
+
+Los selectores de revisión, datos de ejemplo y estados simulados no forman parte de la interfaz final. Las pruebas HTML no certifican la implementación, persistencia ni exportación en Godot. Consultar [DESIGN.md](../../../DESIGN.md) para decisiones, colores, tipografías y criterios técnicos. Mantener los recursos existentes y sus licencias.
