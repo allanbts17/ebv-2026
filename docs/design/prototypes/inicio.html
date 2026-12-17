@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F5D7A0">
+<title>El cofre de los tesoros · Inicio</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#594332;--cream:#FFF7E6;--gold:#F5B83D;--blue:#176C91;--edge:#B77B23}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{min-height:100svh;background:#243c3b;display:flex;align-items:center;justify-content:center}
+.game{position:relative;width:min(100%,480px);height:100svh;min-height:570px;max-height:950px;background:#fae5b6;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(16px,3vh,25px) 22px max(20px,env(safe-area-inset-bottom));box-shadow:0 14px 65px #0005}
+.scenery{position:absolute;z-index:-3;inset:0;background:url('../../../assets/mapa/mapa-general-v2.webp') center bottom/100% auto no-repeat;opacity:.96}
+.game::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(180deg,#fff3d8 0%,#fff3d8 13%,#fff3d8f7 39%,#fff3d8de 60%,#f5d8a666 77%,#f1c18118 100%)}
+.game::after{content:"";position:absolute;z-index:-1;inset:8px;border:1.5px solid #aa783859;border-radius:19px;pointer-events:none}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0}
+.ebv{font-weight:700;letter-spacing:.045em;color:#79552b;font-size:15px;display:flex;align-items:center;gap:9px}
+.ebv:before{content:"";display:block;width:25px;height:2px;opacity:.6;background:#B77B23}
+.sound{display:flex;align-items:center;justify-content:center;width:49px;height:49px;border-radius:15px;border:2px solid #B78B52;background:linear-gradient(#FFF9E9,#F5DFB9);color:#594332;box-shadow:0 4px 0 #9e7546;cursor:pointer}
+.sound:active{transform:translateY(3px);box-shadow:0 1px 0 #9e7546}
+.sound svg{width:29px;height:29px}
+.sound[aria-pressed="false"] .wave{display:none}.sound[aria-pressed="true"] .mute{display:none}
+.hero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;position:relative;gap:0;padding:1px 0 0}
+.logo{display:block;width:min(100%,385px);max-height:100%;height:auto;object-fit:contain;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.actions{flex-shrink:0;width:min(100%,350px);display:flex;flex-direction:column;align-items:center;gap:9px;padding-top:5px}
+button{font-family:inherit}
+.action{position:relative;isolation:isolate;background:transparent;border:0;display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;cursor:pointer;padding:7px 12px 13px;gap:10px;transition:transform .14s}
+.action::before{content:"";position:absolute;inset:0;z-index:-1;background-size:100% 100%}
+.action:active{transform:translateY(3px)}
+.action:focus-visible,.sound:focus-visible,.close:focus-visible{outline:3px solid #176C91;outline-offset:3px}
+.primary{font-family:'Lilita One',sans-serif;font-size:clamp(22px,6.2vw,28px);letter-spacing:.012em;color:var(--ink);text-shadow:0 1px 0 #fff3c7}
+.primary::before{background-image:url('../../../assets/ui/buttons/gold.svg')}
+.secondary{font-weight:700;font-size:20px;min-height:52px;color:#fff}
+.secondary::before{background-image:url('../../../assets/ui/buttons/blue.svg')}
+.action .chest{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 1px 1px #6d441e50)}
+.secondary svg{width:21px;height:21px}
+dialog{width:min(calc(100% - 42px),365px);border:3px solid #B77B23;border-radius:24px;background:#FFF6E1;color:var(--ink);padding:24px;box-shadow:0 8px 0 #79552b,0 20px 50px #31211150;text-align:center}
+dialog::backdrop{background:#30261699}
+dialog h2{font-family:'Lilita One';font-weight:400;margin:0 0 10px;font-size:28px}
+dialog p{font-size:19px;line-height:1.35;margin:0 0 18px;font-weight:600}
+dialog img{width:85px;height:85px;object-fit:contain}
+.close{border:none;background:#176C91;color:white;font-size:20px;font-weight:700;padding:8px 25px;border-radius:13px;min-height:45px;cursor:pointer}
+@media(min-width:540px){body{background:radial-gradient(ellipse at center,#557066,#263f3b 58%,#192d2c)}.game{border-radius:24px;height:min(94svh,880px);min-height:565px}}
+@media(max-height:690px){.game{padding-top:12px;padding-bottom:14px}.top{height:44px}.sound{height:41px;width:43px}.actions{gap:5px}.primary{min-height:57px;font-size:24px}.secondary{min-height:46px;font-size:18px}}
+@media(max-width:340px){.game{padding-left:17px;padding-right:17px}.primary{font-size:23px}.ebv{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Selector de revisión, separado del área del juego. */
+.review-panel{width:225px;flex-shrink:0;align-self:center;color:#fff8e7;padding:20px;background:#1e3633;border-radius:18px;border:1px solid #ffffff22}
+.review-panel label{display:block;font:400 24px 'Lilita One',sans-serif;margin-bottom:12px}
+.review-panel select{width:100%;font:700 17px 'Baloo 2',sans-serif;padding:10px;border:2px solid #e7b758;border-radius:10px;background:#fff5df;color:#594332;cursor:pointer}
+.review-panel p{font-weight:600;line-height:1.4;margin:12px 0 0;font-size:15px;color:#d2dfd5}
+body{gap:24px;padding:0 16px}
+.game{flex-shrink:0}
+.hero{container-type:size}
+.alt-mark,.guides{display:none}
+.game:not([data-logo="original"]) .logo{display:none}
+.game:not([data-logo="original"]) .alt-mark{display:block;width:min(100%,420px,70cqh);max-height:49%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 5px #132a4a25);flex-shrink:0}
+.game:not([data-logo="original"]) .guides{display:block;width:min(100%,380px,64cqh);aspect-ratio:1582/1380;clip-path:polygon(0 6%,21% 6%,24% 1%,35% 1%,38% 6%,58% 6%,63% 4.5%,73% 4.5%,78% 6%,100% 6%,100% 100%,0 100%);position:relative;overflow:hidden;flex-shrink:0;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent,#000 1.3%,#000 96%,transparent),linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.guides img{width:100%;height:auto;position:absolute;bottom:0;left:0}
+.game:not([data-logo="original"]) .hero{gap:0;justify-content:space-evenly}
+.game:not([data-logo="original"])::before{background:linear-gradient(180deg,#12477f 0%,#12477f 32%,#2a5a87 38%,#fdf0d3 45%,#fff3d8e6 70%,#f1c18118 100%)}
+.game[data-logo="azul"]::before{background:linear-gradient(180deg,#0c448a 0%,#0c448a 37%,#2b5b8c 40%,#fdf0d3 45%,#fff3d8e6 70%,#f1c18118 100%)}
+.game:not([data-logo="original"]) .ebv{color:#fff5d9}
+.game:not([data-logo="original"]) .ebv:before{background:#fbd05b}
+.game:not([data-logo="original"])::after{border-color:#fce4ab70}
+.game[data-logo="azul"] .alt-mark{border-radius:12px;filter:none}
+@media(max-width:770px){body{flex-direction:column;gap:0;padding:0;background:#263f3b}.review-panel{order:-1;width:min(100%,480px);border:none;border-radius:0;padding:10px 16px;display:flex;align-items:center;gap:12px}.review-panel label{font-size:18px;white-space:nowrap;margin:0}.review-panel select{font-size:15px;padding:5px;min-width:0}.review-panel p{display:none}.game{width:min(100%,480px);height:calc(100svh - 63px);min-height:580px;border-radius:0}}
+.game{height:min(94svh,880px)}@media(max-width:770px){.game{height:100svh;min-height:580px}}
+</style>
+</head>
+<body>
+<main class="game" data-logo="original" aria-label="Inicio de El cofre de los tesoros">
+<div class="scenery" aria-hidden="true"></div>
+<header class="top">
+<span class="ebv">EBV 2026</span>
+<button class="sound" id="sound" aria-label="Sonido activado" aria-pressed="true" title="Activar o desactivar sonido"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 14h6l8-7v22l-8-7H6Z" fill="#36A5CE" stroke="#594332" stroke-width="2.5" stroke-linejoin="round"/><path class="wave" d="M25 12q9 6 0 12m4-16q13 10 0 20" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/><path class="mute" d="m25 15 7 9m0-9-7 9" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+</header>
+<section class="hero" aria-label="El cofre de los tesoros, una promesa de amor para ti">
+<img class="logo" src="../../../assets/branding/logo-exploradores.webp" alt="El Cofre de los Tesoros: Una promesa de amor para ti. Dos niños exploradores sonrientes.">
+
+
+</section>
+<div class="actions">
+<button class="action primary" id="play"><img class="chest" src="../../../assets/ui/rewards/treasure-chest.png" alt="">¡A explorar!</button>
+<button class="action secondary" id="help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M9 8a3.2 3.2 0 1 1 5 2.7c-1.6 1-2 1.7-2 3M12 17v.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Cómo jugar</button>
+</div>
+</main>
+
+<dialog id="helpDialog" aria-labelledby="help-title"><img src="../../../assets/ui/rewards/compass.png" alt=""><h2 id="help-title">¡Exploradores!</h2><p>Recorre cinco niveles, resuelve los desafíos y reúne las pistas para encontrar el tesoro.</p><button class="close">¡Entendido!</button></dialog>
+
+<script>
+const sound=document.querySelector('#sound');let enabled=true;
+try{enabled=localStorage.getItem('ebv-sound')!=='off'}catch{}
+function sync(){sound.setAttribute('aria-pressed',String(enabled));sound.setAttribute('aria-label',enabled?'Sonido activado':'Sonido desactivado')}
+sync();sound.addEventListener('click',()=>{enabled=!enabled;sync();try{localStorage.setItem('ebv-sound',enabled?'on':'off')}catch{}});
+document.querySelector('#play').addEventListener('click',()=>location.href='mapa.html');
+for(const [id,modal] of [['help','helpDialog']]){const dialog=document.getElementById(modal);document.getElementById(id).addEventListener('click',()=>dialog.showModal());dialog.querySelector('.close').addEventListener('click',()=>dialog.close())}
+</script>
+</body></html>

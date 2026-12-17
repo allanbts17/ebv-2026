@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.1 · 17 de diciembre de 2026**
+**Versión 0.2 · 17 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -10,7 +10,7 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 - **Dirección visual aprobada:** mezcla de ilustración de aventura (cuaderno arqueológico, pintura tipo gouache, arena y terracota) con UI de juego casual: botones redondeados, relieve, colores vivos y señales claras. La ilustración aporta ambiente; la interfaz debe priorizar claridad.
 - **Identidad:** dos niños exploradores como guías, no personajes adultos. Usar el material oficial aportado por Allan; no sustituirlo por personajes generados ni modificar sus rasgos sin aprobación.
 - **Plataformas:** Android y navegador/PWA; orientación vertical, con área de juego centrada en ventanas anchas.
-- **Proceso:** presentar una pantalla a la vez, validar con Allan y registrar los cambios aquí antes de integrar su versión definitiva. No dar por aprobada una pantalla solo porque existe un prototipo.
+- **Proceso:** presentar una pantalla a la vez en el prototipo HTML, sin cambios en GitHub durante la revisión. La confirmación expresa de Allan o su solicitud de avanzar a la siguiente pantalla aprueban la pantalla actual; solo entonces guardar la referencia y actualizar este documento en GitHub. No implementar escenas o lógica de Godot sin solicitud explícita.
 
 ### Estado de decisiones
 
@@ -20,9 +20,10 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Tipografías Lilita One, Baloo 2 y Luckiest Guy | Aprobadas para avanzar |
 | Recursos externos de marcadores y recompensas de la muestra | Aprobación provisional; sustituibles tras revisión |
 | Logo original con los dos niños exploradores | Preferido y seleccionado para portada |
-| Composición de la pantalla de inicio | Propuesta visible; aprobación integral pendiente |
+| Composición de la pantalla de inicio | Aprobada al avanzar a la siguiente pantalla |
 | Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
-| Pantallas de mapa, nivel, ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
+| Mapa general | Aprobado el 17 de diciembre de 2026 |
+| Pantallas de nivel, ejercicios, cuaderno, pistas y final | Pendientes de diseño y revisión |
 
 ## 2. Identidad, arte y logo
 
@@ -111,9 +112,9 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 
 | Pantalla | Propósito | Estado / referencia |
 |---|---|---|
-| Inicio | Logo original, dos guías, acción principal «¡A explorar!», sonido y «Cómo jugar» en el prototipo | Logo seleccionado; layout y controles por confirmar. [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/) |
-| Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Siguiente pantalla a diseñar; gráfico existente |
-| Vista de nivel | Escenario ampliado, puntos interactivos, avance | Pendiente; Patio de las Alas disponible |
+| Inicio | Logo original, dos guías, acción principal «¡A explorar!», sonido y «Cómo jugar» en el prototipo | Aprobada. [Referencia de inicio](docs/design/prototypes/inicio.html) |
+| Mapa general | Campamento y cinco niveles, estados de avance, entrada al cuaderno | Aprobada. [Referencia de mapa](docs/design/prototypes/mapa.html) |
+| Vista de nivel | Escenario ampliado, puntos interactivos, avance | Siguiente propuesta: Patio de las Alas; aún no aprobada |
 | Ejercicio de trivia | Consigna, interacción de cada formato, ayuda, feedback, continuar | Pendiente de diseño final; prototipo de componentes y laboratorio existentes |
 | Fin de punto/nivel | Confirmación de avance y entrega de pista cuando corresponda | Pendiente |
 | Cuaderno de pistas | Consultar pistas obtenidas y progreso | Pendiente |
@@ -121,9 +122,15 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 
 Pantallas auxiliares (carga, ajustes, instrucciones, pausa u otras) son posibles propuestas, no requisitos confirmados. Mantener el selector de comparación de logos fuera de la UI final del juego; es solo herramienta de revisión.
 
+### Especificaciones de las pantallas aprobadas
+
+**Inicio.** Logo original con los dos niños, sobre fondo crema con el mapa suavizado; EBV 2026 y botón de sonido arriba; acciones inferiores dorada «¡A explorar!» (abre mapa) y azul «Cómo jugar». Mantener la composición vertical y eliminar el selector de logos de la experiencia final. El sonido del prototipo es únicamente un estado visual.
+
+**Mapa general.** Cabecera crema con volver, título «Mapa de la aventura», progreso de 0 a 5 niveles y sonido. El mapa original ocupa el espacio central sin deformación. Las zonas se recorren desde el campamento inferior hacia Dunas del Maná en la parte superior. Los botones alternan a ambos lados, con medallón junto a la zona y tarjeta con nombre y estado. Centros verticales aproximados (porcentaje sobre imagen visible, de nivel 1 a 5): 71.5, 55.7, 41.4, 27.2 y 13.5. Disponible: azul, número blanco dinámico; completado: verde, check; bloqueado: crema/neutro y candado gris. `medal-open-blank.svg` deriva del medallón aprobado, sin número fijo. Pie fijo: «Mi cuaderno» azul con contador de pistas, «Tesoro final» neutro bloqueado o dorado al reunir cinco pistas. El selector de progreso es externo al juego, exclusivamente para revisión. La navegación y los estados del HTML son simulados; no se consideran implementación de lógica o persistencia.
+
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
-- [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/): revisión de composición; seleccionar «Original con los niños» para la portada preferida.
+- [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/): revisión de composición; muestra las nuevas pantallas a medida que se diseñan. Los HTML archivados en `docs/design/prototypes/` conservan las referencias aprobadas.
 - [README de recursos](assets/ui/README.md), [paleta JSON](assets/ui/palette.json), [instrucciones técnicas](docs/CLAUDE.md), [GDD](docs/El%20cofre%20del%20tesoro%20-%20Reglas%20de%20trivia.md) y [bitácora](docs/BITACORA.md).
 
 ## 9. Validación y mantenimiento
@@ -141,3 +148,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 ### Historial
 
 - **0.1 (2026-12-17):** se consolida la identidad visual, recursos, tipografías y reglas de contraste; se registra la preferencia por el logo original con los dos exploradores. Próximo diseño: mapa general, tras validar la portada.
+
+- **0.2 (2026-12-17):** se aprueban inicio y mapa general; se archivan sus referencias HTML. Se establece la regla de no modificar GitHub hasta la aprobación expresa o el avance a la pantalla siguiente.

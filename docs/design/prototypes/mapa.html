@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F7DFB1">
+<title>El Cofre de los Tesoros · Mapa de la aventura</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#594332;--cream:#FFF7E6;--gold:#F5B83D;--blue:#176C91}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at center,#557066,#263f3b 58%,#192d2c);min-height:100svh;display:flex;justify-content:center;align-items:center;gap:24px;padding:10px 14px}
+button,select{font-family:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #176C91;outline-offset:3px}
+.game{width:min(100%,470px);height:min(96svh,905px);min-height:660px;background:#F8DDA6;border:2px solid #b88945;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 15px 55px #0b242c80;position:relative}
+.header{position:relative;flex-shrink:0;display:grid;grid-template-columns:48px 1fr 48px;gap:9px;align-items:center;background:linear-gradient(#FFF8E7,#F5DCA8);border-bottom:2px solid #D8BB8A;padding:12px 12px 10px;box-shadow:0 4px 8px #7f542124;z-index:1}
+.header h1{font:400 clamp(22px,5.8vw,28px)/1.05 'Lilita One',sans-serif;margin:0;text-align:center;color:#594332}
+.header .progress-label{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.1;margin-top:5px;gap:6px}
+.progress-track{display:flex;gap:4px;margin-left:2px}.progress-track span{height:9px;width:16px;border:1px solid #B89A67;background:#FFFFFF80;border-radius:5px}.progress-track span.filled{background:#397D32;border-color:#22551F}
+.icon-btn{width:48px;height:48px;border:2px solid #B78B52;background:linear-gradient(#FFF9E9,#F5DFB9);border-radius:14px;box-shadow:0 3px 0 #9e7546;display:grid;place-items:center;color:#594332;padding:0}.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9e7546}.icon-btn svg{width:27px;height:27px}.icon-btn[aria-pressed="false"] .wave{display:none}.icon-btn[aria-pressed="true"] .mute{display:none}
+.map-region{min-height:0;flex:1;display:grid;place-items:center;container-type:size;background:#EEC88B;overflow:hidden}
+.map-board{position:relative;width:min(100cqw,62.58675cqh);aspect-ratio:992/1585;isolation:isolate;overflow:hidden}
+.map-art{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;z-index:-1}
+.level{position:absolute;display:flex;align-items:center;gap:4px;border:0;padding:0;background:transparent;text-align:left;min-height:49px;color:var(--ink);transform:translateY(-50%);z-index:1;font-weight:700}
+.level.left-zone{left:36%;right:2.4%;flex-direction:row}
+.level.right-zone{right:36%;left:2.4%;flex-direction:row-reverse}
+.level .medal{width:clamp(41px,12.6cqw,59px);height:clamp(50px,15.4cqw,72px);background-size:100% 100%;background-repeat:no-repeat;flex-shrink:0;position:relative;filter:drop-shadow(0 3px 2px #5C3B2865)}
+.level[data-state="available"] .medal{background-image:url('../../../assets/ui/markers/medal-open-blank.svg')}
+.level[data-state="done"] .medal{background-image:url('../../../assets/ui/markers/medal-done.svg')}
+.level[data-state="locked"] .medal{background-image:url('../../../assets/ui/markers/medal-locked.svg')}
+.medal-number{display:none;position:absolute;inset:0;text-align:center;top:17%;font:400 clamp(19px,5.3cqw,26px)/1.05 'Lilita One';color:white;text-shadow:0 1px 2px #15526c}
+.level[data-state="available"] .medal-number{display:block}
+.level .sign{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;padding:7px 9px 6px;min-height:53px;background:#FFF6DE;border:1.8px solid #B79463;border-radius:12px;box-shadow:0 3px 0 #9973446b;line-height:1.02}
+.level .title{font-size:clamp(14px,4.1cqw,18px);font-weight:700}
+.level .status{font-size:clamp(12px,3.1cqw,13px);font-weight:700;margin-top:4px;line-height:1.05;color:#715B40}
+.level[data-state="available"] .sign{background:#176C91;border-color:#104B68;box-shadow:0 3px 0 #104B68;color:#fff}
+.level[data-state="available"] .status{color:#FFDF91}
+.level[data-state="done"] .sign{background:#E1F3D4;border-color:#65B957;color:#173B19;box-shadow:0 3px 0 #397D3266}
+.level[data-state="done"] .status{color:#22551F}
+.level:active{transform:translateY(calc(-50% + 2px))}
+.camp{position:absolute;left:50%;bottom:1.1%;transform:translateX(-50%);font:700 15px/1 'Baloo 2';background:#FFF7E6;border:1.5px solid #B79463;border-radius:20px;padding:5px 14px;white-space:nowrap}
+.footer{flex-shrink:0;background:linear-gradient(#fff6e0,#efd19a);border-top:2px solid #D6AF73;padding:9px 12px 13px;display:grid;grid-template-columns:1fr 1fr;gap:9px;z-index:1}
+.foot-btn{height:61px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 5px 10px;background-size:100% 100%;background-color:transparent;color:var(--ink);min-width:0}
+.foot-btn:active{transform:translateY(2px)}.foot-btn img{width:40px;height:40px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 1px #42301d40)}
+.foot-btn .foot-label{display:flex;flex-direction:column;text-align:left;line-height:1.02;font-weight:700;font-size:16px}.foot-btn small{font-size:13px;margin-top:4px;font-weight:600}
+#book{background-image:url('../../../assets/ui/buttons/blue.svg');color:white}#treasure{background-image:url('../../../assets/ui/buttons/neutral.svg')}#treasure[data-unlocked="true"]{background-image:url('../../../assets/ui/buttons/gold.svg')}
+.review-panel{width:246px;flex-shrink:0;background:#1e3633;border:1px solid #ffffff22;border-radius:18px;color:#fff8e7;padding:18px;align-self:center}
+.review-panel label{display:block;font:400 23px 'Lilita One';margin-bottom:10px}
+.review-panel select{width:100%;font:700 17px 'Baloo 2';padding:8px;border:2px solid #e7b758;border-radius:10px;background:#fff5df;color:#594332}
+.review-panel p{font-size:14px;line-height:1.4;color:#d2dfd5;margin:10px 0 0}
+dialog{width:min(calc(100% - 42px),365px);border:3px solid #B77B23;border-radius:24px;background:#FFF6E1;color:var(--ink);padding:22px;box-shadow:0 8px 0 #79552b,0 20px 50px #31211150;text-align:center}
+dialog::backdrop{background:#30261699}dialog h2{font:400 29px/1.15 'Lilita One';margin:0 0 8px}dialog p{font:600 18px/1.35 'Baloo 2';margin:0 0 18px}dialog .close{border:none;background:#176C91;color:white;font-size:20px;font-weight:700;padding:8px 25px;border-radius:13px;min-height:45px}
+@media(max-width:730px){body{display:flex;flex-direction:column;gap:0;padding:0;background:#263f3b}.review-panel{width:min(100%,470px);order:-1;border:0;border-radius:0;padding:8px 12px;display:flex;gap:9px;align-items:center}.review-panel label{font-size:17px;margin:0;white-space:nowrap}.review-panel select{font-size:15px;padding:4px;min-width:0}.review-panel p{display:none}.game{height:calc(100svh - 49px);min-height:660px;border-radius:0;border-width:0}}
+@media(max-width:345px){.header{grid-template-columns:41px 1fr 41px;padding:9px 8px;gap:5px}.icon-btn{width:41px;height:43px}.header h1{font-size:23px}.footer{padding:7px 6px 10px;gap:5px}.foot-btn{gap:4px}.foot-btn img{width:34px;height:34px}.foot-btn .foot-label{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="game" aria-label="Mapa general de la expedición">
+<header class="header">
+<button class="icon-btn" id="back" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m21 8-11 10 11 10M11 18h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div><h1>Mapa de la aventura</h1><div class="progress-label"><span id="levels-count">0 de 5 niveles</span><div class="progress-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div></div>
+<button class="icon-btn" id="sound" aria-pressed="true" aria-label="Sonido activado"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 14h6l8-7v22l-8-7H6Z" fill="#36A5CE" stroke="#594332" stroke-width="2.5" stroke-linejoin="round"/><path class="wave" d="M25 12q9 6 0 12m4-16q13 10 0 20" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/><path class="mute" d="m25 15 7 9m0-9-7 9" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+</header>
+<section class="map-region" aria-label="Recorrido de cinco niveles">
+ <div class="map-board">
+  <img class="map-art" src="../../../assets/mapa/mapa-general-v2.webp" alt="Mapa ilustrado, el camino conecta el campamento con las cinco zonas arqueológicas">
+  <button class="level left-zone" style="top:71.5%" data-level="1" data-state="available"><span class="medal" aria-hidden="true"><span class="medal-number">1</span></span><span class="sign"><span class="title">Patio de las Alas</span><span class="status">Nivel 1 · Disponible</span></span></button>
+  <button class="level right-zone" style="top:55.7%" data-level="2" data-state="locked"><span class="medal" aria-hidden="true"><span class="medal-number">2</span></span><span class="sign"><span class="title">Galería de la Tapa</span><span class="status">Nivel 2 · Bloqueado</span></span></button>
+  <button class="level left-zone" style="top:41.4%" data-level="3" data-state="locked"><span class="medal" aria-hidden="true"><span class="medal-number">3</span></span><span class="sign"><span class="title">Terraza de las Tablas</span><span class="status">Nivel 3 · Bloqueado</span></span></button>
+  <button class="level right-zone" style="top:27.2%" data-level="4" data-state="locked"><span class="medal" aria-hidden="true"><span class="medal-number">4</span></span><span class="sign"><span class="title">Sendero de los Brotes</span><span class="status">Nivel 4 · Bloqueado</span></span></button>
+  <button class="level left-zone" style="top:13.5%" data-level="5" data-state="locked"><span class="medal" aria-hidden="true"><span class="medal-number">5</span></span><span class="sign"><span class="title">Dunas del Maná</span><span class="status">Nivel 5 · Bloqueado</span></span></button>
+  <span class="camp">Campamento</span>
+ </div>
+</section>
+<footer class="footer">
+<button class="foot-btn" id="book"><img src="../../../assets/ui/rewards/book.png" alt=""><span class="foot-label">Mi cuaderno<small id="clues">0 de 5 pistas</small></span></button>
+<button class="foot-btn" id="treasure" data-unlocked="false"><img src="../../../assets/ui/rewards/treasure-chest.png" alt=""><span class="foot-label">Tesoro final<small id="treasure-status">Bloqueado</small></span></button>
+</footer>
+</main>
+<aside class="review-panel" aria-label="Controles de revisión">
+<label for="review">Progreso de muestra</label><select id="review"><option value="0">Inicio de aventura</option><option value="2">2 niveles completados</option><option value="5">5 niveles completados</option></select><p>Prueba los estados de niveles y pistas. El selector no será parte de la interfaz del juego.</p>
+</aside>
+<dialog id="info" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-text"></p><button class="close">Volver al mapa</button></dialog>
+<script>
+const levels=[...document.querySelectorAll('.level')],review=document.querySelector('#review'),dialog=document.querySelector('#info');let progress=0;
+const show=(title,detail)=>{document.querySelector('#info-title').textContent=title;document.querySelector('#info-text').textContent=detail;dialog.showModal()};
+function update(){
+ progress=Number(review.value);
+ for(const button of levels){let n=Number(button.dataset.level);let state=n<=progress?'done':n===progress+1?'available':'locked';button.dataset.state=state;button.querySelector('.status').textContent='Nivel '+n+' · '+({done:'Completado',available:'Disponible',locked:'Bloqueado'}[state]);button.setAttribute('aria-label',button.querySelector('.title').textContent+', '+button.querySelector('.status').textContent)}
+ document.querySelector('#levels-count').textContent=progress+' de 5 niveles';
+ document.querySelector('#clues').textContent=progress+' de 5 pistas';
+ document.querySelectorAll('.progress-track span').forEach((el,i)=>el.classList.toggle('filled',i<progress));
+ document.querySelector('#treasure').dataset.unlocked=String(progress===5);
+ document.querySelector('#treasure-status').textContent=progress===5?'Disponible':'Bloqueado';
+}
+review.addEventListener('change',update);update();
+for(const button of levels)button.addEventListener('click',()=>{const name=button.querySelector('.title').textContent,n=Number(button.dataset.level);show(name,n>progress+1?'Completa el nivel '+(n-1)+' para desbloquear esta zona.':n<=progress?'¡Nivel completado! Puedes volver a explorarlo. La vista de nivel está pendiente de diseño.':'¡Este nivel está listo para explorar! La vista de nivel será la próxima propuesta.')});
+document.querySelector('#book').addEventListener('click',()=>show('Mi cuaderno',progress===0?'Aún no tienes pistas. Completa un nivel para descubrir la primera.':'Has reunido '+progress+' de las cinco pistas. El cuaderno tendrá su propio diseño.'));
+document.querySelector('#treasure').addEventListener('click',()=>show('Tesoro final',progress===5?'¡Ya tienes todas las pistas! La búsqueda final está pendiente de diseño.':'Reúne las cinco pistas para desbloquear el tesoro final.'));
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+document.querySelector('#back').addEventListener('click',()=>location.href='inicio.html');
+const sound=document.querySelector('#sound');let enabled=true;try{enabled=localStorage.getItem('ebv-sound')!=='off'}catch{}function sync(){sound.setAttribute('aria-pressed',String(enabled));sound.setAttribute('aria-label',enabled?'Sonido activado':'Sonido desactivado')}sync();sound.addEventListener('click',()=>{enabled=!enabled;sync();try{localStorage.setItem('ebv-sound',enabled?'on':'off')}catch{}});
+</script>
+</body></html>
