@@ -32,11 +32,15 @@ func show_success(explanation: String) -> void:
 	_show("¡Correcto!", explanation, TriviaPalette.SUCCESS, [_continue_button])
 
 
-func show_error(hint: String, is_help_available: bool) -> void:
+## `detail` dice qué revisar en esta respuesta (ver TriviaExerciseView.get_error_detail()).
+func show_error(hint: String, is_help_available: bool, detail: String = "") -> void:
 	var buttons: Array[Button] = [_retry_button]
 	if is_help_available:
 		buttons.append(_help_button)
-	_show("Revisa tu respuesta", "Pista: %s" % hint, TriviaPalette.ERROR, buttons)
+	var message := "Pista: %s" % hint
+	if not detail.is_empty():
+		message = "%s\n%s" % [detail, message]
+	_show("Revisa tu respuesta", message, TriviaPalette.ERROR, buttons)
 
 
 ## Cada formato explica cómo seguir la ayuda (ver TriviaExerciseView.get_help_message()).

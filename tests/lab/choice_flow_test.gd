@@ -81,12 +81,5 @@ func _run() -> void:
 	_run_finished = true
 
 
-# --- Ayudantes ---------------------------------------------------------------
-
 func _cards() -> Array[ChoiceCard]:
-	var cards: Array[ChoiceCard] = []
-	var view := _lab.find_child("Cards", true, false)
-	for child in view.get_children():
-		if child is ChoiceCard and not child.is_queued_for_deletion():
-			cards.append(child)
-	return cards
+	return _choice_cards()

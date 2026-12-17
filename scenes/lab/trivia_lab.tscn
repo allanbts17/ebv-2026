@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scenes/lab/trivia_lab.gd" id="1_lab"]
 [ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="2_data_type"]
@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://data/lab/lab_encuentra_conchas.tres" id="13_conchas"]
 [ext_resource type="Resource" path="res://data/lab/lab_arma_tienda.tres" id="14_tienda"]
 [ext_resource type="Resource" path="res://data/lab/lab_arma_banderas.tres" id="15_banderas"]
+[ext_resource type="Resource" path="res://data/lab/lab_elige_herramientas.tres" id="16_elige_herramientas"]
+[ext_resource type="Resource" path="res://data/lab/lab_elige_desierto.tres" id="17_elige_desierto"]
 
 [node name="TriviaLab" type="Control"]
 layout_mode = 3
@@ -24,7 +26,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
-samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas")])
+samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto")])
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1

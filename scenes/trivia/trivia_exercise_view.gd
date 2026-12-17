@@ -25,6 +25,11 @@ func reveal_help() -> void:
 	push_error("%s debe implementar reveal_help()." % name)
 
 
+## Qué revisar tras un error, según la respuesta dada. Se añade a la pista; vacío = solo la pista.
+func get_error_detail() -> String:
+	return ""
+
+
 ## Texto del panel de ayuda: cómo reproducir la respuesta marcada.
 func get_help_message() -> String:
 	return "La respuesta está marcada. Tócala para continuar."

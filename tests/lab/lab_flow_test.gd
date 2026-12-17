@@ -143,5 +143,14 @@ func _label_text(node_name: String) -> String:
 	return (_lab.find_child(node_name, true, false) as Label).text
 
 
+## Tarjetas de los formatos de selección, en orden, sin las que se están borrando.
+func _choice_cards() -> Array[ChoiceCard]:
+	var cards: Array[ChoiceCard] = []
+	for child in _lab.find_child("Cards", true, false).get_children():
+		if child is ChoiceCard and not child.is_queued_for_deletion():
+			cards.append(child)
+	return cards
+
+
 func _is_catalog_visible() -> bool:
 	return (_lab.find_child("Catalog", true, false) as Control).visible

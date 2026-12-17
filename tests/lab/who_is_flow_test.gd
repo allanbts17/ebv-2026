@@ -119,8 +119,4 @@ func _sample() -> WhoIsExerciseData:
 
 
 func _cards() -> Array[ChoiceCard]:
-	var cards: Array[ChoiceCard] = []
-	for child in _lab.find_child("Cards", true, false).get_children():
-		if child is ChoiceCard and not child.is_queued_for_deletion():
-			cards.append(child)
-	return cards
+	return _choice_cards()

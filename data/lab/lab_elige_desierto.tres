@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SelectAllExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/select_all_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+options = PackedStringArray("Camello", "Pingüino", "Cactus", "Muñeco de nieve")
+correct_indices = PackedInt32Array(0, 2)
+announce_count = false
+prompt = "[Prueba] Marca todo lo que puedes encontrar en un desierto caluroso."
+hint = "Busca lo que aguanta mucho calor y poca agua."
+explanation = "El camello y el cactus viven con poca agua y mucho calor."

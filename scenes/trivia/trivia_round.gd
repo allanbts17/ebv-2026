@@ -62,7 +62,7 @@ func _on_answered(is_correct: bool) -> void:
 		_feedback.show_success(_data.explanation)
 	else:
 		_attempts.register_failure()
-		_feedback.show_error(_data.hint, _attempts.is_help_available())
+		_feedback.show_error(_data.hint, _attempts.is_help_available(), _view.get_error_detail())
 
 
 func _on_retry_requested() -> void:

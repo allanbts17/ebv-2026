@@ -1,14 +1,17 @@
 class_name ChoiceCard
 extends Button
-## Tarjeta táctil de «Escoge la mejor opción». Su estado se reconoce por color y por texto.
+## Tarjeta táctil de los formatos de selección («Escoge la mejor opción», «¿Quién es?» y
+## «Elige todas las que encajan»). Su estado se reconoce por color y por texto.
 
-enum State { NORMAL, WRONG, CORRECT, HINTED }
+enum State { NORMAL, WRONG, CORRECT, HINTED, SELECTED }
 
 const STATE_LOOKS := {
 	State.NORMAL: {"colors": TriviaPalette.NEUTRAL, "status": ""},
 	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "No es esta"},
 	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "¡Esta es!"},
 	State.HINTED: {"colors": TriviaPalette.HELP, "status": "Toca esta tarjeta"},
+	## Marcada en una selección múltiple, a la espera de «Listo».
+	State.SELECTED: {"colors": TriviaPalette.SELECTED, "status": "Elegida"},
 }
 
 ## Altura de una tarjeta con retrato: imagen, nombre y estado.
@@ -31,11 +34,13 @@ func setup(option_text: String, image: Texture2D = null) -> void:
 	set_state(State.NORMAL)
 
 
-func set_state(new_state: State) -> void:
+## `status` reemplaza el texto por defecto del estado, como «Quita esta» en una ayuda.
+func set_state(new_state: State, status: String = "") -> void:
 	state = new_state
 	var look: Dictionary = STATE_LOOKS[new_state]
 	var colors: Dictionary = look.colors
 	TriviaPalette.apply_to_button(self, colors.fill, colors.border)
-	_status_label.text = look.status
+	var status_text: String = status if not status.is_empty() else look.status
+	_status_label.text = status_text
 	_status_label.add_theme_color_override("font_color", colors.border)
-	_status_label.visible = not String(look.status).is_empty()
+	_status_label.visible = not status_text.is_empty()

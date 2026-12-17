@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SelectAllExerciseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/select_all_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+options = PackedStringArray("Pincel", "Pelota", "Lupa", "Almohada", "Pala pequeña", "Trompeta")
+correct_indices = PackedInt32Array(0, 2, 4)
+announce_count = true
+prompt = "[Prueba] Marca las 3 cosas que lleva un arqueólogo para excavar."
+hint = "Piensa en lo que sirve para cavar, limpiar o mirar de cerca."
+explanation = "El pincel limpia, la lupa muestra los detalles y la pala pequeña cava con cuidado."
