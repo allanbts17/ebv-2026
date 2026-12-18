@@ -9,6 +9,7 @@ extends FlowTestBase
 ## Ejecutar: godot --path . res://tests/game/game_flow_test.tscn
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
+const TitleLogoScript = preload("res://scenes/title/title_logo.gd")
 const TEST_PROGRESS_PATH := "user://test_progreso.json"
 const TEST_SETTINGS_PATH := "user://test_ajustes.json"
 const State := ExpeditionProgress.PointState
@@ -194,7 +195,7 @@ func _check_treasure_rules() -> void:
 
 func _walk_title() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el juego empieza en la portada")
-	var logo := _find(&"Logo") as TitleLogo
+	var logo := _find(&"Logo") as TitleLogoScript
 	_check(logo != null, "la portada usa la composición animada del logo")
 	_check(logo.get_title_art().texture.resource_path.ends_with("logo-titulo.webp"), "la portada muestra el título original")
 	_check(logo.get_ribbon_art().texture.resource_path.ends_with("logo-cinta.webp"), "la portada muestra la cinta del lema")
@@ -251,9 +252,9 @@ func _walk_title() -> void:
 	_check(not _dialog().is_open(), "el segundo toque no toca nada en el mapa")
 
 
-func _check_title_logo_layout(logo: TitleLogo, context: String) -> void:
+func _check_title_logo_layout(logo: TitleLogoScript, context: String) -> void:
 	var shown := logo.get_shown_rect()
-	var expected_ratio := TitleLogo.REFERENCE_SIZE.x / TitleLogo.REFERENCE_SIZE.y
+	var expected_ratio := TitleLogoScript.REFERENCE_SIZE.x / TitleLogoScript.REFERENCE_SIZE.y
 	var actual_ratio := shown.size.x / maxf(shown.size.y, 1.0)
 	_check(absf(actual_ratio - expected_ratio) < 0.01, "%s: el logo conserva su proporción" % context)
 	_check_inside_screen(logo.get_title_art(), "%s: título" % context)
@@ -592,7 +593,7 @@ func _walk_wide() -> void:
 	await _screenshot("juego_12b_cuaderno_ancho")
 	_game.show_title()
 	await _wait_shield()
-	_check_title_logo_layout(_find(&"Logo") as TitleLogo, "portada ancha")
+	_check_title_logo_layout(_find(&"Logo") as TitleLogoScript, "portada ancha")
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada ancha: «¡A explorar!»")
 	await _screenshot("juego_13_portada_ancha")
 	await _resize_window(PORTRAIT_SIZE)

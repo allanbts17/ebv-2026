@@ -4,6 +4,7 @@ extends Control
 ## (1582 × 2048): título «El Cofre de los Tesoros» con el Arca detrás, los dos niños exploradores
 ## animados con `Skeleton2D` + `Bone2D` + `AnimationPlayer` y la cinta por delante.
 
+const ExplorerNode = preload("res://scenes/title/explorer_rig.gd")
 const REFERENCE_SIZE := Vector2(1582.0, 2048.0)
 
 const TITLE_FRACTION := Rect2(160.0 / 1582.0, 70.0 / 2048.0, 1280.0 / 1582.0, 665.0 / 2048.0)
@@ -18,8 +19,8 @@ const GIRL_SHADOW_RADIUS := Vector2(275.0 / 1582.0, 46.0 / 2048.0)
 const SHADOW_COLOR := Color(0.30, 0.24, 0.16, 0.16)
 
 @onready var _title_art: TextureRect = %TitleArt
-@onready var _boy: ExplorerRig = %BoyExplorer
-@onready var _girl: ExplorerRig = %GirlExplorer
+@onready var _boy: ExplorerNode = %BoyExplorer
+@onready var _girl: ExplorerNode = %GirlExplorer
 @onready var _ribbon_art: TextureRect = %RibbonArt
 
 
@@ -37,11 +38,11 @@ func get_title_art() -> TextureRect:
 	return _title_art
 
 
-func get_boy() -> ExplorerRig:
+func get_boy() -> ExplorerNode:
 	return _boy
 
 
-func get_girl() -> ExplorerRig:
+func get_girl() -> ExplorerNode:
 	return _girl
 
 
