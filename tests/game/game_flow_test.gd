@@ -1,8 +1,10 @@
 extends FlowTestBase
-## Recorre el juego con clics de ratón: portada, mapa general y las cinco vistas de nivel con la
-## expedición de prueba. Comprueba los estados de niveles y puntos, los bloqueos, que los
-## medallones queden sobre la ilustración visible en vertical y en ancho, la reanudación de un
-## punto, el avance tras cerrar el juego, los dobles toques y el botón de sonido.
+## Recorre el juego con clics de ratón: portada, mapa general, las cinco vistas de nivel y las
+## recompensas con la expedición de prueba. Comprueba los estados de niveles y puntos, los
+## bloqueos, que los medallones queden sobre la ilustración visible en vertical y en ancho, la
+## reanudación de un punto, «¡Punto completado!», la entrega única de cada pista, «¡Nuevo
+## nivel!», el cuaderno, «¡Las cinco pistas!», el avance tras cerrar el juego, los dobles
+## toques y el botón de sonido.
 ## Ejecutar: godot --path . res://tests/game/game_flow_test.tscn
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
@@ -13,6 +15,8 @@ const LevelState := ExpeditionProgress.LevelState
 const Look := MedalBadge.Look
 ## Un marcador debe ser cómodo de tocar (DESIGN.md §6, holgado en unidades lógicas).
 const MIN_TOUCH := 96.0
+const NextStep := PointCompleteScreen.NextStep
+const Mark := PointTrack.Mark
 
 var _game: GameFlow
 
@@ -26,12 +30,16 @@ func _setup() -> void:
 func _run() -> void:
 	_check_data()
 	_check_level_rules()
+	_check_clue_rules()
 	await _walk_title()
 	await _walk_map_locked()
 	await _walk_level_locked()
 	await _walk_point_resume_and_finish()
 	await _walk_reload()
+	await _walk_next_point_from_reward()
 	await _walk_level_completed()
+	await _walk_clue_delivered_once()
+	await _walk_notebook()
 	await _walk_all_levels_layout()
 	await _walk_wide()
 	await _walk_treasure_unlocked()
@@ -82,6 +90,42 @@ func _check_level_rules() -> void:
 	_check(progress.count_completed_levels(expedition) == 1, "cuenta los niveles completados")
 
 
+func _check_clue_rules() -> void:
+	var expedition := _expedition()
+	_check(expedition.get_clue_region(0) == Rect2(0, 0.8, 1, 0.2) and expedition.get_clue_region(4) == Rect2(0, 0, 1, 0.2),
+		"cada nivel entrega su franja del mapa, del campamento a la última zona")
+	var symbols: Array[String] = []
+	for level in expedition.levels:
+		symbols.append(level.clue_name)
+	_check(symbols == ["Querubines", "Propiciatorio", "Tablas de la Ley", "Vara de Aarón", "Maná"],
+		"las pistas llevan los símbolos de los cinco niveles")
+	var level := expedition.get_level(0)
+	var saved_icon := level.clue_icon
+	level.clue_icon = null
+	_check(not expedition.is_valid(), "un nivel de la expedición necesita el símbolo de su pista")
+	level.clue_icon = saved_icon
+
+	var progress := ExpeditionProgress.new()
+	_check(not progress.has_clue(level) and not progress.is_clue_pending(level), "sin completar el nivel no hay pista")
+	_check(not progress.reveal_clue(level), "no se entrega una pista que no se ganó")
+	_complete_points(progress, level, 5)
+	_check(progress.has_clue(level) and progress.is_clue_pending(level), "al completar el nivel la pista espera su entrega")
+	_check(progress.count_clues(expedition) == 1 and not progress.has_all_clues(expedition), "cuenta la pista ganada")
+	_check(progress.reveal_clue(level) and not progress.is_clue_pending(level), "la pista se entrega")
+	_check(not progress.reveal_clue(level), "la pista se entrega una sola vez")
+	_check(progress.has_clue(level), "la pista entregada sigue en el cuaderno")
+
+	var store := ProgressStore.new(TEST_PROGRESS_PATH)
+	store.save(progress)
+	var loaded := store.load_progress()
+	_check(loaded.has_clue(level) and not loaded.is_clue_pending(level), "la entrega de la pista se guarda")
+	var old_format := FileAccess.open(TEST_PROGRESS_PATH, FileAccess.WRITE)
+	old_format.store_string(JSON.stringify({ "version": 1, "points": progress.to_dict() }))
+	old_format.close()
+	_check(store.load_progress().is_clue_pending(level), "un archivo sin pistas entregadas se lee y la pista queda por entregar")
+	store.clear()
+
+
 # --- Recorrido -------------------------------------------------------------------
 
 func _walk_title() -> void:
@@ -129,11 +173,25 @@ func _walk_map_locked() -> void:
 	await _screenshot("juego_03_nivel_bloqueado")
 	await _close_dialog()
 	await _click(map.get_notebook_button())
-	_check(_dialog().get_title() == "Mi cuaderno" and _dialog().get_text().begins_with("Aún no tienes pistas"),
-		"el cuaderno avisa que no hay pistas")
+	var notebook := _notebook()
+	_check(notebook != null and notebook.get_count_text() == "0 de 5 pistas", "«Mi cuaderno» abre el cuaderno con 0 de 5 pistas")
+	_check(_row_clues(notebook) == [false, false, false, false, false], "las cinco pistas están por encontrar")
+	_check(notebook.get_rows()[0].get_fragment().locked and notebook.get_rows()[0].get_clue_name() == "Querubines",
+		"una pista que falta se ve tenue y nombra su símbolo")
+	_check(notebook.get_primary_button().disabled and notebook.get_treasure_panel().get_title() == "Tesoro final bloqueado"
+		and notebook.get_treasure_panel().get_text() == "Faltan 5 pistas para descubrirlo.", "el tesoro está bloqueado y dice cuántas faltan")
+	_check_reward_layout(notebook, "cuaderno vacío")
+	await _screenshot("juego_02b_cuaderno_vacio")
+	await _click(notebook.get_rows()[0])
+	_check(_dialog().get_title() == "Pista bloqueada" and _dialog().get_text() == "Completa Patio de las Alas para encontrarla.",
+		"una pista que falta explica dónde encontrarla")
 	await _close_dialog()
+	await _click(notebook.get_secondary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«Mapa» vuelve al mapa")
+	map = _map()
 	await _click(map.get_treasure_button())
 	_check(_dialog().get_title() == "Tesoro final" and _dialog().get_text().begins_with("Reúne"), "el tesoro pide las cinco pistas")
+	_check(_dialog().get_text().ends_with("Te faltan 5."), "el tesoro dice cuántas pistas faltan")
 	await _close_dialog()
 
 	await _click(map.get_header().find_child("LeftButton", true, false) as Control)
@@ -198,7 +256,28 @@ func _walk_point_resume_and_finish() -> void:
 		"«¡Continuar!» reanuda en el ejercicio pendiente")
 	await _solve_and_continue()
 	await _solve_and_continue()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "al completar el punto se vuelve al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE, "al completar el punto aparece «¡Punto completado!»")
+	var done := _point_done()
+	_check(done.get_header().get_title() == "¡Punto completado!" and done.get_header().get_caption() == "NIVEL 1 · PUNTO 1",
+		"la cabecera ubica el punto completado")
+	_check(done.get_hero_title() == "¡Gran trabajo!" and done.get_hero_text() == "Resolviste los ejercicios del punto 1.",
+		"felicita por el punto")
+	var panels := done.get_panels()
+	_check(panels[0].get_text() == "3 de 3 · ¡Lo lograste!" and panels[0].has_mark(), "cuenta los ejercicios resueltos")
+	_check(panels[1].get_title() == "Patio de las Alas" and panels[1].get_text() == "1 de 5 puntos completados",
+		"muestra el avance del nivel")
+	_check(done.get_point_track().get_marks() == [Mark.DONE, Mark.NEXT, Mark.PENDING, Mark.PENDING, Mark.PENDING],
+		"la fila de puntos marca el completado y el siguiente")
+	_check(done.get_next_step() == NextStep.NEXT_POINT and panels[2].get_text() == "Punto 2 · Continúa la expedición."
+		and done.get_primary_button().get_title() == "¡Continuar!", "anuncia el siguiente punto")
+	_check(done.get_secondary_button().get_title() == "Volver al nivel", "ofrece volver al nivel")
+	_check(_saved().is_point_completed(_level(0), 0), "el punto ya está guardado al mostrar la recompensa")
+	_check_reward_layout(done, "punto completado")
+	await _screenshot("juego_06a_punto_completado")
+	await _wait_shield()
+	_double_click(done.get_secondary_button())
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Volver al nivel» lleva al nivel")
 	view = _level_view()
 	_check(_point_looks(view).slice(0, 3) == [Look.COMPLETED, Look.AVAILABLE, Look.LOCKED],
 		"el punto 1 queda completado y se desbloquea el 2")
@@ -206,7 +285,8 @@ func _walk_point_resume_and_finish() -> void:
 		"la cabecera cuenta el punto completado")
 	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Punto 2",
 		"la acción principal pasa al punto 2")
-	_check(_saved().is_point_completed(_level(0), 0), "el punto completado queda guardado")
+	_check(not _dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.LEVEL,
+		"el segundo toque no abre nada en el nivel")
 	await _screenshot("juego_06_punto_completado")
 
 
@@ -217,23 +297,86 @@ func _walk_reload() -> void:
 	_check(_point_looks(_level_view()).slice(0, 2) == [Look.COMPLETED, Look.AVAILABLE], "el avance sigue tras cerrar el juego")
 
 
+## Desde «¡Punto completado!», «¡Continuar!» abre el siguiente punto.
+func _walk_next_point_from_reward() -> void:
+	await _click(_level_view().get_marker(1))
+	await _solve_and_continue()
+	await _solve_and_continue()
+	var done := _point_done()
+	_check(done != null and done.get_header().get_caption() == "NIVEL 1 · PUNTO 2", "el punto 2 termina en su recompensa")
+	_check(done.get_point_track().get_marks().slice(0, 3) == [Mark.DONE, Mark.DONE, Mark.NEXT], "la fila marca dos puntos")
+	await _wait_shield()
+	_double_click(done.get_primary_button())
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT and _session().get_point_index() == 2
+		and _session().get_exercise_index() == 0, "«¡Continuar!» abre el punto 3 desde su primer ejercicio")
+	await _wait_shield()
+	_check(_session().get_exercise_index() == 0, "el segundo toque no resuelve nada en el punto nuevo")
+	await _click(_round().find_child("LeftButton", true, false) as Control)
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "se sale del punto 3 al nivel")
+
+
+## Completa el nivel 1 jugando su último ejercicio: entrega de la pista y nuevo nivel.
 func _walk_level_completed() -> void:
-	_complete_points(_game.get_progress(), _level(0), 5)
+	var level := _level(0)
+	_complete_points(_game.get_progress(), level, 4)
+	_game.get_progress().record_exercise(level, 4, 0)
 	_save()
 	_game.show_level(0)
+	await _click(_level_view().get_play_button())
+	_check(_session().get_point_index() == 4 and _session().get_exercise_index() == 1, "se juega el último ejercicio del nivel")
+	await _solve_and_continue()
+	var done := _point_done()
+	_check(done != null and done.get_next_step() == NextStep.CLUE, "el último punto anuncia la pista")
+	var clue_panel := done.get_panels()[2]
+	_check(clue_panel.get_title() == "¡Tu pista está lista!" and clue_panel.get_image() == PointCompleteScreen.SCROLL_IMAGE
+		and done.get_primary_button().get_title() == "¡Ver pista!", "invita a ver la pista")
+	_check(done.get_point_track().get_marks().all(func(mark: Mark) -> bool: return mark == Mark.DONE),
+		"los cinco puntos quedan completados")
+	_check(_saved().is_clue_pending(level), "la pista está ganada y aún sin entregar")
+	await _screenshot("juego_07a_ultimo_punto")
+
 	await _wait_shield()
-	var view := _level_view()
-	_check(view.get_header().get_progress_text() == "5 de 5 puntos", "el nivel completo muestra 5 de 5 puntos")
-	_check(view.get_clue_button().look == FooterAction.Look.GREEN and not view.get_clue_button().has_badge()
-		and view.get_clue_button().get_detail() == "Disponible", "la pista del nivel queda disponible")
-	_check(view.get_play_button().get_title() == "¡Ver pista!" and view.get_play_button().get_detail() == "Nivel completado",
-		"la acción principal invita a ver la pista")
-	await _screenshot("juego_07_nivel_completado")
-	await _click(view.get_play_button())
-	_check(_dialog().get_title() == "Pista del nivel" and _dialog().get_text().begins_with("¡Completaste Patio de las Alas!"),
-		"«¡Ver pista!» abre el aviso de la pista")
-	await _close_dialog()
-	await _click(view.get_header().find_child("LeftButton", true, false) as Control)
+	_double_click(done.get_primary_button())
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_DONE, "«¡Ver pista!» abre «¡Nivel completado!»")
+	var complete := _game.get_screen() as LevelCompleteScreen
+	_check(complete.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and complete.get_hero_title() == "¡Encontraste una pista!"
+		and complete.get_hero_text() == "Completaste Patio de las Alas.", "celebra la pista del nivel")
+	var fragment := complete.get_fragment()
+	_check(fragment.texture == _expedition().map_background and fragment.region == _expedition().get_clue_region(0)
+		and fragment.symbol == level.clue_icon and not fragment.locked, "muestra el fragmento del mapa con su símbolo")
+	_check(_art_keeps_ratio_in(fragment), "el fragmento no deforma el mapa")
+	_check(is_equal_approx(fragment.rotation_degrees, LevelCompleteScreen.FRAGMENT_TILT_DEGREES), "el fragmento va inclinado")
+	_check(complete.get_panels()[0].get_title() == "Fragmento de Querubines"
+		and complete.get_panels()[0].get_text() == "¡Ya está guardado en tu cuaderno!", "nombra la pista y dice que está guardada")
+	_check(complete.get_panels()[1].get_text() == "Se desbloqueó Galería de la Tapa.", "anuncia el nivel desbloqueado")
+	_check(complete.get_primary_button().get_title() == "¡Continuar!" and complete.get_secondary_button().get_title() == "Mi cuaderno",
+		"ofrece continuar o abrir el cuaderno")
+	_check(not _saved().is_clue_pending(level) and _saved().has_clue(level), "la entrega queda guardada")
+	_check_inside_screen(fragment, "el fragmento")
+	_check_reward_layout(complete, "nivel completado")
+	await _screenshot("juego_07b_pista")
+
+	await _wait_shield()
+	_double_click(complete.get_primary_button())
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_UNLOCKED, "«¡Continuar!» anuncia el nuevo nivel")
+	var unlocked := _game.get_screen() as LevelUnlockedScreen
+	_check(unlocked.get_header().get_title() == "¡Nuevo nivel!" and unlocked.get_hero_text() == "Ahora puedes explorar Galería de la Tapa.",
+		"nombra el nivel que se abre")
+	_check(unlocked.get_preview().texture == _level(1).background and unlocked.get_badge_text() == "Nivel 2 disponible",
+		"muestra la ilustración del nivel 2")
+	_check(unlocked.get_panels()[0].get_title() == "1 de 5 pistas", "cuenta las pistas reunidas")
+	_check(unlocked.get_collection().get_found() == [true, false, false, false, false], "la colección marca la pista del nivel 1")
+	_check_reward_layout(unlocked, "nuevo nivel")
+	await _screenshot("juego_07c_nuevo_nivel")
+	await _click(unlocked.get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _level_view().get_level() == _level(1),
+		"«¡Explorar nivel!» abre el nivel 2")
+	_check(_level_view().get_board().texture.resource_path.ends_with("mapa-galeria.webp"), "usa el fondo de la Galería")
+	await _click(_level_view().get_header().find_child("LeftButton", true, false) as Control)
 	var map := _map()
 	_check(map.get_marker(0).get_status_text() == "Nivel 1 · Completado" and map.get_marker(0).get_look() == Look.COMPLETED,
 		"el mapa marca el nivel 1 completado")
@@ -242,10 +385,65 @@ func _walk_level_completed() -> void:
 	_check(map.get_header().get_progress_text() == "1 de 5 niveles" and map.get_notebook_button().get_detail() == "1 de 5 pistas",
 		"el mapa cuenta el nivel y la pista")
 	await _screenshot("juego_08_mapa_nivel_2")
-	await _click(map.get_marker(1))
-	_check(_level_view().get_level() == _level(1) and _level_view().get_header().get_caption() == "NIVEL 2 · PERDÓN",
-		"el nivel 2 se abre con su tema")
-	_check(_level_view().get_board().texture.resource_path.ends_with("mapa-galeria.webp"), "usa el fondo de la Galería")
+
+
+## Una pista entregada se consulta, pero no se vuelve a entregar: ni al repetir un punto ni al
+## volver a abrir el juego.
+func _walk_clue_delivered_once() -> void:
+	await _click(_map().get_marker(0))
+	var view := _level_view()
+	_check(view.get_clue_button().look == FooterAction.Look.GREEN and view.get_clue_button().get_detail() == "Disponible"
+		and view.get_play_button().get_title() == "¡Ver pista!", "el nivel completo ofrece ver su pista")
+	await _screenshot("juego_09a_nivel_completado")
+	await _click(view.get_play_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().is_open() and _dialog().get_title() == "Querubines",
+		"«¡Ver pista!» muestra la pista ya entregada, sin volver a entregarla")
+	var fragment := _dialog().get_extra() as ClueFragment
+	_check(fragment != null and fragment.region == _expedition().get_clue_region(0), "el aviso muestra el fragmento")
+	await _screenshot("juego_09b_consulta_pista")
+	await _close_dialog()
+
+	await _click(view.get_marker(0))
+	_check(_session().is_replay(), "un punto completado se repite")
+	for exercise in 3:
+		await _solve_and_continue()
+	var done := _point_done()
+	_check(done != null and done.get_next_step() == NextStep.LEVEL, "al repetir el punto no se vuelve a entregar la pista")
+	_check(done.get_panels()[2].get_title() == "Nivel completado" and done.get_primary_button().get_title() == "¡Continuar!",
+		"recuerda que el nivel ya está completo")
+	await _click(done.get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "«¡Continuar!» vuelve al nivel")
+
+	await _reopen_game()
+	await _click(_find(&"PlayButton") as Control)
+	await _click(_map().get_marker(0))
+	await _click(_level_view().get_clue_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_title() == "Querubines",
+		"tras cerrar el juego la pista sigue entregada")
+	await _close_dialog()
+	await _click(_level_view().get_header().find_child("LeftButton", true, false) as Control)
+
+
+func _walk_notebook() -> void:
+	await _click(_map().get_notebook_button())
+	var notebook := _notebook()
+	_check(notebook.get_count_text() == "1 de 5 pistas" and _row_clues(notebook) == [true, false, false, false, false],
+		"el cuaderno tiene la pista del nivel 1")
+	_check(not notebook.get_rows()[0].get_fragment().locked and notebook.get_rows()[1].get_fragment().locked,
+		"la pista obtenida se ve con su símbolo y las demás tenues")
+	_check(notebook.get_treasure_panel().get_text() == "Faltan 4 pistas para descubrirlo." and notebook.get_primary_button().disabled,
+		"el tesoro sigue bloqueado")
+	_check_reward_layout(notebook, "cuaderno con una pista")
+	await _screenshot("juego_09c_cuaderno")
+	await _click(notebook.get_rows()[0])
+	_check(_dialog().get_title() == "Querubines" and _dialog().get_text() == "Pista obtenida en Patio de las Alas. Puedes usarla en la búsqueda final."
+		and _dialog().get_extra() is ClueFragment, "tocar una pista obtenida la muestra")
+	await _close_dialog()
+	await _click(notebook.get_rows()[2])
+	_check(_dialog().get_text() == "Completa Terraza de las Tablas para encontrarla.", "tocar una pista que falta dice dónde está")
+	await _close_dialog()
+	await _click(notebook.get_header().find_child("LeftButton", true, false) as Control)
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«Volver» del cuaderno lleva al mapa")
 
 
 ## Cada nivel con su fondo y sus cinco medallones en la parte visible de la ilustración.
@@ -270,6 +468,10 @@ func _walk_wide() -> void:
 	await _wait_shield()
 	_check_map_layout("mapa ancho")
 	await _screenshot("juego_12_mapa_ancho")
+	_game.show_notebook()
+	await _wait_shield()
+	_check_reward_layout(_notebook(), "cuaderno ancho")
+	await _screenshot("juego_12b_cuaderno_ancho")
 	_game.show_title()
 	await _wait_shield()
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada ancha: «¡A explorar!»")
@@ -277,19 +479,56 @@ func _walk_wide() -> void:
 	await _resize_window(PORTRAIT_SIZE)
 
 
+## Las demás pistas, con la última ganada pero sin entregar (como si se hubiera cerrado el juego
+## antes de verla): la vista del nivel la entrega y se abre «¡Las cinco pistas!».
 func _walk_treasure_unlocked() -> void:
 	for level in _expedition().levels:
 		_complete_points(_game.get_progress(), level, level.get_point_count())
+	for level_index in 4:
+		_game.get_progress().reveal_clue(_level(level_index))
 	_save()
 	_game.show_map()
 	await _wait_shield()
 	var map := _map()
-	_check(map.get_header().get_progress_text() == "5 de 5 niveles", "el mapa cuenta los cinco niveles")
+	_check(map.get_header().get_progress_text() == "5 de 5 niveles" and map.get_notebook_button().get_detail() == "5 de 5 pistas",
+		"el mapa cuenta los cinco niveles y las cinco pistas")
 	_check(map.get_treasure_button().look == FooterAction.Look.GOLD and map.get_treasure_button().get_detail() == "Disponible",
 		"con las cinco pistas el tesoro final se vuelve dorado")
 	await _screenshot("juego_14_mapa_completo")
-	await _click(map.get_treasure_button())
-	_check(_dialog().get_text().begins_with("¡Ya tienes todas las pistas!"), "el tesoro avisa que ya hay cinco pistas")
+
+	await _click(map.get_marker(4))
+	await _click(_level_view().get_play_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_DONE, "una pista sin entregar se entrega desde la vista del nivel")
+	var complete := _game.get_screen() as LevelCompleteScreen
+	_check(complete.get_panels()[0].get_title() == "Fragmento de Maná" and complete.get_fragment().region == _expedition().get_clue_region(4),
+		"entrega el fragmento de las Dunas")
+	_check(complete.get_panels()[1].get_text() == "Las cinco pistas abren la búsqueda final."
+		and complete.get_primary_button().get_title() == "¡Buscar tesoro!", "la última pista abre la búsqueda final")
+	await _screenshot("juego_15_ultima_pista")
+	await _click(complete.get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.CLUES_READY, "aparece «¡Las cinco pistas!»")
+	var ready := _game.get_screen() as CluesReadyScreen
+	_check(ready.get_header().get_title() == "¡Las cinco pistas!" and ready.get_hero_title() == "¡Ya puedes buscar el tesoro!",
+		"anuncia la búsqueda del tesoro")
+	_check(ready.get_collection().get_found() == [true, true, true, true, true], "la colección está completa")
+	_check(ready.get_panels()[1].get_title() == "5 de 5 pistas encontradas", "el cuaderno está completo")
+	_check_reward_layout(ready, "cinco pistas")
+	await _screenshot("juego_16_cinco_pistas")
+	await _click(ready.get_primary_button())
+	_check(_dialog().is_open() and _dialog().get_title() == "Búsqueda del tesoro", "«¡Buscar tesoro!» abre el aviso provisional")
+	await _close_dialog()
+
+	await _click(ready.get_secondary_button())
+	var notebook := _notebook()
+	_check(notebook.get_count_text() == "5 de 5 pistas" and not notebook.get_primary_button().disabled
+		and notebook.get_treasure_panel().get_title() == "¡La búsqueda te espera!", "el cuaderno completo habilita la búsqueda")
+	await _screenshot("juego_17_cuaderno_completo")
+	await _click(notebook.get_primary_button())
+	_check(_dialog().get_title() == "Búsqueda del tesoro", "el cuaderno lleva a la búsqueda")
+	await _close_dialog()
+	await _click(notebook.get_secondary_button())
+	await _click(_map().get_treasure_button())
+	_check(_dialog().get_title() == "Búsqueda del tesoro", "el tesoro final del mapa lleva a la búsqueda")
 	await _close_dialog()
 
 
@@ -360,6 +599,21 @@ func _check_map_layout(context: String) -> void:
 	_check(_none_overlap(map.get_markers()), "%s: los niveles no se tocan" % context)
 	_check(_art_keeps_ratio(board), "%s: el mapa conserva su proporción" % context)
 	_check_header_and_footer(map, context)
+
+
+## Cabecera y pie en la ventana, contenido sin barra de desplazamiento y botones del pie cómodos.
+func _check_reward_layout(screen: RewardScreen, context: String) -> void:
+	_check_header_and_footer(screen, context)
+	var scroll := screen.find_child("Scroll", true, false) as ScrollContainer
+	_check(not scroll.get_v_scroll_bar().visible, "%s: el contenido cabe sin desplazarse" % context)
+	for button: Control in [screen.get_secondary_button(), screen.get_primary_button()]:
+		_check(button.size.y >= MIN_TOUCH and get_viewport().get_visible_rect().encloses(button.get_global_rect()),
+			"%s: «%s» es cómodo de tocar" % [context, (button as FooterAction).get_title()])
+
+
+func _art_keeps_ratio_in(image: RoundedImage) -> bool:
+	var source := image.get_source_rect()
+	return absf(source.size.x / source.size.y - image.size.x / image.size.y) < 0.01
 
 
 func _check_header_and_footer(screen: Control, context: String) -> void:
@@ -441,6 +695,13 @@ func _solve_and_continue() -> void:
 		await _click(_find(&"PrimaryButton") as Control)
 	elif exercise is ChoiceExerciseData:
 		await _click(_choice_cards()[(exercise as ChoiceExerciseData).correct_index])
+	elif exercise is CountShareExerciseData:
+		var baskets := _find(&"Baskets").get_children().filter(func(node: Node) -> bool: return node is CountBasket)
+		for basket_index in baskets.size():
+			for token in (exercise as CountShareExerciseData).basket_targets[basket_index]:
+				await get_tree().create_timer(CountShareExerciseView.PRESS_GUARD_MSEC / 1000.0 + 0.02).timeout
+				await _click((baskets[basket_index] as CountBasket).get_plus_button())
+		await _click(_find(&"PrimaryButton") as Control)
 	else:
 		_check(false, "la prueba sabe resolver «%s»" % exercise.get_format_name())
 	await _click(_find(&"PrimaryButton") as Control)
@@ -497,6 +758,18 @@ func _level_view() -> LevelView:
 	return _game.get_screen() as LevelView
 
 
+func _point_done() -> PointCompleteScreen:
+	return _game.get_screen() as PointCompleteScreen
+
+
+func _notebook() -> NotebookScreen:
+	return _game.get_screen() as NotebookScreen
+
+
+func _row_clues(notebook: NotebookScreen) -> Array:
+	return notebook.get_rows().map(func(row: NotebookRow) -> bool: return row.has_clue)
+
+
 func _session() -> PointSession:
 	return _game.get_screen() as PointSession
 
@@ -508,4 +781,4 @@ func _round() -> TriviaRound:
 
 func _session_exercise() -> TriviaExerciseData:
 	var session := _session()
-	return _level(0).get_point(session.get_point_index()).get_exercise(session.get_exercise_index())
+	return session.get_level().get_point(session.get_point_index()).get_exercise(session.get_exercise_index())

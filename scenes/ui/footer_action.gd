@@ -135,10 +135,10 @@ func _set_sunk(is_sunk: bool) -> void:
 	_row.offset_bottom = -FACE_BOTTOM + offset
 
 
-## Título en Lilita One, más grande y centrado, para la acción principal de la pantalla.
-func set_display_title(is_display: bool) -> void:
+## Título en Lilita One, más grande y centrado, para las acciones de la pantalla.
+func set_display_title(is_display: bool, font_size: int = 34) -> void:
 	_title_label.add_theme_font_override(&"font", TITLE_FONT_DISPLAY if is_display else TITLE_FONT_BOLD)
-	_title_label.add_theme_font_size_override(&"font_size", 34 if is_display else 26)
+	_title_label.add_theme_font_size_override(&"font_size", font_size if is_display else 26)
 	var alignment := HORIZONTAL_ALIGNMENT_CENTER if is_display else HORIZONTAL_ALIGNMENT_LEFT
 	for label: Label in [_title_label, _detail_label]:
 		label.horizontal_alignment = alignment

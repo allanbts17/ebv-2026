@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/rewards/reward_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_header.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/footer_action.gd" id="3_action"]
+
+[sub_resource type="Gradient" id="Gradient_paper"]
+colors = PackedColorArray(1, 0.9647, 0.8667, 1, 0.9647, 0.851, 0.6314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_paper"]
+gradient = SubResource("Gradient_paper")
+fill = 1
+fill_from = Vector2(0.5, 0.4)
+fill_to = Vector2(1.15, 1.1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
+texture = SubResource("GradientTexture2D_paper")
+
+[node name="RewardScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_screen")
+
+[node name="Header" parent="." instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Body" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_paper")
+
+[node name="Scroll" type="ScrollContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Body/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Body/Scroll/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Footer" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"FooterPanel"
+
+[node name="Actions" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SecondaryButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_action")
+
+[node name="PrimaryButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.55
+script = ExtResource("3_action")

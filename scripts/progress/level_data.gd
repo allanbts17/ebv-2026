@@ -19,6 +19,12 @@ extends Resource
 ## orden de `points`.
 @export var point_positions: PackedVector2Array = PackedVector2Array()
 
+@export_group("Pista")
+## Elemento estudiado que da nombre a la pista («Querubines»). La pista es un fragmento del mapa
+## general con este símbolo (GDD, «Las cinco pistas y el tesoro»).
+@export var clue_name: String = ""
+@export var clue_icon: Texture2D
+
 
 func get_point_count() -> int:
 	return points.size()
@@ -39,6 +45,10 @@ func get_caption() -> String:
 	if not theme.is_empty():
 		caption += " · " + theme
 	return caption.to_upper()
+
+
+func has_clue() -> bool:
+	return not clue_name.is_empty() and clue_icon != null
 
 
 func has_scenery() -> bool:

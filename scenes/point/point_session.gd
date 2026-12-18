@@ -35,6 +35,10 @@ func start(level: LevelData, point_index: int, progress: ExpeditionProgress, sto
 	_show_exercise(progress.get_start_exercise(level, point_index))
 
 
+func get_level() -> LevelData:
+	return _level
+
+
 func get_point_index() -> int:
 	return _point_index
 

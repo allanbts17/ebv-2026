@@ -7,6 +7,8 @@ extends RefCounted
 ## - Un punto en curso se reanuda desde el siguiente ejercicio pendiente.
 ## - Un punto completado se puede repetir desde el primero sin perder su estado.
 ## - Un nivel se completa con todos sus puntos y desbloquea el siguiente de la expedición.
+## - Al completar un nivel su pista queda en el cuaderno. Se entrega («¡Nivel completado!») una
+##   sola vez: repetir sus puntos no la vuelve a entregar.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
 enum LevelState { LOCKED, AVAILABLE, COMPLETED }
@@ -16,6 +18,8 @@ const KEY_COMPLETED := "completed"
 
 ## Clave «nivel/punto» → { "done": int, "completed": bool }.
 var _points: Dictionary[String, Dictionary] = {}
+## Identificadores de los niveles cuya pista ya se entregó.
+var _revealed_clues: Dictionary[String, bool] = {}
 
 
 static func point_key(level: LevelData, point_index: int) -> String:
@@ -94,6 +98,40 @@ func count_completed_levels(expedition: ExpeditionData) -> int:
 	return count
 
 
+# --- Pistas ----------------------------------------------------------------------
+
+## La pista de un nivel está en el cuaderno desde que se completa el nivel.
+func has_clue(level: LevelData) -> bool:
+	return is_level_completed(level)
+
+
+func count_clues(expedition: ExpeditionData) -> int:
+	return count_completed_levels(expedition)
+
+
+func has_all_clues(expedition: ExpeditionData) -> bool:
+	return count_clues(expedition) == expedition.get_level_count()
+
+
+## La pista está ganada y aún no se mostró su entrega.
+func is_clue_pending(level: LevelData) -> bool:
+	return has_clue(level) and not _revealed_clues.has(String(level.id))
+
+
+## Marca la pista como entregada. Devuelve falso si no había una entrega pendiente.
+func reveal_clue(level: LevelData) -> bool:
+	if not is_clue_pending(level):
+		return false
+	_revealed_clues[String(level.id)] = true
+	return true
+
+
+func get_revealed_clues() -> PackedStringArray:
+	return PackedStringArray(_revealed_clues.keys())
+
+
+# --- Ejercicios -------------------------------------------------------------------
+
 ## Registra el ejercicio completado. Solo avanza si es el siguiente pendiente de un punto
 ## desbloqueado y sin completar; devuelve falso si no cambió nada (repetición, doble aviso o
 ## punto bloqueado). El último ejercicio completa el punto.
@@ -113,16 +151,20 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 
 
 func is_empty() -> bool:
-	return _points.is_empty()
+	return _points.is_empty() and _revealed_clues.is_empty()
 
 
+## Avance de los puntos, para guardar; las pistas entregadas van aparte (`get_revealed_clues`).
 func to_dict() -> Dictionary:
 	return _points.duplicate(true)
 
 
 ## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
-static func from_dict(source: Dictionary) -> ExpeditionProgress:
+static func from_dict(source: Dictionary, revealed_clues: Array = []) -> ExpeditionProgress:
 	var progress := ExpeditionProgress.new()
+	for level_id: Variant in revealed_clues:
+		if level_id is String:
+			progress._revealed_clues[level_id] = true
 	for key: Variant in source:
 		var entry: Variant = source[key]
 		if not (key is String and entry is Dictionary):

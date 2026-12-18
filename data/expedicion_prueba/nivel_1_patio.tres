@@ -16,6 +16,8 @@
 [ext_resource type="Resource" path="res://data/lab/lab_historia_planta.tres" id="13_historia_planta"]
 [ext_resource type="Resource" path="res://data/lab/lab_cuenta_mochila.tres" id="14_cuenta_mochila"]
 
+[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_alas.svg" id="41_clue"]
+
 [sub_resource type="Resource" id="Point_1"]
 script = ExtResource("2_point")
 exercises = Array[ExtResource("3_exercise")]([ExtResource("4_escoge_linterna"), ExtResource("5_quien_lupa"), ExtResource("6_elige_desierto")])
@@ -45,3 +47,5 @@ theme = "Reverencia"
 points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5")])
 background = ExtResource("40_background")
 point_positions = PackedVector2Array(0.28, 0.73, 0.71, 0.65, 0.29, 0.53, 0.72, 0.39, 0.29, 0.29)
+clue_name = "Querubines"
+clue_icon = ExtResource("41_clue")

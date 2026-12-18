@@ -4,7 +4,9 @@ extends RefCounted
 ## del navegador, así que el avance se conserva sin conexión.
 
 const GAME_PATH := "user://progreso.json"
-const FORMAT_VERSION := 1
+## La versión 2 añade las pistas entregadas («revealed_clues»). Un archivo de la versión 1 se
+## lee igual: sus pistas se entregan al volver a sus niveles.
+const FORMAT_VERSION := 2
 
 var path: String
 
@@ -23,7 +25,8 @@ func load_progress() -> ExpeditionProgress:
 	if parse_error != OK or not parsed is Dictionary or not parsed.get("points") is Dictionary:
 		push_warning("El archivo de avance «%s» no se pudo leer; se empieza de cero." % path)
 		return ExpeditionProgress.new()
-	return ExpeditionProgress.from_dict(parsed["points"])
+	var revealed: Variant = parsed.get("revealed_clues", [])
+	return ExpeditionProgress.from_dict(parsed["points"], revealed if revealed is Array else [])
 
 
 func save(progress: ExpeditionProgress) -> bool:
@@ -31,7 +34,12 @@ func save(progress: ExpeditionProgress) -> bool:
 	if file == null:
 		push_error("No se pudo guardar el avance en «%s» (error %d)." % [path, FileAccess.get_open_error()])
 		return false
-	file.store_string(JSON.stringify({ "version": FORMAT_VERSION, "points": progress.to_dict() }, "\t"))
+	var data := {
+		"version": FORMAT_VERSION,
+		"points": progress.to_dict(),
+		"revealed_clues": Array(progress.get_revealed_clues()),
+	}
+	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 	return true
 

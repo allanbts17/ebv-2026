@@ -54,9 +54,9 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 	_header.set_progress("%d de %d niveles" % [completed, level_count], completed, level_count)
 	for level_index in level_count:
 		_markers[level_index].show_level(expedition.get_level(level_index), progress.get_level_state(expedition, level_index))
-	# PROVISIONAL hasta la fase 5: cada nivel completado cuenta como una pista entregada.
-	_notebook_button.set_texts("Mi cuaderno", "%d de %d pistas" % [completed, level_count])
-	var treasure_open := completed == level_count
+	var clues := progress.count_clues(expedition)
+	_notebook_button.set_texts("Mi cuaderno", "%d de %d pistas" % [clues, level_count])
+	var treasure_open := progress.has_all_clues(expedition)
 	_treasure_button.set_look(FooterAction.Look.GOLD if treasure_open else FooterAction.Look.NEUTRAL)
 	_treasure_button.set_texts("Tesoro final", "Disponible" if treasure_open else "Bloqueado")
 

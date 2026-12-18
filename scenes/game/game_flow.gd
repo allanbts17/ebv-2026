@@ -1,19 +1,25 @@
 class_name GameFlow
 extends Control
-## Recorrido del juego: portada → mapa general → vista de nivel → punto, y de vuelta. Es el
-## dueño del avance (lo carga al empezar; `PointSession` lo guarda al completar cada ejercicio)
-## y de los ajustes. Cada pantalla solo muestra su estado y avisa lo que se tocó; aquí se decide
+## Recorrido del juego: portada → mapa general → vista de nivel → punto → «¡Punto completado!»,
+## y al completar un nivel la entrega de su pista → «¡Nuevo nivel!» o, con todas las pistas,
+## «¡Las cinco pistas!». El cuaderno se abre desde el mapa y desde las recompensas. Es el
+## dueño del avance (lo carga al empezar; `PointSession` lo guarda al completar cada ejercicio;
+## aquí se guarda la entrega de cada pista) y de los ajustes. Cada pantalla solo muestra su estado y avisa lo que se tocó; aquí se decide
 ## adónde ir. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
-enum Screen { TITLE, MAP, LEVEL, POINT }
+enum Screen { TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, CLUES_READY }
 
 const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
 const MAP_SCENE: PackedScene = preload("res://scenes/map/world_map.tscn")
 const LEVEL_SCENE: PackedScene = preload("res://scenes/level/level_view.tscn")
 const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tscn")
+const POINT_DONE_SCENE: PackedScene = preload("res://scenes/rewards/point_complete_screen.tscn")
+const LEVEL_DONE_SCENE: PackedScene = preload("res://scenes/rewards/level_complete_screen.tscn")
+const LEVEL_UNLOCKED_SCENE: PackedScene = preload("res://scenes/rewards/level_unlocked_screen.tscn")
+const NOTEBOOK_SCENE: PackedScene = preload("res://scenes/rewards/notebook_screen.tscn")
+const CLUES_READY_SCENE: PackedScene = preload("res://scenes/rewards/clues_ready_screen.tscn")
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
-const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
 const CHEST_IMAGE: Texture2D = preload("res://assets/ui/rewards/treasure-chest.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 
@@ -28,6 +34,7 @@ var _settings: GameSettings
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
 var _level_index: int = -1
+var _point_index: int = -1
 
 @onready var _screen_host: Control = %ScreenHost
 @onready var _dialog: InfoDialog = %InfoDialog
@@ -60,7 +67,7 @@ func show_map() -> void:
 	map.show_expedition(expedition, _progress)
 	map.back_requested.connect(show_title)
 	map.level_requested.connect(_on_level_requested)
-	map.notebook_requested.connect(_show_notebook)
+	map.notebook_requested.connect(show_notebook)
 	map.treasure_requested.connect(_show_treasure)
 	map.sound_toggled.connect(_toggle_sound)
 
@@ -74,17 +81,80 @@ func show_level(level_index: int) -> void:
 	view.show_level(_current_level(), _progress)
 	view.back_requested.connect(show_map)
 	view.point_requested.connect(_on_point_requested)
-	view.clue_requested.connect(_show_clue)
+	view.clue_requested.connect(_on_clue_requested)
 	view.sound_toggled.connect(_toggle_sound)
 
 
 ## Juega un punto desbloqueado del nivel abierto.
 func open_point(point_index: int) -> void:
+	_point_index = point_index
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
-	session.point_completed.connect(_on_point_finished.unbind(1))
-	session.exit_requested.connect(_on_point_finished)
+	session.point_completed.connect(show_point_complete.unbind(1))
+	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _progress, _store)
+
+
+## «¡Punto completado!» tras el último ejercicio del punto abierto, también al repetirlo.
+func show_point_complete() -> void:
+	var level := _current_level()
+	var next_step := PointCompleteScreen.NextStep.LEVEL
+	if _progress.is_clue_pending(level):
+		next_step = PointCompleteScreen.NextStep.CLUE
+	elif _progress.get_next_point(level) != -1:
+		next_step = PointCompleteScreen.NextStep.NEXT_POINT
+	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
+	screen.show_result(level, _point_index, _progress, next_step)
+	screen.back_requested.connect(show_level.bind(_level_index))
+	screen.secondary_pressed.connect(show_level.bind(_level_index))
+	match next_step:
+		PointCompleteScreen.NextStep.CLUE:
+			screen.primary_pressed.connect(show_level_complete)
+		PointCompleteScreen.NextStep.NEXT_POINT:
+			screen.primary_pressed.connect(open_point.bind(_progress.get_next_point(level)))
+		PointCompleteScreen.NextStep.LEVEL:
+			screen.primary_pressed.connect(show_level.bind(_level_index))
+
+
+## «¡Nivel completado!»: entrega la pista del nivel abierto y guarda que ya se entregó.
+func show_level_complete() -> void:
+	if _progress.reveal_clue(_current_level()):
+		_store.save(_progress)
+	var screen := _open_reward(LEVEL_DONE_SCENE, Screen.LEVEL_DONE) as LevelCompleteScreen
+	screen.show_level(expedition, _level_index, _progress)
+	screen.back_requested.connect(show_level.bind(_level_index))
+	screen.secondary_pressed.connect(show_notebook)
+	if _progress.has_all_clues(expedition):
+		screen.primary_pressed.connect(show_clues_ready)
+	else:
+		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
+
+
+## «¡Nuevo nivel!»: anuncia el nivel que se acaba de desbloquear.
+func show_level_unlocked(level_index: int) -> void:
+	var screen := _open_reward(LEVEL_UNLOCKED_SCENE, Screen.LEVEL_UNLOCKED) as LevelUnlockedScreen
+	screen.show_unlocked(expedition, level_index, _progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(show_level.bind(level_index))
+
+
+func show_notebook() -> void:
+	var screen := _open_reward(NOTEBOOK_SCENE, Screen.NOTEBOOK) as NotebookScreen
+	screen.show_notebook(expedition, _progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_map)
+	screen.primary_pressed.connect(_start_treasure_search)
+	screen.clue_selected.connect(_show_clue_details)
+
+
+## «¡Las cinco pistas!»: la búsqueda del tesoro queda desbloqueada.
+func show_clues_ready() -> void:
+	var screen := _open_reward(CLUES_READY_SCENE, Screen.CLUES_READY) as CluesReadyScreen
+	screen.show_clues(expedition, _progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(_start_treasure_search)
 
 
 func get_screen() -> Control:
@@ -115,6 +185,14 @@ func _current_level() -> LevelData:
 	return expedition.get_level(_level_index)
 
 
+func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
+	var screen := scene.instantiate() as RewardScreen
+	_replace_screen(screen, kind)
+	screen.set_sound_enabled(_settings.sound_enabled)
+	screen.sound_toggled.connect(_toggle_sound)
+	return screen
+
+
 func _replace_screen(screen: Control, kind: Screen) -> void:
 	_dialog.dismiss()
 	if _screen != null:
@@ -143,12 +221,6 @@ func _on_point_requested(point_index: int) -> void:
 			"Completa el punto %d para desbloquear este desafío." % point_index, "Volver al nivel", PADLOCK_IMAGE)
 
 
-## Al terminar o salir de un punto se vuelve a su nivel, con el avance ya guardado.
-## PROVISIONAL hasta la fase 5, que muestra antes «¡Punto completado!».
-func _on_point_finished() -> void:
-	show_level(_level_index)
-
-
 func _toggle_sound() -> void:
 	_settings.sound_enabled = not _settings.sound_enabled
 	_settings.apply()
@@ -164,27 +236,47 @@ func _show_help() -> void:
 			"¡Entendido!", COMPASS_IMAGE)
 
 
-## PROVISIONAL hasta el cuaderno de la fase 5.
-func _show_notebook() -> void:
-	var clues := _progress.count_completed_levels(expedition)
-	var text := "Aún no tienes pistas. Completa un nivel para descubrir la primera."
-	if clues > 0:
-		text = "Has reunido %d de las %d pistas." % [clues, expedition.get_level_count()]
-	_dialog.open("Mi cuaderno", text, "Volver al mapa", BOOK_IMAGE)
+## Sin todas las pistas el tesoro explica qué falta.
+func _show_treasure() -> void:
+	if _progress.has_all_clues(expedition):
+		_start_treasure_search()
+		return
+	var missing := expedition.get_level_count() - _progress.count_clues(expedition)
+	_dialog.open("Tesoro final",
+			"Reúne las %d pistas para desbloquear el tesoro final. Te falta%s %d." % [
+				expedition.get_level_count(), "" if missing == 1 else "n", missing],
+			"Volver al mapa", CHEST_IMAGE)
 
 
 ## PROVISIONAL hasta la búsqueda del tesoro de la fase 6.
-func _show_treasure() -> void:
-	var text := "Reúne las %d pistas para desbloquear el tesoro final." % expedition.get_level_count()
-	if _progress.count_completed_levels(expedition) == expedition.get_level_count():
-		text = "¡Ya tienes todas las pistas! Pronto podrás buscar el tesoro."
-	_dialog.open("Tesoro final", text, "Volver al mapa", CHEST_IMAGE)
+func _start_treasure_search() -> void:
+	_dialog.open("Búsqueda del tesoro", "¡Ya tienes todas las pistas! Pronto podrás unirlas y buscar el cofre.",
+			"Entendido", COMPASS_IMAGE)
 
 
-## PROVISIONAL hasta la entrega de la pista de la fase 5.
-func _show_clue() -> void:
+## «Pista del nivel» y «¡Ver pista!» de la vista del nivel: sin completar el nivel explica qué
+## falta; con la pista sin entregar, la entrega; ya entregada, la muestra.
+func _on_clue_requested() -> void:
 	var level := _current_level()
-	var text := "Completa los %d puntos para descubrir la pista de %s." % [level.get_point_count(), level.title]
-	if _progress.is_level_completed(level):
-		text = "¡Completaste %s! Pronto podrás ver aquí la pista del nivel." % level.title
-	_dialog.open("Pista del nivel", text, "Volver al nivel", SCROLL_IMAGE)
+	if _progress.is_clue_pending(level):
+		show_level_complete()
+	elif _progress.has_clue(level):
+		_show_clue_details(_level_index)
+	else:
+		_dialog.open("Pista del nivel",
+				"Completa los %d puntos para descubrir la pista de %s." % [level.get_point_count(), level.title],
+				"Volver al nivel", SCROLL_IMAGE)
+
+
+## La pista de un nivel con su fragmento, o cómo conseguirla si aún falta.
+func _show_clue_details(level_index: int) -> void:
+	var level := expedition.get_level(level_index)
+	if not _progress.has_clue(level):
+		_dialog.open("Pista bloqueada", "Completa %s para encontrarla." % level.title, "Entendido", PADLOCK_IMAGE)
+		return
+	var fragment := ClueFragment.new()
+	fragment.show_clue(expedition, level_index)
+	fragment.custom_minimum_size = Vector2(440, 140)
+	fragment.symbol_size = 62.0
+	_dialog.open(level.clue_name, "Pista obtenida en %s. Puedes usarla en la búsqueda final." % level.title,
+			"Entendido", null, fragment)

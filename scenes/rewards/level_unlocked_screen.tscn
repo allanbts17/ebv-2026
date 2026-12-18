@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rewards/reward_screen.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scenes/rewards/level_unlocked_screen.gd" id="2_script"]
+
+[node name="LevelUnlockedScreen" instance=ExtResource("1_base")]
+script = ExtResource("2_script")

@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/lab/lab_arma_tienda.tres" id="9_arma_tienda"]
 [ext_resource type="Resource" path="res://data/lab/lab_escoge_pincel.tres" id="10_escoge_pincel"]
 
+[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_canasta.svg" id="41_clue"]
+
 [sub_resource type="Resource" id="Point_1"]
 script = ExtResource("2_point")
 exercises = Array[ExtResource("3_exercise")]([ExtResource("4_ordena_brujula"), ExtResource("5_cuenta_mochila")])
@@ -41,3 +43,5 @@ theme = "Confianza y gratitud"
 points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5")])
 background = ExtResource("40_background")
 point_positions = PackedVector2Array(0.28, 0.76, 0.72, 0.65, 0.29, 0.53, 0.72, 0.39, 0.29, 0.27)
+clue_name = "Maná"
+clue_icon = ExtResource("41_clue")
