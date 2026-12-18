@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title_logo.gd" id="1_logo"]
+[ext_resource type="Script" path="res://scenes/title/explorer_sprite.gd" id="2_explorer"]
+[ext_resource type="Texture2D" path="res://assets/branding/logo-titulo.webp" id="3_title"]
+[ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-idle.webp" id="4_boy"]
+[ext_resource type="Texture2D" path="res://assets/branding/exploradora-nina-idle.webp" id="5_girl"]
+[ext_resource type="Texture2D" path="res://assets/branding/logo-cinta.webp" id="6_ribbon"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_multiply"]
+blend_mode = 3
+
+[node name="TitleLogo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_logo")
+
+[node name="TitleArt" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_multiply")
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("3_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoyExplorer" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_explorer")
+sprite_sheet = ExtResource("4_boy")
+frame_count = 4
+phase_offset = 0.0
+speed_scale = 1.0
+breath_period = 3.2
+lens_glint_enabled = false
+
+[node name="GirlExplorer" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_explorer")
+sprite_sheet = ExtResource("5_girl")
+frame_count = 4
+phase_offset = 1.6
+speed_scale = 0.85
+breath_period = 3.7
+lens_glint_enabled = true
+
+[node name="RibbonArt" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("6_ribbon")
+expand_mode = 1
+stretch_mode = 5

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/title/title_screen.gd" id="1_title"]
 [ext_resource type="Texture2D" path="res://assets/mapa/mapa-general-v2.webp" id="2_map"]
-[ext_resource type="Texture2D" path="res://assets/branding/logo-exploradores.webp" id="3_logo"]
+[ext_resource type="PackedScene" path="res://scenes/title/title_logo.tscn" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
 [ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
@@ -29,9 +29,6 @@ corner_radius_top_left = 28
 corner_radius_top_right = 28
 corner_radius_bottom_right = 28
 corner_radius_bottom_left = 28
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_multiply"]
-blend_mode = 3
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -130,15 +127,10 @@ icon = ExtResource("4_audio")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Logo" type="TextureRect" parent="Margins/Layout"]
+[node name="Logo" parent="Margins/Layout" instance=ExtResource("3_logo")]
 unique_name_in_owner = true
-material = SubResource("CanvasItemMaterial_multiply")
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
-texture = ExtResource("3_logo")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Actions" type="VBoxContainer" parent="Margins/Layout"]
 custom_minimum_size = Vector2(540, 0)

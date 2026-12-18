@@ -1,7 +1,7 @@
 class_name TitleScreen
 extends Control
-## Portada (inicio.html): logo original con los dos exploradores sobre el mapa suavizado,
-## «EBV 2026» y sonido arriba, y abajo «¡A explorar!» (abre el mapa) y «Cómo jugar».
+## Portada (inicio.html): logo de portada con los dos exploradores animados (cuerpo maestro
+## bloqueado + parpadeo quirúrgico + shader a 60 FPS) sobre el mapa suavizado.
 
 signal play_requested
 signal help_requested
