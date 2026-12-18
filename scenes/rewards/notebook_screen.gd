@@ -3,7 +3,7 @@ extends RewardScreen
 ## «Mi cuaderno» (recompensas.html, cuaderno con 0, 2 y 5 pistas): cuántas pistas hay, una fila
 ## por nivel con su fragmento (tenue y con candado si falta) y el estado del tesoro final. Tocar
 ## una fila avisa `clue_selected` para mostrarla o explicar cómo conseguirla. Pie: «Mapa» y
-## «Buscar tesoro», que solo se activa con todas las pistas.
+## «Buscar tesoro», que solo se activa con todas las pistas; encontrado el tesoro, «Ver mensaje».
 
 signal clue_selected(level_index: int)
 
@@ -46,7 +46,10 @@ func show_notebook(expedition: ExpeditionData, progress: ExpeditionProgress) -> 
 		_rows.append(row)
 	_content.add_child(journal)
 
-	if is_complete:
+	if progress.is_treasure_found():
+		_treasure_panel = _add_panel(RewardPanel.Look.GREEN, "¡Tesoro descubierto!",
+				"Puedes volver a escuchar la enseñanza.", COMPASS_IMAGE)
+	elif is_complete:
 		_treasure_panel = _add_panel(RewardPanel.Look.GREEN, "¡La búsqueda te espera!",
 				"Une tus fragmentos y busca el cofre.", COMPASS_IMAGE)
 	else:
@@ -54,7 +57,7 @@ func show_notebook(expedition: ExpeditionData, progress: ExpeditionProgress) -> 
 		_treasure_panel = _add_panel(RewardPanel.Look.PAPER, "Tesoro final bloqueado",
 				"Falta 1 pista para descubrirlo." if missing == 1 else "Faltan %d pistas para descubrirlo." % missing,
 				CHEST_IMAGE)
-	_set_actions("Mapa", "Buscar tesoro", is_complete)
+	_set_actions("Mapa", "Ver mensaje" if progress.is_treasure_found() else "Buscar tesoro", is_complete)
 
 
 func get_rows() -> Array[NotebookRow]:

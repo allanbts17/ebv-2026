@@ -12,6 +12,10 @@ extends Resource
 ## orden de `levels`. Los botones alternan de lado empezando por la derecha del camino.
 @export var map_heights: PackedFloat32Array = PackedFloat32Array()
 
+@export_group("Búsqueda final")
+## El mapa en fragmentos, el lugar del cofre y su mensaje.
+@export var treasure: TreasureData
+
 
 func get_level_count() -> int:
 	return levels.size()
@@ -30,6 +34,8 @@ func get_clue_region(level_index: int) -> Rect2:
 
 func is_valid() -> bool:
 	if levels.is_empty() or map_background == null or map_heights.size() != levels.size():
+		return false
+	if treasure == null or not treasure.is_valid(levels.size()):
 		return false
 	var ids := {}
 	for level in levels:

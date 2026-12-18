@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreasureData" format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure/treasure_data.gd" id="1_treasure"]
+
+[resource]
+script = ExtResource("1_treasure")
+id = &"prueba_tesoro"
+tray_order = PackedInt32Array(2, 4, 0, 3, 1)
+place_name = "los relieves de alas"
+place_hint = "Busca las dos alas talladas en las piedras del mapa."
+near_miss_text = "¡Casi! Busca las dos alas talladas en las piedras."
+spot_positions = PackedVector2Array(0.18, 0.2, 0.77, 0.56, 0.2, 0.7)
+spot_names = PackedStringArray("Canastas", "Galería", "Relieves de alas")
+treasure_spot = 2
+reveal_title = "¡Una promesa de amor!"
+message_title = "El verdadero tesoro"
+message_text = "El amor de Dios y las enseñanzas de su Palabra son un tesoro que podemos llevar siempre con nosotros."

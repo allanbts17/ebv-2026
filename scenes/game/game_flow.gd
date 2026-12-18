@@ -2,12 +2,17 @@ class_name GameFlow
 extends Control
 ## Recorrido del juego: portada → mapa general → vista de nivel → punto → «¡Punto completado!»,
 ## y al completar un nivel la entrega de su pista → «¡Nuevo nivel!» o, con todas las pistas,
-## «¡Las cinco pistas!». El cuaderno se abre desde el mapa y desde las recompensas. Es el
+## «¡Las cinco pistas!». Con ellas, la búsqueda del tesoro → «¡Encontraste el cofre!» → el
+## mensaje del cofre → «¡Expedición completada!»; encontrado el tesoro, su mensaje se vuelve a
+## ver desde el cuaderno y el mapa. El cuaderno se abre desde el mapa y desde las recompensas. Es el
 ## dueño del avance (lo carga al empezar; `PointSession` lo guarda al completar cada ejercicio;
-## aquí se guarda la entrega de cada pista) y de los ajustes. Cada pantalla solo muestra su estado y avisa lo que se tocó; aquí se decide
+## aquí se guardan la entrega de cada pista y el tesoro encontrado) y de los ajustes. Cada pantalla solo muestra su estado y avisa lo que se tocó; aquí se decide
 ## adónde ir. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
-enum Screen { TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, CLUES_READY }
+enum Screen {
+	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, CLUES_READY,
+	TREASURE_SEARCH, CHEST, TREASURE_MESSAGE, SUMMARY,
+}
 
 const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
 const MAP_SCENE: PackedScene = preload("res://scenes/map/world_map.tscn")
@@ -18,6 +23,10 @@ const LEVEL_DONE_SCENE: PackedScene = preload("res://scenes/rewards/level_comple
 const LEVEL_UNLOCKED_SCENE: PackedScene = preload("res://scenes/rewards/level_unlocked_screen.tscn")
 const NOTEBOOK_SCENE: PackedScene = preload("res://scenes/rewards/notebook_screen.tscn")
 const CLUES_READY_SCENE: PackedScene = preload("res://scenes/rewards/clues_ready_screen.tscn")
+const SEARCH_SCENE: PackedScene = preload("res://scenes/treasure/treasure_search_screen.tscn")
+const CHEST_SCENE: PackedScene = preload("res://scenes/treasure/chest_screen.tscn")
+const MESSAGE_SCENE: PackedScene = preload("res://scenes/treasure/treasure_message_screen.tscn")
+const SUMMARY_SCENE: PackedScene = preload("res://scenes/treasure/expedition_summary_screen.tscn")
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 const CHEST_IMAGE: Texture2D = preload("res://assets/ui/rewards/treasure-chest.png")
@@ -148,6 +157,44 @@ func show_notebook() -> void:
 	screen.clue_selected.connect(_show_clue_details)
 
 
+## La búsqueda del tesoro: unir los fragmentos y tocar el lugar del cofre.
+func show_treasure_search() -> void:
+	var screen := _open_reward(SEARCH_SCENE, Screen.TREASURE_SEARCH) as TreasureSearchScreen
+	screen.show_search(expedition)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.place_hint_requested.connect(_show_place_hint)
+	screen.treasure_found.connect(_on_treasure_found)
+
+
+## «¡Encontraste el cofre!», con el cofre aún cerrado.
+func show_chest() -> void:
+	var screen := _open_reward(CHEST_SCENE, Screen.CHEST) as ChestScreen
+	screen.show_chest(expedition, _progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_map)
+	screen.primary_pressed.connect(show_treasure_message)
+
+
+## El cofre abierto con el mensaje final.
+func show_treasure_message() -> void:
+	var screen := _open_reward(MESSAGE_SCENE, Screen.TREASURE_MESSAGE) as TreasureMessageScreen
+	screen.show_message(expedition.treasure)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(show_summary)
+	screen.listen_requested.connect(_read_message_aloud)
+
+
+## «¡Expedición completada!».
+func show_summary() -> void:
+	var screen := _open_reward(SUMMARY_SCENE, Screen.SUMMARY) as ExpeditionSummaryScreen
+	screen.show_summary(expedition, _progress)
+	screen.back_requested.connect(show_title)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(show_title)
+
+
 ## «¡Las cinco pistas!»: la búsqueda del tesoro queda desbloqueada.
 func show_clues_ready() -> void:
 	var screen := _open_reward(CLUES_READY_SCENE, Screen.CLUES_READY) as CluesReadyScreen
@@ -236,7 +283,8 @@ func _show_help() -> void:
 			"¡Entendido!", COMPASS_IMAGE)
 
 
-## Sin todas las pistas el tesoro explica qué falta.
+## Sin todas las pistas el tesoro explica qué falta; con ellas lleva a la búsqueda o, si ya se
+## encontró, al mensaje.
 func _show_treasure() -> void:
 	if _progress.has_all_clues(expedition):
 		_start_treasure_search()
@@ -248,10 +296,34 @@ func _show_treasure() -> void:
 			"Volver al mapa", CHEST_IMAGE)
 
 
-## PROVISIONAL hasta la búsqueda del tesoro de la fase 6.
+## «¡Buscar tesoro!» y «Ver mensaje»: la búsqueda, o el mensaje si el tesoro ya se encontró.
 func _start_treasure_search() -> void:
-	_dialog.open("Búsqueda del tesoro", "¡Ya tienes todas las pistas! Pronto podrás unirlas y buscar el cofre.",
-			"Entendido", COMPASS_IMAGE)
+	if not _progress.has_all_clues(expedition):
+		return
+	if _progress.is_treasure_found():
+		show_treasure_message()
+	else:
+		show_treasure_search()
+
+
+## Guarda el hallazgo antes de mostrar el cofre: si el juego se cierra, no hay que repetir la búsqueda.
+func _on_treasure_found() -> void:
+	if _progress.find_treasure(expedition):
+		_store.save(_progress)
+	show_chest()
+
+
+func _show_place_hint() -> void:
+	var treasure := expedition.treasure
+	_dialog.open(treasure.get_place_title(), treasure.place_hint, "Entendido", COMPASS_IMAGE)
+
+
+## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
+func _read_message_aloud() -> void:
+	var treasure := expedition.treasure
+	if not PromptNarrator.speak("%s. %s" % [treasure.message_title, treasure.message_text]):
+		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
+				"Entendido", SCROLL_IMAGE)
 
 
 ## «Pista del nivel» y «¡Ver pista!» de la vista del nivel: sin completar el nivel explica qué

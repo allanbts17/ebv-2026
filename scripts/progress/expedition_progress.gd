@@ -9,6 +9,8 @@ extends RefCounted
 ## - Un nivel se completa con todos sus puntos y desbloquea el siguiente de la expedición.
 ## - Al completar un nivel su pista queda en el cuaderno. Se entrega («¡Nivel completado!») una
 ##   sola vez: repetir sus puntos no la vuelve a entregar.
+## - Con todas las pistas se puede buscar el tesoro. Encontrarlo queda guardado: después el
+##   mensaje del cofre se consulta sin repetir la búsqueda.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
 enum LevelState { LOCKED, AVAILABLE, COMPLETED }
@@ -20,6 +22,7 @@ const KEY_COMPLETED := "completed"
 var _points: Dictionary[String, Dictionary] = {}
 ## Identificadores de los niveles cuya pista ya se entregó.
 var _revealed_clues: Dictionary[String, bool] = {}
+var _treasure_found: bool = false
 
 
 static func point_key(level: LevelData, point_index: int) -> String:
@@ -130,6 +133,20 @@ func get_revealed_clues() -> PackedStringArray:
 	return PackedStringArray(_revealed_clues.keys())
 
 
+# --- Tesoro ---------------------------------------------------------------------
+
+func is_treasure_found() -> bool:
+	return _treasure_found
+
+
+## Marca el tesoro como encontrado. Devuelve falso si faltan pistas o ya estaba encontrado.
+func find_treasure(expedition: ExpeditionData) -> bool:
+	if _treasure_found or not has_all_clues(expedition):
+		return false
+	_treasure_found = true
+	return true
+
+
 # --- Ejercicios -------------------------------------------------------------------
 
 ## Registra el ejercicio completado. Solo avanza si es el siguiente pendiente de un punto
@@ -151,17 +168,19 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 
 
 func is_empty() -> bool:
-	return _points.is_empty() and _revealed_clues.is_empty()
+	return _points.is_empty() and _revealed_clues.is_empty() and not _treasure_found
 
 
-## Avance de los puntos, para guardar; las pistas entregadas van aparte (`get_revealed_clues`).
+## Avance de los puntos, para guardar; las pistas entregadas y el tesoro van aparte
+## (`get_revealed_clues`, `is_treasure_found`).
 func to_dict() -> Dictionary:
 	return _points.duplicate(true)
 
 
 ## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
-static func from_dict(source: Dictionary, revealed_clues: Array = []) -> ExpeditionProgress:
+static func from_dict(source: Dictionary, revealed_clues: Array = [], treasure_found: bool = false) -> ExpeditionProgress:
 	var progress := ExpeditionProgress.new()
+	progress._treasure_found = treasure_found
 	for level_id: Variant in revealed_clues:
 		if level_id is String:
 			progress._revealed_clues[level_id] = true

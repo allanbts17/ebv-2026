@@ -3,8 +3,9 @@ extends FlowTestBase
 ## recompensas con la expedición de prueba. Comprueba los estados de niveles y puntos, los
 ## bloqueos, que los medallones queden sobre la ilustración visible en vertical y en ancho, la
 ## reanudación de un punto, «¡Punto completado!», la entrega única de cada pista, «¡Nuevo
-## nivel!», el cuaderno, «¡Las cinco pistas!», el avance tras cerrar el juego, los dobles
-## toques y el botón de sonido.
+## nivel!», el cuaderno, «¡Las cinco pistas!», la búsqueda del tesoro (mapa en fragmentos y
+## lugar del cofre), el cofre, su mensaje, el resumen final, el avance tras cerrar el juego, los
+## dobles toques y el botón de sonido.
 ## Ejecutar: godot --path . res://tests/game/game_flow_test.tscn
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
@@ -31,6 +32,7 @@ func _run() -> void:
 	_check_data()
 	_check_level_rules()
 	_check_clue_rules()
+	_check_treasure_rules()
 	await _walk_title()
 	await _walk_map_locked()
 	await _walk_level_locked()
@@ -43,6 +45,8 @@ func _run() -> void:
 	await _walk_all_levels_layout()
 	await _walk_wide()
 	await _walk_treasure_unlocked()
+	await _walk_treasure_search()
+	await _walk_treasure_found()
 	await _walk_sound()
 	_cleanup()
 	_run_finished = true
@@ -123,6 +127,66 @@ func _check_clue_rules() -> void:
 	old_format.store_string(JSON.stringify({ "version": 1, "points": progress.to_dict() }))
 	old_format.close()
 	_check(store.load_progress().is_clue_pending(level), "un archivo sin pistas entregadas se lee y la pista queda por entregar")
+	store.clear()
+
+
+func _check_treasure_rules() -> void:
+	var expedition := _expedition()
+	var treasure := expedition.treasure
+	_check(treasure != null and treasure.is_valid(5) and String(treasure.id).begins_with("prueba_"),
+		"la búsqueda final de prueba es válida y se identifica como prueba")
+	_check(treasure.spot_positions[treasure.treasure_spot] == Vector2(0.2, 0.7) and treasure.get_place_title() == "Los relieves de alas",
+		"el cofre está en los relieves de alas del prototipo")
+	var saved_order := treasure.tray_order
+	treasure.tray_order = PackedInt32Array([0, 0, 1, 2, 3])
+	_check(not treasure.is_valid(5) and not expedition.is_valid(), "la bandeja debe traer cada fragmento una vez")
+	treasure.tray_order = saved_order
+	_check(expedition.is_valid(), "la expedición vuelve a ser válida")
+
+	var puzzle := MapPuzzle.for_expedition(expedition)
+	_check(range(5).map(func(slot: int) -> int: return puzzle.get_solution_piece(slot)) == [4, 3, 2, 1, 0],
+		"el mapa va de las Dunas (arriba) al campamento (abajo), como las franjas de las pistas")
+	_check(not puzzle.touch_slot(0), "sin pieza elegida un espacio vacío no cambia")
+	puzzle.select_piece(4)
+	_check(puzzle.get_selected_piece() == 4, "se elige una pieza")
+	puzzle.select_piece(4)
+	_check(puzzle.get_selected_piece() == MapPuzzle.EMPTY, "tocar la pieza elegida la suelta")
+	puzzle.select_piece(3)
+	puzzle.touch_slot(0)
+	_check(puzzle.get_slot_piece(0) == 3 and puzzle.get_selected_piece() == MapPuzzle.EMPTY and puzzle.count_placed() == 1,
+		"una pieza elegida se pone en el espacio tocado")
+	puzzle.select_piece(4)
+	puzzle.touch_slot(0)
+	_check(puzzle.get_slot_piece(0) == 4 and not puzzle.is_piece_placed(3), "una pieza sobre otra la devuelve a la bandeja")
+	puzzle.select_piece(4)
+	puzzle.touch_slot(1)
+	_check(puzzle.get_slot_piece(0) == MapPuzzle.EMPTY and puzzle.get_slot_piece(1) == 4, "una pieza puesta se recoloca")
+	puzzle.touch_slot(1)
+	_check(puzzle.get_selected_piece() == 4 and puzzle.count_placed() == 0, "sin pieza elegida, tocar un espacio lleno levanta su pieza")
+	for slot in 5:
+		puzzle.select_piece([3, 4, 2, 1, 0][slot])
+		puzzle.touch_slot(slot)
+	_check(puzzle.is_full() and not puzzle.is_solved() and puzzle.find_wrong_slot() == 0, "encuentra el primer espacio equivocado")
+	puzzle.select_piece(4)
+	puzzle.touch_slot(0)
+	puzzle.select_piece(3)
+	puzzle.touch_slot(1)
+	_check(puzzle.is_solved(), "con cada pieza en su espacio el mapa queda unido")
+
+	var progress := ExpeditionProgress.new()
+	_check(not progress.find_treasure(expedition) and not progress.is_treasure_found(), "sin las cinco pistas no se encuentra el tesoro")
+	for level in expedition.levels:
+		_complete_points(progress, level, level.get_point_count())
+	_check(progress.find_treasure(expedition) and progress.is_treasure_found(), "con las cinco pistas se encuentra el tesoro")
+	_check(not progress.find_treasure(expedition), "el tesoro se encuentra una sola vez")
+	var store := ProgressStore.new(TEST_PROGRESS_PATH)
+	store.save(progress)
+	_check(store.load_progress().is_treasure_found(), "el tesoro encontrado se guarda")
+	var old_format := FileAccess.open(TEST_PROGRESS_PATH, FileAccess.WRITE)
+	old_format.store_string(JSON.stringify({ "version": 2, "points": progress.to_dict(), "revealed_clues": [] }))
+	old_format.close()
+	var loaded := store.load_progress()
+	_check(not loaded.is_treasure_found() and loaded.has_all_clues(expedition), "un archivo anterior se lee con el tesoro por encontrar")
 	store.clear()
 
 
@@ -514,22 +578,22 @@ func _walk_treasure_unlocked() -> void:
 	_check(ready.get_panels()[1].get_title() == "5 de 5 pistas encontradas", "el cuaderno está completo")
 	_check_reward_layout(ready, "cinco pistas")
 	await _screenshot("juego_16_cinco_pistas")
-	await _click(ready.get_primary_button())
-	_check(_dialog().is_open() and _dialog().get_title() == "Búsqueda del tesoro", "«¡Buscar tesoro!» abre el aviso provisional")
-	await _close_dialog()
-
 	await _click(ready.get_secondary_button())
 	var notebook := _notebook()
 	_check(notebook.get_count_text() == "5 de 5 pistas" and not notebook.get_primary_button().disabled
 		and notebook.get_treasure_panel().get_title() == "¡La búsqueda te espera!", "el cuaderno completo habilita la búsqueda")
+	_check(notebook.get_primary_button().get_title() == "Buscar tesoro", "el cuaderno ofrece «Buscar tesoro»")
 	await _screenshot("juego_17_cuaderno_completo")
 	await _click(notebook.get_primary_button())
-	_check(_dialog().get_title() == "Búsqueda del tesoro", "el cuaderno lleva a la búsqueda")
-	await _close_dialog()
-	await _click(notebook.get_secondary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TREASURE_SEARCH, "el cuaderno lleva a la búsqueda del tesoro")
+	await _click(_header_back())
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«Volver» de la búsqueda lleva al mapa")
 	await _click(_map().get_treasure_button())
-	_check(_dialog().get_title() == "Búsqueda del tesoro", "el tesoro final del mapa lleva a la búsqueda")
-	await _close_dialog()
+	_check(_game.get_screen_kind() == GameFlow.Screen.TREASURE_SEARCH, "el tesoro final del mapa lleva a la búsqueda")
+	_game.show_clues_ready()
+	await _wait_shield()
+	await _click((_game.get_screen() as CluesReadyScreen).get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TREASURE_SEARCH, "«¡Buscar tesoro!» abre la búsqueda del tesoro")
 
 
 func _walk_sound() -> void:
@@ -556,6 +620,187 @@ func _cleanup() -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), false)
 	ProgressStore.new(TEST_PROGRESS_PATH).clear()
 	GameSettings.new(TEST_SETTINGS_PATH).clear()
+
+
+## Une los fragmentos con errores, recolocaciones y dobles toques, y busca el lugar del cofre.
+func _walk_treasure_search() -> void:
+	var search := _search()
+	var board := search.get_board()
+	_check(search.get_header().get_title() == "Búsqueda del tesoro" and search.get_header().get_progress_text() == "0 de 5 fragmentos",
+		"la búsqueda empieza sin fragmentos puestos")
+	_check(search.get_pieces().map(func(piece: PuzzlePiece) -> int: return piece.piece) == [2, 4, 0, 3, 1],
+		"la bandeja trae los cinco fragmentos en el orden de los datos")
+	_check(search.get_primary_button().get_title() == "Listo" and search.get_primary_button().disabled, "«Listo» espera las cinco piezas")
+	_check(search.get_prompt() == "Toca una pieza y después su lugar en el mapa.", "la consigna explica cómo unir el mapa")
+	_check(absf(board.size.x / board.size.y - 992.0 / 1585.0) < 0.01, "el mapa en fragmentos conserva la proporción del mapa general")
+	_check(board.get_slots().all(func(slot: PuzzleSlot) -> bool: return slot.size.y >= MIN_TOUCH),
+		"los espacios son cómodos de tocar")
+	_check(search.get_pieces().all(func(piece: PuzzlePiece) -> bool: return piece.size.y >= MIN_TOUCH - 0.5),
+		"las piezas son cómodas de tocar")
+	_check_reward_layout(search, "búsqueda")
+	await _screenshot("juego_18_busqueda")
+
+	await _click(search.get_piece_button(3))
+	_check(search.get_puzzle().get_selected_piece() == 3 and search.get_piece_button(3).selected, "tocar una pieza la elige")
+	_check(board.get_slots().all(func(slot: PuzzleSlot) -> bool: return slot.mark == PuzzleSlot.Mark.HINT),
+		"con una pieza elegida los espacios vacíos se marcan")
+	_check(search.get_status_panel().get_text() == "Fragmento elegido. Ahora toca un espacio del mapa.", "el panel pide tocar un espacio")
+	await _screenshot("juego_19_pieza_elegida")
+	await _click(board.get_slots()[0])
+	_check(search.get_puzzle().get_slot_piece(0) == 3 and search.get_header().get_progress_text() == "1 de 5 fragmentos",
+		"la pieza queda en el espacio tocado")
+	_check(board.get_slots()[0].get_fragment().visible and board.get_slots()[0].get_fragment().region == _expedition().get_clue_region(3),
+		"el espacio muestra el tramo del mapa de la pieza")
+	_double_click(board.get_slots()[0])
+	await _frames()
+	_check(search.get_puzzle().get_slot_piece(0) == 3, "un doble toque en el espacio no levanta la pieza recién puesta")
+	await _wait_press_guard()
+	await _click(board.get_slots()[0])
+	_check(search.get_puzzle().get_slot_piece(0) == MapPuzzle.EMPTY and search.get_puzzle().get_selected_piece() == 3,
+		"tocar un espacio lleno levanta su pieza para recolocarla")
+	await _click(board.get_slots()[1])
+	await _place(search, 4, 0)
+	await _place(search, 2, 2)
+	await _place(search, 1, 3)
+	_check(search.get_primary_button().disabled, "con cuatro piezas «Listo» sigue desactivado")
+	await _place(search, 0, 4)
+	_check(not search.get_primary_button().disabled and search.get_primary_button().look == FooterAction.Look.GOLD,
+		"con las cinco piezas se activa «Listo»")
+	# Para equivocarse, intercambia las dos primeras.
+	await _place(search, 3, 0)
+	await _place(search, 4, 1)
+	await _click(search.get_primary_button())
+	_check(search.get_stage() == TreasureSearchScreen.Stage.ASSEMBLE and search.get_wrong_slot() == 0
+		and board.get_slots()[0].mark == PuzzleSlot.Mark.WRONG, "«Listo» marca el primer espacio equivocado")
+	_check(search.get_status_panel().get_text() == "Todavía hay piezas fuera de lugar. Revisa el espacio marcado.",
+		"el panel pide revisar el espacio marcado")
+	await _screenshot("juego_20_pieza_equivocada")
+	await _place(search, 4, 0)
+	_check(search.get_wrong_slot() == MapPuzzle.EMPTY and board.get_slots()[0].mark != PuzzleSlot.Mark.WRONG,
+		"al recolocar se quita la marca")
+	_check(not search.get_puzzle().is_piece_placed(3) and search.get_piece_button(3).modulate.a == 1.0,
+		"la pieza desplazada vuelve a la bandeja")
+	await _place(search, 3, 1)
+	await _wait_shield()
+	_double_click(search.get_primary_button())
+	await _frames()
+	_check(search.get_stage() == TreasureSearchScreen.Stage.LOCATE, "con el mapa bien unido aparece la búsqueda del lugar")
+	_check(not _dialog().is_open(), "un doble toque en «Listo» no abre también la pista")
+	_check(not search.find_child("Tray", true, false).visible and search.get_primary_button().get_title() == "Ver pista",
+		"con el mapa unido se oculta la bandeja y el pie ofrece «Ver pista»")
+	_check(search.get_prompt() == "¡Mapa unido! Busca los relieves de alas." and search.get_status_panel().get_text()
+		== "¡El camino está completo! Busca los relieves de alas.", "anuncia el mapa unido y qué buscar")
+	var treasure := _expedition().treasure
+	var spots := board.get_spots()
+	_check(spots.size() == 3, "el mapa unido muestra los tres lugares")
+	var placed := true
+	for spot in spots:
+		placed = placed and spot.get_global_rect().get_center().distance_to(board.fraction_to_global(treasure.spot_positions[spot.spot_index])) < 1.0
+		placed = placed and board.get_global_rect().encloses(spot.get_global_rect()) and spot.size.x >= MIN_TOUCH
+	_check(placed, "los lugares quedan en sus posiciones del mapa, dentro de él y cómodos de tocar")
+	_check(board.get_slots().all(func(slot: PuzzleSlot) -> bool: return slot.disabled), "el mapa unido ya no se puede desarmar")
+	_check_reward_layout(search, "mapa unido")
+	await _screenshot("juego_21_mapa_unido")
+
+	await get_tree().create_timer(TreasureSearchScreen.PRESS_GUARD_MSEC / 1000.0).timeout
+	await _click(search.get_primary_button())
+	_check(_dialog().is_open() and _dialog().get_title() == "Los relieves de alas"
+		and _dialog().get_text() == treasure.place_hint, "«Ver pista» explica qué buscar")
+	await _close_dialog()
+	await _click(spots[0])
+	_check(search.get_stage() == TreasureSearchScreen.Stage.LOCATE
+		and search.get_status_panel().get_text() == treasure.near_miss_text, "otro lugar dice «¡Casi!»")
+	_check(not _saved().is_treasure_found(), "un lugar equivocado no guarda nada")
+
+	await _click(_header_back())
+	await _click(_map().get_treasure_button())
+	_check(_search().get_puzzle().count_placed() == 0 and _search().get_stage() == TreasureSearchScreen.Stage.ASSEMBLE,
+		"al volver la búsqueda empieza de nuevo")
+	await _resize_window(WIDE_SIZE)
+	_check_reward_layout(_search(), "búsqueda en ancho")
+	_check(absf(_search().get_board().size.x / _search().get_board().size.y - 992.0 / 1585.0) < 0.01,
+		"en ancho el mapa en fragmentos conserva su proporción")
+	await _screenshot("juego_22_busqueda_ancha")
+	await _resize_window(PORTRAIT_SIZE)
+	search = _search()
+	for slot in 5:
+		await _place(search, 4 - slot, slot)
+	await _click(search.get_primary_button())
+	_check(search.get_stage() == TreasureSearchScreen.Stage.LOCATE, "el mapa se vuelve a unir")
+	var target := search.get_board().get_spots()[treasure.treasure_spot]
+	await _wait_shield()
+	_double_click(target)
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.CHEST, "tocar los relieves de alas descubre el cofre")
+	_check(_saved().is_treasure_found(), "el tesoro encontrado queda guardado")
+
+
+## El cofre, su mensaje, el resumen final y la consulta posterior.
+func _walk_treasure_found() -> void:
+	var chest := _game.get_screen() as ChestScreen
+	_check(chest.get_header().get_title() == "¡Encontraste el cofre!" and chest.get_hero_title() == "¡Lo encontraste!",
+		"anuncia el cofre encontrado")
+	_check(not chest.get_chest().open and chest.get_chest().get_art_rect().texture.resource_path.ends_with("treasure-chest.png"),
+		"el cofre aparece cerrado")
+	_check(chest.get_panels()[0].get_title() == "5 pistas encontradas" and chest.get_panels()[0].has_mark(),
+		"recuerda las cinco pistas")
+	_check(chest.get_primary_button().get_title() == "¡Abrir cofre!", "el pie ofrece «¡Abrir cofre!»")
+	_check_reward_layout(chest, "cofre")
+	await _screenshot("juego_23_cofre")
+	await _click(_header_back())
+	_check(_game.get_screen_kind() == GameFlow.Screen.MAP and _map().get_treasure_button().get_detail() == "Descubierto",
+		"el mapa marca el tesoro como descubierto")
+	await _click(_map().get_treasure_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TREASURE_MESSAGE, "el tesoro descubierto del mapa abre el mensaje")
+
+	var message := _game.get_screen() as TreasureMessageScreen
+	var treasure := _expedition().treasure
+	_check(message.get_header().get_title() == "¡Tesoro descubierto!" and message.get_hero_title() == treasure.reveal_title,
+		"el cofre abierto muestra el título del tesoro")
+	_check(message.get_chest().open and message.get_chest().get_art_rect().texture.resource_path.ends_with("logo-exploradores.webp"),
+		"el cofre abierto muestra a los exploradores")
+	_check(message.get_message_title() == treasure.message_title and message.get_message_text() == treasure.message_text,
+		"muestra el mensaje de los datos")
+	_check(message.get_primary_button().get_title() == "¡Terminar!" and message.get_secondary_button().get_title() == "Mi cuaderno",
+		"el pie ofrece «Mi cuaderno» y «¡Terminar!»")
+	_check_reward_layout(message, "mensaje")
+	_check(message.get_listen_button().size.y >= MIN_TOUCH, "«Escuchar mensaje» es cómodo de tocar")
+	await _screenshot("juego_24_mensaje")
+	await _click(message.get_listen_button())
+	_check(PromptNarrator.is_available() != _dialog().is_open(),
+		"«Escuchar mensaje» lee el mensaje o explica que no hay audio")
+	DisplayServer.tts_stop()
+	if _dialog().is_open():
+		await _close_dialog()
+
+	await _click(message.get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.SUMMARY, "«¡Terminar!» muestra el resumen final")
+	var summary := _game.get_screen() as ExpeditionSummaryScreen
+	_check(summary.get_header().get_title() == "¡Expedición completada!" and summary.get_hero_title() == "¡Lo lograste!",
+		"anuncia la expedición completada")
+	_check(summary.get_stat_texts() == ["5 / 5", "5 / 5"], "cuenta los cinco niveles y las cinco pistas")
+	_check(summary.get_themes() == ["Reverencia", "Perdón", "Amor y respeto", "Servicio y liderazgo", "Confianza y gratitud"],
+		"recuerda el tema de cada nivel")
+	_check_reward_layout(summary, "resumen")
+	await _screenshot("juego_25_resumen")
+	await _resize_window(WIDE_SIZE)
+	_check_reward_layout(summary, "resumen en ancho")
+	await _resize_window(PORTRAIT_SIZE)
+
+	await _click(summary.get_secondary_button())
+	var notebook := _notebook()
+	_check(notebook.get_treasure_panel().get_title() == "¡Tesoro descubierto!" and notebook.get_primary_button().get_title() == "Ver mensaje",
+		"el cuaderno ofrece volver a ver el mensaje")
+	await _screenshot("juego_26_cuaderno_tesoro")
+	await _reopen_game()
+	_check(_game.get_progress().is_treasure_found(), "el tesoro sigue encontrado tras cerrar el juego")
+	_game.show_notebook()
+	await _wait_shield()
+	await _click(_notebook().get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TREASURE_MESSAGE, "«Ver mensaje» abre el mensaje sin repetir la búsqueda")
+	await _click((_game.get_screen() as TreasureMessageScreen).get_primary_button())
+	await _click((_game.get_screen() as ExpeditionSummaryScreen).get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver al inicio» lleva a la portada")
 
 
 # --- Comprobaciones de composición ----------------------------------------------
@@ -782,3 +1027,25 @@ func _round() -> TriviaRound:
 func _session_exercise() -> TriviaExerciseData:
 	var session := _session()
 	return session.get_level().get_point(session.get_point_index()).get_exercise(session.get_exercise_index())
+
+
+func _search() -> TreasureSearchScreen:
+	return _game.get_screen() as TreasureSearchScreen
+
+
+func _header_back() -> Control:
+	return _game.get_screen().find_child("LeftButton", true, false) as Control
+
+
+## Elige la pieza y toca el espacio. Si la pieza ya está elegida no la vuelve a tocar.
+func _place(search: TreasureSearchScreen, piece: int, slot_index: int) -> void:
+	if search.get_puzzle().get_selected_piece() != piece:
+		await _wait_press_guard()
+		await _click(search.get_piece_button(piece))
+	await _wait_press_guard()
+	await _click(search.get_board().get_slots()[slot_index])
+
+
+## Un toque repetido sobre el mismo control se ignora durante un instante.
+func _wait_press_guard() -> void:
+	await get_tree().create_timer(TreasureSearchScreen.PRESS_GUARD_MSEC / 1000.0 + 0.02).timeout

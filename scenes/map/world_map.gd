@@ -58,7 +58,12 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 	_notebook_button.set_texts("Mi cuaderno", "%d de %d pistas" % [clues, level_count])
 	var treasure_open := progress.has_all_clues(expedition)
 	_treasure_button.set_look(FooterAction.Look.GOLD if treasure_open else FooterAction.Look.NEUTRAL)
-	_treasure_button.set_texts("Tesoro final", "Disponible" if treasure_open else "Bloqueado")
+	var detail := "Bloqueado"
+	if progress.is_treasure_found():
+		detail = "Descubierto"
+	elif treasure_open:
+		detail = "Disponible"
+	_treasure_button.set_texts("Tesoro final", detail)
 
 
 func set_sound_enabled(is_enabled: bool) -> void:

@@ -8,9 +8,11 @@
 [ext_resource type="Resource" path="res://data/expedicion_prueba/nivel_4_sendero.tres" id="6_sendero"]
 [ext_resource type="Resource" path="res://data/expedicion_prueba/nivel_5_dunas.tres" id="7_dunas"]
 [ext_resource type="Texture2D" path="res://assets/mapa/mapa-general-v2.webp" id="8_map"]
+[ext_resource type="Resource" path="res://data/expedicion_prueba/tesoro_prueba.tres" id="9_treasure"]
 
 [resource]
 script = ExtResource("1_expedition")
 levels = Array[ExtResource("2_level")]([ExtResource("3_patio"), ExtResource("4_galeria"), ExtResource("5_terraza"), ExtResource("6_sendero"), ExtResource("7_dunas")])
 map_background = ExtResource("8_map")
 map_heights = PackedFloat32Array(0.715, 0.557, 0.414, 0.272, 0.135)
+treasure = ExtResource("9_treasure")
