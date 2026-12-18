@@ -194,11 +194,50 @@ func _check_treasure_rules() -> void:
 
 func _walk_title() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el juego empieza en la portada")
-	var logo := _find(&"Logo") as TextureRect
-	_check(logo.texture.resource_path.ends_with("logo-exploradores.webp"), "la portada muestra el logo original")
-	_check(logo.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "el logo conserva su proporción")
+	var logo := _find(&"Logo") as TitleLogo
+	_check(logo != null, "la portada usa la composición animada del logo")
+	_check(logo.get_title_art().texture.resource_path.ends_with("logo-titulo.webp"), "la portada muestra el título original")
+	_check(logo.get_ribbon_art().texture.resource_path.ends_with("logo-cinta.webp"), "la portada muestra la cinta del lema")
+	var boy := logo.get_boy()
+	var girl := logo.get_girl()
+	_check(boy.base_texture.resource_path.ends_with("explorador-nino-base.webp") and boy.get_bone_count() >= 6 and boy.is_animating(),
+		"el niño explorador se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
+	_check(girl.base_texture.resource_path.ends_with("exploradora-nina-base.webp") and girl.get_bone_count() >= 6 and girl.is_animating(),
+		"la niña exploradora se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
+	_check(not is_equal_approx(boy.get_animation_player().current_animation_position, girl.get_animation_player().current_animation_position),
+		"los dos exploradores están desfasados")
+	_check_title_logo_layout(logo, "portada vertical")
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada: «¡A explorar!»")
 	await _screenshot("juego_00_portada")
+
+	# Comprueba que los huesos se mueven realmente y que ambos recorren todos los estados de parpadeo (0..3).
+	var boy_head_start := boy.get_bone("Head").rotation
+	var girl_mag_start := girl.get_bone("Magnifier").rotation
+	var boy_seen := {}
+	var girl_seen := {}
+	var boy_moved := false
+	var girl_moved := false
+	for _tick in 150:
+		boy_seen[boy.get_current_blink_frame()] = true
+		girl_seen[girl.get_current_blink_frame()] = true
+		if absf(boy.get_bone("Head").rotation - boy_head_start) > 0.005:
+			boy_moved = true
+		if absf(girl.get_bone("Magnifier").rotation - girl_mag_start) > 0.01:
+			girl_moved = true
+		boy.advance(0.035)
+		girl.advance(0.035)
+	_check(boy_moved and girl_moved, "los huesos Head (niño) y Magnifier (niña) se animan en tiempo real")
+	_check(boy_seen.size() == 4 and girl_seen.size() == 4, "ambos exploradores recorren los 4 estados de parpadeo (0..3)")
+
+	# Captura un instante real del AnimationPlayer con gesto intermedio + niño cerrado (2) y niña semicerrada (1).
+	boy.get_animation_player().seek(1.1, true)
+	girl.get_animation_player().seek(1.2, true)
+	boy.set_blink_for_preview(2)
+	girl.set_blink_for_preview(1)
+	await _frames(2)
+	await _screenshot("juego_00b_portada_parpadeo")
+	boy.clear_blink_preview()
+	girl.clear_blink_preview()
 
 	await _click(_find(&"HelpButton") as Control)
 	_check(_dialog().is_open() and _dialog().get_title() == "¡Exploradores!", "«Cómo jugar» abre el aviso de instrucciones")
@@ -210,6 +249,21 @@ func _walk_title() -> void:
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«¡A explorar!» abre el mapa")
 	_check(not _dialog().is_open(), "el segundo toque no toca nada en el mapa")
+
+
+func _check_title_logo_layout(logo: TitleLogo, context: String) -> void:
+	var shown := logo.get_shown_rect()
+	var expected_ratio := TitleLogo.REFERENCE_SIZE.x / TitleLogo.REFERENCE_SIZE.y
+	var actual_ratio := shown.size.x / maxf(shown.size.y, 1.0)
+	_check(absf(actual_ratio - expected_ratio) < 0.01, "%s: el logo conserva su proporción" % context)
+	_check_inside_screen(logo.get_title_art(), "%s: título" % context)
+	_check_inside_screen(logo.get_boy(), "%s: explorador" % context)
+	_check_inside_screen(logo.get_girl(), "%s: exploradora" % context)
+	_check_inside_screen(logo.get_ribbon_art(), "%s: cinta" % context)
+	var play_button := _find(&"PlayButton") as Control
+	_check(logo.get_boy().get_global_rect().end.y <= play_button.get_global_rect().position.y + 1.0
+		and logo.get_girl().get_global_rect().end.y <= play_button.get_global_rect().position.y + 1.0,
+		"%s: los exploradores no tapan el botón principal" % context)
 
 
 func _walk_map_locked() -> void:
@@ -538,6 +592,7 @@ func _walk_wide() -> void:
 	await _screenshot("juego_12b_cuaderno_ancho")
 	_game.show_title()
 	await _wait_shield()
+	_check_title_logo_layout(_find(&"Logo") as TitleLogo, "portada ancha")
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada ancha: «¡A explorar!»")
 	await _screenshot("juego_13_portada_ancha")
 	await _resize_window(PORTRAIT_SIZE)

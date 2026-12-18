@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title_logo.gd" id="1_logo"]
+[ext_resource type="Script" path="res://scenes/title/explorer_rig.gd" id="2_rig"]
+[ext_resource type="Texture2D" path="res://assets/branding/logo-titulo.webp" id="3_title"]
+[ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-base.webp" id="4_boy_base"]
+[ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-parpadeo.webp" id="5_boy_blink"]
+[ext_resource type="Texture2D" path="res://assets/branding/exploradora-nina-base.webp" id="6_girl_base"]
+[ext_resource type="Texture2D" path="res://assets/branding/exploradora-nina-parpadeo.webp" id="7_girl_blink"]
+[ext_resource type="Texture2D" path="res://assets/branding/logo-cinta.webp" id="8_ribbon"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_multiply"]
+blend_mode = 3
+
+[node name="TitleLogo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_logo")
+
+[node name="TitleArt" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_multiply")
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("3_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoyExplorer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_rig")
+rig_kind = 0
+base_texture = ExtResource("4_boy_base")
+blink_sheet = ExtResource("5_boy_blink")
+blink_patch_rect = Rect2(114, 106, 110, 56)
+phase_offset = 0.0
+speed_scale = 1.0
+
+[node name="GirlExplorer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_rig")
+rig_kind = 1
+base_texture = ExtResource("6_girl_base")
+blink_sheet = ExtResource("7_girl_blink")
+blink_patch_rect = Rect2(104, 68, 108, 48)
+phase_offset = 1.5
+speed_scale = 0.9
+
+[node name="RibbonArt" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("8_ribbon")
+expand_mode = 1
+stretch_mode = 5
