@@ -6,7 +6,7 @@ Prototipos HTML para consulta de diseño, **no escenas de Godot**. Abrir los arc
 |---|---|
 | [inicio.html](inicio.html) | Portada y navegación de inicio |
 | [mapa.html](mapa.html) | Mapa general y estados |
-| [nivel-1.html](nivel-1.html) | Patio de las Alas |
+| [nivel-1.html](nivel-1.html) | El Campamento Base |
 | [trivia.html](trivia.html) | Primera referencia de trivia |
 | [trivias.html](trivias.html) | Diez formatos de ejercicios |
 | [principales.html](principales.html) | Cuatro niveles restantes y recorrido principal |

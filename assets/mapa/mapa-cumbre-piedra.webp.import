@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bygry036tie1w"
-path="res://.godot/imported/mapa-terraza.webp-3e4b7c0df85c159503bff8aa7bf58011.ctex"
+uid="uid://dgwqur0p2aex8"
+path="res://.godot/imported/mapa-cumbre-piedra.webp-b5e5769336841825f6a8ba086b180cd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mapa/mapa-terraza.webp"
-dest_files=["res://.godot/imported/mapa-terraza.webp-3e4b7c0df85c159503bff8aa7bf58011.ctex"]
+source_file="res://assets/mapa/mapa-cumbre-piedra.webp"
+dest_files=["res://.godot/imported/mapa-cumbre-piedra.webp-b5e5769336841825f6a8ba086b180cd8.ctex"]
 
 [params]
 

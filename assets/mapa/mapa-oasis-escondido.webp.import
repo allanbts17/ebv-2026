@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1n560oaqg125"
-path="res://.godot/imported/mapa-sendero.webp-b4e8c752dadb82b357c1270b3985c2c2.ctex"
+uid="uid://bwf22v2fw0mev"
+path="res://.godot/imported/mapa-oasis-escondido.webp-18871da52c039435be51ccf789345342.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mapa/mapa-sendero.webp"
-dest_files=["res://.godot/imported/mapa-sendero.webp-b4e8c752dadb82b357c1270b3985c2c2.ctex"]
+source_file="res://assets/mapa/mapa-oasis-escondido.webp"
+dest_files=["res://.godot/imported/mapa-oasis-escondido.webp-18871da52c039435be51ccf789345342.ctex"]
 
 [params]
 

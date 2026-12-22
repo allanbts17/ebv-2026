@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce6foiva54ot"
-path="res://.godot/imported/patio-de-las-alas.webp-39dc600f5e34ae6da6381c6c4f1f3c4d.ctex"
+uid="uid://bwypxik7ahwbl"
+path="res://.godot/imported/mapa-santuario.webp-fb9b0b1ce516be5f051b8eacf28fc254.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mapa/patio-de-las-alas.webp"
-dest_files=["res://.godot/imported/patio-de-las-alas.webp-39dc600f5e34ae6da6381c6c4f1f3c4d.ctex"]
+source_file="res://assets/mapa/mapa-santuario.webp"
+dest_files=["res://.godot/imported/mapa-santuario.webp-fb9b0b1ce516be5f051b8eacf28fc254.ctex"]
 
 [params]
 

@@ -26,7 +26,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 ## Gráficos y uso en Godot
 
 - Los recursos de `assets/ui/`, `assets/arca/` y `assets/branding/` están aprobados para producción.
-- **Nota importante sobre `assets/mapa/`:** Las imágenes actuales de los mapas (`mapa-general-v2.webp`, `patio-de-las-alas.webp`, `mapa-galeria.webp`, `mapa-terraza.webp`, `mapa-sendero.webp`, `mapa-dunas.webp`) son **temporales** y serán reemplazadas más adelante por ilustraciones definitivas de las cinco nuevas zonas (*El Campamento Base, El Valle de las Aguas, La Cumbre de Piedra, El Oasis Escondido y El Santuario*). Mantén las escenas desacopladas de los archivos de imagen para facilitar el reemplazo.
+- **`assets/mapa/`:** Contiene las 6 ilustraciones definitivas de los mapas en WebP (`mapa-general.webp`, `mapa-campamento-base.webp`, `mapa-valle-aguas.webp`, `mapa-cumbre-piedra.webp`, `mapa-oasis-escondido.webp`, `mapa-santuario.webp`) correspondientes a las cinco zonas (*El Campamento Base, El Valle de las Aguas, La Cumbre de Piedra, El Oasis Escondido y El Santuario*). Mantén las escenas desacopladas de los archivos de imagen.
 - Muestra siempre los fondos conservando su proporción y calcula las áreas táctiles sobre el rectángulo visible de la imagen tras escalarla.
 
 ## Estado actual y orden de implementación

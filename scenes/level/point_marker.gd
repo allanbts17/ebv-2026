@@ -2,7 +2,7 @@ class_name PointMarker
 extends MarkerButton
 ## Botón de un punto sobre la ilustración del nivel: medallón con el número y, debajo, un rótulo
 ## con «Punto N» y su estado (nivel-1.html). El rótulo monta un poco sobre el medallón. El alto
-## total (unos 175) guarda la proporción del prototipo, para que los puntos 1 y 3 del Patio, a un
+## total (unos 175) guarda la proporción del prototipo, para que los puntos cercanos del nivel, a un
 ## 20 % de distancia, no se toquen.
 
 const MEDAL_SIZE := Vector2(96, 117)

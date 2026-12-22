@@ -84,7 +84,7 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 ### Vista general
 Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno de campo de época bíblica. El recorrido avanza de abajo hacia arriba desde **El Campamento Base** hasta **El Santuario**.
 
-*(Nota de arte: las ilustraciones actuales en `assets/mapa/` se conservan como temporales mientras se producen los fondos definitivos para las cinco zonas descritas abajo).*
+*(Las ilustraciones definitivas del mapa general y las cinco zonas descritas abajo se encuentran en `assets/mapa/`.)*
 
 ### Las cinco zonas de la expedición
 

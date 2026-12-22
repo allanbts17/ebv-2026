@@ -10,7 +10,7 @@
 html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
 body{min-height:100svh;background:#243c3b;display:flex;align-items:center;justify-content:center}
 .game{position:relative;width:min(100%,480px);height:100svh;min-height:570px;max-height:950px;background:#fae5b6;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(16px,3vh,25px) 22px max(20px,env(safe-area-inset-bottom));box-shadow:0 14px 65px #0005}
-.scenery{position:absolute;z-index:-3;inset:0;background:url('../../../assets/mapa/mapa-general-v2.webp') center bottom/100% auto no-repeat;opacity:.96}
+.scenery{position:absolute;z-index:-3;inset:0;background:url('../../../assets/mapa/mapa-general.webp') center bottom/100% auto no-repeat;opacity:.96}
 .game::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(180deg,#fff3d8 0%,#fff3d8 13%,#fff3d8f7 39%,#fff3d8de 60%,#f5d8a666 77%,#f1c18118 100%)}
 .game::after{content:"";position:absolute;z-index:-1;inset:8px;border:1.5px solid #aa783859;border-radius:19px;pointer-events:none}
 .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0}

@@ -45,9 +45,9 @@ func _check_data() -> void:
 	for level in expedition.levels:
 		titles.append(level.title)
 		_check(String(level.id).begins_with("prueba_"), "el nivel %d se identifica como prueba" % level.number)
-	_check(titles == ["Patio de las Alas", "Galería de la Tapa", "Terraza de las Tablas", "Sendero de los Brotes", "Dunas del Maná"],
+	_check(titles == ["El Campamento Base", "El Valle de las Aguas", "La Cumbre de Piedra", "El Oasis Escondido", "El Santuario"],
 		"los niveles siguen el orden aprobado")
-	_check(expedition.get_level(0).point_positions[0] == Vector2(0.28, 0.73), "el Patio usa los centros de DESIGN.md")
+	_check(expedition.get_level(0).point_positions[0] == Vector2(0.54, 0.89), "El Campamento Base usa los centros de DESIGN.md")
 	var level := LevelData.new()
 	level.id = &"x"
 	level.points = expedition.get_level(0).points.duplicate()
@@ -207,7 +207,7 @@ func _walk_map_locked() -> void:
 
 	await _click(map.get_marker(1))
 	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "un nivel bloqueado no se abre")
-	_check(_dialog().is_open() and _dialog().get_title() == "Galería de la Tapa"
+	_check(_dialog().is_open() and _dialog().get_title() == "El Valle de las Aguas"
 		and _dialog().get_text().contains("nivel 1"), "explica qué nivel hay que completar")
 	await _screenshot("juego_03_nivel_bloqueado")
 	await _close_dialog()
@@ -222,7 +222,7 @@ func _walk_map_locked() -> void:
 	_check_reward_layout(notebook, "cuaderno vacío")
 	await _screenshot("juego_02b_cuaderno_vacio")
 	await _click(notebook.get_rows()[0])
-	_check(_dialog().get_title() == "Sello bloqueado" and _dialog().get_text() == "Completa Patio de las Alas para ganarlo.",
+	_check(_dialog().get_title() == "Sello bloqueado" and _dialog().get_text() == "Completa El Campamento Base para ganarlo.",
 		"un sello que falta explica dónde ganarlo")
 	await _close_dialog()
 	await _click(notebook.get_secondary_button())
@@ -245,9 +245,9 @@ func _walk_level_locked() -> void:
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "el nivel 1 se abre desde el mapa")
 	var view := _level_view()
-	_check(view.get_level() == _expedition().get_level(0), "abre el Patio de las Alas")
-	_check(view.get_board().texture.resource_path.ends_with("patio-de-las-alas.webp"), "usa el fondo aprobado del Patio")
-	_check(view.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and view.get_header().get_title() == "Patio de las Alas",
+	_check(view.get_level() == _expedition().get_level(0), "abre El Campamento Base")
+	_check(view.get_board().texture.resource_path.ends_with("mapa-campamento-base.webp"), "usa el fondo aprobado de El Campamento Base")
+	_check(view.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and view.get_header().get_title() == "El Campamento Base",
 		"la cabecera dice nivel, tema y nombre")
 	_check(view.get_header().get_progress_text() == "0 de 5 puntos", "el nivel empieza con 0 de 5 puntos")
 	_check(_point_looks(view) == [Look.AVAILABLE, Look.LOCKED, Look.LOCKED, Look.LOCKED, Look.LOCKED],
@@ -303,7 +303,7 @@ func _walk_point_resume_and_finish() -> void:
 		"felicita por el punto")
 	var panels := done.get_panels()
 	_check(panels[0].get_text() == "3 de 3 · ¡Lo lograste!" and panels[0].has_mark(), "cuenta los ejercicios resueltos")
-	_check(panels[1].get_title() == "Patio de las Alas" and panels[1].get_text() == "1 de 5 puntos completados",
+	_check(panels[1].get_title() == "El Campamento Base" and panels[1].get_text() == "1 de 5 puntos completados",
 		"muestra el avance del nivel")
 	_check(done.get_point_track().get_marks() == [Mark.DONE, Mark.NEXT, Mark.PENDING, Mark.PENDING, Mark.PENDING],
 		"la fila de puntos marca el completado y el siguiente")
@@ -382,12 +382,12 @@ func _walk_level_completed() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_DONE, "«¡Ver sello!» abre «¡Nivel completado!»")
 	var complete := _game.get_screen() as LevelCompleteScreen
 	_check(complete.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and complete.get_hero_title() == "¡Ganaste un sello!"
-		and complete.get_hero_text() == "Completaste Patio de las Alas.", "celebra el sello del nivel")
+		and complete.get_hero_text() == "Completaste El Campamento Base.", "celebra el sello del nivel")
 	var seal := complete.get_seal()
 	_check(seal.symbol == level.seal_icon and seal.look == SealBadge.Look.EARNED, "muestra el sello del nivel")
 	_check(complete.get_panels()[0].get_title() == "Sello de Reverencia"
 		and complete.get_panels()[0].get_text() == "¡Ya está guardado en tu cuaderno!", "nombra el sello y dice que está guardado")
-	_check(complete.get_panels()[1].get_text() == "Se desbloqueó Galería de la Tapa.", "anuncia el nivel desbloqueado")
+	_check(complete.get_panels()[1].get_text() == "Se desbloqueó El Valle de las Aguas.", "anuncia el nivel desbloqueado")
 	_check(complete.get_primary_button().get_title() == "¡Continuar!" and complete.get_secondary_button().get_title() == "Mi cuaderno",
 		"ofrece continuar o abrir el cuaderno")
 	_check(not _saved().is_seal_pending(level) and _saved().has_seal(level), "la entrega queda guardada")
@@ -400,7 +400,7 @@ func _walk_level_completed() -> void:
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_UNLOCKED, "«¡Continuar!» anuncia el nuevo nivel")
 	var unlocked := _game.get_screen() as LevelUnlockedScreen
-	_check(unlocked.get_header().get_title() == "¡Nuevo nivel!" and unlocked.get_hero_text() == "Ahora puedes explorar Galería de la Tapa.",
+	_check(unlocked.get_header().get_title() == "¡Nuevo nivel!" and unlocked.get_hero_text() == "Ahora puedes explorar El Valle de las Aguas.",
 		"nombra el nivel que se abre")
 	_check(unlocked.get_preview().texture == _level(1).background and unlocked.get_badge_text() == "Nivel 2 disponible",
 		"muestra la ilustración del nivel 2")
@@ -411,7 +411,7 @@ func _walk_level_completed() -> void:
 	await _click(unlocked.get_primary_button())
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _level_view().get_level() == _level(1),
 		"«¡Explorar nivel!» abre el nivel 2")
-	_check(_level_view().get_board().texture.resource_path.ends_with("mapa-galeria.webp"), "usa el fondo de la Galería")
+	_check(_level_view().get_board().texture.resource_path.ends_with("mapa-valle-aguas.webp"), "usa el fondo de El Valle de las Aguas")
 	await _click(_level_view().get_header().find_child("LeftButton", true, false) as Control)
 	var map := _map()
 	_check(map.get_marker(0).get_status_text() == "Nivel 1 · Completado" and map.get_marker(0).get_look() == Look.COMPLETED,
@@ -472,11 +472,11 @@ func _walk_notebook() -> void:
 	_check_reward_layout(notebook, "cuaderno con un sello")
 	await _screenshot("juego_09c_cuaderno")
 	await _click(notebook.get_rows()[0])
-	_check(_dialog().get_title() == "Sello de Reverencia" and _dialog().get_text() == "Lo ganaste en Patio de las Alas. Úsalo para abrir la Carta Sellada."
+	_check(_dialog().get_title() == "Sello de Reverencia" and _dialog().get_text() == "Lo ganaste en El Campamento Base. Úsalo para abrir la Carta Sellada."
 		and _dialog().get_extra() is SealBadge, "tocar un sello ganado lo muestra")
 	await _close_dialog()
 	await _click(notebook.get_rows()[2])
-	_check(_dialog().get_text() == "Completa Terraza de las Tablas para ganarlo.", "tocar un sello que falta dice dónde está")
+	_check(_dialog().get_text() == "Completa La Cumbre de Piedra para ganarlo.", "tocar un sello que falta dice dónde está")
 	await _close_dialog()
 	await _click(notebook.get_header().find_child("LeftButton", true, false) as Control)
 	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "«Volver» del cuaderno lleva al mapa")

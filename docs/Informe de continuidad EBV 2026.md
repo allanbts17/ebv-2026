@@ -42,5 +42,5 @@ Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cua
 
 ### Próximo paso inmediato
 1. Completar la **Fase 7 (pantallas auxiliares)**: instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición, ajustes de audio y selector de dificultad en ajustes.
-2. Reemplazar los mapas temporales por el arte final de las 5 zonas nuevas y cargar los 150 ejercicios reales.
+2. Cargar los 150 ejercicios reales (los mapas definitivos de las 5 zonas ya están integrados en `assets/mapa/`).
 3. Exportación Web/PWA (con modo sin conexión) y prueba táctil en Android.

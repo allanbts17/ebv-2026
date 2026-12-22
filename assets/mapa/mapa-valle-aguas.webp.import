@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w6tv02si2oty"
-path="res://.godot/imported/mapa-galeria.webp-6f341840565a8a074f73f1feef4dba5b.ctex"
+uid="uid://bohvwbkl7t213"
+path="res://.godot/imported/mapa-valle-aguas.webp-4a6496dbaa20cd97ee97039c7d7cbcee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mapa/mapa-galeria.webp"
-dest_files=["res://.godot/imported/mapa-galeria.webp-6f341840565a8a074f73f1feef4dba5b.ctex"]
+source_file="res://assets/mapa/mapa-valle-aguas.webp"
+dest_files=["res://.godot/imported/mapa-valle-aguas.webp-4a6496dbaa20cd97ee97039c7d7cbcee.ctex"]
 
 [params]
 

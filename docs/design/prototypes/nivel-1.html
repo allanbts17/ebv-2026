@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F7DFB1">
-<title>El Cofre de los Tesoros · Patio de las Alas</title>
+<title>El Cofre de los Tesoros · El Campamento Base</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -90,20 +90,20 @@ dialog::backdrop{background:#30261699}dialog h2{font:400 29px/1.15 'Lilita One';
 </head>
 <body>
 
-<main class="game" aria-label="Nivel 1, Patio de las Alas">
+<main class="game" aria-label="Nivel 1, El Campamento Base">
 <header class="header">
 <button class="icon-btn" id="back" aria-label="Volver al mapa" title="Volver al mapa"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m21 8-11 10 11 10M11 18h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div><div class="level-caption">NIVEL 1 · REVERENCIA</div><h1>Patio de las Alas</h1><div class="progress-label"><span id="points-count">0 de 5 puntos</span><div class="progress-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div></div>
+<div><div class="level-caption">NIVEL 1 · REVERENCIA</div><h1>El Campamento Base</h1><div class="progress-label"><span id="points-count">0 de 5 puntos</span><div class="progress-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div></div>
 <button class="icon-btn" id="sound" aria-pressed="true" aria-label="Sonido activado"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 14h6l8-7v22l-8-7H6Z" fill="#36A5CE" stroke="#594332" stroke-width="2.5" stroke-linejoin="round"/><path class="wave" d="M25 12q9 6 0 12m4-16q13 10 0 20" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/><path class="mute" d="m25 15 7 9m0-9-7 9" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg></button>
 </header>
 <section class="map-region" aria-label="Recorrido de cinco puntos">
 <div class="map-board">
-<img class="map-art" src="../../../assets/mapa/patio-de-las-alas.webp" alt="Patio arqueológico con un sendero entre muros de piedra que conduce a los relieves de alas">
-<button class="point" data-point="1" data-state="available" style="left:28%;top:73%"><span class="medal" aria-hidden="true"><span class="medal-number">1</span></span><span class="point-label"><span class="point-name">Punto 1</span><span class="point-state">Disponible</span></span></button>
-<button class="point" data-point="2" data-state="locked" style="left:71%;top:65%"><span class="medal" aria-hidden="true"><span class="medal-number">2</span></span><span class="point-label"><span class="point-name">Punto 2</span><span class="point-state">Bloqueado</span></span></button>
-<button class="point" data-point="3" data-state="locked" style="left:29%;top:53%"><span class="medal" aria-hidden="true"><span class="medal-number">3</span></span><span class="point-label"><span class="point-name">Punto 3</span><span class="point-state">Bloqueado</span></span></button>
-<button class="point" data-point="4" data-state="locked" style="left:72%;top:39%"><span class="medal" aria-hidden="true"><span class="medal-number">4</span></span><span class="point-label"><span class="point-name">Punto 4</span><span class="point-state">Bloqueado</span></span></button>
-<button class="point" data-point="5" data-state="locked" style="left:29%;top:29%"><span class="medal" aria-hidden="true"><span class="medal-number">5</span></span><span class="point-label"><span class="point-name">Punto 5</span><span class="point-state">Bloqueado</span></span></button>
+<img class="map-art" src="../../../assets/mapa/mapa-campamento-base.webp" alt="Campamento base con tiendas y un sendero que atraviesa el desierto">
+<button class="point" data-point="1" data-state="available" style="left:54%;top:89%"><span class="medal" aria-hidden="true"><span class="medal-number">1</span></span><span class="point-label"><span class="point-name">Punto 1</span><span class="point-state">Disponible</span></span></button>
+<button class="point" data-point="2" data-state="locked" style="left:59%;top:68%"><span class="medal" aria-hidden="true"><span class="medal-number">2</span></span><span class="point-label"><span class="point-name">Punto 2</span><span class="point-state">Bloqueado</span></span></button>
+<button class="point" data-point="3" data-state="locked" style="left:26%;top:57%"><span class="medal" aria-hidden="true"><span class="medal-number">3</span></span><span class="point-label"><span class="point-name">Punto 3</span><span class="point-state">Bloqueado</span></span></button>
+<button class="point" data-point="4" data-state="locked" style="left:75%;top:39%"><span class="medal" aria-hidden="true"><span class="medal-number">4</span></span><span class="point-label"><span class="point-name">Punto 4</span><span class="point-state">Bloqueado</span></span></button>
+<button class="point" data-point="5" data-state="locked" style="left:34%;top:23%"><span class="medal" aria-hidden="true"><span class="medal-number">5</span></span><span class="point-label"><span class="point-name">Punto 5</span><span class="point-state">Bloqueado</span></span></button>
 
 </div>
 </section>
@@ -115,7 +115,7 @@ dialog::backdrop{background:#30261699}dialog h2{font:400 29px/1.15 'Lilita One';
 <aside class="review-panel" aria-label="Controles de revisión">
 <label for="review">Progreso de muestra</label><select id="review"><option value="0">Inicio del nivel</option><option value="2">2 puntos completados</option><option value="current">Punto 3 en curso</option><option value="5">Nivel completado</option></select><p>Prueba los estados de los puntos y la pista del nivel. El selector no será parte de la interfaz del juego.</p>
 </aside>
-<dialog id="info" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-text"></p><button class="close">Volver al patio</button></dialog>
+<dialog id="info" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-text"></p><button class="close">Volver al nivel</button></dialog>
 <script>
 const points=[...document.querySelectorAll('.point')],review=document.querySelector('#review'),dialog=document.querySelector('#info');let progress=0,current=false;
 const show=(title,detail)=>{document.querySelector('#info-title').textContent=title;document.querySelector('#info-text').textContent=detail;dialog.showModal()};
@@ -132,7 +132,7 @@ function update(){
 review.addEventListener('change',update);update();
 function openPoint(n){if(n===1 && n<=progress+1){location.href='trivia.html';return}show('Punto '+n,n>progress+1?'Completa el punto '+(n-1)+' para desbloquear este desafío.':n<=progress?'¡Punto completado! Puedes volver a jugarlo.':'Los ejercicios de este punto serán la siguiente propuesta visual.')}
 for(const point of points)point.addEventListener('click',()=>openPoint(Number(point.dataset.point)));
-function openClue(){show('Pista del nivel',progress===5?'¡Completaste Patio de las Alas! La entrega de la pista tendrá su propia pantalla.':'Completa los cinco puntos para descubrir la pista de Patio de las Alas.')}
+function openClue(){show('Pista del nivel',progress===5?'¡Completaste El Campamento Base! La entrega de la pista tendrá su propia pantalla.':'Completa los cinco puntos para descubrir la pista de El Campamento Base.')}
 document.querySelector('#clue').addEventListener('click',openClue);
 document.querySelector('#play-next').addEventListener('click',()=>progress===5?openClue():openPoint(progress+1));
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());

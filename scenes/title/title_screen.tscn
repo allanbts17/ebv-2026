@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/title/title_screen.gd" id="1_title"]
-[ext_resource type="Texture2D" path="res://assets/mapa/mapa-general-v2.webp" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="2_map"]
 [ext_resource type="PackedScene" path="res://scenes/title/title_logo.tscn" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
 [ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]

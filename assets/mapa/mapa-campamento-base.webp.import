@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqr240pfb66sb"
-path="res://.godot/imported/mapa-dunas.webp-9c1db7b370ac94ee50ad0e54c428a77b.ctex"
+uid="uid://dikylkgorhl5t"
+path="res://.godot/imported/mapa-campamento-base.webp-d2ff1d8477764f7c1dc84a74793b1237.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mapa/mapa-dunas.webp"
-dest_files=["res://.godot/imported/mapa-dunas.webp-9c1db7b370ac94ee50ad0e54c428a77b.ctex"]
+source_file="res://assets/mapa/mapa-campamento-base.webp"
+dest_files=["res://.godot/imported/mapa-campamento-base.webp-d2ff1d8477764f7c1dc84a74793b1237.ctex"]
 
 [params]
 
