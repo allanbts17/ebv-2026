@@ -2,51 +2,46 @@
 ## Informe para retomar el proyecto desde cualquier dispositivo
 
 ### Idea y recorrido
-Juego infantil de la Escuela Bíblica de Vacaciones 2026 para Android y navegador, incluida la PWA. Los niños son arqueólogos que buscan un tesoro. El recorrido tiene cinco niveles, uno por tema del programa, y la interfaz habla de niveles, puntos y ejercicios. Cada nivel contiene varios puntos. Un punto encadena ejercicios de distintos tipos. Completar todos los puntos revela una pista, que se guarda en el cuaderno de campo. Las cinco pistas abren la búsqueda final. El cofre contiene un mensaje, versículo o enseñanza.
+Juego infantil de la Escuela Bíblica de Vacaciones 2026 para Android y navegador (PWA) desarrollado en **Godot 4 (GDScript tipado, 2D, Compatibility)**. Los niños son arqueólogos en una expedición de época bíblica con **cinco niveles**, cada uno con **5 puntos** y **3 ejercicios por punto**, en **dos dificultades por rango de edad**:
+- **Fácil (5–9 años — Pequeños Exploradores):** 75 ejercicios.
+- **Difícil (10–14 años — Grandes Arqueólogos):** 75 ejercicios.
 
-Los cinco temas giran alrededor del Arca del Pacto. Las zonas del mapa son escenarios ilustrados de una expedición. El Arca y los relatos bíblicos se presentan dentro de los ejercicios. Escalando, un juego anterior, sirve para consultar el flujo de avance y las rondas. La arquitectura nueva se diseña según las necesidades del juego y prioriza la calidad del código.
+Completar todos los puntos de un nivel revela una pista (fragmento del mapa) que se guarda en el cuaderno de campo. Las cinco pistas revelan el camino hacia **El Santuario**, donde se abre el Cofre de los Tesoros.
 
-### Niveles de la expedición
+### Niveles de la expedición (Nombres definitivos)
 
-| Nivel | Tema y enseñanza | Zona propuesta |
-|---|---|---|
-| 1 | Querubines y reverencia. Éxodo 25:18–22. | Patio de las Alas, con un relieve de alas enfrentadas. |
-| 2 | Propiciatorio y perdón. Éxodo 25:21–22 y Hebreos 4:16. | Galería de la Tapa, un corredor hacia una mesa de exploración. |
-| 3 | Tablas de la Ley, amor y respeto. Éxodo 20:1–17 y Juan 14:15. | Terraza de las Tablas, con dos plataformas escalonadas. |
-| 4 | Vara de Aarón, servicio y liderazgo. Números 17:1–10. | Sendero de los Brotes, entre rocas claras. |
-| 5 | Maná, confianza y gratitud. Éxodo 16:4–32 y Juan 6:35. | Dunas del Maná, con huellas y canastas. |
+| Nivel | Zona del mapa | Tema y valor | Texto base | Pista |
+|---|---|---|---|---|
+| 1 | **El Campamento Base** | Los Querubines · Reverencia | Éxodo 25:18–22 | Dos alas |
+| 2 | **El Valle de las Aguas** | El Propiciatorio · Perdón | Éxodo 25:21–22; Heb. 4:16 | Tapa dorada |
+| 3 | **La Cumbre de Piedra** | Las Tablas de la Ley · Amor y Respeto | Éxodo 20:1–17; Juan 14:15 | Dos tablas |
+| 4 | **El Oasis Escondido** | La Vara de Aarón · Servicio y Liderazgo | Números 17:1–10 | Rama florida |
+| 5 | **El Santuario** | El Maná · Confianza y Gratitud | Éxodo 16:4–32; Juan 6:35 | Canasta |
 
-### Mapa e interacción
-Mapa vertical 2D, visto desde arriba como una página ilustrada del cuaderno. Un sendero parte del campamento y conecta las cinco zonas numeradas. Tocar una zona abre su vista ampliada. Los puntos se muestran como estacas numeradas a ambos lados del camino. Cada uno puede estar bloqueado, disponible, en curso o completado. Los números, los candados y las marcas de progreso son controles de Godot. Los fondos conservan su proporción y las áreas táctiles se calculan sobre el rectángulo visible de la imagen.
+### Los doce formatos de trivia
+1. Escoge la mejor opción (`ChoiceExerciseData`)
+2. Pareo (`PairingExerciseData`)
+3. Ordena la palabra (`WordOrderExerciseData`, máx. 8 letras)
+4. ¿Quién o qué es? (`WhoIsExerciseData`, ampliado a personajes y objetos/lugares)
+5. Ordena la historia (`StoryOrderExerciseData`)
+6. Encuentra en la escena (`SceneSearchExerciseData`)
+7. Arma la escena (`SceneBuildExerciseData`, cierre de cada nivel)
+8. Elige todas las que encajan (`SelectAllExerciseData`)
+9. Completa la frase (`FillBlankExerciseData`)
+10. Cuenta y reparte (`CountShareExerciseData`)
+11. **¿Qué harías tú?** *(Nuevo — dilemas cotidianos con 2 o 3 acciones)*
+12. **Encuentra las diferencias** *(Nuevo — 3 diferencias en Fácil, 5 en Difícil)*
 
-### Los diez formatos de trivia
+**Regla actualizada de pista opcional:** `hint` puede quedar vacío (`""`) en ejercicios donde una pista regalaría la respuesta; en ese caso solo se muestra un mensaje breve de ánimo para reintentar.
 
-| Tipo | Cómo funciona |
-|---|---|
-| Escoge la mejor opción | Tocar la única tarjeta correcta entre dos o tres. Puede ser una situación ilustrada de la vida diaria. |
-| Pareo | Tocar una tarjeta de cada grupo para relacionarlas. Las parejas correctas quedan unidas. |
-| Ordena la palabra | Colocar fichas de letras para formar la palabra. Se pueden retirar antes de confirmar. Ejemplo: MANÁ. |
-| ¿Quién es? | Leer o escuchar una pista y tocar el retrato correcto. Ejemplo: «Mi vara floreció». |
-| Ordena la historia | Acomodar las viñetas de un relato antes de confirmar. Ejemplo: la historia de las varas. |
-| Encuentra en la escena | Tocar los objetivos dentro de una ilustración. Ejemplo: los dos querubines del Arca. |
-| Arma la escena | Seleccionar una pieza y tocar su lugar. Ejemplo: tapa y querubines sobre la base del Arca. |
-| Elige todas las que encajan | Marcar las tarjetas correctas y pulsar «Listo». Ejemplo: brotes, flores y almendras. |
-| Completa la frase | Tocar la palabra que completa una frase breve. Ejemplo: «Yo soy el pan de ___». |
-| Cuenta y reparte | Añadir o quitar fichas hasta alcanzar la cantidad pedida. Ejemplo: la porción doble del maná. |
+### Documentación vigente en el repositorio
+- `docs/El cofre del tesoro - Reglas de trivia.md` — GDD actualizado (12 formatos, 2 dificultades, 5 zonas).
+- `docs/Planificacion_Trivias_EBV_2026.md` — Guion completo de los **150 ejercicios** listos para `.tres`.
+- `docs/CLAUDE.md` — Instrucciones técnicas y hoja de ruta vigente para Claude Code.
+- `docs/BITACORA.md` — Historial de hitos verificados (Fases 1–6 completas, 382 comprobaciones en `game_flow_test.tscn`).
 
-Reglas comunes del GDD. Consignas breves, botones grandes, audio opcional, sin cronómetro y ayuda tras equivocarse. Resolver con ayuda cuenta para el avance. Los puntos completados se pueden repetir. El diseño prevé guardar el avance de los ejercicios.
-
-### Arte y archivos
-El arte usa una estética de cuaderno arqueológico infantil, gouache y tonos arena y terracota. Se generaron el mapa general, el Patio de las Alas, el Arca completa y cuatro piezas transparentes: base, tapa y dos querubines. Para armar el Arca se usa el conjunto de piezas coordinadas. La ilustración completa se usa para encontrar detalles. Las otras cuatro vistas ampliadas están pendientes. Las imágenes adjuntas en PNG sirven para consulta. Los WebP de producción y los PNG fuente del mapa se localizan mediante CLAUDE.md.
-
-El GDD editable contiene las reglas completas y el diseño del mapa. CLAUDE.md contiene el traspaso técnico, rutas, criterios de código y el orden de implementación. BITACORA.md registra hitos mayores. Las rutas absolutas de ambos documentos corresponden a la PC donde se desarrolla el juego. El código vive en el proyecto Godot ebv-2026.
-
-### Implementación y estado comprobado en la bitácora
-Usar Godot 4, GDScript tipado, 2D y Compatibility. Desarrollar una trivia a la vez en el laboratorio con datos ficticios y verificar su comportamiento antes de encadenar formatos. Aplicar POO y SOLID con escenas enfocadas, datos separados, composición y señales tipadas. El CLAUDE.md indica usar los skills instalados de alexmeckes/godot-claude-skills cuando estén disponibles.
-
-El último hito registrado es «Escoge la mejor opción». La escena principal abre el laboratorio con dos ejemplos ficticios. La bitácora registra 29 comprobaciones de escritorio, entre ellas error, pista, segundo intento, ayuda, acierto, reinicio y protección contra el doble avance. También registra revisión visual en formato vertical y ventana ancha. El paso siguiente registrado es Pareo. La exportación web/PWA y la prueba táctil de Android seguían pendientes en ese hito.
-
-### Decisiones abiertas
-Cinco puntos por nivel y tres ejercicios por punto forman un ejemplo de 25 puntos y 75 ejercicios. La dificultad y distribución definitivas siguen abiertas. La búsqueda con cinco fragmentos que forman un mapa es una propuesta. El mensaje o versículo final todavía se puede elegir.
-
-Para continuar desde el móvil, abre un chat en «EBV 2026 · El cofre del tesoro» y usa este informe y el GDD como contexto. Ejemplo: «Continuemos el GDD de EBV. Quiero definir los ejercicios del Patio de las Alas usando el informe y el GDD del proyecto».
+### Próximo paso inmediato
+1. Implementar y probar en el laboratorio los **dos nuevos tipos de trivia** (*¿Qué harías tú?* y *Encuentra las diferencias*) con sus pruebas automatizadas.
+2. Ajustar `TriviaFeedback` para pistas opcionales (`hint == ""`) y actualizar la etiqueta de *¿Quién o qué es?*.
+3. Integrar el sistema de **dos dificultades** (`junior` / `senior`) junto con la **Fase 7 (pantallas auxiliares)**.
+4. Reemplazar los mapas temporales por el arte final de las 5 zonas nuevas y cargar los 150 ejercicios reales.

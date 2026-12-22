@@ -1,295 +1,117 @@
-<PARSED TEXT FOR PAGE: 1 / 8>
-EBV 2026 / EL COFRE DEL TESORO
+# El cofre del tesoro — Documento de diseño del juego (GDD)
+**EBV 2026 · Godot 4 · PWA y Android**
 
-El cofre del tesoro
-Documento de diseño del juego (GDD)
-Borrador en construcción · Godot · PWA y Android
+Los niños son arqueólogos en una expedición de época bíblica para encontrar un tesoro. El mapa muestra cinco niveles que recorren distintos paisajes hasta culminar en **El Santuario**. Cada nivel explora un elemento relacionado con el Arca del Pacto y, al completarlo, revela una pista para la búsqueda final.
 
-Los niños son arqueólogos en una expedición para encontrar un tesoro. El mapa muestra
-cinco niveles. Cada nivel explora un elemento relacionado con el Arca del Pacto y, al
-completarlo, revela una pista para la búsqueda final.
+## Recorrido del jugador
+Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un nivel → completar los 5 puntos (3 ejercicios por punto) → obtener una pista → reunir las cinco pistas → encontrar y abrir el cofre en El Santuario.
 
-Recorrido del jugador
-Explorar el mapa → entrar a un nivel → completar los ejercicios de sus puntos → obtener una
-pista → reunir las cinco pistas → encontrar y abrir el cofre.
+## Reglas comunes
+- **Estructura definitiva:** 5 niveles × 5 puntos por nivel × 3 ejercicios por punto = **15 ejercicios por nivel** en cada dificultad (**75 Fácil + 75 Difícil = 150 ejercicios en total**). La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el avance correspondiente.
+- **Dos niveles de dificultad por edad:**
+  - **Fácil (5–9 años — Pequeños Exploradores):** lectura mínima, apoyo visual obligatorio, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo y audio automático sugerido.
+  - **Difícil (10–14 años — Grandes Arqueólogos):** mayor comprensión bíblica y aplicación cotidiana, 3 opciones con distractores cercanos, 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos y audio bajo demanda.
+- **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
+- **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; **la pista (`hint`) es opcional** y solo se muestra si ayuda a razonar sin hacer el ejercicio demasiado fácil o evidente (si el campo está vacío, se muestra solo un mensaje breve de ánimo). Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
+- **Progreso:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. Se guarda el avance al completar cada ejercicio. Al completar todos los puntos del nivel, la pista pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
+- **Accesibilidad:** Botones grandes, consigna breve, audio opcional, interacción de dos toques para seleccionar y colocar, y sin límite de tiempo.
 
-Reglas comunes
-   Cada nivel contiene puntos numerados en el mapa. Cada punto contiene varios ejercicios
-    y puede alternar tipos de trivia. La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el
-    avance correspondiente.
-   Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias
-    elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus
-    elecciones.
-   Un acierto muestra una explicación breve y habilita «Continuar». Un error ofrece una
-    pista y permite reintentar. Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve
-    el siguiente paso o muestra la respuesta para que el niño la reproduzca.
-   Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. Se guarda el
-    avance al completar cada ejercicio. Al completar todos los puntos del nivel, la pista pasa
-    al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
-   Los retos usan botones grandes, una consigna breve y audio opcional. Seleccionar y
-    colocar requiere dos toques. Se puede jugar sin límite de tiempo.
+## Datos para preparar una ronda
+Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 150 ejercicios vive en `docs/Planificacion_Trivias_EBV_2026.md`.
 
-Datos para preparar una ronda
-Anotar el nivel, el punto, el orden del ejercicio, el tipo de trivia, la consigna, la solución, una
-pista de ayuda para el ejercicio, la explicación del acierto y los recursos visuales o de audio.
+---
 
-Base de contenido
-Las cinco lecciones del Cuadro General de la EBV aportan el contenido de los niveles. En el
-mapa y en los diálogos del juego se presentan como niveles de la expedición.
+## Los doce formatos de trivia
 
+### Explorar y elegir
 
+#### 1. Encuentra en la escena
+- **Cómo se juega:** El niño toca elementos dentro de una ilustración. Los objetivos encontrados quedan marcados y aparece un contador.
+- **Regla de acierto:** Completa al encontrar todos los objetivos. Volver a tocar uno marcado conserva el progreso. Una zona equivocada puede activar una pista visual.
+- **Ejemplo:** En el Arca, toca los dos querubines (Fácil) o los querubines, Propiciatorio y varales (Difícil).
 
+#### 2. Arma la escena
+- **Cómo se juega:** Selecciona una pieza y toca una posición de la ilustración. Puede volver a moverla o quitarla antes de pulsar «Listo». Se usa como **reto final (Punto 5, Ejercicio 3)** de cada nivel.
+- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. En Difícil puede incluir una pieza distractora.
+- **Ejemplo:** Pon la tapa sobre el Arca y un querubín en cada extremo.
 
-                                                                                           GDD / 1
-<PARSED TEXT FOR PAGE: 2 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-Explorar y elegir
+#### 3. Escoge la mejor opción
+- **Cómo se juega:** Elige una de dos o tres tarjetas, con texto breve o dibujos. También cubre variantes ágiles como *Semáforo de decisiones* y *Verdadero o Falso*.
+- **Regla de acierto:** Hay una sola respuesta válida.
 
-1. Encuentra en la escena
-Cómo se juega El niño toca elementos dentro de una ilustración. Los objetivos encontrados
-quedan marcados y aparece un contador.
+#### 4. ¿Quién o qué es? *(Ampliado)*
+- **Cómo se juega:** Escucha o lee una pista y toca el retrato del **personaje bíblico** (Aarón, Moisés, Jesús) o la ilustración del **objeto/lugar sagrado** (Santuario, Lugar Santísimo, mitra, Propiciatorio, Día de la Expiación, Gafas del Perdón, Monte Sinaí, Vara de Aarón, Maná, la Biblia).
+- **Regla de acierto:** La pista identifica de forma inequívoca una tarjeta entre las opciones disponibles (2 en Fácil, 3 en Difícil). Cada tarjeta lleva su nombre visible o narrado.
 
-Regla de acierto Completa al encontrar todos los objetivos. Volver a tocar uno marcado
-conserva el progreso. Una zona equivocada puede activar una pista visual.
+### Relacionar, ordenar y completar
 
-Ejemplo En el Arca, toca los dos querubines. El contador avanza de 0 de 2 a 2 de 2.
+#### 5. Pareo
+- **Cómo se juega:** Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas; una combinación equivocada se suelta y permite volver a elegir.
+- **Regla de acierto:** Termina cuando se forman todas las parejas (3 en Fácil, 4 en Difícil).
 
-2. Arma la escena
-Cómo se juega Selecciona una pieza y toca una posición de la ilustración. Puede volver a
-moverla o quitarla antes de pulsar «Listo».
+#### 6. Ordena la historia
+- **Cómo se juega:** Toca tres viñetas (Fácil) o cuatro viñetas (Difícil) para ponerlas en orden cronológico antes de pulsar «Listo».
+- **Regla de acierto:** La fila debe seguir la secuencia de la historia. Si hay un error, se señala la primera posición que conviene revisar.
 
-Regla de acierto Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son
-intercambiables, se acepta cualquier colocación equivalente.
+#### 7. Ordena la palabra
+- **Cómo se juega:** Toca las letras para llenar las casillas (de 3–5 letras en Fácil; de 6–8 letras en Difícil, respetando `MAX_LETTERS := 8`). Toca una casilla ocupada para devolver su letra.
+- **Regla de acierto:** Al pulsar «Listo», la secuencia coincide con la palabra. Letras repetidas son intercambiables y las tildes se muestran en las fichas.
 
-Ejemplo Pon la tapa sobre el Arca y un querubín en cada extremo.
+#### 8. Completa la frase
+- **Cómo se juega:** Lee o escucha una frase corta o versículo y toca una de dos (Fácil) o tres (Difícil) palabras para llenar el espacio.
+- **Regla de acierto:** La palabra completa el sentido y coincide con la enseñanza. Al acertar se muestra la frase entera.
 
-3. Escoge la mejor opción
-Cómo se juega Elige una de dos o tres tarjetas, con texto breve o dibujos.
+### Seleccionar, contar, decidir y observar
 
-Regla de acierto Hay una sola respuesta válida. Si la situación admite varias buenas
-acciones, se ajusta la consigna para que quede claro qué debe elegir.
+#### 9. Elige todas las que encajan
+- **Cómo se juega:** Marca o desmarca tarjetas y pulsa «Listo» al terminar.
+- **Regla de acierto:** La selección debe incluir todos los elementos válidos. Si faltan o sobran tarjetas, la pista indica qué revisar.
 
-Ejemplo Tras dañar el dibujo de un amigo, elige la viñeta donde el niño pide perdón y ofrece
-ayuda para repararlo.
+#### 10. Cuenta y reparte
+- **Cómo se juega:** Toca fichas para añadir o quitar porciones en una canasta (Fácil) o dos canastas (Difícil) antes de pulsar «Listo».
+- **Regla de acierto:** Cada recipiente debe quedar con la cantidad exacta solicitada (ej. 4 y 6 mandamientos; 11 y 1 varas; 3 y 6 hojuelas de maná).
 
-4. ¿Quién es?
-Cómo se juega Escucha o lee una pista y toca el retrato del personaje correspondiente.
+#### 11. ¿Qué harías tú? *(Nuevo)*
+- **Cómo se juega:** Se presenta una situación cotidiana ilustrada (en casa, la escuela o la iglesia) junto con un contexto breve. El niño elige la acción que refleja el valor del día entre 2 opciones (Fácil) o 3 opciones que incluyen una excusa común (Difícil).
+- **Regla de acierto:** Hay una única acción coherente con el valor bíblico del nivel. Por su naturaleza reflexiva, la mayoría de estos ejercicios no requieren pista (`hint` vacío).
+- **Ejemplo:** Sin querer dañaste el dibujo favorito de un amigo: pedir perdón y ayudar a repararlo vs. esconderlo.
 
-Regla de acierto La pista identifica a un personaje entre los retratos disponibles. Cada
-retrato lleva su nombre visible o narrado.
+#### 12. Encuentra las diferencias *(Nuevo)*
+- **Cómo se juega:** Se muestran dos versiones de una misma ilustración (arriba/abajo en retrato o lado a lado en ancho). El niño toca los detalles distintos en la ilustración modificada hasta completar el contador (3 diferencias grandes en Fácil; 5 sutiles en Difícil).
+- **Regla de acierto:** Completa al marcar todas las diferencias. Volver a tocar una ya hallada conserva el progreso. Reutiliza la lógica de objetivos y contador de «Encuentra en la escena».
+- **Ejemplo:** Encuentra 3 o 5 diferencias en el ángel (Nivel 1), el sacerdote junto al Arca (Nivel 2) o la vara florecida (Nivel 4).
 
-Ejemplo «Mi vara floreció». Elige entre Aarón, Moisés y Josué.
+---
 
+## Diseño visual del mapa y las cinco zonas
 
+### Vista general
+Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno de campo de época bíblica. El recorrido avanza de abajo hacia arriba desde **El Campamento Base** hasta **El Santuario**. Al completar las cinco zonas y reunir los cinco fragmentos del mapa en el cuaderno, el camino completo conduce a la entrada de **El Santuario**, donde se revela el Cofre de los Tesoros.
 
+*(Nota de arte: las ilustraciones actuales en `assets/mapa/` se conservan como temporales mientras se producen los fondos definitivos para las cinco zonas descritas abajo).*
 
-                                                                                       GDD / 2
-<PARSED TEXT FOR PAGE: 3 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-Relacionar, ordenar y completar
+### Las cinco zonas de la expedición
 
-5. Pareo
-Cómo se juega Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas. Una
-combinación equivocada se suelta y permite volver a elegir.
+1. **El Campamento Base** *(Nivel 1 · Los Querubines · Reverencia · Éxodo 25:18–22 · Pista: Dos alas)*
+   - **Visual:** Punto de partida al pie del mapa. Tiendas de tela clara, fogatas suaves, vasijas de barro y caminos de tierra rodeados de piedras bajas y palmeras lejanas.
+   - **Narrativa:** Antes de adentrarse en el desierto, los exploradores aprenden a preparar su corazón y acercarse a lo sagrado con respeto y reverencia.
 
-Regla de acierto La ronda termina cuando se forman todas las parejas. Cada tarjeta tiene
-una pareja inequívoca.
-
-Ejemplo Une alas extendidas con querubines, tapa del Arca con propiciatorio y diez
-mandamientos con tablas.
-
-6. Ordena la historia
-Cómo se juega Toca tres o cuatro viñetas para ponerlas en una fila. Se pueden retirar o
-cambiar antes de pulsar «Listo».
-
-Regla de acierto La fila debe seguir la secuencia de la historia. Si hay un error, se señala la
-primera posición que conviene revisar.
-
-Ejemplo Colocan las varas, pasa la noche y encuentran la vara de Aarón florecida.
-
-7. Ordena la palabra
-Cómo se juega Toca las letras para llenar las casillas. Toca una casilla ocupada para devolver
-su letra a la bandeja.
-
-Regla de acierto Al pulsar «Listo», la secuencia debe coincidir con la palabra. Las letras
-repetidas son intercambiables y las tildes se muestran en las fichas.
-
-Ejemplo Ve la ilustración del maná y ordena las fichas M, A, N y Á para formar MANÁ.
-
-8. Completa la frase
-Cómo se juega Lee o escucha una frase corta y toca una de dos o tres palabras para llenar el
-espacio.
-
-Regla de acierto La palabra debe completar el sentido y coincidir con la enseñanza. Al
-acertar, se muestra la frase entera.
-
-Ejemplo «Yo soy el pan de ___». Elige entre vida, trigo y miel.
-
-
-
-
-                                                                                        GDD / 3
-<PARSED TEXT FOR PAGE: 4 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-Seleccionar y contar
-
-9. Elige todas las que encajan
-Cómo se juega Marca o desmarca tarjetas y pulsa «Listo» cuando termines. La consigna
-puede indicar cuántas elegir.
-
-Regla de acierto La selección debe incluir todos los elementos válidos. Si faltan o sobran
-tarjetas, la pista indica qué revisar.
-
-Ejemplo Marca los brotes, las flores y las almendras que aparecieron en la vara de Aarón.
-
-10. Cuenta y reparte
-Cómo se juega Toca fichas para añadir porciones a una canasta. El contador muestra
-cuántas llevas y puedes devolver fichas antes de pulsar «Listo».
-
-Regla de acierto Cada canasta debe quedar con la cantidad que pide el reto. Si hay un error,
-la pista indica si falta o sobra.
-
-Ejemplo En la escena del desierto, una porción diaria se representa con dos fichas. Para el
-sexto día, recoge cuatro.
-
-Mapa de la expedición
-El mapa tiene estética de exploración arqueológica y sirve para recorrer los cinco niveles en
-busca del tesoro. Cada nivel aparece como una zona de exploración y sus puntos son paradas
-que abren series de ejercicios.
-
-La vista general muestra el recorrido entre zonas y la vista de zona muestra sus puntos. El
-diseño se detalla en «Diseño visual del mapa».
-
-Como punto de partida, cada nivel puede tener cinco puntos con tres ejercicios por punto. Si
-se usa ese reparto en todo el juego, son 25 puntos y 75 ejercicios. Los formatos de abajo se
-pueden combinar y repetir dentro de un mismo punto.
-
-Nivel 1 · Los querubines. Encuentra en la escena, arma el Arca y escoge una acción que
-muestre reverencia.
-
-Nivel 2 · El propiciatorio. Identifica la tapa, haz un pareo y escoge cómo pedir perdón y
-reparar un daño.
-
-Nivel 3 · Las tablas de la Ley. Completa frases, empareja mandamientos con situaciones
-y escoge cómo actuar.
-
-Nivel 4 · La vara de Aarón. Identifica a Aarón, ordena la historia y marca lo que
-apareció en la vara.
-
-Nivel 5 · El maná. Ordena MANÁ, cuenta la porción diaria, recoge el doble y completa
-una frase.
-                                                                                       GDD / 4
-<PARSED TEXT FOR PAGE: 5 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-
-
-
-
-                                 GDD / 5
-<PARSED TEXT FOR PAGE: 6 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-Las cinco pistas y el tesoro
-Propuesta de búsqueda final. Cada pista contiene un fragmento de un mapa ilustrado. El
-fragmento lleva el símbolo del elemento estudiado para que el niño lo reconozca en su
-cuaderno. Cada nivel entrega un fragmento una sola vez.
-
-Ejemplo de un punto
-Nivel 4, punto 2. Primero identifica a Aarón entre tres retratos. Después ordena las viñetas de
-las varas. Por último, marca las flores y los frutos que aparecen en la ilustración. Al
-completar los tres ejercicios se marca el punto. La pista se revela cuando completa el último
-punto del nivel.
-
-Búsqueda final
-1. Con los cinco fragmentos, se abre la búsqueda desde el cuaderno. El niño toca una pieza y
-   luego el espacio donde cree que encaja. Puede recolocarla.
-2. Cada fragmento completa un tramo del camino. Al unirlos, el recorrido llega a un lugar
-   reconocible del mapa, por ejemplo, debajo de un arco de piedra.
-3. El niño toca ese lugar y descubre el cofre. Al abrirlo, aparece el mensaje final ilustrado y
-   puede escucharlo o volver a verlo desde el cuaderno.
-
-Contenido del cofre
-Ejemplo de mensaje final. «Recuerda lo que descubriste. Puedes mostrar respeto, pedir
-perdón, amar, servir y dar gracias». El equipo de la EBV puede elegir ese mensaje, un
-versículo o una enseñanza breve para el cierre.
-
-
-
-
-                                                                                          GDD / 6
-<PARSED TEXT FOR PAGE: 7 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-
-
-Diseño visual del mapa
-
-Vista general
-Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja del cuaderno de campo.
-Un sendero oscuro serpentea desde el campamento, al pie de la hoja, hasta las cinco zonas
-numeradas. El terreno combina arena, piedra y arcilla. Cada zona tiene una silueta y un
-símbolo reconocibles en una pantalla pequeña.
-
-Tocar una zona disponible abre una vista ampliada de sus puntos. «Mapa» devuelve a la vista
-general y «Cuaderno» abre la colección de pistas. Las zonas futuras muestran su símbolo y
-un candado. Al completar una zona, aparece una marca de pista encontrada.
-
-Las cinco zonas
-1 · Patio de las Alas. Querubines. El sendero atraviesa un patio de arena entre muros bajos y
-llega a un relieve de dos alas enfrentadas. El símbolo son dos alas.
-
-2 · Galería de la Tapa. Propiciatorio. Un corredor de piedra cálida lleva a una mesa de
-excavación con una ilustración de la tapa del Arca. El símbolo es una tapa dorada.
-
-3 · Terraza de las Tablas. Tablas de la Ley. Los puntos se reparten entre dos plataformas
-escalonadas. Dos losas se destacan al fondo. El símbolo son dos tablas.
-
-4 · Sendero de los Brotes. Vara de Aarón. Un paso entre rocas claras conduce a una
-ilustración de la vara con flores y almendras. El símbolo es una rama florida.
-
-5 · Dunas del Maná. Maná. Unas huellas en la arena llevan a una parada con canastas entre
-las dunas. El símbolo es una canasta.
-
-Las zonas son escenarios de la expedición inspirados en los cinco temas. Las ilustraciones del
-Arca y los relatos aparecen en los ejercicios correspondientes.
-
-
-
-
-                                                                                     GDD / 7
-<PARSED TEXT FOR PAGE: 8 / 8>
-EBV 2026 / EL COFRE DEL TESORO
-
-
-Puntos y estados del recorrido
-Cada punto aparece como una estaca de exploración con un número grande. Las estacas se
-alternan a ambos lados del sendero y se leen en orden desde la entrada de la zona. La vista
-muestra el avance, por ejemplo, «2 de 5 puntos completados». Cada estaca abre la serie de
-ejercicios de ese punto.
-
-Bloqueado. Estaca con candado. Al tocarla aparece «Completa el punto anterior».
-
-Disponible. Estaca con contorno destacado. Al tocarla empieza el primer ejercicio.
-
-En curso. Estaca con indicador de avance. Al tocarla continúa desde el siguiente ejercicio
-pendiente.
-
-Completado. Estaca con marca de verificación. Al tocarla se puede repetir la serie.
-
-Cada estado combina un ícono y una etiqueta. La estaca entera funciona como botón táctil y
-los puntos tienen espacio suficiente entre sí.
-
-Revelación de la pista
-Al completar el último punto de la zona, se revela una pista con el símbolo del nivel y se
-guarda en el cuaderno. El mapa principal muestra el avance de la expedición. El lugar del
-tesoro se revela en la búsqueda final, después de reunir las cinco pistas.
-
-Decisiones de diseño abiertas
-   Cantidad de puntos de cada nivel y cantidad de ejercicios por punto.
-   Combinación de trivias y dificultad de cada punto.
-   Forma de las cinco pistas y funcionamiento de la búsqueda final. El mapa en fragmentos
-    es la propuesta actual.
-   Mensaje, versículo o enseñanza que se revela al abrir el cofre.
-
-
-
-
-                                                                                       GDD / 8
+2. **El Valle de las Aguas** *(Nivel 2 · El Propiciatorio · Perdón · Éxodo 25:21–22; Hebreos 4:16 · Pista: Tapa dorada)*
+   - **Visual:** Valle cálido atravesado por un arroyo de aguas claras que cae entre rocas lisas, con un puente rústico de madera, vegetación fresca y tonos azul turquesa.
+   - **Narrativa:** Cruzar las aguas frescas marca limpieza y descanso; los exploradores descubren que Dios ofrece su perdón y una nueva oportunidad.
+
+3. **La Cumbre de Piedra** *(Nivel 3 · Las Tablas de la Ley · Amor y Respeto · Éxodo 20:1–17; Juan 14:15 · Pista: Dos tablas)*
+   - **Visual:** Sendero en zigzag por laderas escarpadas y terrazas de piedra alta hasta un mirador rocoso cerca de las nubes, enmarcado por dos grandes peñascos.
+   - **Narrativa:** Desde lo alto de la montaña, los exploradores comprenden que los mandamientos de Dios son un cerco protector que guía con amor y respeto.
+
+4. **El Oasis Escondido** *(Nivel 4 · La Vara de Aarón · Servicio y Liderazgo · Números 17:1–10 · Pista: Rama florida)*
+   - **Visual:** Rincón lleno de vida entre rocas secas: pequeño manantial rodeado de palmeras, brotes verdes y ramas de almendro en flor con toques blanco y rosa.
+   - **Narrativa:** Así como la vida brota en el desierto, Dios hace florecer el corazón dispuesto a servir con humildad.
+
+5. **El Santuario** *(Nivel 5 · El Maná · Confianza y Gratitud · Éxodo 16:4–32; Juan 6:35 · Pista: Canasta)*
+   - **Visual:** En lo más alto del mapa, dunas doradas iluminadas por luz cálida se abren frente a una explanada donde se alza el Tabernáculo rodeado por su cerco de lino blanco.
+   - **Narrativa:** Destino final de la expedición. Tras confiar en la provisión diaria de Dios, los exploradores reúnen las cinco pistas y descubren el Cofre de los Tesoros.
+
+## Puntos, estados y desenlace
+- **Estados de las estacas:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
+- **Búsqueda final:** Con los 5 fragmentos del mapa unidos en el cuaderno, el camino señala la entrada de **El Santuario**. Al tocar el lugar se abre el Cofre de los Tesoros y se muestra el mensaje final (adaptado a Fácil o Difícil, con referencia a Lucas 11:28 en Difícil).
