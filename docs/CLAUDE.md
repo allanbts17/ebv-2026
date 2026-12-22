@@ -2,18 +2,18 @@
 
 Este archivo y `docs/BITACORA.md` son la versión vigente. El `CLAUDE.md` de la raíz solo lo importa para que Claude Code lo cargue al iniciar.
 
-Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco niveles (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada nivel contiene 5 puntos y cada punto combina 3 ejercicios de trivia, con **dos dificultades por rango de edad** (Fácil 5–9 años y Difícil 10–14 años). Completar un nivel revela una pista. Las cinco pistas habilitan la búsqueda del cofre en El Santuario, que revela el mensaje final. En la interfaz usa «nivel», «punto» y «ejercicio».
+Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco niveles (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada nivel contiene 5 puntos y cada punto combina 3 ejercicios de trivia, con **dos dificultades por rango de edad** (Fácil 5–9 años y Difícil 10–14 años). Completar un nivel entrega un **Sello de Valor** para el cuaderno. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final (no se abre un cofre físico al final). En la interfaz usa «nivel», «punto» y «ejercicio».
 
 ## Dónde trabajar y qué leer
 
-Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 150 ejercicios (Fácil y Difícil). No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
+Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 150 ejercicios (Fácil y Difícil) y los textos de la Carta Sellada. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
 
 Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `project.godot`. En la PC original es `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`. En una sesión remota usa siempre las rutas relativas del checkout y no presupongas acceso a OneDrive.
 
 | Recurso | Ruta | Uso |
 |---|---|---|
-| Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Reglas oficiales de los **12 formatos**, 2 dificultades, pista opcional y las 5 zonas definitivas. |
-| Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Banco completo de los **150 ejercicios** (5 niveles × 5 puntos × 3 ejercicios × 2 dificultades), control anti-repetición y mensaje final del cofre. |
+| Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Reglas oficiales de los **12 formatos**, 2 dificultades, pista opcional, las 5 zonas definitivas y el desenlace de la **Carta Sellada**. |
+| Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Banco completo de los **150 ejercicios** (5 niveles × 5 puntos × 3 ejercicios × 2 dificultades), control anti-repetición, frases de los 5 sellos y mensaje final de la Carta. |
 | Informe de continuidad | `docs/Informe de continuidad EBV 2026.md` | Resumen ejecutivo del estado del proyecto para retomar sesiones. |
 | Bitácora | `docs/BITACORA.md` | Registra hitos, decisiones de alcance y pruebas. |
 | Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, pruebas y recursos. |
@@ -31,7 +31,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 
 ## Estado actual y orden de implementación
 
-Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada con rig 2D, mapa, niveles, recompensas, cuaderno y desenlace con cofre) ya están implementadas y verificadas (382 comprobaciones en `tests/game/game_flow_test.tscn`, más `theme_test` y las 11 pruebas del laboratorio según `docs/BITACORA.md`).
+Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada con rig 2D, mapa, niveles, recompensas, cuaderno y un desenlace provisional) ya están implementadas y verificadas (382 comprobaciones en `tests/game/game_flow_test.tscn`, más `theme_test` y las 11 pruebas del laboratorio según `docs/BITACORA.md`).
 
 ### Próximo trabajo (en este orden)
 
@@ -41,14 +41,16 @@ Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada 
    - Registrar ambos formatos en `TriviaViewFactory`, crear datos de prueba ficticios en `data/lab/`, añadirlos a `scenes/lab/trivia_lab.tscn` y escribir sus **pruebas automatizadas completas** (acierto, error, pista opcional, segundo intento, ayuda, reinicio, doble toque y verificación de layout vertical y ancho).
 2. **Pista opcional (`hint` vacío) y ampliación de «¿Quién o qué es?»:**
    - Actualizar `TriviaFeedback.show_error()` para que cuando `hint` esté vacío (`""`) no quede un texto en blanco ni un salto de línea sobrante, mostrando un mensaje breve de ánimo por defecto.
-   - Actualizar el título/etiqueta de `WhoIsExerciseData` a `«¿Quién o qué es?»` (soportando tanto retratos de personajes como objetos/lugares).
+   - Actualizar `WhoIsExerciseData.get_format_name()` a `«¿Quién o qué es?»` (soportando retratos de personajes, objetos y lugares).
 3. **Sistema de dos dificultades (Fácil 5–9 años / Difícil 10–14 años):**
    - Añadir `difficulty: StringName = &"junior"` (`&"junior"` / `&"senior"`) en `GameSettings` (`user://ajustes.json`).
    - Extender `LevelData` con `senior_points: Array[PointData]` (con *fallback* a `points` si está vacío) y métodos `get_points_for(difficulty)` / `get_point_for(index, difficulty)`, manteniendo el mismo mapa y posiciones.
-   - Adaptar `ProgressStore` / `GameFlow` para conservar progreso por dificultad (o según se confirme) y exponer el selector de dificultad en la portada/ajustes.
-4. **Fase 7 · Pantallas auxiliares (`auxiliares.html`):**
+   - Guardar el progreso **separado por dificultad** en `ProgressStore` (`user://progreso_junior.json` y `user://progreso_senior.json`) y exponer el selector de dificultad en la portada/ajustes.
+4. **Adaptación del desenlace a la Carta Sellada (Los 5 Sellos de Valor):**
+   - Reemplazar la mecánica provisional de abrir un cofre físico por la **Carta Sellada**: los 5 niveles entregan los 5 Sellos de Valor (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que el niño coloca en las 5 frases de la carta sobre Jesús para desbloquear y revelar el mensaje final (ver `docs/Planificacion_Trivias_EBV_2026.md`).
+5. **Fase 7 · Pantallas auxiliares (`auxiliares.html`):**
    - Instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición, ajustes de audio y selector de dificultad.
-5. **Carga de la expedición real (`docs/Planificacion_Trivias_EBV_2026.md`) y pruebas de plataforma:**
+6. **Carga de la expedición real (`docs/Planificacion_Trivias_EBV_2026.md`) y pruebas de plataforma:**
    - Cargar los 5 niveles reales (150 ejercicios) con los nombres definitivos de las 5 zonas, verificar regresión completa, exportación Web/PWA (incluyendo modo sin conexión) y prueba táctil en Android.
 
 ## Código y verificación

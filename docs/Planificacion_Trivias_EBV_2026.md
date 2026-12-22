@@ -4,6 +4,8 @@
 
 > - **Estructura:** 5 niveles × 5 puntos × 3 ejercicios = **75 ejercicios Fácil (5–9 años)** + **75 ejercicios Difícil (10–14 años)** = **150 ejercicios totales**.
 
+> - **Desenlace:** Al completar cada nivel se obtiene un **Sello de Valor**. Los 5 sellos desbloquean una **Carta Sellada** que revela el mensaje final de Jesús.
+
 > - **Estado:** 100 % completado (Niveles 1 al 5) y verificado contra repeticiones.
 
 ## 1. Reglas comunes y sistema de dificultades
@@ -14,11 +16,11 @@
 - **Ayuda adicional:** Tras dos intentos fallidos se habilita «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
 - **Sin límite de tiempo:** Todos los ejercicios se juegan sin cronómetro.
 - **Audio:** Consignas con audio opcional. En **Fácil (5–9 años)** se recomienda reproducción automática al abrir; en **Difícil (10–14 años)**, bajo demanda con el botón de audio.
-- **Progreso:** Resolver con ayuda cuenta para el avance. El progreso se guarda al completar cada ejercicio y los puntos completados se pueden repetir.
+- **Progreso por dificultad:** Resolver con ayuda cuenta para el avance. El progreso se guarda **de forma independiente por dificultad** (`user://progreso_junior.json` y `user://progreso_senior.json`) para que niños de distinta edad puedan jugar en el mismo dispositivo sin sobrescribirse el avance. Los puntos completados se pueden repetir.
 - **Flexibilidad:** Los 12 formatos pueden combinarse y repetirse según el contenido; no es obligatorio usar los 12 en cada nivel.
 
 ### Dos niveles de dificultad (`GameSettings.difficulty`)
-| Clave sugerida | Nombre visible | Rango de edad | Criterios de diseño |
+| Clave | Nombre visible | Rango de edad | Criterios de diseño |
 |---|---|---|---|
 | `&"junior"` | Fácil (Pequeños Exploradores) | 5–9 años | Lectura mínima, apoyo visual obligatorio, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo, audio automático sugerido. |
 | `&"senior"` | Difícil (Grandes Arqueólogos) | 10–14 años | Mayor comprensión bíblica y aplicación reflexiva, 3 opciones (con distractores cercanos), 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos, audio bajo demanda. |
@@ -40,17 +42,17 @@
 | 11 | ¿Qué harías tú? *(Nuevo)* | `WhatWouldYouDoExerciseData` *(o variante de `ChoiceExerciseData`)* | Situación cotidiana + 2 acciones ilustradas | Situación cotidiana + 3 acciones (incluye excusa común) |
 | 12 | Encuentra las diferencias *(Nuevo)* | `SpotDifferenceExerciseData` *(basado en `SceneSearchExerciseData`)* | 2 imágenes con 3 diferencias grandes | 2 imágenes con 5 diferencias sutiles |
 
-## 3. Las cinco zonas de la expedición
+## 3. Las cinco zonas de la expedición y sus Sellos de Valor
 
-Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general): **El Campamento Base → El Valle de las Aguas → La Cumbre de Piedra → El Oasis Escondido → El Santuario**. Al reunir las cinco pistas en el cuaderno, el mapa completo conduce a la entrada de **El Santuario**, donde se revela el Cofre de los Tesoros.
+Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general): **El Campamento Base → El Valle de las Aguas → La Cumbre de Piedra → El Oasis Escondido → El Santuario**. Al completar cada nivel, el explorador obtiene un **Sello de Valor** para su cuaderno. Al reunir los cinco sellos en **El Santuario**, desbloquea la **Carta Sellada** para descubrir el mensaje final.
 
-| Nivel | Zona del mapa | Tesoro | Valor | Texto base | Pista (fragmento) |
+| Nivel | Zona del mapa | Elemento del Arca | Sello de Valor | Texto base | Símbolo del sello |
 |---|---|---|---|---|---|
-| 1 | El Campamento Base | Los Querubines | Reverencia | Éxodo 25:18–22 | Dos alas |
-| 2 | El Valle de las Aguas | El Propiciatorio | Perdón | Éxodo 25:21–22; Heb. 4:16 | Tapa dorada |
-| 3 | La Cumbre de Piedra | Las Tablas de la Ley | Amor y Respeto | Éxodo 20:1–17; Juan 14:15 | Dos tablas |
-| 4 | El Oasis Escondido | La Vara de Aarón | Servicio y Liderazgo | Números 17:1–10 | Rama florida |
-| 5 | El Santuario | El Maná | Confianza y Gratitud | Éxodo 16:4–32; Juan 6:35 | Canasta |
+| 1 | El Campamento Base | Los Querubines | **Reverencia** | Éxodo 25:18–22 | Dos alas |
+| 2 | El Valle de las Aguas | El Propiciatorio | **Perdón** | Éxodo 25:21–22; Heb. 4:16 | Tapa dorada |
+| 3 | La Cumbre de Piedra | Las Tablas de la Ley | **Amor y Respeto** | Éxodo 20:1–17; Juan 14:15 | Dos tablas |
+| 4 | El Oasis Escondido | La Vara de Aarón | **Servicio** | Números 17:1–10 | Rama florida |
+| 5 | El Santuario | El Maná | **Confianza** | Éxodo 16:4–32; Juan 6:35 | Canasta |
 
 ## 4. Control anti-repetición
 
@@ -60,7 +62,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 ---
 
 ## Nivel 1 · El Campamento Base
-*Tema: Los Querubines  |  Valor: Reverencia  |  Texto base: Éxodo 25:18–22  |  Pista: Fragmento 1 (Dos alas)*
+*Tema: Los Querubines | Valor: Reverencia | Texto base: Éxodo 25:18–22 | Recompensa: Sello 1 — Reverencia (Dos alas)*
 
 
 ### Punto 1 · El Santuario de Dios
@@ -395,7 +397,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Primero pon la tapa dorada arriba de la caja y luego un querubín en cada extremo.
 
-  - `explanation`: ¡Maravilloso! Ya armaste el Arca con los querubines y descubriste la primera pista de El Campamento Base.
+  - `explanation`: ¡Maravilloso! Ya armaste el Arca con los querubines y ganaste el Sello de Reverencia en El Campamento Base.
 
 - **Difícil (10–14 años):**
 
@@ -405,13 +407,13 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Recuerda que sobre la caja solo van el Propiciatorio y los dos querubines mirando hacia el centro.
 
-  - `explanation`: ¡Misión cumplida! Completaste El Campamento Base y ganaste la pista de los Querubines para tu cuaderno.
+  - `explanation`: ¡Misión cumplida! Completaste El Campamento Base y guardaste el Sello de Reverencia en tu cuaderno.
 
 
 ---
 
 ## Nivel 2 · El Valle de las Aguas
-*Tema: El Propiciatorio  |  Valor: Perdón  |  Texto base: Éxodo 25:21–22; Hebreos 4:16  |  Pista: Fragmento 2 (Tapa dorada)*
+*Tema: El Propiciatorio | Valor: Perdón | Texto base: Éxodo 25:21–22; Hebreos 4:16 | Recompensa: Sello 2 — Perdón (Tapa dorada)*
 
 
 ### Punto 1 · La tapa de oro del Arca
@@ -746,7 +748,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Coloca primero el borde dorado y luego un querubín a cada lado mirando hacia el centro.
 
-  - `explanation`: ¡Maravilloso! Completaste El Valle de las Aguas y ganaste la pista de la Tapa Dorada para tu cuaderno.
+  - `explanation`: ¡Maravilloso! Completaste El Valle de las Aguas y ganaste el Sello de Perdón para tu cuaderno.
 
 - **Difícil (10–14 años):**
 
@@ -756,13 +758,13 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Recuerda que la luz de Dios brillaba justo en el centro, entre las alas de los querubines.
 
-  - `explanation`: ¡Misión cumplida! Descubriste el tesoro del Propiciatorio y desbloqueaste el camino hacia La Cumbre de Piedra.
+  - `explanation`: ¡Misión cumplida! Descubriste el Propiciatorio, obtuviste el Sello de Perdón y desbloqueaste el camino hacia La Cumbre de Piedra.
 
 
 ---
 
 ## Nivel 3 · La Cumbre de Piedra
-*Tema: Las Tablas de la Ley  |  Valor: Amor y Respeto  |  Texto base: Éxodo 20:1–17; Juan 14:15  |  Pista: Fragmento 3 (Dos tablas)*
+*Tema: Las Tablas de la Ley | Valor: Amor y Respeto | Texto base: Éxodo 20:1–17; Juan 14:15 | Recompensa: Sello 3 — Amor y Respeto (Dos tablas)*
 
 
 ### Punto 1 · El Monte Sinaí
@@ -1097,7 +1099,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Pon la tabla de los cuatro primeros mandamientos a la izquierda y la de los seis restantes a la derecha.
 
-  - `explanation`: ¡Maravilloso! Guardaste las Tablas de la Ley en el Arca y ganaste la pista de La Cumbre de Piedra.
+  - `explanation`: ¡Maravilloso! Guardaste las Tablas de la Ley en el Arca y ganaste el Sello de Amor y Respeto en La Cumbre de Piedra.
 
 - **Difícil (10–14 años):**
 
@@ -1107,13 +1109,13 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Dentro del cofre solo deben entrar las dos tablas de piedra con los Diez Mandamientos.
 
-  - `explanation`: ¡Misión cumplida! Completaste La Cumbre de Piedra y obtuviste la pista de las Dos Tablas para tu cuaderno.
+  - `explanation`: ¡Misión cumplida! Completaste La Cumbre de Piedra y obtuviste el Sello de Amor y Respeto para tu cuaderno.
 
 
 ---
 
 ## Nivel 4 · El Oasis Escondido
-*Tema: La Vara de Aarón  |  Valor: Servicio y Liderazgo  |  Texto base: Números 17:1–10  |  Pista: Fragmento 4 (Rama florida)*
+*Tema: La Vara de Aarón | Valor: Servicio y Liderazgo | Texto base: Números 17:1–10 | Recompensa: Sello 4 — Servicio (Rama florida)*
 
 
 ### Punto 1 · Las doce varas
@@ -1448,7 +1450,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Coloca los brotes, las flores y los frutos a lo largo del tallo seco.
 
-  - `explanation`: ¡Maravilloso! La vara cobró vida y ganaste la pista de la Rama Florida en El Oasis Escondido.
+  - `explanation`: ¡Maravilloso! La vara cobró vida y ganaste el Sello de Servicio en El Oasis Escondido.
 
 - **Difícil (10–14 años):**
 
@@ -1458,13 +1460,13 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Recuerda los tres elementos naturales de Números 17:8; descarta los adornos que no pertenecen.
 
-  - `explanation`: ¡Misión cumplida! Completaste El Oasis Escondido y ya se abre el camino final hacia El Santuario.
+  - `explanation`: ¡Misión cumplida! Completaste El Oasis Escondido, guardaste el Sello de Servicio y ya se abre el camino final hacia El Santuario.
 
 
 ---
 
 ## Nivel 5 · El Santuario
-*Tema: El Maná  |  Valor: Confianza y Gratitud  |  Texto base: Éxodo 16:4–32; Juan 6:35  |  Pista: Fragmento 5 (Canasta)*
+*Tema: El Maná | Valor: Confianza y Gratitud | Texto base: Éxodo 16:4–32; Juan 6:35 | Recompensa: Sello 5 — Confianza (Canasta)*
 
 
 ### Punto 1 · El Pan del Cielo
@@ -1799,7 +1801,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Primero arma la vasija con las hojuelas y luego ponla dentro del cofre.
 
-  - `explanation`: ¡Lo lograste! Completaste El Santuario y ganaste la quinta y última pista para abrir el Cofre de los Tesoros.
+  - `explanation`: ¡Lo lograste! Completaste El Santuario y ganaste el quinto Sello (Confianza) para desbloquear la Carta Sellada.
 
 - **Difícil (10–14 años):**
 
@@ -1809,11 +1811,41 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `hint`: Recuerda los tres tesoros que Dios mandó guardar dentro del cofre sagrado.
 
-  - `explanation`: ¡Misión cumplida, Gran Arqueólogo! Tienes las 5 pistas completas en tu cuaderno. ¡Es hora de buscar y abrir el Cofre de los Tesoros!
+  - `explanation`: ¡Misión cumplida, Gran Arqueólogo! Reuniste los 5 Sellos de Valor en tu cuaderno. ¡Es hora de desbloquear la Carta Sellada y descubrir el mensaje final!
 
 
 ---
 
-## Mensaje final del Cofre de los Tesoros (Cierre en El Santuario)
-- **Fácil (5–9 años):** «¡Encontraste el Cofre de los Tesoros! Recuerda siempre lo que aprendiste: muestra reverencia a Dios, pide perdón con confianza, ama y respeta, sirve con alegría y confía cada día en Jesús. ¡Su gran tesoro es su amor por ti!»
-- **Difícil (10–14 años):** «¡Felicidades, explorador! Reuniste las cinco pistas del Arca del Pacto: Reverencia, Perdón, Amor y Respeto, Servicio y Confianza. Recuerda la promesa de Jesús en Lucas 11:28: "¡Bienaventurados los que oyen la palabra de Dios y la guardan!". Guarda estos tesoros en tu corazón y compártelos cada día.»
+## Desenlace: Los 5 Sellos de la Carta Promesa
+
+Al reunir los **5 Sellos de Valor** en el cuaderno y completar **El Santuario**, se habilita la **Carta Sellada**. En lugar de abrir un cofre físico, el niño usa los cinco sellos como pistas para desbloquear la carta y revelar el mensaje final sobre Jesús y su amor.
+
+### Mecánica de desbloqueo de la Carta Sellada
+1. La Carta Sellada muestra **5 frases incompletas** sobre el carácter de Jesús y **5 espacios sellados**.
+2. El jugador toca uno de sus **5 Sellos de Valor** (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*) y luego toca el espacio donde encaja.
+3. Si se equivoca, el sello regresa con suavidad y permite volver a intentar (con ayuda tras 2 errores).
+4. Cada acierto ilumina la frase y rompe ese sello. Al completar los 5 sellos, la carta se despliega y revela el mensaje final (con opción de audio y consulta posterior desde el cuaderno).
+
+### Las 5 frases para desbloquear la carta
+
+#### Versión Fácil (5–9 años)
+*(Cada espacio vacío muestra un contorno discreto del símbolo del sello como apoyo visual)*
+1. «Jesús es santo y merece toda nuestra **[Reverencia]**.» *(Dos alas)*
+2. «Jesús nos limpia y nos regala su **[Perdón]**.» *(Tapa dorada)*
+3. «Jesús nos cuida con reglas de **[Amor y Respeto]**.» *(Dos tablas)*
+4. «Jesús nos enseña a ayudar con **[Servicio]**.» *(Rama florida)*
+5. «Jesús nunca nos falla; en Él ponemos nuestra **[Confianza]**.» *(Canasta)*
+
+#### Versión Difícil (10–14 años)
+*(Sin símbolo guía en los espacios, para que el jugador deduzca cada valor leyendo el retrato del carácter de Jesús)*
+1. «Es santo y digno de adoración; ante Su presencia guardamos **[Reverencia]**.»
+2. «Dio su propia vida en la cruz para cubrir nuestros errores con **[Perdón]**.»
+3. «Escribió su Ley eterna para guiarnos en **[Amor y Respeto]**.»
+4. «No vino para mandar, sino para darnos ejemplo de humildad y **[Servicio]**.»
+5. «Es el Pan de Vida que nos sostiene cada día; por eso vivimos con gratitud y **[Confianza]**.»
+
+### Mensaje final revelado por la Carta
+- **Versión Fácil (5–9 años):**
+  > «¡Desbloqueaste la Carta de la Promesa! Cada valor que descubriste te muestra cómo es Jesús. Él te dice hoy: "Mi mayor tesoro eres tú. Quiero caminar contigo cada día, vivir en tu corazón y prepararte un hogar hermoso en el cielo".»
+- **Versión Difícil (10–14 años):**
+  > «¡Misión cumplida, explorador! Estos cinco valores juntos revelan el carácter de Jesús y su promesa de amor para ti. El mayor tesoro del universo no es oro ni plata: es Jesús caminando contigo hoy, haciendo de tu corazón un pequeño santuario, y preparándote un hogar eterno en el cielo. "¡Bienaventurados los que oyen la palabra de Dios y la guardan!" (Lucas 11:28).»

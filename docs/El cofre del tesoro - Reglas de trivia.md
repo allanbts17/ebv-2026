@@ -1,10 +1,10 @@
 # El cofre del tesoro — Documento de diseño del juego (GDD)
 **EBV 2026 · Godot 4 · PWA y Android**
 
-Los niños son arqueólogos en una expedición de época bíblica para encontrar un tesoro. El mapa muestra cinco niveles que recorren distintos paisajes hasta culminar en **El Santuario**. Cada nivel explora un elemento relacionado con el Arca del Pacto y, al completarlo, revela una pista para la búsqueda final.
+Los niños son arqueólogos en una expedición de época bíblica inspirada en la EBV 2026 (*El Cofre de los Tesoros: Una promesa de amor para ti*). El mapa muestra cinco niveles que recorren distintos paisajes hasta culminar en **El Santuario**. Cada nivel explora un elemento relacionado con el Arca del Pacto y, al completarlo, entrega un **Sello de Valor** para el cuaderno de campo. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final.
 
 ## Recorrido del jugador
-Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un nivel → completar los 5 puntos (3 ejercicios por punto) → obtener una pista → reunir las cinco pistas → encontrar y abrir el cofre en El Santuario.
+Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un nivel → completar los 5 puntos (3 ejercicios por punto) → obtener un Sello de Valor → reunir los cinco sellos → desbloquear la **Carta Sellada** y descubrir el mensaje final.
 
 ## Reglas comunes
 - **Estructura definitiva:** 5 niveles × 5 puntos por nivel × 3 ejercicios por punto = **15 ejercicios por nivel** en cada dificultad (**75 Fácil + 75 Difícil = 150 ejercicios en total**). La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el avance correspondiente.
@@ -13,11 +13,11 @@ Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un n
   - **Difícil (10–14 años — Grandes Arqueólogos):** mayor comprensión bíblica y aplicación cotidiana, 3 opciones con distractores cercanos, 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos y audio bajo demanda.
 - **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
 - **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; **la pista (`hint`) es opcional** y solo se muestra si ayuda a razonar sin hacer el ejercicio demasiado fácil o evidente (si el campo está vacío, se muestra solo un mensaje breve de ánimo). Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
-- **Progreso:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. Se guarda el avance al completar cada ejercicio. Al completar todos los puntos del nivel, la pista pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
+- **Progreso por dificultad:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. El avance se guarda **de forma separada para cada dificultad** (`progreso_junior.json` y `progreso_senior.json`). Al completar todos los puntos del nivel, el **Sello de Valor** pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
 - **Accesibilidad:** Botones grandes, consigna breve, audio opcional, interacción de dos toques para seleccionar y colocar, y sin límite de tiempo.
 
 ## Datos para preparar una ronda
-Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 150 ejercicios vive en `docs/Planificacion_Trivias_EBV_2026.md`.
+Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 150 ejercicios y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.
 
 ---
 
@@ -28,12 +28,10 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 #### 1. Encuentra en la escena
 - **Cómo se juega:** El niño toca elementos dentro de una ilustración. Los objetivos encontrados quedan marcados y aparece un contador.
 - **Regla de acierto:** Completa al encontrar todos los objetivos. Volver a tocar uno marcado conserva el progreso. Una zona equivocada puede activar una pista visual.
-- **Ejemplo:** En el Arca, toca los dos querubines (Fácil) o los querubines, Propiciatorio y varales (Difícil).
 
 #### 2. Arma la escena
 - **Cómo se juega:** Selecciona una pieza y toca una posición de la ilustración. Puede volver a moverla o quitarla antes de pulsar «Listo». Se usa como **reto final (Punto 5, Ejercicio 3)** de cada nivel.
 - **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. En Difícil puede incluir una pieza distractora.
-- **Ejemplo:** Pon la tapa sobre el Arca y un querubín en cada extremo.
 
 #### 3. Escoge la mejor opción
 - **Cómo se juega:** Elige una de dos o tres tarjetas, con texto breve o dibujos. También cubre variantes ágiles como *Semáforo de decisiones* y *Verdadero o Falso*.
@@ -69,49 +67,52 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 
 #### 10. Cuenta y reparte
 - **Cómo se juega:** Toca fichas para añadir o quitar porciones en una canasta (Fácil) o dos canastas (Difícil) antes de pulsar «Listo».
-- **Regla de acierto:** Cada recipiente debe quedar con la cantidad exacta solicitada (ej. 4 y 6 mandamientos; 11 y 1 varas; 3 y 6 hojuelas de maná).
+- **Regla de acierto:** Cada recipiente debe quedar con la cantidad exacta solicitada.
 
 #### 11. ¿Qué harías tú? *(Nuevo)*
 - **Cómo se juega:** Se presenta una situación cotidiana ilustrada (en casa, la escuela o la iglesia) junto con un contexto breve. El niño elige la acción que refleja el valor del día entre 2 opciones (Fácil) o 3 opciones que incluyen una excusa común (Difícil).
-- **Regla de acierto:** Hay una única acción coherente con el valor bíblico del nivel. Por su naturaleza reflexiva, la mayoría de estos ejercicios no requieren pista (`hint` vacío).
-- **Ejemplo:** Sin querer dañaste el dibujo favorito de un amigo: pedir perdón y ayudar a repararlo vs. esconderlo.
+- **Regla de acierto:** Hay una única acción coherente con el valor bíblico del nivel. Por su naturaleza reflexiva, la mayoría no requiere pista (`hint` vacío).
 
 #### 12. Encuentra las diferencias *(Nuevo)*
 - **Cómo se juega:** Se muestran dos versiones de una misma ilustración (arriba/abajo en retrato o lado a lado en ancho). El niño toca los detalles distintos en la ilustración modificada hasta completar el contador (3 diferencias grandes en Fácil; 5 sutiles en Difícil).
 - **Regla de acierto:** Completa al marcar todas las diferencias. Volver a tocar una ya hallada conserva el progreso. Reutiliza la lógica de objetivos y contador de «Encuentra en la escena».
-- **Ejemplo:** Encuentra 3 o 5 diferencias en el ángel (Nivel 1), el sacerdote junto al Arca (Nivel 2) o la vara florecida (Nivel 4).
 
 ---
 
 ## Diseño visual del mapa y las cinco zonas
 
 ### Vista general
-Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno de campo de época bíblica. El recorrido avanza de abajo hacia arriba desde **El Campamento Base** hasta **El Santuario**. Al completar las cinco zonas y reunir los cinco fragmentos del mapa en el cuaderno, el camino completo conduce a la entrada de **El Santuario**, donde se revela el Cofre de los Tesoros.
+Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno de campo de época bíblica. El recorrido avanza de abajo hacia arriba desde **El Campamento Base** hasta **El Santuario**.
 
 *(Nota de arte: las ilustraciones actuales en `assets/mapa/` se conservan como temporales mientras se producen los fondos definitivos para las cinco zonas descritas abajo).*
 
 ### Las cinco zonas de la expedición
 
-1. **El Campamento Base** *(Nivel 1 · Los Querubines · Reverencia · Éxodo 25:18–22 · Pista: Dos alas)*
+1. **El Campamento Base** *(Nivel 1 · Los Querubines · Sello: Reverencia · Éxodo 25:18–22 · Símbolo: Dos alas)*
    - **Visual:** Punto de partida al pie del mapa. Tiendas de tela clara, fogatas suaves, vasijas de barro y caminos de tierra rodeados de piedras bajas y palmeras lejanas.
    - **Narrativa:** Antes de adentrarse en el desierto, los exploradores aprenden a preparar su corazón y acercarse a lo sagrado con respeto y reverencia.
 
-2. **El Valle de las Aguas** *(Nivel 2 · El Propiciatorio · Perdón · Éxodo 25:21–22; Hebreos 4:16 · Pista: Tapa dorada)*
+2. **El Valle de las Aguas** *(Nivel 2 · El Propiciatorio · Sello: Perdón · Éxodo 25:21–22; Hebreos 4:16 · Símbolo: Tapa dorada)*
    - **Visual:** Valle cálido atravesado por un arroyo de aguas claras que cae entre rocas lisas, con un puente rústico de madera, vegetación fresca y tonos azul turquesa.
    - **Narrativa:** Cruzar las aguas frescas marca limpieza y descanso; los exploradores descubren que Dios ofrece su perdón y una nueva oportunidad.
 
-3. **La Cumbre de Piedra** *(Nivel 3 · Las Tablas de la Ley · Amor y Respeto · Éxodo 20:1–17; Juan 14:15 · Pista: Dos tablas)*
+3. **La Cumbre de Piedra** *(Nivel 3 · Las Tablas de la Ley · Sello: Amor y Respeto · Éxodo 20:1–17; Juan 14:15 · Símbolo: Dos tablas)*
    - **Visual:** Sendero en zigzag por laderas escarpadas y terrazas de piedra alta hasta un mirador rocoso cerca de las nubes, enmarcado por dos grandes peñascos.
    - **Narrativa:** Desde lo alto de la montaña, los exploradores comprenden que los mandamientos de Dios son un cerco protector que guía con amor y respeto.
 
-4. **El Oasis Escondido** *(Nivel 4 · La Vara de Aarón · Servicio y Liderazgo · Números 17:1–10 · Pista: Rama florida)*
+4. **El Oasis Escondido** *(Nivel 4 · La Vara de Aarón · Sello: Servicio · Números 17:1–10 · Símbolo: Rama florida)*
    - **Visual:** Rincón lleno de vida entre rocas secas: pequeño manantial rodeado de palmeras, brotes verdes y ramas de almendro en flor con toques blanco y rosa.
    - **Narrativa:** Así como la vida brota en el desierto, Dios hace florecer el corazón dispuesto a servir con humildad.
 
-5. **El Santuario** *(Nivel 5 · El Maná · Confianza y Gratitud · Éxodo 16:4–32; Juan 6:35 · Pista: Canasta)*
+5. **El Santuario** *(Nivel 5 · El Maná · Sello: Confianza · Éxodo 16:4–32; Juan 6:35 · Símbolo: Canasta)*
    - **Visual:** En lo más alto del mapa, dunas doradas iluminadas por luz cálida se abren frente a una explanada donde se alza el Tabernáculo rodeado por su cerco de lino blanco.
-   - **Narrativa:** Destino final de la expedición. Tras confiar en la provisión diaria de Dios, los exploradores reúnen las cinco pistas y descubren el Cofre de los Tesoros.
+   - **Narrativa:** Destino final de la expedición. Tras confiar en la provisión diaria de Dios, los exploradores reúnen el quinto sello y desbloquean la Carta Sellada.
 
-## Puntos, estados y desenlace
+---
+
+## Los 5 Sellos de Valor y el Desenlace (La Carta Sellada)
+
 - **Estados de las estacas:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
-- **Búsqueda final:** Con los 5 fragmentos del mapa unidos en el cuaderno, el camino señala la entrada de **El Santuario**. Al tocar el lugar se abre el Cofre de los Tesoros y se muestra el mensaje final (adaptado a Fácil o Difícil, con referencia a Lucas 11:28 en Difícil).
+- **Recompensa por nivel:** Completar los 5 puntos de un nivel entrega su **Sello de Valor** (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que se guarda en el cuaderno de campo.
+- **Desbloqueo de la Carta Sellada:** Al reunir los 5 Sellos de Valor, desde el cuaderno o al terminar **El Santuario** se abre la **Carta Sellada**. En lugar de abrir un cofre físico, la carta presenta 5 frases sobre el carácter de Jesús con espacios sellados. El niño coloca cada Sello de Valor en su frase correspondiente (con contornos guía de los símbolos en Fácil; solo por lectura en Difícil).
+- **Revelación del mensaje final:** Al encajar el quinto sello, la carta se despliega y revela el mensaje final —«Una promesa de amor para ti»—, mostrando que el mayor tesoro es Jesús mismo, su amor por el niño y el hogar eterno que le prepara en el cielo. Una vez desbloqueada, la carta puede volver a leerse o escucharse desde el cuaderno y el mapa.
