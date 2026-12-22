@@ -1,17 +1,18 @@
 class_name GameFlow
 extends Control
 ## Recorrido del juego: portada → mapa general → vista de nivel → punto → «¡Punto completado!»,
-## y al completar un nivel la entrega de su pista → «¡Nuevo nivel!» o, con todas las pistas,
-## «¡Las cinco pistas!». Con ellas, la búsqueda del tesoro → «¡Encontraste el cofre!» → el
-## mensaje del cofre → «¡Expedición completada!»; encontrado el tesoro, su mensaje se vuelve a
-## ver desde el cuaderno y el mapa. El cuaderno se abre desde el mapa y desde las recompensas. Es el
-## dueño del avance (lo carga al empezar; `PointSession` lo guarda al completar cada ejercicio;
-## aquí se guardan la entrega de cada pista y el tesoro encontrado) y de los ajustes. Cada pantalla solo muestra su estado y avisa lo que se tocó; aquí se decide
-## adónde ir. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
+## y al completar un nivel la entrega de su Sello de Valor → «¡Nuevo nivel!» o, con todos los
+## sellos, «¡Los cinco sellos!». Con ellos, la Carta Sellada → su mensaje → «¡Expedición
+## completada!»; abierta la carta, su mensaje se vuelve a ver desde el cuaderno y el mapa. El
+## cuaderno se abre desde el mapa y desde las recompensas.
+## Es el dueño de los ajustes y del avance de la dificultad elegida en la portada: cada una tiene su
+## archivo y al cambiar se carga el suyo. `PointSession` lo guarda al completar cada ejercicio;
+## aquí se guardan la entrega de cada sello y la carta abierta. Cada pantalla solo muestra su
+## estado y avisa lo que se tocó; aquí se decide adónde ir. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
-	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, CLUES_READY,
-	TREASURE_SEARCH, CHEST, TREASURE_MESSAGE, SUMMARY,
+	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
+	SEALED_LETTER, LETTER_MESSAGE, SUMMARY,
 }
 
 const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
@@ -22,19 +23,18 @@ const POINT_DONE_SCENE: PackedScene = preload("res://scenes/rewards/point_comple
 const LEVEL_DONE_SCENE: PackedScene = preload("res://scenes/rewards/level_complete_screen.tscn")
 const LEVEL_UNLOCKED_SCENE: PackedScene = preload("res://scenes/rewards/level_unlocked_screen.tscn")
 const NOTEBOOK_SCENE: PackedScene = preload("res://scenes/rewards/notebook_screen.tscn")
-const CLUES_READY_SCENE: PackedScene = preload("res://scenes/rewards/clues_ready_screen.tscn")
-const SEARCH_SCENE: PackedScene = preload("res://scenes/treasure/treasure_search_screen.tscn")
-const CHEST_SCENE: PackedScene = preload("res://scenes/treasure/chest_screen.tscn")
-const MESSAGE_SCENE: PackedScene = preload("res://scenes/treasure/treasure_message_screen.tscn")
-const SUMMARY_SCENE: PackedScene = preload("res://scenes/treasure/expedition_summary_screen.tscn")
+const SEALS_READY_SCENE: PackedScene = preload("res://scenes/rewards/seals_ready_screen.tscn")
+const LETTER_SCENE: PackedScene = preload("res://scenes/letter/sealed_letter_screen.tscn")
+const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_screen.tscn")
+const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
-const CHEST_IMAGE: Texture2D = preload("res://assets/ui/rewards/treasure-chest.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 
 @export var expedition: ExpeditionData
-## Archivos del avance y de los ajustes. Las pruebas los cambian antes de añadir la escena.
-@export var progress_path: String = ProgressStore.GAME_PATH
+## Archivos del avance (uno por dificultad, en lugar del «%s») y de los ajustes. Las pruebas los
+## cambian antes de añadir la escena.
+@export var progress_path_format: String = ProgressStore.GAME_PATH_FORMAT
 @export var settings_path: String = GameSettings.GAME_PATH
 
 var _progress: ExpeditionProgress
@@ -53,10 +53,9 @@ var _point_index: int = -1
 func _ready() -> void:
 	if expedition == null or not expedition.is_valid():
 		push_error("La expedición de GameFlow no es válida.")
-	_store = ProgressStore.new(progress_path)
-	_progress = _store.load_progress()
 	_settings = GameSettings.load_from(settings_path)
 	_settings.apply()
+	_load_progress()
 	show_title()
 
 
@@ -64,6 +63,8 @@ func show_title() -> void:
 	var title := TITLE_SCENE.instantiate() as TitleScreen
 	_replace_screen(title, Screen.TITLE)
 	title.set_sound_enabled(_settings.sound_enabled)
+	title.show_difficulty(_settings.difficulty)
+	title.difficulty_selected.connect(_on_difficulty_selected)
 	title.play_requested.connect(show_map)
 	title.help_requested.connect(_show_help)
 	title.sound_toggled.connect(_toggle_sound)
@@ -77,7 +78,7 @@ func show_map() -> void:
 	map.back_requested.connect(show_title)
 	map.level_requested.connect(_on_level_requested)
 	map.notebook_requested.connect(show_notebook)
-	map.treasure_requested.connect(_show_treasure)
+	map.letter_requested.connect(_on_letter_requested)
 	map.sound_toggled.connect(_toggle_sound)
 
 
@@ -90,7 +91,7 @@ func show_level(level_index: int) -> void:
 	view.show_level(_current_level(), _progress)
 	view.back_requested.connect(show_map)
 	view.point_requested.connect(_on_point_requested)
-	view.clue_requested.connect(_on_clue_requested)
+	view.seal_requested.connect(_on_seal_requested)
 	view.sound_toggled.connect(_toggle_sound)
 
 
@@ -108,8 +109,8 @@ func open_point(point_index: int) -> void:
 func show_point_complete() -> void:
 	var level := _current_level()
 	var next_step := PointCompleteScreen.NextStep.LEVEL
-	if _progress.is_clue_pending(level):
-		next_step = PointCompleteScreen.NextStep.CLUE
+	if _progress.is_seal_pending(level):
+		next_step = PointCompleteScreen.NextStep.SEAL
 	elif _progress.get_next_point(level) != -1:
 		next_step = PointCompleteScreen.NextStep.NEXT_POINT
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
@@ -117,7 +118,7 @@ func show_point_complete() -> void:
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
 	match next_step:
-		PointCompleteScreen.NextStep.CLUE:
+		PointCompleteScreen.NextStep.SEAL:
 			screen.primary_pressed.connect(show_level_complete)
 		PointCompleteScreen.NextStep.NEXT_POINT:
 			screen.primary_pressed.connect(open_point.bind(_progress.get_next_point(level)))
@@ -125,16 +126,16 @@ func show_point_complete() -> void:
 			screen.primary_pressed.connect(show_level.bind(_level_index))
 
 
-## «¡Nivel completado!»: entrega la pista del nivel abierto y guarda que ya se entregó.
+## «¡Nivel completado!»: entrega el sello del nivel abierto y guarda que ya se entregó.
 func show_level_complete() -> void:
-	if _progress.reveal_clue(_current_level()):
+	if _progress.deliver_seal(_current_level()):
 		_store.save(_progress)
 	var screen := _open_reward(LEVEL_DONE_SCENE, Screen.LEVEL_DONE) as LevelCompleteScreen
 	screen.show_level(expedition, _level_index, _progress)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_notebook)
-	if _progress.has_all_clues(expedition):
-		screen.primary_pressed.connect(show_clues_ready)
+	if _progress.has_all_seals(expedition):
+		screen.primary_pressed.connect(show_seals_ready)
 	else:
 		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
 
@@ -153,33 +154,24 @@ func show_notebook() -> void:
 	screen.show_notebook(expedition, _progress)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_map)
-	screen.primary_pressed.connect(_start_treasure_search)
-	screen.clue_selected.connect(_show_clue_details)
+	screen.primary_pressed.connect(_open_letter)
+	screen.seal_selected.connect(_show_seal_details)
 
 
-## La búsqueda del tesoro: unir los fragmentos y tocar el lugar del cofre.
-func show_treasure_search() -> void:
-	var screen := _open_reward(SEARCH_SCENE, Screen.TREASURE_SEARCH) as TreasureSearchScreen
-	screen.show_search(expedition)
+## La Carta Sellada: colocar cada sello en su frase.
+func show_sealed_letter() -> void:
+	var screen := _open_reward(LETTER_SCENE, Screen.SEALED_LETTER) as SealedLetterScreen
+	screen.show_letter(expedition, _progress.difficulty)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
-	screen.place_hint_requested.connect(_show_place_hint)
-	screen.treasure_found.connect(_on_treasure_found)
+	screen.letter_unlocked.connect(_on_letter_unlocked)
+	screen.letter_opened.connect(_reveal_letter_message)
 
 
-## «¡Encontraste el cofre!», con el cofre aún cerrado.
-func show_chest() -> void:
-	var screen := _open_reward(CHEST_SCENE, Screen.CHEST) as ChestScreen
-	screen.show_chest(expedition, _progress)
-	screen.back_requested.connect(show_map)
-	screen.secondary_pressed.connect(show_map)
-	screen.primary_pressed.connect(show_treasure_message)
-
-
-## El cofre abierto con el mensaje final.
-func show_treasure_message() -> void:
-	var screen := _open_reward(MESSAGE_SCENE, Screen.TREASURE_MESSAGE) as TreasureMessageScreen
-	screen.show_message(expedition.treasure)
+## La carta desplegada con el mensaje final.
+func show_letter_message() -> void:
+	var screen := _open_reward(MESSAGE_SCENE, Screen.LETTER_MESSAGE) as LetterMessageScreen
+	screen.show_message(expedition, _progress.difficulty)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_summary)
@@ -195,13 +187,13 @@ func show_summary() -> void:
 	screen.primary_pressed.connect(show_title)
 
 
-## «¡Las cinco pistas!»: la búsqueda del tesoro queda desbloqueada.
-func show_clues_ready() -> void:
-	var screen := _open_reward(CLUES_READY_SCENE, Screen.CLUES_READY) as CluesReadyScreen
-	screen.show_clues(expedition, _progress)
+## «¡Los cinco sellos!»: la Carta Sellada se puede abrir.
+func show_seals_ready() -> void:
+	var screen := _open_reward(SEALS_READY_SCENE, Screen.SEALS_READY) as SealsReadyScreen
+	screen.show_seals(expedition, _progress)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
-	screen.primary_pressed.connect(_start_treasure_search)
+	screen.primary_pressed.connect(_open_letter)
 
 
 func get_screen() -> Control:
@@ -279,76 +271,86 @@ func _toggle_sound() -> void:
 ## PROVISIONAL hasta las pantallas auxiliares (fase 7): el aviso de inicio.html.
 func _show_help() -> void:
 	_dialog.open("¡Exploradores!",
-			"Recorre cinco niveles, resuelve los desafíos y reúne las pistas para encontrar el tesoro.",
+			"Recorre cinco niveles, resuelve los desafíos y reúne los cinco sellos para abrir la Carta Sellada.",
 			"¡Entendido!", COMPASS_IMAGE)
 
 
-## Sin todas las pistas el tesoro explica qué falta; con ellas lleva a la búsqueda o, si ya se
-## encontró, al mensaje.
-func _show_treasure() -> void:
-	if _progress.has_all_clues(expedition):
-		_start_treasure_search()
+## Cambia de dificultad: carga su avance, sin tocar el de la otra.
+func _on_difficulty_selected(difficulty: StringName) -> void:
+	_settings.difficulty = difficulty
+	_settings.save()
+	_load_progress()
+
+
+func _load_progress() -> void:
+	_store = ProgressStore.for_difficulty(_settings.difficulty, progress_path_format)
+	_progress = _store.load_progress()
+
+
+## Sin todos los sellos la carta explica qué falta; con ellos se abre.
+func _on_letter_requested() -> void:
+	if _progress.has_all_seals(expedition):
+		_open_letter()
 		return
-	var missing := expedition.get_level_count() - _progress.count_clues(expedition)
-	_dialog.open("Tesoro final",
-			"Reúne las %d pistas para desbloquear el tesoro final. Te falta%s %d." % [
+	var missing := expedition.get_level_count() - _progress.count_seals(expedition)
+	_dialog.open("Carta Sellada",
+			"Reúne los %d Sellos de Valor para abrirla. Te falta%s %d." % [
 				expedition.get_level_count(), "" if missing == 1 else "n", missing],
-			"Volver al mapa", CHEST_IMAGE)
+			"Volver al mapa", SCROLL_IMAGE)
 
 
-## «¡Buscar tesoro!» y «Ver mensaje»: la búsqueda, o el mensaje si el tesoro ya se encontró.
-func _start_treasure_search() -> void:
-	if not _progress.has_all_clues(expedition):
+## «¡Abrir la carta!» y «Ver mensaje»: la carta por resolver, o su mensaje si ya se abrió.
+func _open_letter() -> void:
+	if not _progress.has_all_seals(expedition):
 		return
-	if _progress.is_treasure_found():
-		show_treasure_message()
+	if _progress.is_letter_opened():
+		show_letter_message()
 	else:
-		show_treasure_search()
+		show_sealed_letter()
 
 
-## Guarda el hallazgo antes de mostrar el cofre: si el juego se cierra, no hay que repetir la búsqueda.
-func _on_treasure_found() -> void:
-	if _progress.find_treasure(expedition):
+## Se guarda al encajar el último sello: si el juego se cierra antes de ver el mensaje, no hay que
+## volver a colocarlos.
+func _on_letter_unlocked() -> void:
+	if _progress.open_letter(expedition):
 		_store.save(_progress)
-	show_chest()
 
 
-func _show_place_hint() -> void:
-	var treasure := expedition.treasure
-	_dialog.open(treasure.get_place_title(), treasure.place_hint, "Entendido", COMPASS_IMAGE)
+func _reveal_letter_message() -> void:
+	show_letter_message()
+	(_screen as LetterMessageScreen).play_unfold()
 
 
 ## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
 func _read_message_aloud() -> void:
-	var treasure := expedition.treasure
-	if not PromptNarrator.speak("%s. %s" % [treasure.message_title, treasure.message_text]):
+	var letter := expedition.letter
+	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.get_message_for(_progress.difficulty)]):
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
 
 
-## «Pista del nivel» y «¡Ver pista!» de la vista del nivel: sin completar el nivel explica qué
-## falta; con la pista sin entregar, la entrega; ya entregada, la muestra.
-func _on_clue_requested() -> void:
+## «Sello del nivel» y «¡Ver sello!» de la vista del nivel: sin completar el nivel explica qué
+## falta; con el sello sin entregar, lo entrega; ya entregado, lo muestra.
+func _on_seal_requested() -> void:
 	var level := _current_level()
-	if _progress.is_clue_pending(level):
+	if _progress.is_seal_pending(level):
 		show_level_complete()
-	elif _progress.has_clue(level):
-		_show_clue_details(_level_index)
+	elif _progress.has_seal(level):
+		_show_seal_details(_level_index)
 	else:
-		_dialog.open("Pista del nivel",
-				"Completa los %d puntos para descubrir la pista de %s." % [level.get_point_count(), level.title],
-				"Volver al nivel", SCROLL_IMAGE)
+		_dialog.open("Sello del nivel",
+				"Completa los %d puntos para ganar el sello de %s." % [level.get_point_count(), level.title],
+				"Volver al nivel", PADLOCK_IMAGE)
 
 
-## La pista de un nivel con su fragmento, o cómo conseguirla si aún falta.
-func _show_clue_details(level_index: int) -> void:
+## El sello de un nivel, o cómo conseguirlo si aún falta.
+func _show_seal_details(level_index: int) -> void:
 	var level := expedition.get_level(level_index)
-	if not _progress.has_clue(level):
-		_dialog.open("Pista bloqueada", "Completa %s para encontrarla." % level.title, "Entendido", PADLOCK_IMAGE)
+	if not _progress.has_seal(level):
+		_dialog.open("Sello bloqueado", "Completa %s para ganarlo." % level.title, "Entendido", PADLOCK_IMAGE)
 		return
-	var fragment := ClueFragment.new()
-	fragment.show_clue(expedition, level_index)
-	fragment.custom_minimum_size = Vector2(440, 140)
-	fragment.symbol_size = 62.0
-	_dialog.open(level.clue_name, "Pista obtenida en %s. Puedes usarla en la búsqueda final." % level.title,
-			"Entendido", null, fragment)
+	var badge := SealBadge.new()
+	badge.show_seal(level)
+	badge.custom_minimum_size = Vector2(170, 170)
+	_dialog.open("Sello de %s" % level.seal_name,
+			"Lo ganaste en %s. Úsalo para abrir la Carta Sellada." % level.title, "Entendido", null, badge)

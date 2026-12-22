@@ -1,0 +1,144 @@
+extends GameFlowTestBase
+## Las dos dificultades con clics de ratón: datos y reglas, el selector de la portada, los
+## ejercicios de cada una en el mismo mapa, el avance separado y que la elección se conserve.
+## Ejecutar: godot --path . res://tests/game/difficulty_test.tscn
+
+const JUNIOR := Difficulty.JUNIOR
+const SENIOR := Difficulty.SENIOR
+
+
+func _run() -> void:
+	_check_level_data()
+	_check_settings()
+	_check_store()
+	await _walk_selector()
+	await _walk_separate_progress()
+	await _walk_reopen()
+	_clear_files()
+	_run_finished = true
+
+
+func _check_level_data() -> void:
+	var level := _level(0)
+	_check(level.get_points_for(JUNIOR) == level.points and level.get_points_for(SENIOR) == level.senior_points
+		and not level.senior_points.is_empty(), "el nivel 1 tiene ejercicios propios para cada dificultad")
+	_check(level.get_point_for(0, SENIOR) == level.senior_points[0], "un punto se pide por dificultad")
+	_check(_level(1).senior_points.is_empty() and _level(1).get_points_for(SENIOR) == _level(1).points,
+		"un nivel sin puntos de Difícil usa los de Fácil")
+	var copy := level.duplicate() as LevelData
+	copy.senior_points = level.senior_points.slice(0, 4)
+	_check(not copy.is_valid(), "las dos dificultades comparten los mismos puntos del mapa")
+	copy.senior_points = level.senior_points.duplicate()
+	copy.senior_points[4] = PointData.new()
+	_check(not copy.is_valid(), "un punto de Difícil sin ejercicios no es válido")
+
+	var progress := ExpeditionProgress.new()
+	progress.difficulty = SENIOR
+	progress.record_exercise(level, 0, 0)
+	progress.record_exercise(level, 0, 1)
+	_check(progress.is_point_completed(level, 0), "en Difícil el punto 1 se completa con sus dos ejercicios")
+	var junior := ExpeditionProgress.new()
+	junior.record_exercise(level, 0, 0)
+	junior.record_exercise(level, 0, 1)
+	_check(not junior.is_point_completed(level, 0), "en Fácil el punto 1 necesita sus tres ejercicios")
+
+
+func _check_settings() -> void:
+	var path := _settings_path()
+	_check(GameSettings.load_from(path).difficulty == JUNIOR, "la dificultad inicial es Fácil")
+	var settings := GameSettings.new(path)
+	settings.difficulty = SENIOR
+	settings.save()
+	_check(GameSettings.load_from(path).difficulty == SENIOR and GameSettings.load_from(path).sound_enabled, "la dificultad se guarda con los ajustes")
+	for content: String in ['{ "sound_enabled": false }', '{ "sound_enabled": false, "difficulty": "experto" }', '{ "sound_enabled": false, "difficulty": 3 }']:
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(content)
+		file.close()
+		var loaded := GameSettings.load_from(path)
+		_check(loaded.difficulty == JUNIOR and not loaded.sound_enabled, "sin una dificultad conocida usa Fácil: %s" % content)
+	settings.clear()
+
+
+func _check_store() -> void:
+	_check(ProgressStore.for_difficulty(JUNIOR).path == "user://progreso_junior.json"
+		and ProgressStore.for_difficulty(SENIOR).path == "user://progreso_senior.json", "cada dificultad tiene su archivo")
+	_check(_store(SENIOR).load_progress().difficulty == SENIOR and _store(JUNIOR).load_progress().difficulty == JUNIOR,
+		"el avance cargado sabe su dificultad")
+
+
+func _walk_selector() -> void:
+	_check(_selector().get_selected() == JUNIOR and _selector().get_button(JUNIOR).look == FooterAction.Look.GREEN
+		and _selector().get_button(SENIOR).look == FooterAction.Look.NEUTRAL, "la portada empieza en Fácil")
+	_check(_selector().get_button(JUNIOR).get_detail() == "5 a 9 años" and _selector().get_button(SENIOR).get_detail() == "10 a 14 años",
+		"cada opción dice su rango de edad")
+	_check_selector_layout("portada vertical")
+	await _screenshot("dificultad_01_facil")
+	await _wait_shield()
+	_double_click(_selector().get_button(SENIOR))
+	await _frames()
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE and _selector().get_selected() == SENIOR
+		and _selector().get_button(SENIOR).look == FooterAction.Look.GREEN and _game.get_progress().difficulty == SENIOR,
+		"tocar Difícil la elige y carga su avance")
+	_check(GameSettings.load_from(_settings_path()).difficulty == SENIOR, "la elección se guarda al tocarla")
+	await _screenshot("dificultad_02_dificil")
+	await _resize_window(WIDE_SIZE)
+	_check_selector_layout("portada ancha")
+	await _resize_window(PORTRAIT_SIZE)
+
+
+func _walk_separate_progress() -> void:
+	await _click(_find(&"PlayButton") as Control)
+	_check(_map().get_header().get_caption() == "DIFÍCIL · 10 A 14 AÑOS", "el mapa dice la dificultad")
+	_check_map_layout("mapa en Difícil")
+	await _screenshot("dificultad_03_mapa")
+	await _click(_map().get_marker(0))
+	_check_level_layout(_level_view(), "nivel 1 en Difícil")
+	await _click(_level_view().get_marker(0))
+	_check(_session_exercise() == _level(0).senior_points[0].exercises[0] and _session().get_exercise_count() == 2,
+		"el punto 1 juega los ejercicios de Difícil")
+	await _solve_and_continue()
+	await _solve_and_continue()
+	_check(_point_done() != null and _point_done().get_panels()[0].get_text() == "2 de 2 · ¡Lo lograste!",
+		"la recompensa cuenta los ejercicios de Difícil")
+	_check(_saved(SENIOR).is_point_completed(_level(0), 0) and _saved(JUNIOR).is_empty(), "solo cambia el avance de Difícil")
+
+	await _click(_point_done().get_secondary_button())
+	await _click(_header_back())
+	await _click(_header_back())
+	await _click(_selector().get_button(JUNIOR))
+	await _click(_find(&"PlayButton") as Control)
+	_check(_map().get_header().get_caption() == "FÁCIL · 5 A 9 AÑOS", "el mapa vuelve a Fácil")
+	await _click(_map().get_marker(0))
+	_check(_level_view().get_header().get_progress_text() == "0 de 5 puntos", "Fácil conserva su avance vacío")
+	await _click(_level_view().get_marker(0))
+	_check(_session_exercise() == _level(0).points[0].exercises[0] and _session().get_exercise_count() == 3,
+		"el mismo punto juega los ejercicios de Fácil")
+	await _solve_and_continue()
+	_check(_saved(JUNIOR).get_completed_exercises(_level(0), 0) == 1 and _saved(SENIOR).is_point_completed(_level(0), 0),
+		"avanzar en Fácil no toca Difícil")
+
+
+func _walk_reopen() -> void:
+	await _reopen_game()
+	_check(_selector().get_selected() == JUNIOR, "al volver a abrir recuerda la última dificultad")
+	await _click(_selector().get_button(SENIOR))
+	await _reopen_game()
+	_check(_selector().get_selected() == SENIOR, "también recuerda Difícil")
+	await _click(_find(&"PlayButton") as Control)
+	await _click(_map().get_marker(0))
+	_check(_level_view().get_header().get_progress_text() == "1 de 5 puntos", "Difícil conserva su punto completado")
+
+
+func _selector() -> DifficultySelector:
+	return _find(&"DifficultySelector") as DifficultySelector
+
+
+func _check_selector_layout(context: String) -> void:
+	var buttons: Array = [_selector().get_button(JUNIOR), _selector().get_button(SENIOR), _find(&"PlayButton"), _find(&"HelpButton")]
+	for button: Control in buttons:
+		_check_inside_screen(button, "%s: botón" % context)
+	_check(_none_overlap(buttons), "%s: los botones no se tocan" % context)
+	_check(_selector().get_button(JUNIOR).size.y >= MIN_TOUCH and is_equal_approx(_selector().get_button(JUNIOR).size.x, _selector().get_button(SENIOR).size.x),
+		"%s: las dos opciones son iguales y cómodas de tocar" % context)
+	var logo := _find(&"Logo") as Control
+	_check(logo.get_global_rect().end.y <= _selector().get_global_rect().position.y + 1.0, "%s: el logo no tapa el selector" % context)

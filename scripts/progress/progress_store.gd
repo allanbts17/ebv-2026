@@ -3,21 +3,35 @@ extends RefCounted
 ## Guarda y carga el avance en un archivo JSON. En la web `user://` vive en el almacenamiento
 ## del navegador, así que el avance se conserva sin conexión.
 
-const GAME_PATH := "user://progreso.json"
-## La versión 2 añade las pistas entregadas («revealed_clues»); la 3, el tesoro encontrado
-## («treasure_found»). Los archivos anteriores se leen igual: sus pistas se entregan al volver a
-## sus niveles y el tesoro queda por encontrar.
-const FORMAT_VERSION := 3
+## Un archivo por dificultad: «progreso_junior.json» y «progreso_senior.json».
+const GAME_PATH_FORMAT := "user://progreso_%s.json"
+## La versión 4 guarda los sellos entregados («delivered_seals») y la carta abierta
+## («letter_opened»), que reemplazan a las pistas y al tesoro del desenlace provisional. Un
+## archivo sin esas claves se lee igual: los sellos ganados quedan por entregar y la carta por abrir.
+const FORMAT_VERSION := 4
 
 var path: String
+var difficulty: StringName
 
 
-func _init(file_path: String = GAME_PATH) -> void:
+func _init(file_path: String, file_difficulty: StringName = Difficulty.JUNIOR) -> void:
 	path = file_path
+	difficulty = file_difficulty
+
+
+## El archivo de una dificultad. `path_format` lleva un «%s» para su identificador.
+static func for_difficulty(file_difficulty: StringName, path_format: String = GAME_PATH_FORMAT) -> ProgressStore:
+	return ProgressStore.new(path_format % file_difficulty, file_difficulty)
 
 
 ## Sin archivo, o con uno dañado, empieza un avance vacío.
 func load_progress() -> ExpeditionProgress:
+	var progress := _read_progress()
+	progress.difficulty = difficulty
+	return progress
+
+
+func _read_progress() -> ExpeditionProgress:
 	if not FileAccess.file_exists(path):
 		return ExpeditionProgress.new()
 	var json := JSON.new()
@@ -26,10 +40,10 @@ func load_progress() -> ExpeditionProgress:
 	if parse_error != OK or not parsed is Dictionary or not parsed.get("points") is Dictionary:
 		push_warning("El archivo de avance «%s» no se pudo leer; se empieza de cero." % path)
 		return ExpeditionProgress.new()
-	var revealed: Variant = parsed.get("revealed_clues", [])
-	var treasure_found: Variant = parsed.get("treasure_found", false)
-	return ExpeditionProgress.from_dict(parsed["points"], revealed if revealed is Array else [],
-			treasure_found is bool and treasure_found)
+	var delivered: Variant = parsed.get("delivered_seals", [])
+	var letter_opened: Variant = parsed.get("letter_opened", false)
+	return ExpeditionProgress.from_dict(parsed["points"], delivered if delivered is Array else [],
+			letter_opened is bool and letter_opened)
 
 
 func save(progress: ExpeditionProgress) -> bool:
@@ -40,8 +54,8 @@ func save(progress: ExpeditionProgress) -> bool:
 	var data := {
 		"version": FORMAT_VERSION,
 		"points": progress.to_dict(),
-		"revealed_clues": Array(progress.get_revealed_clues()),
-		"treasure_found": progress.is_treasure_found(),
+		"delivered_seals": Array(progress.get_delivered_seals()),
+		"letter_opened": progress.is_letter_opened(),
 	}
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()

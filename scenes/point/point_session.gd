@@ -60,7 +60,7 @@ func is_replay() -> bool:
 
 
 func _point() -> PointData:
-	return _level.get_point(_point_index)
+	return _level.get_point_for(_point_index, _progress.difficulty)
 
 
 func _show_exercise(exercise_index: int) -> void:

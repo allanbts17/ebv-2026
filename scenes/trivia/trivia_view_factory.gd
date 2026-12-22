@@ -22,7 +22,7 @@ static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
 		return FILL_BLANK_VIEW.instantiate() as TriviaExerciseView
 	if data is WhatWouldYouDoExerciseData:
 		return WHAT_WOULD_YOU_DO_VIEW.instantiate() as TriviaExerciseView
-	# Incluye «¿Quién es?» (WhoIsExerciseData), que reutiliza la escena de selección.
+	# Incluye «¿Quién o qué es?» (WhoIsExerciseData), que reutiliza la escena de selección.
 	if data is ChoiceExerciseData:
 		return CHOICE_VIEW.instantiate() as TriviaExerciseView
 	if data is PairingExerciseData:

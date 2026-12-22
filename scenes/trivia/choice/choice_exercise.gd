@@ -1,6 +1,6 @@
 class_name ChoiceExerciseView
 extends TriviaExerciseView
-## «Escoge la mejor opción» y «¿Quién es?»: muestra las tarjetas y comprueba la elección al tocar.
+## «Escoge la mejor opción» y «¿Quién o qué es?»: muestra las tarjetas y comprueba la elección al tocar.
 ## Con texto, las tarjetas van en columna con su letra (A, B, C); con dibujos o retratos, en una
 ## fila. Tras un error, la marca se quita al tocar otra tarjeta.
 ## La extienden «Completa la frase» (FillBlankExerciseView) y «¿Qué harías tú?»
@@ -44,7 +44,7 @@ func reveal_help() -> void:
 
 func get_intro_message() -> String:
 	if _data is WhoIsExerciseData:
-		return "Toca el retrato del personaje."
+		return "Toca la imagen que corresponde a la descripción."
 	if _data.has_images():
 		return "Toca el dibujo con la mejor respuesta."
 	return "Elige la mejor respuesta."

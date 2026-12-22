@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Cántaro de barro. -->
+  <rect width="200" height="200" rx="24" fill="#cfe6ee"/>
+  <path d="M78 36 H122 V62 Q160 84 152 128 Q144 172 100 172 Q56 172 48 128 Q40 84 78 62 Z" fill="#c98250" stroke="#7b4520" stroke-width="5"/>
+  <path d="M122 52 Q172 50 152 104" fill="none" stroke="#7b4520" stroke-width="8"/>
+  <path d="M54 108 H146" stroke="#f3dfb4" stroke-width="8"/>
+</svg>

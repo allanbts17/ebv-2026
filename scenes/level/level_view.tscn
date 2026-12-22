@@ -40,7 +40,7 @@ theme_type_variation = &"FooterPanel"
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="ClueButton" type="Button" parent="Footer/Actions"]
+[node name="SealButton" type="Button" parent="Footer/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

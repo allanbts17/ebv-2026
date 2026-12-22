@@ -1,17 +1,17 @@
 class_name WorldMap
 extends VBoxContainer
 ## Mapa general (mapa.html): cabecera con el avance de niveles, el mapa original completo con un
-## botón por nivel que alterna de lado del camino, y un pie con el cuaderno y el tesoro final.
+## botón por nivel que alterna de lado del camino, y un pie con el cuaderno y la Carta Sellada.
 ## Solo muestra el estado y avisa lo que se tocó; las reglas viven en `ExpeditionProgress`.
 
 signal back_requested
 signal level_requested(level_index: int)
 signal notebook_requested
-signal treasure_requested
+signal letter_requested
 signal sound_toggled
 
 const BOOK_ICON: Texture2D = preload("res://assets/ui/rewards/book.png")
-const CHEST_ICON: Texture2D = preload("res://assets/ui/rewards/treasure-chest.png")
+const SCROLL_ICON: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 ## Los botones van del 36 % al 97,6 % del ancho o, del otro lado, del 2,4 % al 64 %.
 const MARKER_INNER_EDGE := 0.36
@@ -27,7 +27,7 @@ var _sound_enabled: bool = true
 @onready var _board: ImageBoard = %Board
 @onready var _camp: Control = %Camp
 @onready var _notebook_button: FooterAction = %NotebookButton
-@onready var _treasure_button: FooterAction = %TreasureButton
+@onready var _letter_button: FooterAction = %LetterButton
 
 
 func _ready() -> void:
@@ -38,8 +38,8 @@ func _ready() -> void:
 	_notebook_button.set_look(FooterAction.Look.BLUE)
 	_notebook_button.set_icon_texture(BOOK_ICON)
 	_notebook_button.pressed.connect(notebook_requested.emit)
-	_treasure_button.set_icon_texture(CHEST_ICON)
-	_treasure_button.pressed.connect(treasure_requested.emit)
+	_letter_button.set_icon_texture(SCROLL_ICON)
+	_letter_button.pressed.connect(letter_requested.emit)
 	_board.place(_camp, CAMP_ANCHOR, Vector2(0.5, 1.0))
 	set_sound_enabled(_sound_enabled)
 
@@ -50,20 +50,20 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 	_rebuild_markers()
 	var level_count := expedition.get_level_count()
 	var completed := progress.count_completed_levels(expedition)
-	_header.set_texts("", "Mapa de la aventura")
+	_header.set_texts(Difficulty.get_caption(progress.difficulty).to_upper(), "Mapa de la aventura")
 	_header.set_progress("%d de %d niveles" % [completed, level_count], completed, level_count)
 	for level_index in level_count:
 		_markers[level_index].show_level(expedition.get_level(level_index), progress.get_level_state(expedition, level_index))
-	var clues := progress.count_clues(expedition)
-	_notebook_button.set_texts("Mi cuaderno", "%d de %d pistas" % [clues, level_count])
-	var treasure_open := progress.has_all_clues(expedition)
-	_treasure_button.set_look(FooterAction.Look.GOLD if treasure_open else FooterAction.Look.NEUTRAL)
-	var detail := "Bloqueado"
-	if progress.is_treasure_found():
-		detail = "Descubierto"
-	elif treasure_open:
+	var seals := progress.count_seals(expedition)
+	_notebook_button.set_texts("Mi cuaderno", "%d de %d sellos" % [seals, level_count])
+	var letter_ready := progress.has_all_seals(expedition)
+	_letter_button.set_look(FooterAction.Look.GOLD if letter_ready else FooterAction.Look.NEUTRAL)
+	var detail := "Bloqueada"
+	if progress.is_letter_opened():
+		detail = "Abierta"
+	elif letter_ready:
 		detail = "Disponible"
-	_treasure_button.set_texts("Tesoro final", detail)
+	_letter_button.set_texts("Carta Sellada", detail)
 
 
 func set_sound_enabled(is_enabled: bool) -> void:
@@ -92,8 +92,8 @@ func get_notebook_button() -> FooterAction:
 	return _notebook_button
 
 
-func get_treasure_button() -> FooterAction:
-	return _treasure_button
+func get_letter_button() -> FooterAction:
+	return _letter_button
 
 
 func _rebuild_markers() -> void:

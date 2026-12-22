@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Un lugar: tienda en la arena. -->
+  <rect width="200" height="200" rx="24" fill="#bfe0ea"/>
+  <circle cx="156" cy="44" r="18" fill="#f5b83d"/>
+  <path d="M0 148 Q100 124 200 148 V176 Q200 200 176 200 H24 Q0 200 0 176 Z" fill="#e7c480"/>
+  <path d="M100 50 L166 156 H34 Z" fill="#fff4da" stroke="#8b5a2e" stroke-width="5"/>
+  <path d="M100 86 L122 156 H78 Z" fill="#8b5a2e"/>
+</svg>

@@ -2,19 +2,18 @@ class_name PointCompleteScreen
 extends RewardScreen
 ## «¡Punto completado!» (recompensas.html, punto normal y último punto): el medallón verde, los
 ## ejercicios resueltos, el avance del nivel y qué sigue. Pie: «Volver al nivel» y la acción
-## dorada, que según `NextStep` lleva a la pista recién ganada, al siguiente punto o al nivel.
+## dorada, que según `NextStep` lleva al sello recién ganado, al siguiente punto o al nivel.
 
 enum NextStep {
-	## Este punto completó el nivel y su pista aún no se entregó.
-	CLUE,
+	## Este punto completó el nivel y su sello aún no se entregó.
+	SEAL,
 	## Queda un punto por completar en el nivel.
 	NEXT_POINT,
-	## El nivel ya estaba completo y su pista entregada (repetición).
+	## El nivel ya estaba completo y su sello entregado (repetición).
 	LEVEL,
 }
 
 const MEDAL_IMAGE: Texture2D = preload("res://assets/ui/markers/medal-done.svg")
-const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
 
@@ -31,7 +30,7 @@ func show_result(level: LevelData, point_index: int, progress: ExpeditionProgres
 	art.custom_minimum_size = Vector2(300, 250)
 	_add_hero(art, "¡Gran trabajo!", "Resolviste los ejercicios del punto %d." % (point_index + 1))
 
-	var exercise_count := level.get_point(point_index).get_exercise_count()
+	var exercise_count := level.get_point_for(point_index, progress.difficulty).get_exercise_count()
 	_add_panel(RewardPanel.Look.GREEN, "Ejercicios completados",
 			"%d de %d · ¡Lo lograste!" % [exercise_count, exercise_count], null, true)
 
@@ -43,9 +42,9 @@ func show_result(level: LevelData, point_index: int, progress: ExpeditionProgres
 	level_panel.add_body(_point_track)
 
 	match next_step:
-		NextStep.CLUE:
-			_add_panel(RewardPanel.Look.BLUE, "¡Tu pista está lista!", "Descubre el fragmento de este nivel.", SCROLL_IMAGE)
-			_set_actions("Volver al nivel", "¡Ver pista!")
+		NextStep.SEAL:
+			_add_panel(RewardPanel.Look.BLUE, "¡Tu sello está listo!", "Descubre el Sello de Valor de este nivel.", level.seal_icon)
+			_set_actions("Volver al nivel", "¡Ver sello!")
 		NextStep.NEXT_POINT:
 			var next_point := progress.get_next_point(level) + 1
 			_add_panel(RewardPanel.Look.BLUE, "Siguiente punto disponible",
@@ -53,7 +52,7 @@ func show_result(level: LevelData, point_index: int, progress: ExpeditionProgres
 			_set_actions("Volver al nivel", "¡Continuar!")
 		NextStep.LEVEL:
 			_add_panel(RewardPanel.Look.BLUE, "Nivel completado",
-					"Tu pista ya está guardada en el cuaderno.", BOOK_IMAGE)
+					"Tu sello ya está guardado en el cuaderno.", BOOK_IMAGE)
 			_set_actions("Volver al nivel", "¡Continuar!")
 
 

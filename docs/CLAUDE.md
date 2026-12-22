@@ -31,7 +31,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 
 ## Estado actual y orden de implementación
 
-Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada con rig 2D, mapa, niveles, recompensas, cuaderno y un desenlace provisional) ya están implementadas y verificadas (382 comprobaciones en `tests/game/game_flow_test.tscn`, más `theme_test` y las 13 pruebas del laboratorio según `docs/BITACORA.md`). Los formatos #11 y #12 y la pista opcional también están implementados y probados en el laboratorio.
+Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada con rig 2D, mapa, niveles, recompensas, cuaderno y un desenlace provisional) ya están implementadas y verificadas (tres pruebas en `tests/game/`: `game_flow_test`, `sealed_letter_test` y `difficulty_test`, más `theme_test` y las 13 del laboratorio según `docs/BITACORA.md`). También están implementados los formatos #11 y #12, la pista opcional, «¿Quién o qué es?», las dos dificultades y la Carta Sellada.
 
 ### Próximo trabajo (en este orden)
 
@@ -39,16 +39,18 @@ Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada 
    - Implementar **«¿Qué harías tú?»** (`WhatWouldYouDoExerciseData` o variante de `ChoiceExerciseData` con tarjeta/viñeta de situación cotidiana + 2 o 3 acciones).
    - Implementar **«Encuentra las diferencias»** (`SpotDifferenceExerciseData` y su vista reutilizando la lógica táctil de `SceneSearchExerciseData`, mostrando dos ilustraciones —arriba/abajo en vertical o lado a lado en ancho— y contador de 3 o 5 diferencias).
    - Registrar ambos formatos en `TriviaViewFactory`, crear datos de prueba ficticios en `data/lab/`, añadirlos a `scenes/lab/trivia_lab.tscn` y escribir sus **pruebas automatizadas completas** (acierto, error, pista opcional, segundo intento, ayuda, reinicio, doble toque y verificación de layout vertical y ancho).
-2. **Pista opcional (`hint` vacío) y ampliación de «¿Quién o qué es?» (PRÓXIMO: falta solo la ampliación):**
+2. **[HECHO, 2026-12-21] Pista opcional (`hint` vacío) y ampliación de «¿Quién o qué es?»:**
    - **[HECHO, 2026-12-21]** Actualizar `TriviaFeedback.show_error()` para que cuando `hint` esté vacío (`""`) no quede un texto en blanco ni un salto de línea sobrante, mostrando un mensaje breve de ánimo por defecto.
-   - Actualizar `WhoIsExerciseData.get_format_name()` a `«¿Quién o qué es?»` (soportando retratos de personajes, objetos y lugares).
-3. **Sistema de dos dificultades (Fácil 5–9 años / Difícil 10–14 años):**
+   - **[HECHO, 2026-12-21]** Actualizar `WhoIsExerciseData.get_format_name()` a `«¿Quién o qué es?»` (soportando retratos de personajes, objetos y lugares).
+3. **[HECHO, 2026-12-21] Sistema de dos dificultades (Fácil 5–9 años / Difícil 10–14 años):**
    - Añadir `difficulty: StringName = &"junior"` (`&"junior"` / `&"senior"`) en `GameSettings` (`user://ajustes.json`).
    - Extender `LevelData` con `senior_points: Array[PointData]` (con *fallback* a `points` si está vacío) y métodos `get_points_for(difficulty)` / `get_point_for(index, difficulty)`, manteniendo el mismo mapa y posiciones.
-   - Guardar el progreso **separado por dificultad** en `ProgressStore` (`user://progreso_junior.json` y `user://progreso_senior.json`) y exponer el selector de dificultad en la portada/ajustes.
-4. **Adaptación del desenlace a la Carta Sellada (Los 5 Sellos de Valor):**
+   - Guardar el progreso **separado por dificultad** en `ProgressStore` (`user://progreso_junior.json` y `user://progreso_senior.json`) y exponer el selector de dificultad en la portada.
+   - Los identificadores y textos viven en `Difficulty`; `ExpeditionProgress.difficulty` dice qué ejercicios cuenta. `senior_points` debe tener tantos puntos como `points`.
+4. **[HECHO, 2026-12-21] Adaptación del desenlace a la Carta Sellada (Los 5 Sellos de Valor):**
    - Reemplazar la mecánica provisional de abrir un cofre físico por la **Carta Sellada**: los 5 niveles entregan los 5 Sellos de Valor (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que el niño coloca en las 5 frases de la carta sobre Jesús para desbloquear y revelar el mensaje final (ver `docs/Planificacion_Trivias_EBV_2026.md`).
-5. **Fase 7 · Pantallas auxiliares (`auxiliares.html`):**
+   - Textos en `data/carta/carta_sellada.tres`; reglas en `scripts/letter/`; pantallas en `scenes/letter/`.
+5. **(PRÓXIMO) Fase 7 · Pantallas auxiliares (`auxiliares.html`):**
    - Instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición, ajustes de audio y selector de dificultad.
 6. **Carga de la expedición real (`docs/Planificacion_Trivias_EBV_2026.md`) y pruebas de plataforma:**
    - Cargar los 5 niveles reales (150 ejercicios) con los nombres definitivos de las 5 zonas, verificar regresión completa, exportación Web/PWA (incluyendo modo sin conexión) y prueba táctil en Android.
@@ -58,7 +60,7 @@ Las Fases 1 a 6 (base visual, las 10 trivias originales, punto jugable, portada 
 - **Ilustraciones de «Encuentra las diferencias»** (ángel, sacerdote con el Arca, vara florecida): prepararlas apaisadas, idealmente 4:3, y con los cambios bien separados. En el móvil las dos versiones comparten el alto y una ilustración vertical se vería muy pequeña. Medidas en `docs/BITACORA.md` (2026-12-21).
 - **Textos largos en «Escoge la mejor opción»:** sus tarjetas tienen altura fija y las opciones más largas del guion podrían no caber. Revisar con los textos reales; `ChoiceCard.fit_height_to_content()` ya resuelve esto en «¿Qué harías tú?».
 - **Pruebas simultáneas:** con seis ventanas de prueba a la vez, «Cuenta y reparte» y «Elige todas las que encajan» perdieron clics; solas y de dos en dos pasan. Causa sin confirmar (posible interferencia entre ventanas).
-- **Plataforma:** falta probar los formatos #11 y #12 en navegador y con toque real en Android.
+- **Plataforma:** falta probar los formatos #11 y #12, el selector de dificultad y la Carta Sellada en navegador y con toque real en Android.
 
 ## Código y verificación
 

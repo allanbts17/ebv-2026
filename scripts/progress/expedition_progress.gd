@@ -7,10 +7,11 @@ extends RefCounted
 ## - Un punto en curso se reanuda desde el siguiente ejercicio pendiente.
 ## - Un punto completado se puede repetir desde el primero sin perder su estado.
 ## - Un nivel se completa con todos sus puntos y desbloquea el siguiente de la expedición.
-## - Al completar un nivel su pista queda en el cuaderno. Se entrega («¡Nivel completado!») una
-##   sola vez: repetir sus puntos no la vuelve a entregar.
-## - Con todas las pistas se puede buscar el tesoro. Encontrarlo queda guardado: después el
-##   mensaje del cofre se consulta sin repetir la búsqueda.
+## - Al completar un nivel su Sello de Valor queda en el cuaderno. Se entrega («¡Nivel
+##   completado!») una sola vez: repetir sus puntos no lo vuelve a entregar.
+## - Con todos los sellos se puede abrir la Carta Sellada. Abrirla queda guardado: después su
+##   mensaje se consulta sin volver a colocar los sellos.
+## Cada dificultad tiene su propio avance: `difficulty` dice qué ejercicios cuenta.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
 enum LevelState { LOCKED, AVAILABLE, COMPLETED }
@@ -18,11 +19,13 @@ enum LevelState { LOCKED, AVAILABLE, COMPLETED }
 const KEY_DONE := "done"
 const KEY_COMPLETED := "completed"
 
+var difficulty: StringName = Difficulty.JUNIOR
+
 ## Clave «nivel/punto» → { "done": int, "completed": bool }.
 var _points: Dictionary[String, Dictionary] = {}
-## Identificadores de los niveles cuya pista ya se entregó.
-var _revealed_clues: Dictionary[String, bool] = {}
-var _treasure_found: bool = false
+## Identificadores de los niveles cuyo sello ya se entregó.
+var _delivered_seals: Dictionary[String, bool] = {}
+var _letter_opened: bool = false
 
 
 static func point_key(level: LevelData, point_index: int) -> String:
@@ -56,7 +59,7 @@ func get_completed_exercises(level: LevelData, point_index: int) -> int:
 func get_start_exercise(level: LevelData, point_index: int) -> int:
 	if is_point_completed(level, point_index):
 		return 0
-	var exercise_count := level.get_point(point_index).get_exercise_count()
+	var exercise_count := level.get_point_for(point_index, difficulty).get_exercise_count()
 	return clampi(get_completed_exercises(level, point_index), 0, exercise_count - 1)
 
 
@@ -101,49 +104,49 @@ func count_completed_levels(expedition: ExpeditionData) -> int:
 	return count
 
 
-# --- Pistas ----------------------------------------------------------------------
+# --- Sellos ----------------------------------------------------------------------
 
-## La pista de un nivel está en el cuaderno desde que se completa el nivel.
-func has_clue(level: LevelData) -> bool:
+## El sello de un nivel está en el cuaderno desde que se completa el nivel.
+func has_seal(level: LevelData) -> bool:
 	return is_level_completed(level)
 
 
-func count_clues(expedition: ExpeditionData) -> int:
+func count_seals(expedition: ExpeditionData) -> int:
 	return count_completed_levels(expedition)
 
 
-func has_all_clues(expedition: ExpeditionData) -> bool:
-	return count_clues(expedition) == expedition.get_level_count()
+func has_all_seals(expedition: ExpeditionData) -> bool:
+	return count_seals(expedition) == expedition.get_level_count()
 
 
-## La pista está ganada y aún no se mostró su entrega.
-func is_clue_pending(level: LevelData) -> bool:
-	return has_clue(level) and not _revealed_clues.has(String(level.id))
+## El sello está ganado y aún no se mostró su entrega.
+func is_seal_pending(level: LevelData) -> bool:
+	return has_seal(level) and not _delivered_seals.has(String(level.id))
 
 
-## Marca la pista como entregada. Devuelve falso si no había una entrega pendiente.
-func reveal_clue(level: LevelData) -> bool:
-	if not is_clue_pending(level):
+## Marca el sello como entregado. Devuelve falso si no había una entrega pendiente.
+func deliver_seal(level: LevelData) -> bool:
+	if not is_seal_pending(level):
 		return false
-	_revealed_clues[String(level.id)] = true
+	_delivered_seals[String(level.id)] = true
 	return true
 
 
-func get_revealed_clues() -> PackedStringArray:
-	return PackedStringArray(_revealed_clues.keys())
+func get_delivered_seals() -> PackedStringArray:
+	return PackedStringArray(_delivered_seals.keys())
 
 
-# --- Tesoro ---------------------------------------------------------------------
+# --- Carta ----------------------------------------------------------------------
 
-func is_treasure_found() -> bool:
-	return _treasure_found
+func is_letter_opened() -> bool:
+	return _letter_opened
 
 
-## Marca el tesoro como encontrado. Devuelve falso si faltan pistas o ya estaba encontrado.
-func find_treasure(expedition: ExpeditionData) -> bool:
-	if _treasure_found or not has_all_clues(expedition):
+## Marca la Carta Sellada como abierta. Devuelve falso si faltan sellos o ya estaba abierta.
+func open_letter(expedition: ExpeditionData) -> bool:
+	if _letter_opened or not has_all_seals(expedition):
 		return false
-	_treasure_found = true
+	_letter_opened = true
 	return true
 
 
@@ -159,7 +162,7 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 	if exercise_index != done:
 		return false
 	done += 1
-	var is_completed := done >= level.get_point(point_index).get_exercise_count()
+	var is_completed := done >= level.get_point_for(point_index, difficulty).get_exercise_count()
 	_points[point_key(level, point_index)] = {
 		KEY_DONE: 0 if is_completed else done,
 		KEY_COMPLETED: is_completed,
@@ -168,22 +171,22 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 
 
 func is_empty() -> bool:
-	return _points.is_empty() and _revealed_clues.is_empty() and not _treasure_found
+	return _points.is_empty() and _delivered_seals.is_empty() and not _letter_opened
 
 
-## Avance de los puntos, para guardar; las pistas entregadas y el tesoro van aparte
-## (`get_revealed_clues`, `is_treasure_found`).
+## Avance de los puntos, para guardar; los sellos entregados y la carta van aparte
+## (`get_delivered_seals`, `is_letter_opened`).
 func to_dict() -> Dictionary:
 	return _points.duplicate(true)
 
 
 ## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
-static func from_dict(source: Dictionary, revealed_clues: Array = [], treasure_found: bool = false) -> ExpeditionProgress:
+static func from_dict(source: Dictionary, delivered_seals: Array = [], letter_opened: bool = false) -> ExpeditionProgress:
 	var progress := ExpeditionProgress.new()
-	progress._treasure_found = treasure_found
-	for level_id: Variant in revealed_clues:
+	progress._letter_opened = letter_opened
+	for level_id: Variant in delivered_seals:
 		if level_id is String:
-			progress._revealed_clues[level_id] = true
+			progress._delivered_seals[level_id] = true
 	for key: Variant in source:
 		var entry: Variant = source[key]
 		if not (key is String and entry is Dictionary):

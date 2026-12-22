@@ -1,16 +1,15 @@
 class_name LevelView
 extends VBoxContainer
 ## Vista ampliada de un nivel (nivel-1.html y principales.html): cabecera con nivel, tema y
-## avance de puntos; la ilustración completa con un medallón por punto; y un pie con la pista
-## del nivel y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver pista!»).
+## avance de puntos; la ilustración completa con un medallón por punto; y un pie con el sello
+## del nivel y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver sello!»).
 
 signal back_requested
 signal point_requested(point_index: int)
-signal clue_requested
+signal seal_requested
 signal sound_toggled
 
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
-const SCROLL_ICON: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 const PADLOCK_ICON: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 
 var _level: LevelData
@@ -20,7 +19,7 @@ var _sound_enabled: bool = true
 
 @onready var _header: ScreenHeader = %Header
 @onready var _board: ImageBoard = %Board
-@onready var _clue_button: FooterAction = %ClueButton
+@onready var _seal_button: FooterAction = %SealButton
 @onready var _play_button: FooterAction = %PlayButton
 
 
@@ -29,7 +28,7 @@ func _ready() -> void:
 	_header.left_pressed.connect(back_requested.emit)
 	_header.right_pressed.connect(sound_toggled.emit)
 	ScreenSound.style_progress(_header)
-	_clue_button.pressed.connect(clue_requested.emit)
+	_seal_button.pressed.connect(seal_requested.emit)
 	_play_button.set_look(FooterAction.Look.GOLD)
 	_play_button.set_display_title(true)
 	_play_button.pressed.connect(_on_play_pressed)
@@ -48,7 +47,7 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	for point_index in point_count:
 		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index))
 	_next_point = progress.get_next_point(level)
-	_show_clue(_next_point == -1)
+	_show_seal(_next_point == -1)
 	_show_play_action(progress)
 
 
@@ -78,8 +77,8 @@ func get_header() -> ScreenHeader:
 	return _header
 
 
-func get_clue_button() -> FooterAction:
-	return _clue_button
+func get_seal_button() -> FooterAction:
+	return _seal_button
 
 
 func get_play_button() -> FooterAction:
@@ -98,15 +97,15 @@ func _rebuild_markers() -> void:
 		_markers.append(marker)
 
 
-func _show_clue(is_available: bool) -> void:
-	_clue_button.set_look(FooterAction.Look.GREEN if is_available else FooterAction.Look.NEUTRAL)
-	_clue_button.set_icon_texture(SCROLL_ICON, null if is_available else PADLOCK_ICON)
-	_clue_button.set_texts("Pista del nivel", "Disponible" if is_available else "Bloqueada")
+func _show_seal(is_available: bool) -> void:
+	_seal_button.set_look(FooterAction.Look.GREEN if is_available else FooterAction.Look.NEUTRAL)
+	_seal_button.set_icon_texture(_level.seal_icon, null if is_available else PADLOCK_ICON)
+	_seal_button.set_texts("Sello del nivel", "Disponible" if is_available else "Bloqueado")
 
 
 func _show_play_action(progress: ExpeditionProgress) -> void:
 	if _next_point == -1:
-		_play_button.set_texts("¡Ver pista!", "Nivel completado")
+		_play_button.set_texts("¡Ver sello!", "Nivel completado")
 		return
 	var in_progress := progress.get_point_state(_level, _next_point) == ExpeditionProgress.PointState.IN_PROGRESS
 	_play_button.set_texts("¡Continuar!" if in_progress else "¡A explorar!", "Punto %d" % (_next_point + 1))
@@ -114,6 +113,6 @@ func _show_play_action(progress: ExpeditionProgress) -> void:
 
 func _on_play_pressed() -> void:
 	if _next_point == -1:
-		clue_requested.emit()
+		seal_requested.emit()
 	else:
 		point_requested.emit(_next_point)

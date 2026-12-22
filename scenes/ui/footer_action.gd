@@ -1,7 +1,7 @@
 class_name FooterAction
 extends Button
 ## Botón grande del pie de las pantallas de mapa y nivel: ícono opcional con insignia (candado),
-## título y una línea de detalle («Mi cuaderno · 0 de 5 pistas»). El fondo es una variación de
+## título y una línea de detalle («Mi cuaderno · 0 de 5 sellos»). El fondo es una variación de
 ## botón del Theme; el color del texto sigue la regla de contraste de DESIGN.md §3.
 
 enum Look { GOLD, BLUE, GREEN, NEUTRAL }

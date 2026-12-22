@@ -88,7 +88,7 @@ func get_session() -> PointSession:
 ## Texto del botón de un punto: número, estado y avance o acción.
 func describe_point(point_index: int) -> String:
 	var state := _progress.get_point_state(practice_level, point_index)
-	var total := practice_level.get_point(point_index).get_exercise_count()
+	var total := practice_level.get_point_for(point_index, _progress.difficulty).get_exercise_count()
 	var detail := ""
 	match state:
 		ExpeditionProgress.PointState.LOCKED:

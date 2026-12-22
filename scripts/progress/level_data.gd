@@ -10,7 +10,10 @@ extends Resource
 @export var title: String = ""
 ## Tema de la lección («Reverencia»), en la cabecera de la vista del nivel.
 @export var theme: String = ""
+## Los puntos del recorrido en Fácil (5–9 años).
 @export var points: Array[PointData] = []
+## Los mismos puntos del mapa con los ejercicios de Difícil (10–14 años). Vacío = usa `points`.
+@export var senior_points: Array[PointData] = []
 
 @export_group("Escenario")
 ## Ilustración ampliada del nivel. Se muestra completa, sin deformarla.
@@ -19,19 +22,23 @@ extends Resource
 ## orden de `points`.
 @export var point_positions: PackedVector2Array = PackedVector2Array()
 
-@export_group("Pista")
-## Elemento estudiado que da nombre a la pista («Querubines»). La pista es un fragmento del mapa
-## general con este símbolo (GDD, «Las cinco pistas y el tesoro»).
-@export var clue_name: String = ""
-@export var clue_icon: Texture2D
+@export_group("Sello de Valor")
+## Valor que da nombre al sello («Reverencia»). También completa su frase en la Carta Sellada.
+@export var seal_name: String = ""
+@export var seal_icon: Texture2D
 
 
+## Igual en las dos dificultades: comparten el mapa y sus medallones.
 func get_point_count() -> int:
 	return points.size()
 
 
-func get_point(point_index: int) -> PointData:
-	return points[point_index]
+func get_points_for(difficulty: StringName) -> Array[PointData]:
+	return senior_points if difficulty == Difficulty.SENIOR and not senior_points.is_empty() else points
+
+
+func get_point_for(point_index: int, difficulty: StringName) -> PointData:
+	return get_points_for(difficulty)[point_index]
 
 
 ## «Nivel 1 · Punto 2», con `point_index` desde 0.
@@ -47,8 +54,8 @@ func get_caption() -> String:
 	return caption.to_upper()
 
 
-func has_clue() -> bool:
-	return not clue_name.is_empty() and clue_icon != null
+func has_seal() -> bool:
+	return not seal_name.is_empty() and seal_icon != null
 
 
 func has_scenery() -> bool:
@@ -58,7 +65,9 @@ func has_scenery() -> bool:
 func is_valid() -> bool:
 	if String(id).is_empty() or points.is_empty():
 		return false
-	for point in points:
+	if not senior_points.is_empty() and senior_points.size() != points.size():
+		return false
+	for point: PointData in points + senior_points:
 		if point == null or not point.is_valid():
 			return false
 	return not has_scenery() or _are_positions_valid()

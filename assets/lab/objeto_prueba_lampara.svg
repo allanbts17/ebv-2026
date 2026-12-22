@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Lámpara de aceite. -->
+  <rect width="200" height="200" rx="24" fill="#f3dfb4"/>
+  <path d="M34 112 Q60 96 110 100 Q150 102 178 92 Q170 150 106 152 Q44 150 34 112 Z" fill="#b9703a" stroke="#7b4520" stroke-width="5"/>
+  <ellipse cx="98" cy="108" rx="24" ry="8" fill="#7b4520"/>
+  <path d="M172 88 Q152 64 174 34 Q196 64 176 88 Z" fill="#f5b83d" stroke="#d9822b" stroke-width="4"/>
+</svg>

@@ -38,10 +38,9 @@ Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cua
 - `docs/El cofre del tesoro - Reglas de trivia.md` — GDD actualizado (12 formatos, 2 dificultades, 5 zonas y desenlace de Carta Sellada).
 - `docs/Planificacion_Trivias_EBV_2026.md` — Guion completo de los **150 ejercicios** y textos de la Carta Sellada listos para `.tres`.
 - `docs/CLAUDE.md` — Instrucciones técnicas y hoja de ruta vigente para Claude Code.
-- `docs/BITACORA.md` — Historial de hitos verificados (Fases 1–6 completas, 382 comprobaciones en `game_flow_test.tscn`).
+- `docs/BITACORA.md` — Historial de hitos verificados (Fases 1–6, formatos #11 y #12, dos dificultades y Carta Sellada completos).
 
 ### Próximo paso inmediato
-1. Implementar y probar en el laboratorio los **dos nuevos tipos de trivia** (*¿Qué harías tú?* y *Encuentra las diferencias*) con sus pruebas automatizadas.
-2. Ajustar `TriviaFeedback` para pistas opcionales (`hint == ""`) y actualizar la etiqueta de *¿Quién o qué es?*.
-3. Integrar el sistema de **dos dificultades** (`junior` / `senior` con progreso separado), adaptar el desenlace a la **Carta Sellada** y completar la **Fase 7 (pantallas auxiliares)**.
-4. Reemplazar los mapas temporales por el arte final de las 5 zonas nuevas y cargar los 150 ejercicios reales.
+1. Completar la **Fase 7 (pantallas auxiliares)**: instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición, ajustes de audio y selector de dificultad en ajustes.
+2. Reemplazar los mapas temporales por el arte final de las 5 zonas nuevas y cargar los 150 ejercicios reales.
+3. Exportación Web/PWA (con modo sin conexión) y prueba táctil en Android.

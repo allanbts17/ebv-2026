@@ -1,10 +1,11 @@
 extends LabFlowTest
-## Recorre «¿Quién es?» en el laboratorio con clics de ratón enviados al viewport. Las reglas de
+## Recorre «¿Quién o qué es?» en el laboratorio con clics de ratón enviados al viewport. Las reglas de
 ## la tarjeta son las de «Escoge» (choice_flow_test); aquí se comprueban los retratos, la fila
 ## de tarjetas, el catálogo desplazable y el flujo completo con este formato.
 ## Ejecutar: godot --path . res://tests/lab/who_is_flow_test.tscn
 
 const WHO_IS_SAMPLE := 6
+const WHAT_IS_SAMPLE := 25
 
 const S := ChoiceCard.State
 
@@ -14,14 +15,15 @@ func _run() -> void:
 	await _frames()
 	await _check_scrollable_catalog()
 	await _open_sample(WHO_IS_SAMPLE)
-	_check(_round() != null and _round().get_title() == "¿Quién es?", "abre «¿Quién es?» desde el catálogo")
+	_check(_round() != null and _round().get_title() == "¿Quién o qué es?", "abre «¿Quién o qué es?» desde el catálogo")
 	await _check_portrait_row()
 	await _walk_error_help_and_success()
 	await _walk_restart_and_continue()
+	await _walk_object_sample()
 	get_window().size = WIDE_SIZE
 	await _open_sample(WHO_IS_SAMPLE)
 	await _frames(6)
-	_check_round_fits("«¿Quién es?» ancho")
+	_check_round_fits("«¿Quién o qué es?» ancho")
 	await _screenshot("quien_06_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
 	_run_finished = true
@@ -97,14 +99,37 @@ func _walk_restart_and_continue() -> void:
 	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
 
 
+## Objetos y lugares con el mismo formato, sin pista escrita.
+func _walk_object_sample() -> void:
+	await _open_sample(WHAT_IS_SAMPLE)
+	var data := _lab.samples[WHAT_IS_SAMPLE] as WhoIsExerciseData
+	_check(data != null and _round().get_title() == "¿Quién o qué es?", "abre el ejemplo de objetos y lugares")
+	_check(_feedback().get_message() == "Toca la imagen que corresponde a la descripción.",
+			"la instrucción sirve para personajes, objetos y lugares")
+	var shown := true
+	for index in _cards().size():
+		var image := _cards()[index].find_child("PortraitImage", true, false) as TextureRect
+		shown = shown and image.visible and image.texture == data.option_images[index]
+	_check(shown, "cada objeto o lugar muestra su imagen")
+	_check_round_fits("objetos en vertical")
+	await _screenshot("quien_07_objetos")
+	await _click(_cards()[1])
+	_check(_cards()[1].state == S.WRONG and not _feedback().get_message().is_empty(), "un lugar equivocado se marca con un ánimo")
+	await _click(_cards()[data.correct_index])
+	_check(_cards()[data.correct_index].state == S.CORRECT and _feedback().get_message() == data.explanation, "reconoce el objeto correcto")
+	await _wait_round_guard()
+	await _click(_primary())
+	_check(_is_catalog_visible(), "vuelve al catálogo")
+
+
 func _check_data() -> void:
 	var texture := PlaceholderTexture2D.new()
 	var data := WhoIsExerciseData.new()
 	data.prompt = "Prueba"
 	data.options = PackedStringArray(["A", "B"])
-	_check(not data.is_valid(), "«¿Quién es?» exige retratos")
+	_check(not data.is_valid(), "«¿Quién o qué es?» exige retratos")
 	data.option_images = [texture, texture]
-	_check(data.is_valid(), "«¿Quién es?» con un retrato por opción es válido")
+	_check(data.is_valid(), "«¿Quién o qué es?» con un retrato por opción es válido")
 	var choice := ChoiceExerciseData.new()
 	choice.prompt = "Prueba"
 	choice.options = PackedStringArray(["A", "B"])

@@ -1,6 +1,6 @@
 class_name ChoiceCard
 extends Button
-## Tarjeta táctil de los formatos de selección («Escoge la mejor opción», «¿Quién es?»,
+## Tarjeta táctil de los formatos de selección («Escoge la mejor opción», «¿Quién o qué es?»,
 ## «Completa la frase» y «Elige todas las que encajan»). Usa la tarjeta SVG aprobada de cada
 ## estado, una marca (✓, !) y un texto breve de estado: el color nunca es la única señal.
 

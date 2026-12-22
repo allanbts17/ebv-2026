@@ -29,7 +29,7 @@ func _check_data() -> void:
 	_check(_level().is_valid(), "el nivel de práctica es válido")
 	_check(_level().get_point_caption(1) == "Nivel 1 · Punto 2", "el punto se nombra desde 1")
 	var formats := {}
-	for exercise in _level().get_point(0).exercises:
+	for exercise in _level().get_point_for(0, Difficulty.JUNIOR).exercises:
 		formats[exercise.get_format_name()] = true
 	_check(formats.size() == 3, "el primer punto combina tres formatos distintos")
 	_check(not PointData.new().is_valid(), "un punto sin ejercicios no es válido")
@@ -78,7 +78,7 @@ func _check_store() -> void:
 	_check(store.load_progress().get_completed_exercises(_level(), 0) == 1, "carga el avance guardado")
 	store.clear()
 	_check(not FileAccess.file_exists(SCRATCH_PATH), "borra el archivo de avance")
-	_check(ProgressStore.new().path != TEST_PROGRESS_PATH, "las pruebas no usan el archivo del juego")
+	_check(ProgressStore.for_difficulty(Difficulty.JUNIOR).path != TEST_PROGRESS_PATH, "las pruebas no usan el archivo del juego")
 
 
 # --- Recorrido -----------------------------------------------------------------
@@ -273,7 +273,7 @@ func _saved() -> ExpeditionProgress:
 
 func _exercise() -> TriviaExerciseData:
 	var session := _lab.get_session()
-	return _level().get_point(session.get_point_index()).get_exercise(session.get_exercise_index())
+	return _level().get_point_for(session.get_point_index(), Difficulty.JUNIOR).get_exercise(session.get_exercise_index())
 
 
 func _header() -> ScreenHeader:

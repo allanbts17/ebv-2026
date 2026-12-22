@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="7_baloo"]
+[ext_resource type="Script" path="res://scenes/title/difficulty_selector.gd" id="8_difficulty"]
 
 [sub_resource type="Gradient" id="Gradient_haze"]
 offsets = PackedFloat32Array(0, 0.13, 0.39, 0.6, 0.77, 1)
@@ -137,6 +138,11 @@ custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 14
+
+[node name="DifficultySelector" type="HBoxContainer" parent="Margins/Layout/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("8_difficulty")
 
 [node name="PlayButton" type="Button" parent="Margins/Layout/Actions"]
 unique_name_in_owner = true

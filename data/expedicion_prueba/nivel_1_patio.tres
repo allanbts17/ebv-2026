@@ -16,7 +16,9 @@
 [ext_resource type="Resource" path="res://data/lab/lab_historia_planta.tres" id="13_historia_planta"]
 [ext_resource type="Resource" path="res://data/lab/lab_cuenta_mochila.tres" id="14_cuenta_mochila"]
 
-[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_alas.svg" id="41_clue"]
+[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_alas.svg" id="41_seal"]
+[ext_resource type="Resource" path="res://data/lab/lab_que_harias_brujula.tres" id="15_que_brujula"]
+[ext_resource type="Resource" path="res://data/lab/lab_diferencias_cinco.tres" id="16_dif_cinco"]
 
 [sub_resource type="Resource" id="Point_1"]
 script = ExtResource("2_point")
@@ -38,6 +40,26 @@ exercises = Array[ExtResource("3_exercise")]([ExtResource("11_pareo_herramientas
 script = ExtResource("2_point")
 exercises = Array[ExtResource("3_exercise")]([ExtResource("13_historia_planta"), ExtResource("14_cuenta_mochila")])
 
+[sub_resource type="Resource" id="Senior_1"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("15_que_brujula"), ExtResource("8_escoge_pincel")])
+
+[sub_resource type="Resource" id="Senior_2"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("4_escoge_linterna")])
+
+[sub_resource type="Resource" id="Senior_3"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("16_dif_cinco")])
+
+[sub_resource type="Resource" id="Senior_4"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("11_pareo_herramientas")])
+
+[sub_resource type="Resource" id="Senior_5"]
+script = ExtResource("2_point")
+exercises = Array[ExtResource("3_exercise")]([ExtResource("13_historia_planta"), ExtResource("14_cuenta_mochila")])
+
 [resource]
 script = ExtResource("1_level")
 id = &"prueba_nivel_1"
@@ -45,7 +67,8 @@ number = 1
 title = "Patio de las Alas"
 theme = "Reverencia"
 points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3"), SubResource("Point_4"), SubResource("Point_5")])
+senior_points = Array[ExtResource("2_point")]([SubResource("Senior_1"), SubResource("Senior_2"), SubResource("Senior_3"), SubResource("Senior_4"), SubResource("Senior_5")])
 background = ExtResource("40_background")
 point_positions = PackedVector2Array(0.28, 0.73, 0.71, 0.65, 0.29, 0.53, 0.72, 0.39, 0.29, 0.29)
-clue_name = "Querubines"
-clue_icon = ExtResource("41_clue")
+seal_name = "Reverencia"
+seal_icon = ExtResource("41_seal")

@@ -1,7 +1,7 @@
 class_name LevelUnlockedScreen
 extends RewardScreen
 ## «¡Nuevo nivel!» (recompensas.html, siguiente nivel desbloqueado): la ilustración del nivel que
-## se abre, las pistas reunidas y la colección. Pie: «Mi cuaderno» y «¡Explorar nivel!».
+## se abre, los sellos reunidos y la colección. Pie: «Mi cuaderno» y «¡Explorar nivel!».
 
 const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
 const BADGE_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
@@ -11,12 +11,12 @@ const PREVIEW_FOCUS := Vector2(0.5, 0.57)
 
 var _preview: RoundedImage
 var _badge_label: Label
-var _collection: ClueCollection
+var _collection: SealCollection
 
 
 func show_unlocked(expedition: ExpeditionData, level_index: int, progress: ExpeditionProgress) -> void:
 	var level := expedition.get_level(level_index)
-	_set_heading("Pista guardada", "¡Nuevo nivel!", "Volver al mapa")
+	_set_heading("Sello guardado", "¡Nuevo nivel!", "Volver al mapa")
 	_add_hero(null, "¡Tu aventura continúa!", "Ahora puedes explorar %s." % level.title)
 
 	_preview = RoundedImage.new()
@@ -28,13 +28,13 @@ func show_unlocked(expedition: ExpeditionData, level_index: int, progress: Exped
 	_preview.add_child(_make_badge("Nivel %d disponible" % level.number))
 	_add_card(_preview, CARD_HEIGHT)
 
-	var clues := progress.count_clues(expedition)
-	_add_panel(RewardPanel.Look.GREEN, "%d de %d pistas" % [clues, expedition.get_level_count()],
-			"Tu fragmento quedó guardado.", BOOK_IMAGE, true)
+	var seals := progress.count_seals(expedition)
+	_add_panel(RewardPanel.Look.GREEN, "%d de %d sellos" % [seals, expedition.get_level_count()],
+			"Tu sello quedó guardado.", BOOK_IMAGE, true)
 	var collection_panel := _add_panel(RewardPanel.Look.PAPER, "",
-			"Completa el siguiente nivel para encontrar otra pista.")
-	_collection = ClueCollection.new()
-	_collection.show_clues(expedition, progress)
+			"Completa el siguiente nivel para ganar otro sello.")
+	_collection = SealCollection.new()
+	_collection.show_seals(expedition, progress)
 	collection_panel.add_body(_collection, false)
 	_set_actions("Mi cuaderno", "¡Explorar nivel!")
 
@@ -47,7 +47,7 @@ func get_badge_text() -> String:
 	return _badge_label.text
 
 
-func get_collection() -> ClueCollection:
+func get_collection() -> SealCollection:
 	return _collection
 
 

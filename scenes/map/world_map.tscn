@@ -75,7 +75,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("4_action")
 
-[node name="TreasureButton" type="Button" parent="Footer/Actions"]
+[node name="LetterButton" type="Button" parent="Footer/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

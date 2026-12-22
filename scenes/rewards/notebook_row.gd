@@ -1,20 +1,20 @@
 class_name NotebookRow
 extends Button
-## Una pista en el cuaderno (recompensas.html, `.journal-row`): el fragmento, el nombre del
-## símbolo y el nivel, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
+## Un Sello de Valor en el cuaderno (recompensas.html, `.journal-row`): el sello, su nombre y el
+## nivel, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
 ## puede tocar.
 
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 const NAME_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const LEVEL_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-600.ttf")
 const ROW_HEIGHT := 104.0
-const FRAGMENT_SIZE := Vector2(130, 72)
+const BADGE_SIZE := Vector2(84, 84)
 const MARK_SIZE := Vector2(46, 46)
 
 var level_index: int = -1
-var has_clue: bool = false
+var has_seal: bool = false
 
-var _fragment: ClueFragment
+var _badge: SealBadge
 var _name_label: Label
 var _level_label: Label
 var _check: StateBadge
@@ -37,12 +37,10 @@ func _init() -> void:
 	row.offset_right = -14
 	add_child(row)
 
-	_fragment = ClueFragment.new()
-	_fragment.custom_minimum_size = FRAGMENT_SIZE
-	_fragment.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_fragment.corner_radius = 12.0
-	_fragment.symbol_size = 32.0
-	row.add_child(_fragment)
+	_badge = SealBadge.new()
+	_badge.custom_minimum_size = BADGE_SIZE
+	_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_badge)
 
 	var texts := VBoxContainer.new()
 	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,23 +67,23 @@ func _init() -> void:
 	row.add_child(_padlock)
 
 
-func show_clue(expedition: ExpeditionData, index: int, is_found: bool) -> void:
+func show_seal(expedition: ExpeditionData, index: int, is_earned: bool) -> void:
 	level_index = index
-	has_clue = is_found
+	has_seal = is_earned
 	var level := expedition.get_level(index)
-	_fragment.show_clue(expedition, index, not is_found)
-	_name_label.text = level.clue_name
+	_badge.show_seal(level, is_earned)
+	_name_label.text = level.seal_name
 	_level_label.text = level.title
-	_check.visible = is_found
-	_padlock.visible = not is_found
-	accessibility_name = "%s, %s, %s" % [level.clue_name, level.title, "encontrada" if is_found else "bloqueada"]
+	_check.visible = is_earned
+	_padlock.visible = not is_earned
+	accessibility_name = "%s, %s, %s" % [level.seal_name, level.title, "ganado" if is_earned else "bloqueado"]
 
 
-func get_fragment() -> ClueFragment:
-	return _fragment
+func get_badge() -> SealBadge:
+	return _badge
 
 
-func get_clue_name() -> String:
+func get_seal_name() -> String:
 	return _name_label.text
 
 
