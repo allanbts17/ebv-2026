@@ -161,9 +161,8 @@ func _walk_title() -> void:
 	girl.clear_blink_preview()
 
 	await _click(_find(&"HelpButton") as Control)
-	_check(_dialog().is_open() and _dialog().get_title() == "¡Exploradores!", "«Cómo jugar» abre el aviso de instrucciones")
-	await _screenshot("juego_01_como_jugar")
-	await _close_dialog()
+	_check(_game.get_screen_kind() == GameFlow.Screen.HELP, "«Cómo jugar» abre las instrucciones")
+	await _click(_header_back())
 
 	await _wait_shield()
 	_double_click(_find(&"PlayButton") as Control)
@@ -261,9 +260,9 @@ func _walk_level_locked() -> void:
 	await _screenshot("juego_04_nivel_1")
 
 	await _click(view.get_marker(2))
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_title() == "Punto 3"
-		and _dialog().get_text().contains("punto 2"), "un punto bloqueado explica qué completar")
-	await _close_dialog()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_text() == "Primero completa el punto 2.",
+		"un punto bloqueado explica qué completar")
+	await _choose(1)
 	await _click(view.get_seal_button())
 	_check(_dialog().get_text().begins_with("Completa los 5 puntos"), "el sello bloqueado pide los cinco puntos")
 	await _close_dialog()
@@ -278,9 +277,8 @@ func _walk_point_resume_and_finish() -> void:
 	_check(_round().find_child("Header", true, false).get_caption() == "Nivel 1 · Punto 1", "la ronda se ubica en el nivel")
 	await _solve_and_continue()
 	_check(_session().get_exercise_index() == 1, "avanza al segundo ejercicio")
-	await _click(_round().find_child("LeftButton", true, false) as Control)
-	await _frames()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Volver» del punto lleva al nivel")
+	await _leave_point()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "salir del punto lleva al nivel")
 	var view := _level_view()
 	_check(view.get_marker(0).get_state() == State.IN_PROGRESS and view.get_marker(0).get_look() == Look.CURRENT
 		and view.get_marker(0).get_status_text() == "En curso", "el punto queda en curso con su resplandor")
@@ -351,8 +349,7 @@ func _walk_next_point_from_reward() -> void:
 		and _session().get_exercise_index() == 0, "«¡Continuar!» abre el punto 3 desde su primer ejercicio")
 	await _wait_shield()
 	_check(_session().get_exercise_index() == 0, "el segundo toque no resuelve nada en el punto nuevo")
-	await _click(_round().find_child("LeftButton", true, false) as Control)
-	await _frames()
+	await _leave_point()
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "se sale del punto 3 al nivel")
 
 
@@ -440,6 +437,7 @@ func _walk_seal_delivered_once() -> void:
 	await _close_dialog()
 
 	await _click(view.get_marker(0))
+	await _choose(0)
 	_check(_session().is_replay(), "un punto completado se repite")
 	for exercise in 3:
 		await _solve_and_continue()

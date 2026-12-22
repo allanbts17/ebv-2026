@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.9 · 17 de diciembre de 2026**
+**Versión 0.10 · 22 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -141,9 +141,11 @@ Las seis auxiliares quedan aprobadas. Pantallas adicionales de carga u otras sit
 
 **Recompensas, progreso y desenlace.** Aprobación visual de los once estados en [recompensas.html](docs/design/prototypes/recompensas.html): punto normal/final, pista guardada automática, siguiente nivel desbloqueado, cuaderno (0/2/5 pistas y tesoro revelado), búsqueda desbloqueada, mapa en fragmentos, localización, cofre, mensaje, resumen de los cinco temas. Mantener la recompensa ligada al aprendizaje, sin monedas ni puntuación adicional. La pista se entrega una sola vez; el mensaje puede consultarse de nuevo desde el cuaderno. Las pruebas del prototipo verificaron bloqueo, colocación incorrecta y corrección, regreso al mapa editable, localización incorrecta y correcta, apertura y consulta posterior. El progreso es simulado; persiste únicamente el ajuste de sonido. No se da por implementada la persistencia ni la voz de producción de Godot. El contenido definitivo del mensaje y la mecánica exacta de búsqueda requieren definición del equipo.
 
-**Selector de dificultad, sellos y Carta Sellada (pendiente de aprobación visual).** Reutilizan los componentes aprobados y prevalecen sobre las menciones a pistas, fragmentos y cofre de los párrafos anteriores. Portada: dos botones iguales sobre «¡A explorar!», con el rango de edad; el elegido en verde con check y el otro neutro. Sello de Valor: lacre rojo ondulado con disco crema y el símbolo del nivel; por ganar, disco neutro con símbolo tenue. Carta: cinco frases con un espacio redondo punteado (símbolo tenue en Fácil, «?» en Difícil) y bandeja de sellos; elegido en azul, error coral con «!», ayuda dorada con contorno azul punteado, acierto verde con sello y check.
+**Selector de dificultad, sellos y Carta Sellada (pendiente de aprobación visual).** Reutilizan los componentes aprobados y prevalecen sobre las menciones a pistas, fragmentos y cofre de los párrafos anteriores. Pantalla «Opciones»: dos botones iguales con el rango de edad; el elegido en verde con check y el otro neutro. Sello de Valor: lacre rojo ondulado con disco crema y el símbolo del nivel; por ganar, disco neutro con símbolo tenue. Carta: cinco frases con un espacio redondo punteado (símbolo tenue en Fácil, «?» en Difícil) y bandeja de sellos; elegido en azul, error coral con «!», ayuda dorada con contorno azul punteado, acierto verde con sello y check.
 
 **Pantallas auxiliares.** Se aprueba la galería de seis diseños: instrucciones ilustradas con los cuatro pasos de la expedición; pausa sin cronómetro; confirmación para volver al nivel conservando ejercicios completados; aviso de punto bloqueado con acceso al disponible; repetición de un punto sin perder progreso; ajustes separados para efectos y lectura en voz alta. Usar los botones, tipografías, ilustraciones y recursos ya aprobados. La referencia HTML simula el regreso y la repetición; persiste preferencias locales de audio, no reproduce efectos definitivos ni guarda datos reales de avance. Los avisos deben usar el contexto real del nivel o ejercicio en Godot. Las seis propuestas fueron aprobadas expresamente junto con el flujo de recompensas y desenlace por Allan.
+
+**Pantallas auxiliares en Godot (pendiente de aprobación visual lo que difiere del prototipo).** Por decisión de Allan, la dificultad no va en la portada: se elige en «Opciones», junto con los sonidos y la lectura en voz alta. La portada lleva «Cómo jugar» y «Opciones», azules y en una fila, bajo «¡A explorar!». En el punto, la cabecera cambia «Volver» por «Pausa»; desde ella se abren «Ajustes de audio» (sin dificultad) y la confirmación de salida. «Cómo jugar» termina en la Carta Sellada en lugar del cofre.
 
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
@@ -181,3 +183,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.8 (2026-12-17):** Allan aprueba expresamente recompensas, progreso, desenlace y las seis pantallas auxiliares. Se archivan y enlazan todas las referencias visuales aprobadas. Siguiente etapa propuesta: animaciones, efectos sonoros, inventario de arte pendiente y plan de integración con Godot. No se modifican escenas ni lógica del juego.
 
 - **0.9 (2026-12-17):** actualización documental para alinear `docs/CLAUDE.md` con la identidad y todos los diseños aprobados; confirma los cinco fondos en el repositorio y el orden de integración progresiva. No modifica decisiones visuales, contenido ni lógica de Godot.
+
+- **0.10 (2026-12-22):** pantallas auxiliares integradas en Godot. El selector de dificultad pasa de la portada a «Opciones» por decisión de Allan, y la cabecera del ejercicio ofrece «Pausa».

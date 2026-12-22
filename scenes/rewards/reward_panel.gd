@@ -90,6 +90,11 @@ func add_body(control: Control, after_texts: bool = true) -> void:
 		_layout.move_child(control, 0)
 
 
+## Añade un control a la derecha de la fila (el interruptor de un ajuste).
+func add_action(control: Control) -> void:
+	_row.add_child(control)
+
+
 ## Añade un control entre el título y el texto.
 func add_between(control: Control) -> void:
 	_texts.add_child(control)

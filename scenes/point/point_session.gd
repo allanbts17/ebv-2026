@@ -8,8 +8,13 @@ extends Control
 signal point_completed(was_replay: bool)
 ## «Volver» desde un ejercicio. El avance de los ejercicios anteriores ya está guardado.
 signal exit_requested
+## El botón de pausa, solo con `pause_enabled`.
+signal pause_requested
 
 const ROUND_SCENE: PackedScene = preload("res://scenes/trivia/trivia_round.tscn")
+
+## La cabecera ofrece «Pausa» en lugar de «Volver». Cambiarlo antes de `start()`.
+var pause_enabled: bool = false
 
 var _level: LevelData
 var _point_index: int = 0
@@ -59,6 +64,25 @@ func is_replay() -> bool:
 	return _is_replay
 
 
+## Sale del punto tras confirmarlo en la pausa. Un ejercicio ya resuelto cuenta aunque falte pulsar
+## «Continuar»: el aviso promete conservar lo completado. Si era el último, el punto termina.
+func leave() -> void:
+	if _is_finished:
+		return
+	_is_finished = true
+	if not _is_replay and _round.is_solved():
+		_record_exercise()
+		if _exercise_index + 1 >= get_exercise_count():
+			point_completed.emit(false)
+			return
+	exit_requested.emit()
+
+
+func _record_exercise() -> void:
+	if not _is_replay and _progress.record_exercise(_level, _point_index, _exercise_index) and _store != null:
+		_store.save(_progress)
+
+
 func _point() -> PointData:
 	return _level.get_point_for(_point_index, _progress.difficulty)
 
@@ -71,7 +95,11 @@ func _show_exercise(exercise_index: int) -> void:
 	_round = ROUND_SCENE.instantiate() as TriviaRound
 	_round_host.add_child(_round)
 	_round.completed.connect(_on_round_completed.bind(_round))
-	_round.back_requested.connect(exit_requested.emit, CONNECT_DEFERRED)
+	if pause_enabled:
+		_round.show_pause_action()
+		_round.back_requested.connect(pause_requested.emit, CONNECT_DEFERRED)
+	else:
+		_round.back_requested.connect(exit_requested.emit, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
 	_round.start(_point().get_exercise(exercise_index))
 
@@ -81,8 +109,7 @@ func _on_round_completed(_used_help: bool, source: TriviaRound) -> void:
 		return
 	# Activo antes del cambio diferido: un toque que llegue entretanto no cae en el ejercicio nuevo.
 	_tap_shield.block_for()
-	if not _is_replay and _progress.record_exercise(_level, _point_index, _exercise_index) and _store != null:
-		_store.save(_progress)
+	_record_exercise()
 	if _exercise_index + 1 >= get_exercise_count():
 		_is_finished = true
 		point_completed.emit.call_deferred(_is_replay)

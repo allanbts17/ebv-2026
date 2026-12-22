@@ -241,6 +241,7 @@ func _walk_message_and_summary() -> void:
 
 ## En Difícil: frases propias, espacios sin símbolo y salir mientras la carta se abre.
 func _walk_senior_letter() -> void:
+	await _click(_find(&"OptionsButton") as Control)
 	await _click((_find(&"DifficultySelector") as DifficultySelector).get_button(Difficulty.SENIOR))
 	_check(not _game.get_progress().is_letter_opened(), "la carta de Difícil sigue cerrada aunque la de Fácil esté abierta")
 	for level in _expedition().levels:

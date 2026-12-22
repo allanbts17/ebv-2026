@@ -1,6 +1,6 @@
 class_name DifficultySelector
 extends HBoxContainer
-## Los dos rangos de edad en la portada: el elegido va en verde con ✓ y el otro en neutro.
+## Los dos rangos de edad en «Opciones»: el elegido va en verde con ✓ y el otro en neutro.
 ## Cada uno conserva su propio avance, así que cambiar no borra nada.
 
 signal difficulty_selected(difficulty: StringName)

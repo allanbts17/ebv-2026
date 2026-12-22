@@ -1,15 +1,17 @@
 class_name GameSettings
 extends RefCounted
 ## Preferencias del jugador que se conservan entre partidas, en un JSON aparte del avance.
-## El botón de sonido de las cabeceras silencia el bus principal; la dificultad se elige en la
-## portada. Los ajustes separados de efectos y lectura en voz alta llegan con las pantallas auxiliares.
+## Se cambian en «Opciones». Los sonidos (también con el botón de las cabeceras) silencian el bus
+## principal; la lectura en voz alta es un ajuste aparte, porque la voz del sistema no pasa por él.
 
 const GAME_PATH := "user://ajustes.json"
 const KEY_SOUND := "sound_enabled"
+const KEY_VOICE := "voice_enabled"
 const KEY_DIFFICULTY := "difficulty"
 
 var path: String
 var sound_enabled: bool = true
+var voice_enabled: bool = true
 var difficulty: StringName = Difficulty.JUNIOR
 
 
@@ -25,6 +27,8 @@ static func load_from(file_path: String = GAME_PATH) -> GameSettings:
 		if parsed is Dictionary:
 			if parsed.get(KEY_SOUND) is bool:
 				settings.sound_enabled = parsed[KEY_SOUND]
+			if parsed.get(KEY_VOICE) is bool:
+				settings.voice_enabled = parsed[KEY_VOICE]
 			var saved_difficulty: Variant = parsed.get(KEY_DIFFICULTY)
 			if saved_difficulty is String and Difficulty.is_valid(StringName(saved_difficulty)):
 				settings.difficulty = StringName(saved_difficulty)
@@ -36,13 +40,18 @@ func save() -> bool:
 	if file == null:
 		push_error("No se pudieron guardar los ajustes en «%s» (error %d)." % [path, FileAccess.get_open_error()])
 		return false
-	file.store_string(JSON.stringify({ KEY_SOUND: sound_enabled, KEY_DIFFICULTY: String(difficulty) }, "\t"))
+	file.store_string(JSON.stringify({
+		KEY_SOUND: sound_enabled, KEY_VOICE: voice_enabled, KEY_DIFFICULTY: String(difficulty),
+	}, "\t"))
 	file.close()
 	return true
 
 
 func apply() -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), not sound_enabled)
+	PromptNarrator.is_enabled = voice_enabled
+	if not voice_enabled:
+		PromptNarrator.stop()
 
 
 func clear() -> void:

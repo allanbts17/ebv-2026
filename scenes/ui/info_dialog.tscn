@@ -84,6 +84,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
+[node name="Choices" type="VBoxContainer" parent="Center/Card/Layout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
 [node name="CloseButton" type="Button" parent="Center/Card/Layout"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 92)

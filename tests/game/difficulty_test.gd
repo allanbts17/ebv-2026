@@ -1,5 +1,5 @@
 extends GameFlowTestBase
-## Las dos dificultades con clics de ratón: datos y reglas, el selector de la portada, los
+## Las dos dificultades con clics de ratón: datos y reglas, el selector de «Opciones», los
 ## ejercicios de cada una en el mismo mapa, el avance separado y que la elección se conserve.
 ## Ejecutar: godot --path . res://tests/game/difficulty_test.tscn
 
@@ -67,23 +67,26 @@ func _check_store() -> void:
 
 
 func _walk_selector() -> void:
+	_check(_find(&"DifficultySelector") == null, "la portada no muestra la dificultad")
+	await _open_options()
 	_check(_selector().get_selected() == JUNIOR and _selector().get_button(JUNIOR).look == FooterAction.Look.GREEN
-		and _selector().get_button(SENIOR).look == FooterAction.Look.NEUTRAL, "la portada empieza en Fácil")
+		and _selector().get_button(SENIOR).look == FooterAction.Look.NEUTRAL, "las opciones empiezan en Fácil")
 	_check(_selector().get_button(JUNIOR).get_detail() == "5 a 9 años" and _selector().get_button(SENIOR).get_detail() == "10 a 14 años",
 		"cada opción dice su rango de edad")
-	_check_selector_layout("portada vertical")
+	_check_selector_layout("opciones en vertical")
 	await _screenshot("dificultad_01_facil")
 	await _wait_shield()
 	_double_click(_selector().get_button(SENIOR))
 	await _frames()
-	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE and _selector().get_selected() == SENIOR
+	_check(_game.get_screen_kind() == GameFlow.Screen.OPTIONS and _selector().get_selected() == SENIOR
 		and _selector().get_button(SENIOR).look == FooterAction.Look.GREEN and _game.get_progress().difficulty == SENIOR,
 		"tocar Difícil la elige y carga su avance")
 	_check(GameSettings.load_from(_settings_path()).difficulty == SENIOR, "la elección se guarda al tocarla")
 	await _screenshot("dificultad_02_dificil")
 	await _resize_window(WIDE_SIZE)
-	_check_selector_layout("portada ancha")
+	_check_selector_layout("opciones en ancho")
 	await _resize_window(PORTRAIT_SIZE)
+	await _close_options()
 
 
 func _walk_separate_progress() -> void:
@@ -105,7 +108,9 @@ func _walk_separate_progress() -> void:
 	await _click(_point_done().get_secondary_button())
 	await _click(_header_back())
 	await _click(_header_back())
+	await _open_options()
 	await _click(_selector().get_button(JUNIOR))
+	await _close_options()
 	await _click(_find(&"PlayButton") as Control)
 	_check(_map().get_header().get_caption() == "FÁCIL · 5 A 9 AÑOS", "el mapa vuelve a Fácil")
 	await _click(_map().get_marker(0))
@@ -120,13 +125,24 @@ func _walk_separate_progress() -> void:
 
 func _walk_reopen() -> void:
 	await _reopen_game()
+	await _open_options()
 	_check(_selector().get_selected() == JUNIOR, "al volver a abrir recuerda la última dificultad")
 	await _click(_selector().get_button(SENIOR))
 	await _reopen_game()
+	await _open_options()
 	_check(_selector().get_selected() == SENIOR, "también recuerda Difícil")
+	await _close_options()
 	await _click(_find(&"PlayButton") as Control)
 	await _click(_map().get_marker(0))
 	_check(_level_view().get_header().get_progress_text() == "1 de 5 puntos", "Difícil conserva su punto completado")
+
+
+func _open_options() -> void:
+	await _click(_find(&"OptionsButton") as Control)
+
+
+func _close_options() -> void:
+	await _click((_game.get_screen() as OptionsScreen).get_primary_button())
 
 
 func _selector() -> DifficultySelector:
@@ -134,11 +150,10 @@ func _selector() -> DifficultySelector:
 
 
 func _check_selector_layout(context: String) -> void:
-	var buttons: Array = [_selector().get_button(JUNIOR), _selector().get_button(SENIOR), _find(&"PlayButton"), _find(&"HelpButton")]
+	var buttons: Array = [_selector().get_button(JUNIOR), _selector().get_button(SENIOR), _find(&"PrimaryButton")]
 	for button: Control in buttons:
 		_check_inside_screen(button, "%s: botón" % context)
 	_check(_none_overlap(buttons), "%s: los botones no se tocan" % context)
 	_check(_selector().get_button(JUNIOR).size.y >= MIN_TOUCH and is_equal_approx(_selector().get_button(JUNIOR).size.x, _selector().get_button(SENIOR).size.x),
 		"%s: las dos opciones son iguales y cómodas de tocar" % context)
-	var logo := _find(&"Logo") as Control
-	_check(logo.get_global_rect().end.y <= _selector().get_global_rect().position.y + 1.0, "%s: el logo no tapa el selector" % context)
+	_check_reward_layout(_game.get_screen() as RewardScreen, context)

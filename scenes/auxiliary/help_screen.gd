@@ -1,0 +1,41 @@
+class_name HelpScreen
+extends RewardScreen
+## «Cómo jugar» (auxiliares.html): la misión y los cuatro pasos de la expedición. El desenlace
+## es el de la Carta Sellada, que reemplaza al cofre del prototipo. Pie: «¡A explorar!».
+
+const LOGO_IMAGE: Texture2D = preload("res://assets/branding/logo-exploradores.webp")
+const POINT_IMAGE: Texture2D = preload("res://assets/ui/markers/medal-open-blank.svg")
+const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
+const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
+const LOGO_SIZE := Vector2(300, 240)
+
+
+func show_steps(map_image: Texture2D) -> void:
+	_set_heading("El cofre de los tesoros", "Cómo jugar", "Volver al inicio")
+	_content.add_theme_constant_override(&"separation", 16)
+	var logo := TextureRect.new()
+	logo.name = "Logo"
+	logo.texture = LOGO_IMAGE
+	logo.custom_minimum_size = LOGO_SIZE
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var multiply := CanvasItemMaterial.new()
+	multiply.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	logo.material = multiply
+	_add_hero(logo, "¡Hola, explorador!", "Tu misión es abrir la Carta Sellada.")
+	_add_panel(RewardPanel.Look.PAPER, "Explora el mapa", "Entra a un nivel y toca un punto disponible.",
+			_square_of(map_image))
+	_add_panel(RewardPanel.Look.PAPER, "Resuelve los ejercicios", "Lee o escucha. Puedes volver a intentarlo.", POINT_IMAGE)
+	_add_panel(RewardPanel.Look.PAPER, "Gana los sellos", "Completa cada nivel para guardar su sello.", BOOK_IMAGE)
+	_add_panel(RewardPanel.Look.PAPER, "Abre la Carta Sellada", "Reúne los cinco sellos y descubre su mensaje.", SCROLL_IMAGE)
+	_secondary_button.visible = false
+	_set_actions("", "¡A explorar!")
+
+
+## El centro del mapa, cuadrado para que se reconozca en pequeño.
+static func _square_of(image: Texture2D) -> AtlasTexture:
+	var side := minf(image.get_width(), image.get_height())
+	var square := AtlasTexture.new()
+	square.atlas = image
+	square.region = Rect2((image.get_size() - Vector2(side, side)) / 2.0, Vector2(side, side))
+	return square

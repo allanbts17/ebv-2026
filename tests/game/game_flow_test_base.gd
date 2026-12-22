@@ -87,6 +87,8 @@ func _check_reward_layout(screen: RewardScreen, context: String) -> void:
 	var scroll := screen.find_child("Scroll", true, false) as ScrollContainer
 	_check(not scroll.get_v_scroll_bar().visible, "%s: el contenido cabe sin desplazarse" % context)
 	for button: Control in [screen.get_secondary_button(), screen.get_primary_button()]:
+		if not button.visible:
+			continue
 		_check(button.size.y >= MIN_TOUCH and get_viewport().get_visible_rect().encloses(button.get_global_rect()),
 			"%s: «%s» es cómodo de tocar" % [context, (button as FooterAction).get_title()])
 
@@ -159,8 +161,27 @@ func _close_dialog() -> void:
 	_check(not _dialog().is_open(), "el aviso se cierra")
 
 
+## Pulsa una de las acciones de un aviso (`InfoDialog.open_choices`).
+func _choose(choice_index: int) -> void:
+	await get_tree().create_timer(InfoDialog.CLOSE_GUARD_MSEC / 1000.0).timeout
+	await _click(_dialog().get_choice_buttons()[choice_index])
+
+
+## Pausa → «Volver al nivel» → confirmar.
+func _leave_point() -> void:
+	await _click(_header_back())
+	await _choose(2)
+	await _choose(1)
+
+
 ## Resuelve el ejercicio actual por su entrada normal y pulsa «Continuar».
 func _solve_and_continue() -> void:
+	await _solve()
+	await _click(_find(&"PrimaryButton") as Control)
+	await _frames()
+
+
+func _solve() -> void:
 	var exercise := _session_exercise()
 	if exercise is SelectAllExerciseData:
 		for option_index in (exercise as SelectAllExerciseData).correct_indices:
@@ -177,8 +198,6 @@ func _solve_and_continue() -> void:
 		await _click(_find(&"PrimaryButton") as Control)
 	else:
 		_check(false, "la prueba sabe resolver «%s»" % exercise.get_format_name())
-	await _click(_find(&"PrimaryButton") as Control)
-	await _frames()
 
 
 func _complete_points(progress: ExpeditionProgress, level: LevelData, point_count: int) -> void:

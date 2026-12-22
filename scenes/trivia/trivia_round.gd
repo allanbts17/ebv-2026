@@ -16,6 +16,7 @@ signal back_requested
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
 const INPUT_GUARD_SECONDS := 0.35
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
+const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
 var _data: TriviaExerciseData
@@ -48,6 +49,7 @@ func _ready() -> void:
 	_help_button.pressed.connect(_on_help_pressed)
 	_primary_button.pressed.connect(_on_primary_pressed)
 	_audio_button.pressed.connect(_on_audio_pressed)
+	refresh_voice()
 
 
 ## `caption` ubica el ejercicio («Nivel 1 · Punto 1»); `exercise_index` empieza en 0.
@@ -56,6 +58,16 @@ func set_context(caption: String, exercise_index: int, exercise_total: int) -> v
 	_caption = caption
 	_exercise_index = exercise_index
 	_exercise_total = maxi(exercise_total, 1)
+
+
+## El botón de la cabecera abre la pausa en lugar de salir (sigue avisando `back_requested`).
+func show_pause_action() -> void:
+	_header.set_left_action(PAUSE_ICON, "Pausa")
+
+
+## Con la lectura en voz alta desactivada no se ofrece escuchar la consigna.
+func refresh_voice() -> void:
+	_audio_button.visible = PromptNarrator.is_enabled
 
 
 func start(data: TriviaExerciseData) -> void:
