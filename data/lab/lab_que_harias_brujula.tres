@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/situacion_prueba_brujula.svg" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+situation_image = ExtResource("2_scene")
+options = PackedStringArray("La guardo en mi mochila, porque nadie me vio encontrarla", "Pregunto de quién es y la devuelvo, aunque me guste mucho", "La dejo tirada en la arena, porque no es asunto mío")
+correct_index = 1
+prompt = "[Prueba] Encuentras una brújula muy bonita en el campamento y no es tuya. ¿Qué harías tú?"
+hint = "Piensa en cómo se siente quien la perdió."
+explanation = "Quien la perdió la estaba buscando y se alegró de recuperarla."

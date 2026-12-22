@@ -4,6 +4,7 @@ extends TriviaExerciseView
 ## objetivo encontrado queda marcado y el contador avanza; tocarlo de nuevo conserva el progreso.
 ## Tocar otra parte de la imagen es un error: se marca el lugar y se muestra la pista; la marca
 ## se quita al siguiente toque y lo encontrado se conserva. Se resuelve al encontrar todos.
+## «Encuentra las diferencias» la extiende (SpotDifferenceExerciseView).
 
 const TARGET_SCENE: PackedScene = preload("res://scenes/trivia/scene_search/scene_target.tscn")
 ## Lado mínimo de una zona táctil, aunque el objetivo se vea pequeño.
@@ -36,7 +37,7 @@ func _ready() -> void:
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as SceneSearchExerciseData
-	assert(_data != null and _data.is_valid(), "Datos de «Encuentra en la escena» no válidos.")
+	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	_remove_targets()
 	_progress = SceneSearchProgress.new(_data.get_target_count())
 	_miss_fraction = null
@@ -121,7 +122,7 @@ func _finish_attempt(is_correct: bool) -> void:
 func _create_marker(target_index: int, target_name: String) -> SceneTarget:
 	var marker := TARGET_SCENE.instantiate() as SceneTarget
 	_target_layer.add_child(marker)
-	marker.setup(target_index, target_name)
+	marker.setup(target_index, target_name, _shows_found_names())
 	return marker
 
 
@@ -133,7 +134,7 @@ func _remove_targets() -> void:
 
 
 func _refresh() -> void:
-	_progress_label.text = "%d de %d encontrados" % [_progress.found_count(), _progress.total()]
+	_progress_label.text = _progress_text()
 	_found_slots.total = _progress.total()
 	_found_slots.found = _progress.found_count()
 	for target in _targets:
@@ -141,6 +142,16 @@ func _refresh() -> void:
 		target.disabled = not _is_interactive or _progress.is_found(target.target_index)
 	_miss_mark.visible = _miss_fraction != null
 	_layout()
+
+
+## Texto del contador. «Encuentra las diferencias» lo reemplaza.
+func _progress_text() -> String:
+	return "%d de %d encontrados" % [_progress.found_count(), _progress.total()]
+
+
+## Si cada objetivo encontrado muestra su nombre además del ✓.
+func _shows_found_names() -> bool:
+	return true
 
 
 func _target_state(target_index: int) -> SceneTarget.State:

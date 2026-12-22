@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. A un niño se le cayeron los lápices. -->
+  <rect width="600" height="240" rx="18" fill="#f6e6c4"/>
+  <path d="M0 170 H600 V222 Q600 240 582 240 H18 Q0 240 0 222 Z" fill="#d9b97c"/>
+  <rect x="60" y="30" width="150" height="80" rx="8" fill="#4d7f62" stroke="#6b4a2b" stroke-width="6"/>
+  <g transform="translate(400,95)">
+    <path d="M-34 100 Q-34 44 0 44 Q34 44 34 100 Z" fill="#3f6aa6"/>
+    <circle cx="0" cy="16" r="26" fill="#c98f62"/>
+    <path d="M-26 8 Q0 -30 26 8 Z" fill="#3b2a1a"/>
+  </g>
+  <rect x="270" y="205" width="22" height="6" rx="2" fill="#d9432f" transform="rotate(12 270 205)"/>
+  <rect x="296" y="214" width="22" height="6" rx="2" fill="#2f79b5" transform="rotate(-14 296 205)"/>
+  <rect x="322" y="205" width="22" height="6" rx="2" fill="#3f8f3a" transform="rotate(20 322 205)"/>
+</svg>

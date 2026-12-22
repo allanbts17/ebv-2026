@@ -21,15 +21,18 @@ const TAG_GAP := 6.0
 var target_index: int = SceneSearchProgress.NONE
 var target_name: String = ""
 var state: State = State.HIDDEN
+var _shows_found_name: bool = true
 
 @onready var _tag: PanelContainer = %Tag
 @onready var _status_label: Label = %StatusText
 @onready var _badge: StateBadge = %Badge
 
 
-func setup(index: int, name_text: String) -> void:
+## Sin `shows_found_name`, un objetivo encontrado lleva solo el borde y el ✓.
+func setup(index: int, name_text: String, shows_found_name: bool = true) -> void:
 	target_index = index
 	target_name = name_text
+	_shows_found_name = shows_found_name
 	set_state(State.HIDDEN)
 
 
@@ -38,7 +41,7 @@ func set_state(new_state: State) -> void:
 	var look: Dictionary = STATE_LOOKS[new_state]
 	var status: String = look.status
 	_status_label.text = status % target_name if status.contains("%s") else status
-	_tag.visible = not status.is_empty()
+	_tag.visible = not status.is_empty() and (new_state != State.FOUND or _shows_found_name)
 	OverlayZoneStyle.apply(self, look.zone)
 	OverlayZoneStyle.style_tag(_tag, _status_label, look.zone)
 	_badge.visible = look.badge != -1

@@ -4,7 +4,7 @@ extends Resource
 ## Cada formato añade su solución en una subclase.
 
 @export_multiline var prompt: String = ""
-## Se muestra después de un error.
+## Opcional: se muestra después de un error. Vacía = solo un mensaje breve de ánimo.
 @export_multiline var hint: String = ""
 ## Se muestra al acertar.
 @export_multiline var explanation: String = ""

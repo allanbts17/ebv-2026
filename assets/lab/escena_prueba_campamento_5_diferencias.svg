@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- Figura de prueba del laboratorio: no es arte de la EBV. Campamento con cinco diferencias sutiles:
+       sol pequeño, bandera en la tienda, lámpara 1 apagada, cubeta sin asa y una piedra menos. -->
+  <rect width="800" height="600" fill="#e9cf9a"/>
+  <rect width="800" height="200" fill="#bfe0f0"/>
+  <circle cx="700" cy="80" r="28" fill="#ffe08a"/>
+  <path d="M0 200 Q200 170 400 200 T800 195 L800 215 L0 215 Z" fill="#d9b97c"/>
+  <!-- Tienda -->
+  <path d="M300 380 L410 150 L520 380 Z" fill="#c96f3b"/>
+  <path d="M410 150 L380 380 L440 380 Z" fill="#8a4a24"/>
+  <path d="M410 152 L410 118 L446 132 L412 144" fill="#b3452b" stroke="#6b2a1a" stroke-width="4"/>
+  <!-- Zanja de excavación -->
+  <rect x="240" y="450" width="320" height="90" rx="14" fill="#b98a55"/>
+  <rect x="260" y="465" width="280" height="60" rx="10" fill="#9c7040"/>
+  <!-- Pala -->
+  <rect x="236" y="280" width="10" height="120" fill="#6b4a2b"/>
+  <path d="M226 395 L256 395 L250 440 Q241 452 232 440 Z" fill="#8f9aa3"/>
+  <!-- Cubeta -->
+  <path d="M560 380 L620 380 L612 440 L568 440 Z" fill="#4f7fa8"/>
+  <!-- Piedras -->
+  <ellipse cx="700" cy="530" rx="58" ry="30" fill="#9a8c7a"/>
+  <ellipse cx="740" cy="300" rx="30" ry="18" fill="#b0a291"/>
+  <!-- Lámpara 1 (objetivo) -->
+  <g transform="translate(110,235)">
+    <path d="M20 22 Q35 2 50 22" stroke="#4a3220" stroke-width="5" fill="none"/>
+    <rect x="15" y="20" width="40" height="12" rx="3" fill="#4a3220"/>
+    <rect x="18" y="32" width="34" height="62" rx="6" fill="#ffd66b" stroke="#4a3220" stroke-width="5"/>
+    <rect x="12" y="94" width="46" height="14" rx="4" fill="#4a3220"/>
+  </g>
+  <!-- Lámpara 2 (objetivo) -->
+  <g transform="translate(600,275)">
+    <path d="M20 22 Q35 2 50 22" stroke="#4a3220" stroke-width="5" fill="none"/>
+    <rect x="15" y="20" width="40" height="12" rx="3" fill="#4a3220"/>
+    <rect x="18" y="32" width="34" height="62" rx="6" fill="#ffd66b" stroke="#4a3220" stroke-width="5"/>
+    <ellipse cx="35" cy="63" rx="9" ry="16" fill="#ff9f1c"/>
+    <rect x="12" y="94" width="46" height="14" rx="4" fill="#4a3220"/>
+  </g>
+</svg>

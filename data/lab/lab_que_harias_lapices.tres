@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/situacion_prueba_lapices.svg" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/lab/accion_prueba_jugar.svg" id="3_play"]
+[ext_resource type="Texture2D" path="res://assets/lab/accion_prueba_ayudar.svg" id="4_help"]
+
+[resource]
+script = ExtResource("1_data")
+situation_image = ExtResource("2_scene")
+options = PackedStringArray("Sigo jugando con mi pelota", "Le ayudo a recoger sus lápices")
+correct_index = 1
+option_images = Array[Texture2D]([ExtResource("3_play"), ExtResource("4_help")])
+prompt = "[Prueba] A un compañero se le cayeron los lápices. ¿Qué harías tú?"
+hint = ""
+explanation = "Ayudar en algo pequeño también cuenta."

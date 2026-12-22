@@ -3,7 +3,8 @@ extends TriviaExerciseView
 ## «Escoge la mejor opción» y «¿Quién es?»: muestra las tarjetas y comprueba la elección al tocar.
 ## Con texto, las tarjetas van en columna con su letra (A, B, C); con dibujos o retratos, en una
 ## fila. Tras un error, la marca se quita al tocar otra tarjeta.
-## «Completa la frase» la extiende (FillBlankExerciseView). La escena debe tener el nodo único %Cards.
+## La extienden «Completa la frase» (FillBlankExerciseView) y «¿Qué harías tú?»
+## (WhatWouldYouDoExerciseView). La escena debe tener el nodo único %Cards.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const LETTERS := "ABCDEF"

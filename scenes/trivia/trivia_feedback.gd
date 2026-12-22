@@ -16,6 +16,8 @@ const LOOKS := {
 	State.CORRECT: {"fill": UiPalette.CARDS.correct.fill, "border": UiPalette.CARDS.correct.edge,
 			"text": UiPalette.CARDS.correct.text, "badge": StateBadge.Kind.CORRECT},
 }
+## Ánimo que reemplaza a la pista cuando el ejercicio no la lleva.
+const ENCOURAGEMENT := "¡Casi! Piénsalo con calma."
 const PANEL_RADIUS := 26
 const PANEL_MARGIN := 18.0
 
@@ -36,10 +38,16 @@ func show_neutral(message: String) -> void:
 	_show(State.NEUTRAL, "¡Sigue explorando!", message)
 
 
-## `detail` dice qué revisar en esta respuesta (ver TriviaExerciseView.get_error_detail()).
+## `detail` dice qué revisar en esta respuesta (ver TriviaExerciseView.get_error_detail()). La
+## pista es opcional: sin ella queda solo el detalle o, si tampoco hay, un mensaje de ánimo.
 func show_error(hint: String, detail: String = "") -> void:
-	var message := hint if detail.is_empty() else "%s\n%s" % [detail, hint]
-	_show(State.WRONG, "¡Inténtalo otra vez!", message)
+	var lines := PackedStringArray()
+	for text: String in [detail.strip_edges(), hint.strip_edges()]:
+		if not text.is_empty():
+			lines.append(text)
+	if lines.is_empty():
+		lines.append(ENCOURAGEMENT)
+	_show(State.WRONG, "¡Inténtalo otra vez!", "\n".join(lines))
 
 
 ## Cada formato explica cómo seguir la ayuda (ver TriviaExerciseView.get_help_message()).

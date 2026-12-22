@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/lab/escena_prueba_campamento.svg" id="2_original"]
+[ext_resource type="Texture2D" path="res://assets/lab/escena_prueba_campamento_3_diferencias.svg" id="3_changed"]
+
+[resource]
+script = ExtResource("1_data")
+original_image = ExtResource("2_original")
+scene_image = ExtResource("3_changed")
+target_names = PackedStringArray("nube en lugar de sol", "tienda azul", "cubeta roja")
+target_areas = Array[Rect2]([Rect2(0.7875, 0.05, 0.175, 0.1667), Rect2(0.375, 0.25, 0.275, 0.3833), Rect2(0.6875, 0.5833, 0.1, 0.1667)])
+prompt = "[Prueba] Encuentra las 3 diferencias del campamento."
+hint = "Mira el cielo y los colores de las cosas grandes."
+explanation = "Encontraste los tres cambios del campamento."

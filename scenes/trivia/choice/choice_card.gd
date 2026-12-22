@@ -23,9 +23,11 @@ const LETTER_LOOKS := {
 
 ## Altura de una tarjeta con retrato: imagen, nombre y estado.
 const PORTRAIT_CARD_HEIGHT := 300.0
+const BADGE_GAP := 4.0
 
 var state: State = State.NORMAL
 
+@onready var _content: Control = %Content
 @onready var _letter_box: PanelContainer = %LetterBox
 @onready var _letter_label: Label = %LetterText
 @onready var _portrait: TextureRect = %PortraitImage
@@ -52,6 +54,19 @@ func setup(option_text: String, image: Texture2D = null, letter: String = "") ->
 
 func set_text_size(font_size: int) -> void:
 	_option_label.add_theme_font_size_override("font_size", font_size)
+
+
+## Para textos largos: la tarjeta crece hasta que quepan el texto y su estado, sin bajar de su
+## altura actual. Con letra, el texto deja libre la esquina de la marca.
+func fit_height_to_content() -> void:
+	if _letter_box.visible:
+		_content.offset_right = _badge.offset_left - BADGE_GAP
+	var base_height := custom_minimum_size.y
+	var margins := _content.offset_top - _content.offset_bottom
+	var fit := func() -> void:
+		custom_minimum_size.y = maxf(base_height, _content.get_combined_minimum_size().y + margins)
+	_content.minimum_size_changed.connect(fit)
+	fit.call()
 
 
 ## `status` reemplaza el texto por defecto del estado, como «Quita esta» en una ayuda.

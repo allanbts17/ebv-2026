@@ -12,11 +12,16 @@ const FILL_BLANK_VIEW: PackedScene = preload("res://scenes/trivia/fill_blank/fil
 const COUNT_SHARE_VIEW: PackedScene = preload("res://scenes/trivia/count_share/count_share_exercise.tscn")
 const SELECT_ALL_VIEW: PackedScene = preload("res://scenes/trivia/select_all/select_all_exercise.tscn")
 
+const WHAT_WOULD_YOU_DO_VIEW: PackedScene = preload("res://scenes/trivia/what_would_you_do/what_would_you_do_exercise.tscn")
+const SPOT_DIFFERENCE_VIEW: PackedScene = preload("res://scenes/trivia/spot_difference/spot_difference_exercise.tscn")
+
 
 static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
-	# Antes que ChoiceExerciseData, porque la extiende.
+	# Antes que ChoiceExerciseData, porque la extienden.
 	if data is FillBlankExerciseData:
 		return FILL_BLANK_VIEW.instantiate() as TriviaExerciseView
+	if data is WhatWouldYouDoExerciseData:
+		return WHAT_WOULD_YOU_DO_VIEW.instantiate() as TriviaExerciseView
 	# Incluye «¿Quién es?» (WhoIsExerciseData), que reutiliza la escena de selección.
 	if data is ChoiceExerciseData:
 		return CHOICE_VIEW.instantiate() as TriviaExerciseView
@@ -26,6 +31,9 @@ static func create_view(data: TriviaExerciseData) -> TriviaExerciseView:
 		return WORD_ORDER_VIEW.instantiate() as TriviaExerciseView
 	if data is StoryOrderExerciseData:
 		return STORY_ORDER_VIEW.instantiate() as TriviaExerciseView
+	# Antes que SceneSearchExerciseData, porque la extiende.
+	if data is SpotDifferenceExerciseData:
+		return SPOT_DIFFERENCE_VIEW.instantiate() as TriviaExerciseView
 	if data is SceneSearchExerciseData:
 		return SCENE_SEARCH_VIEW.instantiate() as TriviaExerciseView
 	if data is SceneBuildExerciseData:

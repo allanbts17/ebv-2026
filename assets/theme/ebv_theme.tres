@@ -270,6 +270,17 @@ texture_margin_top = 36.0
 texture_margin_right = 36.0
 texture_margin_bottom = 36.0
 
+[sub_resource type="StyleBoxTexture" id="compact_scene_panel"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("t_scene")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
 [resource]
 default_font = ExtResource("f_baloo600")
 default_font_size = 30
@@ -371,6 +382,8 @@ PromptLabel/font_sizes/font_size = 40
 RichTextLabel/colors/default_color = Color(0.349, 0.2627, 0.1961, 1)
 RichTextLabel/fonts/normal_font = ExtResource("f_baloo600")
 RichTextLabel/fonts/bold_font = ExtResource("f_baloo700")
+CompactScenePanel/base_type = &"PanelContainer"
+CompactScenePanel/styles/panel = SubResource("compact_scene_panel")
 ScenePanel/base_type = &"PanelContainer"
 ScenePanel/styles/panel = SubResource("scene_panel")
 ScreenTitle/base_type = &"Label"

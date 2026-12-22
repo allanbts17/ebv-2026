@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/trivia/spot_difference/spot_difference_exercise.gd" id="1_spot"]
+[ext_resource type="Script" path="res://scenes/trivia/scene_search/found_slots.gd" id="2_slots"]
+
+[node name="SpotDifferenceExercise" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+script = ExtResource("1_spot")
+
+[node name="Pair" type="BoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+vertical = true
+
+[node name="OriginalCard" type="PanelContainer" parent="Pair"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"CompactScenePanel"
+
+[node name="OriginalBox" type="BoxContainer" parent="Pair/OriginalCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Pair/OriginalCard/OriginalBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 24
+text = "Original"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OriginalImage" type="TextureRect" parent="Pair/OriginalCard/OriginalBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModifiedCard" type="PanelContainer" parent="Pair"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"CompactScenePanel"
+
+[node name="ModifiedBox" type="BoxContainer" parent="Pair/ModifiedCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Pair/ModifiedCard/ModifiedBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 24
+text = "Busca aquí"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stage" type="Control" parent="Pair/ModifiedCard/ModifiedBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SceneImage" type="TextureRect" parent="Pair/ModifiedCard/ModifiedBox/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Targets" type="Control" parent="Pair/ModifiedCard/ModifiedBox/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CountRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="FoundSlots" type="Control" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_slots")
+
+[node name="ProgressLabel" type="Label" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 29
+text = "0 de 0 diferencias"

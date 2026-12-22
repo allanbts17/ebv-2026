@@ -25,6 +25,10 @@
 [ext_resource type="Resource" path="res://data/lab/lab_encuentra_querubines.tres" id="22_querubines"]
 [ext_resource type="Resource" path="res://data/lab/lab_arma_arca.tres" id="23_arma_arca"]
 [ext_resource type="Resource" path="res://data/lab/lab_nivel_prueba.tres" id="24_nivel_prueba"]
+[ext_resource type="Resource" path="res://data/lab/lab_que_harias_lapices.tres" id="25_que_lapices"]
+[ext_resource type="Resource" path="res://data/lab/lab_que_harias_brujula.tres" id="26_que_brujula"]
+[ext_resource type="Resource" path="res://data/lab/lab_diferencias_tres.tres" id="27_dif_tres"]
+[ext_resource type="Resource" path="res://data/lab/lab_diferencias_cinco.tres" id="28_dif_cinco"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
 bg_color = Color(0.976, 0.898, 0.745, 1)
@@ -37,7 +41,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
-samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas"), ExtResource("22_querubines"), ExtResource("23_arma_arca")])
+samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas"), ExtResource("22_querubines"), ExtResource("23_arma_arca"), ExtResource("25_que_lapices"), ExtResource("26_que_brujula"), ExtResource("27_dif_tres"), ExtResource("28_dif_cinco")])
 practice_level = ExtResource("24_nivel_prueba")
 
 [node name="Letterbox" type="ColorRect" parent="."]
