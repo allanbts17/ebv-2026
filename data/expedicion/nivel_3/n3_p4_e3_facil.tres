@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_salon_mandamientos.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Devolver con honradez", "Ayudar a recoger")
+target_areas = Array[Rect2]([Rect2(0.08, 0.28, 0.4, 0.66), Rect2(0.54, 0.42, 0.41, 0.55)])
+prompt = "En esta escena del salón, toca las 2 acciones donde los niños están cumpliendo los mandamientos."
+hint = "Busca a los niños que están ayudando con alegría y respetando lo ajeno."
+explanation = "¡Los encontraste! Cuando actuamos con amor y respeto, ponemos los mandamientos en acción."

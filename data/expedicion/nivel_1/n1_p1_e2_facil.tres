@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_atrio.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_lugar_santo.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_lugar_santisimo.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("El Atrio (patio)", "El Lugar Santo", "El Lugar Santísimo")
+images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Ordena el recorrido para entrar al Santuario, desde afuera hasta adentro."
+hint = "Primero se entra por el patio abierto y al final está el lugar detrás de la cortina."
+explanation = "¡Excelente! Cada parte del Santuario mostraba cómo acercarnos a Dios."

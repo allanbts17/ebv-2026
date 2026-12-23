@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Cuando respondemos al llamado de Dios, nuestra vida ___»"
+options = PackedStringArray("se apaga", "florece", "se esconde")
+correct_index = 1
+prompt = "Completa la afirmación de cierre."
+hint = "Piensa en lo que sucedió milagrosamente con la rama seca de Aarón."
+explanation = "¡Muy bien! Dios transforma lo que parece pequeño o seco en algo vivo y hermoso."

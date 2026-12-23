@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Digo la mentira para que no se enoje conmigo", "Digo la verdad con respeto y animo a mi amigo a ser sincero", "Invento una historia exagerada para distraer a la maestra")
+correct_index = 1
+prompt = "Un amigo te pide que digas una mentira a la maestra para cubrir un error que él cometió. ¿Qué harías tú?"
+explanation = "¡Valiente elección! Decir la verdad con respeto y amor honra a Dios y protege la amistad verdadera."

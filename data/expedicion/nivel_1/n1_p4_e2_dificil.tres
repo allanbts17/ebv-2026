@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Le muestro el juego a quien está a mi lado", "Lo reviso a escondidas mientras finjo que escucho", "Pongo el celular en silencio y enfoco mi atención en Dios")
+correct_index = 2
+prompt = "Mientras lees la Biblia o escuchas la historia en la iglesia, te llegan mensajes y videojuegos al celular. ¿Qué harías tú?"
+explanation = "¡Excelente! La reverencia es callar las distracciones afuera y adentro para escuchar la voz de Dios."

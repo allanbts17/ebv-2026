@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+word = "PAZ"
+prompt = "Ordena las letras para formar uno de los regalos que Dios nos da al perdonarnos."
+explanation = "¡Lo lograste! Cuando recibimos el perdón de Jesús, nuestro corazón se llena de paz."

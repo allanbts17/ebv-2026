@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_rama_palmera.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_varal_arca.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Una rama de palmera del oasis", "Un varal del Arca", "La vara de Aarón")
+correct_index = 2
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Fui colocada seca y sin vida frente al Arca del Testimonio y al amanecer broté con flores y frutos maduros. ¿Qué soy?"
+hint = "Llevaba escrito el nombre del líder de la tribu de Leví."
+explanation = "¡Muy bien! La vara de Aarón demostró que Dios da vida y hace florecer a quienes sirven con humildad."

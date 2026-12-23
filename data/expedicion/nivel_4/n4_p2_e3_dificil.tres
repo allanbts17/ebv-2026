@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SelectAllExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/select_all_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Lotos en el agua", "Árboles de plástico", "Orquídeas (abiertas hasta 8 meses)", "Flores de papel", "Saguaros del desierto (soportan >50 °C)")
+correct_indices = PackedInt32Array(0, 2, 4)
+prompt = "Selecciona las 3 plantas reales de la creación de Dios que estudiamos en clase como ejemplo de su poder y resistencia."
+hint = "Recuerda los ejemplos de naturaleza real de la sección Tesoros Eternos del Día 4."
+explanation = "¡Excelente memoria! Dios sostiene la vida incluso en los lugares más difíciles."

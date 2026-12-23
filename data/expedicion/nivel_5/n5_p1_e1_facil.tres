@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_piedra_desierto.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Una piedra del desierto", "El Maná")
+correct_index = 1
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3")])
+prompt = "Caía del cielo cada mañana como hojuelas blancas dulces con sabor a miel. ¿Qué soy?"
+explanation = "¡Exacto! Dios alimentó a su pueblo en el desierto enviando el maná cada mañana."

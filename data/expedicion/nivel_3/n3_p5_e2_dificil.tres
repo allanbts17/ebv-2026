@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Porque solo eran para el pueblo de Israel en el desierto", "Porque reflejan el carácter eterno de amor de Dios y nos ayudan a vivir mejor", "Porque cambian cada año según las costumbres")
+correct_index = 1
+prompt = "¿Por qué los Diez Mandamientos siguen vigentes hoy para toda la humanidad?"
+hint = "Recuerda el canto tema: «que su ley es eterna, no puede cambiar»."
+explanation = "¡Exacto! La Ley de Dios es eterna porque el amor de Dios nunca cambia."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_items = PackedStringArray("En casa", "En la escuela", "En la iglesia")
+right_items = PackedStringArray("Ayudar a poner la mesa", "Explicar a un compañero", "Cantar y repartir materiales")
+prompt = "Une cada lugar con una forma de servir allí."
+hint = "Piensa qué actividad ocurre en cada uno de los tres lugares."
+explanation = "¡Genial! En cualquier lugar donde estés puedes ser un testigo del amor de Jesús."

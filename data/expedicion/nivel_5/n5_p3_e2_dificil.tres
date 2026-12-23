@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Al que venciere, le daré a comer del maná ___»"
+options = PackedStringArray("escondido", "perdido", "dorado")
+correct_index = 0
+prompt = "Completa la promesa de Apocalipsis 2:17."
+hint = "Es una promesa especial guardada por Dios para los que caminan fieles con Él."
+explanation = "¡Muy bien! Un día estaremos con Jesús para siempre y disfrutaremos de su presencia eterna."

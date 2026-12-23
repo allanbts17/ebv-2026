@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_monte_carmelo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_monte_sinai.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_monte_olivos.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("El Monte Carmelo", "El Monte Sinaí", "El Monte de los Olivos")
+correct_index = 1
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Soy el monte sagrado que se cubrió de nube espesa, relámpagos y fuego cuando Dios proclamó sus Diez Mandamientos. ¿Qué soy?"
+hint = "Su nombre aparece en Éxodo 19 cuando el pueblo acampó al pie de la montaña."
+explanation = "¡Exacto! En el Monte Sinaí Dios preparó una escena de gran majestad para mostrar que su Ley es santa y eterna."

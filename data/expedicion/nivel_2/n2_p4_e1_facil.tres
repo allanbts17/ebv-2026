@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Lo escondo y digo que no fui yo", "Le pido perdón con sinceridad y le ayudo a repararlo")
+correct_index = 1
+prompt = "Sin querer dañaste el dibujo favorito de un amigo. ¿Qué harías tú?"
+explanation = "¡Hermosa decisión! Pedir perdón y ayudar a reparar el daño refleja el amor de Jesús."

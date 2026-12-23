@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_items = PackedStringArray("Servicio humilde", "Liderazgo cristiano", "Dificultad en el servicio", "Fruto de la vara")
+right_items = PackedStringArray("Ayudar sin buscar protagonismo", "Guiar siguiendo el ejemplo de Jesús", "Oportunidad para orar y confiar en Dios", "Dones y acciones que bendicen a otros")
+prompt = "Une cada valor o frase con el ejemplo que lo representa mejor."
+hint = "Recuerda que en el liderazgo cristiano seguimos el ejemplo de Jesús."
+explanation = "¡Muy bien! Cuando respondemos al llamado de Dios, Él nos capacita para bendecir a otros."

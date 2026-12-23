@@ -233,9 +233,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 3 diferencias en la ilustración del ángel.
 
-  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 77): detalle en la manga, franja en la trompeta/ala, borde de la túnica.
+  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 77): cuello de la túnica, franjas de las mangas y anillos de la trompeta.
 
-  - `hint`: Observa con calma las alas, la ropa y las manos del ángel.
+  - `hint`: Observa con calma la ropa del ángel y su trompeta.
 
   - `explanation`: ¡Buen ojo de explorador! Así como prestaste atención a cada detalle, los ángeles adoran a Dios con atención.
 
@@ -243,9 +243,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 5 diferencias entre las dos ilustraciones del ángel.
 
-  - `solution`: 5 diferencias sutiles (cuadernillo pág. 77): cuello de la túnica, puño de la manga, pliegue inferior, borde del vestido y detalle en la trompeta/ala.
+  - `solution`: 5 diferencias sutiles (cuadernillo pág. 77): cuello de la túnica, franjas de las mangas, anillos de la trompeta, listón a la espalda y viento junto a las nubes de la izquierda.
 
-  - `hint`: Revisa el cuello, los bordes inferiores de la túnica y las líneas de las mangas.
+  - `hint`: Revisa la ropa del ángel, su trompeta, lo que ondea a su espalda y el viento entre las nubes.
 
   - `explanation`: ¡Increíble! En el cielo los ángeles adoran a Dios diciendo: ¡Santo, Santo, Santo!
 
@@ -322,7 +322,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
 - **Fácil (5–9 años):**
 
-  - `prompt`: Completa lo que cantan los ángeles en el cielo (Isaías 6:1): «Santo, Santo, ___».
+  - `prompt`: Completa lo que cantan los ángeles en el cielo (Isaías 6:3): «Santo, Santo, ___».
 
   - `solution`: Opciones (2): Santo [CORRECTA] | Fuerte.
 
@@ -446,9 +446,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 3 diferencias en la escena del sacerdote junto al Arca.
 
-  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 79): faja del sacerdote, extremo del varal, base/pata del Arca.
+  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 79): faja del sacerdote, borla de la cortina derecha y flecos de la alfombra.
 
-  - `hint`: Fíjate bien en la ropa del sacerdote y en la parte inferior del Arca.
+  - `hint`: Fíjate bien en la ropa del sacerdote, en la cortina y en el borde de la alfombra.
 
   - `explanation`: ¡Gran vista de explorador! El sacerdote se acercaba al Arca con mucho cuidado y respeto.
 
@@ -456,9 +456,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 5 diferencias entre las dos escenas del sacerdote y el Arca.
 
-  - `solution`: 5 diferencias sutiles (cuadernillo pág. 79): turbante/mitra, posición de la mano, ala del querubín, anillo del varal y pata del Arca.
+  - `solution`: 5 diferencias sutiles (cuadernillo pág. 79): cola del turbante, faja del sacerdote, borla de la cortina derecha, borla de la cortina izquierda y flecos de la alfombra.
 
-  - `hint`: Revisa las alas de los querubines, las barras laterales y los detalles del sacerdote.
+  - `hint`: Revisa el turbante y la cintura del sacerdote, las dos cortinas y el borde de la alfombra.
 
   - `explanation`: ¡Excelente atención! Cada detalle del Santuario nos recuerda cuánto cuida Dios nuestra relación con Él.
 
@@ -1264,9 +1264,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 3 diferencias en el dibujo de la vara florecida.
 
-  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 78): pétalo de la flor, hoja en la base y marca en el tronco.
+  - `solution`: 3 diferencias grandes (inspirado en cuadernillo pág. 78): brote junto a la flor, hojas de arriba, y almendra con su hoja abajo a la izquierda.
 
-  - `hint`: Mira con cuidado las flores de arriba, las hojas y las almendras de abajo.
+  - `hint`: Mira con cuidado al lado de la flor, las hojas de arriba y las almendras de abajo.
 
   - `explanation`: ¡Excelente ojo! Así como observaste cada detalle de la vara, Dios ve cada gesto de servicio.
 
@@ -1274,9 +1274,9 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Encuentra las 5 diferencias entre las dos ilustraciones de la vara de Aarón.
 
-  - `solution`: 5 diferencias sutiles (cuadernillo pág. 78): nervadura de hoja superior, nudo del tallo, hoja inferior izquierda, línea de la almendra y centro de la flor.
+  - `solution`: 5 diferencias sutiles (cuadernillo pág. 78): capullo de arriba y capullo de abajo junto a la flor, nudo del tallo, hojas de arriba y almendra izquierda.
 
-  - `hint`: Compara cada hoja, el nudo del medio del tallo y las líneas de las almendras.
+  - `hint`: Compara los capullos junto a la flor, el nudo del medio del tallo, las hojas y las almendras.
 
   - `explanation`: ¡Increíble! Dios hace florecer lo que parecía seco cuando lo ponemos en sus manos.
 
@@ -1454,7 +1454,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
 - **Difícil (10–14 años):**
 
-  - `prompt`: Decora la vara de Aarón colocando solo las piezas que aparecieron en el milagro y guárdala en el Arca.
+  - `prompt`: Decora la vara de Aarón colocando solo las piezas que aparecieron en el milagro.
 
   - `solution`: 4 piezas (3 válidas + 1 distractor, ej. corona de oro): hojas verdes, flores de almendro y almendras maduras sobre el tallo.
 
@@ -1600,7 +1600,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Ordena los 4 momentos de la provisión del maná desde el desierto hasta la promesa eterna.
 
-  - `solution`: 4 viñetas: 1. Dios envía el maná cada mañana durante 40 años → 2. Un poco de maná se guarda en el Arca del Pacto → 3. Jesús declara: «Yo soy el Pan de Vida» → 4. En el cielo Jesús nos dará del «maná escondido» (Apocalipsis 2:17).
+  - `solution`: 4 viñetas: 1. Dios envía el maná cada mañana durante 40 años → 2. Un poco de maná se guarda en el Arca del Pacto → 3. Jesús declara: «Yo soy el Pan de Vida» → 4. En el cielo Jesús nos dará del «maná escondido» (Ap. 2:17).
 
   - `hint`: Empieza en el desierto con Moisés y termina con la promesa de Jesús para el cielo nuevo.
 

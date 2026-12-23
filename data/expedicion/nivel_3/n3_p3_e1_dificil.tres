@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_items = PackedStringArray("Tu amigo te pide mentir para cubrirlo", "Alguien te hace enojar y quieres gritarle", "Sientes envidia por el juguete de otro", "Alguien usa el nombre de Dios como broma")
+right_items = PackedStringArray("No levantarás falso testimonio", "No matarás (respeto a la vida)", "No codiciarás", "No tomarás el nombre de Dios en vano")
+prompt = "Relaciona cada situación cotidiana (tabla de Mandamientos en acción) con el mandamiento que aplica."
+hint = "Respetar la vida también incluye cuidar nuestras palabras y responder con calma."
+explanation = "¡Perfecto! Cada mandamiento nos guía en decisiones concretas de la casa, la escuela y la iglesia."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Que nunca debemos cantar en la iglesia", "Que la reverencia también se expresa con actitudes, silencio y respeto", "Que solo los ángeles pueden adorar a Dios")
+correct_index = 1
+prompt = "Los querubines no pronunciaban palabras, pero su silencio era adoración. ¿Qué nos enseña esto?"
+hint = "Piensa en cómo mostramos respeto al orar o escuchar la Palabra de Dios."
+explanation = "¡Muy bien! La reverencia no es solo hablar, sino honrar a Dios con el corazón, la postura y el respeto."

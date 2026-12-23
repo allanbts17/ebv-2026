@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("El pecado separa al ser humano de Dios", "Un cordero sin mancha toma el lugar del culpable", "El sacerdote rocía la sangre sobre el Propiciatorio", "Dios perdona y abre un camino para volver a Él")
+prompt = "Ordena la secuencia que explica el significado del Día de la Expiación."
+hint = "Empieza por el problema que separa al hombre de Dios y termina con la restauración."
+explanation = "¡Excelente! El sacrificio mostraba que el pecado es serio, pero el amor de Dios abre el camino de regreso."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SelectAllExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/select_all_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Orar, cantar y aprender de Jesús", "Ir de compras al centro comercial", "Visitar y ayudar a un enfermo", "Hacer tareas del colegio")
+correct_indices = PackedInt32Array(0, 2)
+prompt = "Elige las 2 acciones que honran el 4.º mandamiento (santificar el día sábado)."
+hint = "Busca las dos actividades especiales para compartir con Dios y hacer el bien."
+explanation = "¡Muy bien! El sábado es un día especial para estar con Dios, descansar y ayudar a otros."

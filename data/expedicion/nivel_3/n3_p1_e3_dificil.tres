@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Consejo opcional", "Regla temporal del desierto", "Orden de alguien importante")
+correct_index = 2
+prompt = "En la clase aprendimos que en hebreo la palabra «Mandamiento» significa..."
+hint = "Piensa en quién escribió las tablas con su propio dedo: el Rey del Cielo."
+explanation = "¡Acertaste! Son las instrucciones del Rey del Cielo que reflejan su carácter de amor."

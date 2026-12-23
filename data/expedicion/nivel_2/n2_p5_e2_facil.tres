@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_arca_iluminada.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Propiciatorio", "Luz de Dios")
+target_areas = Array[Rect2]([Rect2(0.2, 0.49, 0.6, 0.115), Rect2(0.38, 0.08, 0.24, 0.4)])
+prompt = "Toca el Propiciatorio (la tapa dorada) y la luz brillante de Dios entre los querubines."
+hint = "Busca la cubierta de oro y el brillo justo en medio de las alas."
+explanation = "¡Los encontraste! En medio de los querubines brillaba la presencia llena de gracia de Dios."

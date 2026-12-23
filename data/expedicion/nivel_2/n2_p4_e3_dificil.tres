@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«El perdón no dice 'no pasó nada', sino 'alguien ya ___ por ti'»"
+options = PackedStringArray("pagó", "olvidó", "dudó")
+correct_index = 0
+prompt = "Completa la conclusión del Tribunal de Misericordia."
+hint = "Piensa en el sacrificio real que Jesús hizo en la cruz en nuestro lugar."
+explanation = "¡Muy bien! El perdón no ignora el pecado, sino que nos restaura porque Jesús ya pagó por nosotros."

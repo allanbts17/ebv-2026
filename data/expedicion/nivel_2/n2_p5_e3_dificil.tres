@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/base_propiciatorio.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_resplandor_divino.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_borde_dorado.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_vasija_barro.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/arca/querubin-izquierdo.webp" id="6"]
+[ext_resource type="Texture2D" path="res://assets/arca/querubin-derecho.webp" id="7"]
+
+[sub_resource type="AtlasTexture" id="Recorte_1"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 1152, 657)
+
+[sub_resource type="AtlasTexture" id="Recorte_2"]
+atlas = ExtResource("3")
+region = Rect2(20, 24, 478, 470)
+
+[sub_resource type="AtlasTexture" id="Recorte_3"]
+atlas = ExtResource("4")
+region = Rect2(22, 224, 468, 64)
+
+[sub_resource type="AtlasTexture" id="Recorte_4"]
+atlas = ExtResource("5")
+region = Rect2(96, 70, 320, 386)
+
+[resource]
+script = ExtResource("1")
+base_image = SubResource("Recorte_1")
+piece_names = PackedStringArray("Luz de Dios", "Borde dorado", "Vasija de barro", "Querubín izquierdo", "Querubín derecho")
+piece_images = Array[Texture2D]([SubResource("Recorte_2"), SubResource("Recorte_3"), SubResource("Recorte_4"), ExtResource("6"), ExtResource("7")])
+piece_kinds = PackedStringArray("luz_de_dios", "borde_dorado", "vasija_de_barro", "querubín_izquierdo", "querubín_derecho")
+slot_areas = Array[Rect2]([Rect2(0.21, 0.7105, 0.58, 0.1395), Rect2(0.235, 0.2961, 0.27, 0.4026), Rect2(0.495, 0.2961, 0.27, 0.4026), Rect2(0.4, -0.0526, 0.2, 0.3447)])
+slot_kinds = PackedStringArray("borde_dorado", "querubín_izquierdo", "querubín_derecho", "luz_de_dios")
+prompt = "Completa el Propiciatorio colocando solo las 4 piezas correctas y dejando fuera la que no pertenece."
+hint = "Recuerda que la luz de Dios brillaba justo en el centro, entre las alas de los querubines."
+explanation = "¡Misión cumplida! Descubriste el Propiciatorio, obtuviste el Sello de Perdón y desbloqueaste el camino hacia La Cumbre de Piedra."

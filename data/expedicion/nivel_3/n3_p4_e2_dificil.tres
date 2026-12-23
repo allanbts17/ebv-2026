@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«La Ley de Dios es amor ___, quiero obedecerla y guardarla en mi corazón»"
+options = PackedStringArray("protector", "antiguo", "imposible")
+correct_index = 0
+prompt = "Completa la reflexión final del Día 3."
+hint = "Recuerda la imagen del cerco que nos cuida para vivir felices y en paz."
+explanation = "¡Muy bien! La Ley de Dios nos protege y refleja el carácter lleno de amor del Creador."

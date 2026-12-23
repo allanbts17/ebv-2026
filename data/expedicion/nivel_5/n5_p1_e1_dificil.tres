@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_panes_proposicion.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/provisional/objeto_tortas_cebada.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Los panes de la proposición", "Las tortas de cebada", "El Maná")
+correct_index = 2
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "El salmista me llamó «trigo del cielo» y «pan de ángeles», y alimenté a Israel durante cuarenta años. ¿Qué soy?"
+hint = "Se recogía al amanecer sobre el suelo del desierto como escarcha blanca."
+explanation = "¡Muy bien! Durante 40 años el maná recordó diariamente el cuidado infaltable de Dios."

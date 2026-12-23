@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Porque la comida nunca se acaba", "Porque es una bendición de Dios y muchas personas en el mundo pasan hambre")
+correct_index = 1
+prompt = "¿Por qué no debemos desperdiciar la comida que tenemos en casa?"
+explanation = "¡Correcto! Cada fruta y cada plato es fruto del trabajo, de la tierra y de la bendición de Dios."

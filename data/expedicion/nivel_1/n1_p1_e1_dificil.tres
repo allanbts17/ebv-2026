@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_lugar_santisimo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_lugar_santo.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_atrio.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("El Lugar Santísimo", "El Lugar Santo", "El Atrio")
+correct_index = 0
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Soy el lugar más sagrado detrás de la gran cortina, donde se guardaba el Cofre del Tesoro. ¿Qué soy?"
+hint = "Solo el Sumo Sacerdote podía entrar allí una vez al año."
+explanation = "¡Exacto! En el Lugar Santísimo estaba el Arca del Pacto, símbolo de la presencia de Dios."

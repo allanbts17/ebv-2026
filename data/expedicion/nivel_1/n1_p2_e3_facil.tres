@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Todos los días", "Solo una vez al año")
+correct_index = 1
+prompt = "¿Cuántas veces al año entraba el Sumo Sacerdote al Lugar Santísimo?"
+explanation = "¡Correcto! Entraba solo una vez al año, en el Día de la Expiación."
