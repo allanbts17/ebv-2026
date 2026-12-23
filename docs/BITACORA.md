@@ -235,6 +235,15 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación visual y técnica.** Las 3 tripletas de `diferencias/` miden exactamente `1152×864` (4:3) y se comprobaron con mapas de diferencias: todas preservan la escena original con exactamente 3 cambios en Fácil y 5 en Difícil. Se documentaron las diferencias reales en `assets/trivias/README.md` (en `dif_sacerdote_arca_*` los cambios están en faja, cortinas, flecos de alfombra y cola del turbante). También se revisaron visualmente `pieza_vasija_barro`, `pieza_resplandor_divino`, `pieza_flores_almendro`, las 3 bases nuevas, `escena_arca_mal_acomodada`, `escena_salon_mandamientos`, `retrato_aaron` y `objeto_gafas_perdon`.
 - **Pendiente.** Solo **8 ilustraciones**, todas de Nivel 5: 4 piezas de `arma/` (`pieza_hojuelas_mana`, `pieza_vasija_mana_llena`, `pieza_tablas_juntas`, `pieza_vara_florecida`) y 4 objetos de `tarjetas/` (`objeto_tortas_cebada`, `objeto_biblia`, `objeto_mochila`, `objeto_lampara_aceite`). Efectos de sonido, animaciones de celebración, carga de los 150 ejercicios reales y pruebas Web/Android.
 
+## 2026-12-23 · Cierre del banco visual: últimas 8 ilustraciones de Nivel 5 (73 / 73)
+
+- **Resultado.** Se generaron, convirtieron a PNG, importaron a `512 px` (WebP 0.85) y conectaron en `data/expedicion/nivel_5/` las últimas **8 ilustraciones** pendientes de Nivel 5:
+  - `arma/` (4 piezas 1:1 con fondo blanco extraído a transparencia real y recortes `AtlasTexture` en `n5_p5_e3_facil.tres` y `n5_p5_e3_dificil.tres`): `pieza_hojuelas_mana.png` (`78.3 %` trans.), `pieza_vasija_mana_llena.png` (`74.1 %`), `pieza_tablas_juntas.png` (`39.9 %`, números romanos `I–IV` / `V–X` exactos) y `pieza_vara_florecida.png` (`81.8 %`).
+  - `tarjetas/` (4 objetos 1:1 sobre fondo crema `#FFF8E7`, conectados en `n5_p1_e1_dificil.tres` y `n5_p3_e1_dificil.tres`): `objeto_tortas_cebada.png`, `objeto_biblia.png`, `objeto_mochila.png` y `objeto_lampara_aceite.png`.
+- **Limpieza.** Sin referencias restantes, se retiraron los 8 archivos provisionales equivalentes (y sus `.import`) de `assets/provisional/` (quedan solo `canasta-prueba.svg`, `semaforo_verde.svg` y `semaforo_rojo.svg`). Se actualizaron `assets/provisional/README.md`, `assets/trivias/README.md` y `docs/CLAUDE.md`.
+- **Verificación.** Conteo final en `assets/trivias/`: **73 / 73 PNG** (`diferencias/`: 9, `escenas/`: 8, `arma/`: 20, `tarjetas/`: 36). En Godot 4.8, `tests/content/contenido_nivel_5_test.tscn` pasó completo (código de salida `0`, `0` errores de script) y se revisaron visualmente las capturas `contenido_n5_p1_e1_dificil`, `contenido_n5_p3_e1_dificil`, `contenido_n5_p5_e3_facil_resuelto` y `contenido_n5_p5_e3_dificil_resuelto`.
+- **Pendiente.** Efectos de sonido, animaciones de celebración y pruebas Web/Android (paso 7).
+
 ## 2026-12-22 · Expedición real: 150 ejercicios cargados
 
 - **Resultado.** `data/expedicion/` (con README) reúne los cinco niveles con sus 150 ejercicios, un archivo por ejercicio con el código del guion. `game.tscn` abre esta expedición. La de prueba se conserva para las pruebas de `tests/game/`.

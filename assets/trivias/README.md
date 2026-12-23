@@ -6,9 +6,8 @@ Banco visual para los **42 ejercicios dependientes de imagen** (`docs/Planificac
 
 ## Estado actual (2026-12-22)
 
-- **Generadas e integradas:** **65 / 73** ilustraciones en PNG (11 del lote inicial + 54 importadas desde `Downloads`, normalizadas y verificadas).
-- **Pendientes (todas de Nivel 5):** **8 / 73** ilustraciones (4 piezas en `arma/` y 4 objetos en `tarjetas/`).
-- **Carpetas completas al 100 %:** `diferencias/` (9/9), `escenas/` (8/8), bases de `arma/` (4/4), retratos (7/7) y lugares (11/11).
+- **Generadas e integradas:** **73 / 73 (100 % completado)** ilustraciones en PNG, normalizadas y verificadas (`diferencias/`: 9/9, `escenas/`: 8/8, `arma/`: 20/20, `tarjetas/`: 36/36).
+- **Pendientes de generar:** **0** — banco visual completo e integrado en los 150 ejercicios de `data/expedicion/`.
 
 ## Inventario integrado (65)
 
@@ -46,7 +45,7 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 | `escena_mana_promesas.png` | Desierto al amanecer con hojuelas brillantes *(origen: `escena_desierto_mana_brillante.jpg`)* | `N5-P1-E3` (F) |
 | `escena_campamento_mana.png` | Campamento al amanecer con sol, canasta y hojuelas *(origen: `escena_campamento_mana_manana.jpg`)* | `N5-P1-E3` (D) |
 
-### `arma/` (16 / 20)
+### `arma/` (20 / 20)
 **Bases (4 / 4 · 1152×864 · 4:3):**
 | Archivo | Uso |
 |---|---|
@@ -55,7 +54,7 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 | `base_vara_seca.png` | `N4-P5-E3` (F/D) |
 | `base_arca_interior_parcial.png` | `N5-P5-E3` (F) |
 
-**Piezas sueltas (12 / 16 · 1024×1024 · alfa transparente verificado):**
+**Piezas sueltas (16 / 16 · 1024×1024 · alfa transparente verificado):**
 | Archivo | Uso | Nota |
 |---|---|---|
 | `pieza_candelabro.png` | Distractor `N1-P5-E3` (D) y `N5-P5-E3` (D) | Fondo blanco removido |
@@ -70,24 +69,12 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 | `pieza_almendras.png` | `N4-P5-E3` (F/D) | Transparente de origen |
 | `pieza_corona_oro.png` | Distractor `N4-P5-E3` (D) | Origen: `pieza_corona_rey.png` |
 | `pieza_vasija_base.png` | `N5-P5-E3` (F) | Origen: `pieza_vasija_mana_vacia.png` |
+| `pieza_hojuelas_mana.png` | `N5-P5-E3` (F) | Fondo blanco removido (`78.3 %` transparente) |
+| `pieza_vasija_mana_llena.png` | `N5-P5-E3` (F/D) | Fondo blanco removido (`74.1 %` transparente) |
+| `pieza_tablas_juntas.png` | `N5-P5-E3` (D) | Fondo blanco removido (`39.9 %` transparente; `I–IV` / `V–X`) |
+| `pieza_vara_florecida.png` | `N5-P5-E3` (D) | Fondo blanco removido (`81.8 %` transparente) |
 
-### `tarjetas/` (32 / 36 · 1024×1024 · 1:1)
+### `tarjetas/` (36 / 36 · 1024×1024 · 1:1)
 - **Retratos (7 / 7):** `retrato_aaron.png`, `retrato_explorador.png`, `retrato_jesus.png`, `retrato_moises.png`, `retrato_pastor.png`, `retrato_rey_terrenal.png`, `retrato_soldado.png`.
 - **Lugares y días (11 / 11):** `lugar_atrio.png`, `lugar_casa_comun.png`, `lugar_dia_cosecha.png`, `lugar_dia_expiacion.png`, `lugar_dia_trompetas.png`, `lugar_lugar_santisimo.png`, `lugar_lugar_santo.png`, `lugar_monte_carmelo.png`, `lugar_monte_olivos.png`, `lugar_monte_sinai.png`, `lugar_santuario.png`.
-- **Objetos (14 / 18):** `objeto_brujula.png`, `objeto_cinturon_lino.png`, `objeto_gafas_perdon.png`, `objeto_lupa.png`, `objeto_mana.png`, `objeto_mesa_comun.png`, `objeto_mitra.png`, `objeto_panes_proposicion.png`, `objeto_piedra_desierto.png`, `objeto_propiciatorio.png`, `objeto_rama_palmera.png`, `objeto_tunica_lino.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`.
-
-## Pendientes de generar (8 · todas de Nivel 5)
-
-Mientras tanto el juego usa dibujos provisionales con el mismo nombre en `assets/provisional/`.
-
-### `arma/` (4 piezas 1:1 sobre fondo blanco puro o transparente · `N5-P5-E3`)
-- `pieza_hojuelas_mana.png` (Fácil)
-- `pieza_vasija_mana_llena.png` (Fácil y Difícil)
-- `pieza_tablas_juntas.png` (Difícil) *(opcional si se reutilizan `pieza_tabla_1` + `pieza_tabla_2`)*
-- `pieza_vara_florecida.png` (Difícil)
-
-### `tarjetas/` (4 objetos 1:1)
-- `objeto_tortas_cebada.png` (`N5-P1-E1` D)
-- `objeto_biblia.png` (`N5-P3-E1` D)
-- `objeto_mochila.png` (`N5-P3-E1` D)
-- `objeto_lampara_aceite.png` (`N5-P3-E1` D)
+- **Objetos (18 / 18):** `objeto_biblia.png`, `objeto_brujula.png`, `objeto_cinturon_lino.png`, `objeto_gafas_perdon.png`, `objeto_lampara_aceite.png`, `objeto_lupa.png`, `objeto_mana.png`, `objeto_mesa_comun.png`, `objeto_mitra.png`, `objeto_mochila.png`, `objeto_panes_proposicion.png`, `objeto_piedra_desierto.png`, `objeto_propiciatorio.png`, `objeto_rama_palmera.png`, `objeto_tortas_cebada.png`, `objeto_tunica_lino.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`.

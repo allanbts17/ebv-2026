@@ -2,23 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xxufqhyv3c1l"
-path="res://.godot/imported/objeto_mochila.svg-6541c4c21c5f01edfce3aa3ee0b62085.ctex"
+uid="uid://bw43xj6h7tsw3"
+path="res://.godot/imported/pieza_hojuelas_mana.png-06979b71f7c16204528e90594c3fd682.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/provisional/objeto_mochila.svg"
-dest_files=["res://.godot/imported/objeto_mochila.svg-6541c4c21c5f01edfce3aa3ee0b62085.ctex"]
+source_file="res://assets/trivias/arma/pieza_hojuelas_mana.png"
+dest_files=["res://.godot/imported/pieza_hojuelas_mana.png-06979b71f7c16204528e90594c3fd682.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
@@ -39,8 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

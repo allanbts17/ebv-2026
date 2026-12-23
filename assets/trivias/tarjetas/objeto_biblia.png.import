@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://02nl5x51gs4w"
-path="res://.godot/imported/pieza_tablas_juntas.png-9aa91aabe2437f3f9e264866e76b21a3.ctex"
+uid="uid://ds5tcptscxqq2"
+path="res://.godot/imported/objeto_biblia.png-6f5448cfe04c1958aceaa015c3444ba0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/provisional/pieza_tablas_juntas.png"
-dest_files=["res://.godot/imported/pieza_tablas_juntas.png-9aa91aabe2437f3f9e264866e76b21a3.ctex"]
+source_file="res://assets/trivias/tarjetas/objeto_biblia.png"
+dest_files=["res://.godot/imported/objeto_biblia.png-6f5448cfe04c1958aceaa015c3444ba0.ctex"]
 
 [params]
 
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1
