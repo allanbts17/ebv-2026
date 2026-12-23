@@ -53,16 +53,18 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
 5. **[HECHO, 2026-12-22] Fase 7 · Pantallas auxiliares (`auxiliares.html`):**
    - Instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición, ajustes de audio y selector de dificultad, en `scenes/auxiliary/`.
    - `GameFlow` abre la pausa y sus ajustes de audio encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
-6. **(PRÓXIMO) Carga de la expedición real (`docs/Planificacion_Trivias_EBV_2026.md`) y pruebas de plataforma:**
-   - Cargar los 5 niveles reales (150 ejercicios) con los nombres definitivos de las 5 zonas, verificar regresión completa, exportación Web/PWA (incluyendo modo sin conexión) y prueba táctil en Android.
+6. **[HECHO, 2026-12-22] Carga de la expedición real:**
+   - 150 ejercicios en `data/expedicion/` (ver su README), abiertos por `scenes/game/game.tscn` y probados en `tests/content/`. Las pruebas de `tests/game/` siguen usando `data/expedicion_prueba/`.
+7. **(PRÓXIMO) Plataforma:**
+   - Exportación Web/PWA (incluyendo modo sin conexión) y prueba táctil en Android.
 
-### Pendientes anotados (resolver al cargar el contenido real, paso 6)
+### Pendientes anotados
 
-- **Ilustraciones de los 42 ejercicios gráficos (`assets/trivias/`):** hay **65 / 73** ilustraciones integradas, normalizadas a PNG y verificadas (`diferencias/`: 9/9 en `1152×864`, `escenas/`: 8/8, bases de `arma/`: 4/4, piezas de `arma/`: 12/16 con transparencia real, `tarjetas/`: 32/36; `assets/arca/` se reutiliza intacto en N1 y N2). Solo faltan **8** imágenes de Nivel 5 (4 piezas de `N5-P5-E3` y 4 objetos de `tarjetas/`). Inventario y diferencias reales verificadas en `assets/trivias/README.md`.
+- **Ilustraciones de los 42 ejercicios gráficos (`assets/trivias/`):** hay **65 / 73** ilustraciones integradas, normalizadas a PNG y verificadas (`diferencias/`: 9/9 en `1152×864`, `escenas/`: 8/8, bases de `arma/`: 4/4, piezas de `arma/`: 12/16 con transparencia real, `tarjetas/`: 32/36; `assets/arca/` se reutiliza intacto en N1 y N2). Solo faltan **8** imágenes de Nivel 5 (4 piezas de `N5-P5-E3` y 4 objetos de `tarjetas/`). Mientras llegan, el juego usa dibujos provisionales de `assets/provisional/`. Inventario y diferencias reales verificadas en `assets/trivias/README.md`.
 - **«Pareo» y «Elige todas las que encajan» solo con texto:** ambos formatos usan tarjetas de texto en Fácil y Difícil; en «Escoge la mejor opción» la imagen es opcional donde aporte (`N3-P3-E3` semáforo y `N5-P1-E2` maná). Actualizado en el GDD y la planificación.
-- **Pruebas simultáneas:** con seis ventanas de prueba a la vez, «Cuenta y reparte» y «Elige todas las que encajan» perdieron clics; solas y de dos en dos pasan. Causa sin confirmar (posible interferencia entre ventanas).
+- **Pruebas simultáneas:** ejecutar como máximo tres ventanas a la vez. Las fallas de «Cuenta y reparte» venían de esperas por fotogramas, ya corregidas con `FlowTestBase._wait()` (tiempo real); úsalo en pruebas nuevas en lugar de `create_timer()`. Un «Pareo» de Nivel 5 falló una vez sin causa confirmada.
 - **Botón «atrás» de Android:** cierra la aplicación (comportamiento por defecto de Godot); decidir si debe abrir la pausa o volver de pantalla.
-- **Efectos de sonido y animaciones de celebración:** pendientes de integrar para el pulido final tras cargar los 150 ejercicios.
+- **Efectos de sonido y animaciones de celebración:** pendientes de integrar para el pulido final.
 - **Plataforma:** falta probar los formatos #11 y #12, las pantallas auxiliares, el selector de dificultad y la Carta Sellada en navegador y con toque real en Android.
 
 ## Código y verificación

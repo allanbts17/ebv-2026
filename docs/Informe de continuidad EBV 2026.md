@@ -41,5 +41,7 @@ Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cua
 - `docs/BITACORA.md` — Historial de hitos verificados (Fases 1–7, formatos #11 y #12, dos dificultades y Carta Sellada completos).
 
 ### Próximo paso inmediato
-1. Cargar los 150 ejercicios reales (los mapas definitivos de las 5 zonas ya están integrados en `assets/mapa/`).
+Los 150 ejercicios reales ya están cargados en `data/expedicion/`.
+
+1. Reemplazar los dibujos provisionales de `assets/provisional/`.
 2. Exportación Web/PWA (con modo sin conexión) y prueba táctil en Android.
