@@ -43,5 +43,4 @@ Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cua
 ### Próximo paso inmediato
 Los 150 ejercicios reales ya están cargados en `data/expedicion/`.
 
-1. Reemplazar los dibujos provisionales de `assets/provisional/`.
-2. Exportación Web/PWA (con modo sin conexión) y prueba táctil en Android.
+La versión Web/PWA está publicada en https://ebv-2027.web.app. Lo que falta está en `docs/PENDIENTES.md`, en orden de trabajo.

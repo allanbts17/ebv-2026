@@ -15,6 +15,7 @@ Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `pro
 | Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Reglas oficiales de los **12 formatos**, 2 dificultades, pista opcional, las 5 zonas definitivas y el desenlace de la **Carta Sellada**. |
 | Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Banco completo de los **150 ejercicios** (5 niveles × 5 puntos × 3 ejercicios × 2 dificultades), control anti-repetición, frases de los 5 sellos y mensaje final de la Carta. |
 | Informe de continuidad | `docs/Informe de continuidad EBV 2026.md` | Resumen ejecutivo del estado del proyecto para retomar sesiones. |
+| Pendientes | `docs/PENDIENTES.md` | Lista vigente de lo que falta, en orden de trabajo. |
 | Bitácora | `docs/BITACORA.md` | Registra hitos, decisiones de alcance y pruebas. |
 | Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, pruebas y recursos. |
 | Guía visual | `DESIGN.md` | Identidad visual y especificaciones de las pantallas aprobadas. |
@@ -26,7 +27,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 ## Gráficos y uso en Godot
 
 - Los recursos de `assets/ui/`, `assets/arca/` y `assets/branding/` están aprobados para producción.
-- **`assets/mapa/`:** Contiene las 6 ilustraciones definitivas de los mapas en WebP (`mapa-general.webp`, `mapa-campamento-base.webp`, `mapa-valle-aguas.webp`, `mapa-cumbre-piedra.webp`, `mapa-oasis-escondido.webp`, `mapa-santuario.webp`) correspondientes a las cinco zonas (*El Campamento Base, El Valle de las Aguas, La Cumbre de Piedra, El Oasis Escondido y El Santuario*). Mantén las escenas desacopladas de los archivos de imagen.
+- **`assets/mapa/`:** Contiene las 6 ilustraciones actuales de los mapas en WebP, temporales y pendientes de actualizar (`mapa-general.webp`, `mapa-campamento-base.webp`, `mapa-valle-aguas.webp`, `mapa-cumbre-piedra.webp`, `mapa-oasis-escondido.webp`, `mapa-santuario.webp`) correspondientes a las cinco zonas (*El Campamento Base, El Valle de las Aguas, La Cumbre de Piedra, El Oasis Escondido y El Santuario*). Mantén las escenas desacopladas de los archivos de imagen.
 - Muestra siempre los fondos conservando su proporción y calcula las áreas táctiles sobre el rectángulo visible de la imagen tras escalarla.
 
 ## Estado actual y orden de implementación
@@ -57,17 +58,15 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
    - 150 ejercicios en `data/expedicion/` (ver su README), abiertos por `scenes/game/game.tscn` y probados en `tests/content/`. Las pruebas de `tests/game/` siguen usando `data/expedicion_prueba/`.
 7. **[HECHO, 2026-12-23] Exportación Web y PWA:**
    - `tools/exportar_web.ps1` genera `build/web/` y `build/pwa/` (instalable y sin conexión). Ver `docs/Exportacion_Web.md`.
-8. **(PRÓXIMO) Prueba en dispositivos:**
-   - Publicada en https://ebv-2027.web.app (Firebase, proyecto `ebv-2027`). Falta probar con toque real en Android (y iPhone).
+8. **(PRÓXIMO) Revisión, pulido, audio y prueba en dispositivos:**
+   - Lista completa y orden en [`docs/PENDIENTES.md`](PENDIENTES.md). Sus «Propuestas sin confirmar» requieren la aprobación de Allan.
+   - Publicada en https://ebv-2027.web.app (Firebase, proyecto `ebv-2027`).
 
-### Pendientes anotados
+### Notas de trabajo
 
 - **Ilustraciones de los 42 ejercicios gráficos (`assets/trivias/`):** **73 / 73 (100 % completo e integrado)**, todas importadas a 512 px (WebP 0.85) y verificadas (`diferencias/`: 9/9 en `1152×864`, `escenas/`: 8/8, bases de `arma/`: 4/4, piezas de `arma/`: 16/16 con transparencia real, `tarjetas/`: 36/36; `assets/arca/` se reutiliza intacto en N1 y N2). Los 4 ejercicios de Nivel 5 ya apuntan a `assets/trivias/` y los 8 provisionales fueron retirados de `assets/provisional/`. Inventario en `assets/trivias/README.md`.
 - **«Pareo» y «Elige todas las que encajan» solo con texto:** ambos formatos usan tarjetas de texto en Fácil y Difícil; en «Escoge la mejor opción» la imagen es opcional donde aporte (`N3-P3-E3` semáforo y `N5-P1-E2` maná). Actualizado en el GDD y la planificación.
 - **Pruebas simultáneas:** ejecutar como máximo tres ventanas a la vez. Las fallas de «Cuenta y reparte» venían de esperas por fotogramas, ya corregidas con `FlowTestBase._wait()` (tiempo real); úsalo en pruebas nuevas en lugar de `create_timer()`. Un «Pareo» de Nivel 5 falló una vez sin causa confirmada.
-- **Botón «atrás» de Android:** cierra la aplicación (comportamiento por defecto de Godot); decidir si debe abrir la pausa o volver de pantalla.
-- **Efectos de sonido y animaciones de celebración:** pendientes de integrar para el pulido final.
-- **Plataforma:** falta probar los formatos #11 y #12, las pantallas auxiliares, el selector de dificultad y la Carta Sellada en navegador y con toque real en Android.
 
 ## Código y verificación
 

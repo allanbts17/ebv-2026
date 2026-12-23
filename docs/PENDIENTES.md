@@ -1,0 +1,87 @@
+# Pendientes · El cofre del tesoro
+
+Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casilla al terminar y registra el hito en `docs/BITACORA.md`.
+
+**Orden.** El contenido va antes que las narraciones, para no grabar textos que luego cambien. La estética va antes que los mapas, para dibujarlos con el estilo ya decidido. La prueba en celulares se hace al final, con un primer vistazo cuanto antes para detectar fallas graves.
+
+## 1. Revisión del contenido (150 ejercicios)
+
+- [ ] Coherencia: la consigna, las opciones, la respuesta, la pista y la explicación dicen lo mismo y no se contradicen.
+- [ ] Una sola respuesta defendible, sin opciones ambiguas ni obvias.
+- [ ] Dificultad adecuada: vocabulario, longitud y razonamiento para Fácil (5–9) y Difícil (10–14), con diferencia real entre ambas.
+- [ ] Citas y datos bíblicos comprobados con el texto; mensaje acorde con el valor del nivel.
+- [ ] Ortografía, tono y repeticiones entre puntos. La pista ayuda sin regalar la respuesta.
+- [ ] Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivias_EBV_2026.md`.
+- [ ] Visto bueno del equipo de la EBV sobre el contenido bíblico.
+
+## 2. Revisión de cada trivia (12 formatos)
+
+- [ ] Reunir los ajustes concretos que ha visto Allan: ejercicio o formato, qué pasa y qué se espera.
+- [ ] Jugar cada formato en ambas dificultades: claridad de la instrucción, tamaño táctil, error, pista, ayuda y cierre.
+- [ ] «¿Qué harías tú?»: decidir si sus 12 ejercicios llevan dibujos; hoy son solo texto.
+- [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo» (Nivel 5) y «Ordena la palabra».
+
+## 3. Estética general
+
+- [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
+- [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
+- [ ] Animaciones de celebración al acertar y al completar punto, nivel y carta; transiciones entre pantallas.
+- [ ] Actualizar `DESIGN.md` con lo que se decida.
+
+## 4. Mapas y recursos visuales
+
+Los actuales son temporales, aunque estén integrados.
+
+- [ ] Rehacer o pulir los 6 mapas de `assets/mapa/` (hoy 756 × 1344), con más resolución y un estilo común. Si cambia la composición, ajustar las posiciones de los medallones.
+- [ ] Inventariar los demás recursos y decidir cuáles se conservan, se pulen o se rehacen.
+- [ ] Reemplazar los dibujos de `assets/provisional/`: semáforo verde y rojo (`N3-P3-E3` Fácil) y canasta de «Cuenta y reparte».
+- [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
+
+## 5. Adaptación a pantallas
+
+- [ ] Celulares pequeños, normales y alargados, con muesca y barras del navegador.
+- [ ] Tableta en vertical y horizontal.
+- [ ] PC (1366×768, 1920×1080 y ultraancha): aprovechar el espacio lateral y evitar controles diminutos o estirados.
+- [ ] Decidir qué ocurre con el celular en horizontal.
+- [ ] Repasar todas las pantallas y los 12 formatos: textos sin cortar, zonas táctiles cómodas y sin solapamientos.
+
+## 6. Narraciones
+
+Hoy `PromptNarrator` es provisional: usa la primera voz en español del sistema y lee solo la consigna y el mensaje de la carta. La calidad varía según el dispositivo y puede no haber voz.
+
+- [ ] Decidir la voz: grabada, generada y guardada como audio, o la del sistema mejor elegida.
+- [ ] Narrar también opciones, pistas, explicaciones e instrucciones, sobre todo en Fácil.
+- [ ] Mejorar ritmo, pausas y pronunciación de nombres bíblicos y citas.
+- [ ] Indicar que se está leyendo y permitir repetir o detener.
+- [ ] Si hay archivos de audio: comprobar que suenan sin conexión y medir cuánto pesan.
+
+## 7. Música y efectos de sonido
+
+El juego no tiene archivos de audio.
+
+- [ ] Elegir la música de fondo: portada y mapa, niveles y Carta Sellada; con licencia que permita publicarla.
+- [ ] Reproducción en bucle y cambio suave entre pantallas.
+- [ ] Bajar la música mientras se narra; callarla al pasar a segundo plano.
+- [ ] Efectos: toque, acierto, error amable, pista, punto y nivel completados, sello y carta.
+- [ ] Controles separados en «Opciones» y pausa: música, efectos y narración, con volumen y silencio, guardados en `GameSettings`.
+- [ ] Iniciar el audio tras el primer toque, porque los navegadores lo bloquean antes.
+- [ ] Registrar autor, fuente y licencia de cada pista.
+
+## 8. Dispositivos y publicación
+
+- [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un punto y volver de pantalla en el resto.
+- [ ] Android y iPhone reales: instalación, toque, audio, uso sin conexión y los 12 formatos.
+- [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
+- [ ] Al compartir el juego: `GameSettings.DEBUG_OPTION` en `false`, exportar y publicar. Por ahora sigue en `true` por decisión de Allan.
+
+## Propuestas sin confirmar
+
+Ideas de Claude; no implementarlas hasta que Allan las apruebe.
+
+- **Prueba con niños:** 2 o 3 de cada rango de edad, observando dónde se atascan, antes del pulido final.
+- **Varios niños por dispositivo:** perfiles con nombre o dibujo; hoy el avance se separa solo por dificultad.
+- **Empezar de nuevo:** borrar el avance desde «Opciones», con confirmación, para pasar el dispositivo a otro niño.
+- **Accesibilidad:** texto más grande, menos movimiento y estados que no dependan solo del color.
+- **Créditos:** equipo, música, ilustraciones, tipografías y licencias.
+- **Aviso de versión nueva:** hoy hay que abrir la PWA dos veces con internet para actualizarla.
+- **Guía para maestros:** una página con instalación, uso sin conexión y solución de problemas.

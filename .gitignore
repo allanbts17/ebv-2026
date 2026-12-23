@@ -9,3 +9,7 @@
 # Firebase Hosting
 /.firebase/
 firebase-debug.log
+
+# Variables de entorno locales (API keys)
+.env
+.env.local
