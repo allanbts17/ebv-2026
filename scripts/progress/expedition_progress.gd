@@ -156,6 +156,10 @@ func open_letter(expedition: ExpeditionData) -> bool:
 ## desbloqueado y sin completar; devuelve falso si no cambió nada (repetición, doble aviso o
 ## punto bloqueado). El último ejercicio completa el punto.
 func record_exercise(level: LevelData, point_index: int, exercise_index: int) -> bool:
+	if point_index < 0 or point_index >= level.get_point_count():
+		return false
+	if exercise_index < 0 or exercise_index >= level.get_point_for(point_index, difficulty).get_exercise_count():
+		return false
 	if not is_point_unlocked(level, point_index) or is_point_completed(level, point_index):
 		return false
 	var done := get_completed_exercises(level, point_index)
@@ -191,13 +195,69 @@ static func from_dict(source: Dictionary, delivered_seals: Array = [], letter_op
 		var entry: Variant = source[key]
 		if not (key is String and entry is Dictionary):
 			continue
-		var done: Variant = entry.get(KEY_DONE, 0)
-		var completed: Variant = entry.get(KEY_COMPLETED, false)
-		if not (done is int or done is float) or not completed is bool or int(done) < 0:
+		var done: Variant = entry.get(KEY_DONE)
+		var completed: Variant = entry.get(KEY_COMPLETED)
+		if not (done is int or done is float) or not completed is bool:
+			continue
+		# JSON lee los enteros como float. No conviertas fracciones, infinitos ni desbordamientos.
+		if not is_finite(float(done)) or done < 0 or done > 2147483647 or float(done) != floorf(float(done)):
+			continue
+		if completed and int(done) != 0:
 			continue
 		progress._points[key] = { KEY_DONE: int(done), KEY_COMPLETED: completed }
 	return progress
 
 
+## Copia aislada para intentar una operación antes de confirmar su persistencia.
+func snapshot() -> ExpeditionProgress:
+	var copy := ExpeditionProgress.new()
+	copy.replace_with(self)
+	return copy
+
+
+## Conserva la identidad del modelo compartido por las pantallas.
+func replace_with(other: ExpeditionProgress) -> void:
+	difficulty = other.difficulty
+	_points = other._points.duplicate(true)
+	_delivered_seals = other._delivered_seals.duplicate()
+	_letter_opened = other._letter_opened
+
+
+## Solo conserva la cadena válida de puntos desbloqueados. Una entrada incoherente se vuelve
+## a jugar; no se inventan aciertos ni se destruye el avance válido que la precede.
+func sanitize_for_levels(levels: Array[LevelData]) -> void:
+	var valid_points: Dictionary[String, Dictionary] = {}
+	var valid_seals: Dictionary[String, bool] = {}
+	var unlocked := true
+	for level in levels:
+		if level == null or not unlocked:
+			unlocked = false
+			break
+		for index in level.get_point_count():
+			var entry := _entry(level, index)
+			if entry.is_empty():
+				unlocked = false
+				break
+			valid_points[point_key(level, index)] = entry
+			if not bool(entry[KEY_COMPLETED]):
+				unlocked = false
+				break
+		if unlocked and _delivered_seals.has(String(level.id)):
+			valid_seals[String(level.id)] = true
+	_points = valid_points
+	_delivered_seals = valid_seals
+	_letter_opened = _letter_opened and unlocked and not levels.is_empty()
+
+
+## También protege a quien usa from_dict sin disponer todavía de la expedición.
 func _entry(level: LevelData, point_index: int) -> Dictionary:
-	return _points.get(point_key(level, point_index), {})
+	if point_index < 0 or point_index >= level.get_point_count():
+		return {}
+	var entry: Dictionary = _points.get(point_key(level, point_index), {})
+	if entry.is_empty():
+		return {}
+	var total := level.get_point_for(point_index, difficulty).get_exercise_count()
+	var done := int(entry[KEY_DONE])
+	if total <= 0 or done < 0 or done >= total:
+		return {}
+	return entry

@@ -24,10 +24,13 @@ static func for_difficulty(file_difficulty: StringName, path_format: String = GA
 	return ProgressStore.new(path_format % file_difficulty, file_difficulty)
 
 
-## Sin archivo, o con uno dañado, empieza un avance vacío.
-func load_progress() -> ExpeditionProgress:
+## Sin archivo o con JSON ilegible empieza vacío; con los niveles se conserva solo
+## la cadena válida de progreso y se descartan las entradas incoherentes.
+func load_progress(levels: Array[LevelData] = []) -> ExpeditionProgress:
 	var progress := _read_progress()
 	progress.difficulty = difficulty
+	if not levels.is_empty():
+		progress.sanitize_for_levels(levels)
 	return progress
 
 
@@ -46,22 +49,50 @@ func _read_progress() -> ExpeditionProgress:
 			letter_opened is bool and letter_opened)
 
 
+## Escribe primero en el mismo directorio y reemplaza el archivo solo cuando termina la
+## escritura. Si falla, el último archivo confirmado sigue intacto; la copia temporal no
+## se carga nunca como progreso.
 func save(progress: ExpeditionProgress) -> bool:
-	var file := FileAccess.open(path, FileAccess.WRITE)
+	var temp_path := path + ".tmp"
+	var file := FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
-		push_error("No se pudo guardar el avance en «%s» (error %d)." % [path, FileAccess.get_open_error()])
-		return false
+		return _save_error(FileAccess.get_open_error())
 	var data := {
 		"version": FORMAT_VERSION,
 		"points": progress.to_dict(),
 		"delivered_seals": Array(progress.get_delivered_seals()),
 		"letter_opened": progress.is_letter_opened(),
 	}
-	file.store_string(JSON.stringify(data, "\t"))
+	var serialized := JSON.stringify(data, "\t")
+	file.store_string(serialized)
+	file.flush()
+	var write_error := file.get_error()
 	file.close()
+	if write_error != OK or FileAccess.get_file_as_string(temp_path) != serialized:
+		DirAccess.remove_absolute(temp_path)
+		return _save_error(write_error if write_error != OK else ERR_FILE_CANT_WRITE)
+	# No borrar el destino antes de renombrar: así un fallo no pierde el guardado anterior.
+	var replace_error := DirAccess.rename_absolute(temp_path, path)
+	if replace_error != OK:
+		DirAccess.remove_absolute(temp_path)
+		return _save_error(replace_error)
 	return true
 
 
+## Confirma la operación en memoria únicamente después de guardarla en disco.
+func commit(progress: ExpeditionProgress, candidate: ExpeditionProgress) -> bool:
+	if not save(candidate):
+		return false
+	progress.replace_with(candidate)
+	return true
+
+
+func _save_error(error: Error) -> bool:
+	push_error("No se pudo guardar el avance en «%s» (error %d)." % [path, error])
+	return false
+
+
 func clear() -> void:
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+	for file_path in [path, path + ".tmp"]:
+		if FileAccess.file_exists(file_path):
+			DirAccess.remove_absolute(file_path)

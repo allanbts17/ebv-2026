@@ -100,6 +100,13 @@ func restart() -> void:
 	_refresh_actions()
 
 
+## La respuesta sigue acertada; permite volver a intentar «Continuar» si no se guardó.
+func allow_completion_retry() -> void:
+	if _is_solved:
+		_has_completed = false
+		_refresh_actions()
+
+
 func get_title() -> String:
 	return _header.get_title()
 

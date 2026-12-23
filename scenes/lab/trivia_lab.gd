@@ -41,7 +41,7 @@ var _ignore_taps_until_msec: int = 0
 
 func _ready() -> void:
 	_store = ProgressStore.new(progress_path)
-	_progress = _store.load_progress()
+	_progress = _store.load_progress([practice_level])
 	_catalog_header.set_texts("Datos de prueba · no es contenido de la EBV", "Laboratorio de trivias")
 	_catalog_header.set_progress("%d ejemplos" % samples.size())
 	_catalog_header.set_left_action(null, "")
