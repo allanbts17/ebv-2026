@@ -15,6 +15,9 @@ signal back_requested
 ## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
 const INPUT_GUARD_SECONDS := 0.35
+## Una consigna larga usa letra más pequeña para dejar sitio al ejercicio: desde cuántos
+## caracteres y con qué tamaño, de más larga a más corta.
+const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
@@ -78,7 +81,7 @@ func start(data: TriviaExerciseData) -> void:
 	_header.set_texts(_caption, data.get_format_name())
 	var number := _exercise_index + 1
 	_header.set_progress("Ejercicio %d de %d" % [number, _exercise_total], number, _exercise_total)
-	_prompt_label.text = data.prompt
+	_show_prompt(data.prompt)
 	_replace_view(TriviaViewFactory.create_view(data))
 	restart()
 	if auto_narrate:
@@ -108,6 +111,15 @@ func is_solved() -> bool:
 ## Falso durante el instante que sigue a un cambio de la acción principal o a un error.
 func is_accepting_input() -> bool:
 	return Time.get_ticks_msec() - _actions_changed_msec >= int(INPUT_GUARD_SECONDS * 1000.0)
+
+
+func _show_prompt(prompt: String) -> void:
+	_prompt_label.text = prompt
+	_prompt_label.remove_theme_font_size_override("font_size")
+	for step in LONG_PROMPT_SIZES:
+		if prompt.length() >= step.x:
+			_prompt_label.add_theme_font_size_override("font_size", step.y)
+			return
 
 
 func _replace_view(new_view: TriviaExerciseView) -> void:

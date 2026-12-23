@@ -31,3 +31,14 @@ static func fraction_to_point(fraction: Vector2, shown: Rect2) -> Vector2:
 static func grow_to_min(rect: Rect2, min_size: Vector2) -> Rect2:
 	var size := rect.size.max(min_size)
 	return Rect2(rect.get_center() - size / 2.0, size)
+
+
+## Reparte los toques entre zonas agrandadas que se solapan: un punto de la zona real de una vecina
+## es suyo, salvo que también esté dentro de `own`, la zona real propia.
+static func owns_point(point: Vector2, own: Rect2, neighbors: Array[Rect2]) -> bool:
+	if own.has_point(point):
+		return true
+	for neighbor in neighbors:
+		if neighbor.has_point(point):
+			return false
+	return true

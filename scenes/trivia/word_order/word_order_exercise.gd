@@ -8,6 +8,8 @@ extends OrderingExerciseView
 ## Ancho útil de la fila de casillas en el área de juego de 720.
 const ROW_WIDTH := 660.0
 const SLOT_GAP := 8.0
+## Las casillas estrechas de una palabra larga no pierden altura: caben la letra y su estado.
+const MIN_SLOT_HEIGHT := 98.0
 const MAX_SLOT_SIDE := 98.0
 const LETTER_FONT_SIZE := 50
 
@@ -49,7 +51,7 @@ func _get_font_size() -> int:
 func _get_slot_size() -> Vector2:
 	var count := _letters.size()
 	var side := minf(MAX_SLOT_SIDE, floorf((ROW_WIDTH - SLOT_GAP * (count - 1)) / count))
-	return Vector2(side, side)
+	return Vector2(side, maxf(side, MIN_SLOT_HEIGHT))
 
 
 func _get_tile_size() -> Vector2:

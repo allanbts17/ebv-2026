@@ -5,6 +5,12 @@ extends TriviaExerciseView
 ## el acto y queda marcada hasta el siguiente toque. El ejercicio se resuelve al unir todas.
 
 const ITEM_SCENE: PackedScene = preload("res://scenes/trivia/pairing/pairing_item.tscn")
+## Con algún texto más largo que esto, todas las tarjetas usan la letra pequeña.
+const LONG_TEXT_CHARS := 26
+const LONG_TEXT_SIZE := 23
+## Con cuatro parejas de textos largos, las tarjetas de una línea ceden altura a las demás.
+const COMPACT_HEIGHT := 100.0
+const COMPACT_PAIRS := 4
 
 var _data: PairingExerciseData
 var _board: PairingBoard
@@ -70,9 +76,21 @@ func _create_column(column: VBoxContainer, texts: PackedStringArray, order: Arra
 		var item := ITEM_SCENE.instantiate() as PairingItem
 		column.add_child(item)
 		item.setup(item_index, texts[item_index])
+		if _has_long_text():
+			item.set_text_size(LONG_TEXT_SIZE)
+			if _data.get_pair_count() >= COMPACT_PAIRS:
+				item.make_compact(COMPACT_HEIGHT)
+		item.fit_height_to_content()
 		item.pressed.connect(_on_item_pressed.bind(item))
 		items[item_index] = item
 	return items
+
+
+func _has_long_text() -> bool:
+	for text: String in _data.left_items + _data.right_items:
+		if text.length() > LONG_TEXT_CHARS:
+			return true
+	return false
 
 
 func _identity_order() -> Array[int]:

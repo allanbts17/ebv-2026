@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/arca/arca-base.webp" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/arca/arca-tapa.webp" id="3_tapa"]
+[ext_resource type="Texture2D" path="res://assets/lab/objeto_prueba_cantaro.svg" id="4_cantaro"]
+
+[resource]
+script = ExtResource("1_data")
+base_image = ExtResource("2_base")
+piece_names = PackedStringArray("Cántaro", "Tapa")
+piece_images = Array[Texture2D]([ExtResource("4_cantaro"), ExtResource("3_tapa")])
+piece_kinds = PackedStringArray("cantaro", "tapa")
+slot_areas = Array[Rect2]([Rect2(0, -0.2243, 1, 0.5004)])
+slot_kinds = PackedStringArray("tapa")
+prompt = "[Prueba] Pon solo la pieza que pertenece al Arca."
+hint = "Es la cubierta de oro."
+explanation = "La tapa cubre el Arca; el cántaro queda fuera."

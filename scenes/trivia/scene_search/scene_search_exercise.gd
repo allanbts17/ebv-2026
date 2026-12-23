@@ -167,9 +167,13 @@ func _layout() -> void:
 	if _data == null:
 		return
 	var shown := get_shown_image_rect()
+	var areas: Array[Rect2] = []
+	for area in _data.target_areas:
+		areas.append(ImageFitting.to_shown(area, shown))
 	for target in _targets:
-		var area := ImageFitting.to_shown(_data.target_areas[target.target_index], shown)
+		var area := areas[target.target_index]
 		_place(target, ImageFitting.grow_to_min(area, MIN_TOUCH_SIZE))
+		target.set_touch_areas(area, areas)
 	if _miss_fraction != null:
 		var center := ImageFitting.fraction_to_point(_miss_fraction, shown)
 		_place(_miss_mark, Rect2(center - MISS_MARK_SIZE / 2.0, MISS_MARK_SIZE))

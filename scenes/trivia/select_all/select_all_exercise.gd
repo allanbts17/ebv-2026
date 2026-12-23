@@ -8,6 +8,9 @@ extends TriviaExerciseView
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const CARD_HEIGHT := 112.0
 const CARD_TEXT_SIZE := 28
+## Con alguna opción más larga que esto, todas usan la letra pequeña.
+const LONG_TEXT_CHARS := 32
+const LONG_TEXT_SIZE := 24
 ## Un segundo toque sobre la misma tarjeta dentro de este tiempo se ignora: un doble toque no
 ## debe dejarla como estaba.
 const TOGGLE_GUARD_MSEC := 300
@@ -108,9 +111,17 @@ func _add_card(option_index: int) -> void:
 	_card_grid.add_child(card)
 	card.setup(_data.options[option_index])
 	card.custom_minimum_size.y = CARD_HEIGHT
-	card.set_text_size(CARD_TEXT_SIZE)
+	card.set_text_size(LONG_TEXT_SIZE if _has_long_text() else CARD_TEXT_SIZE)
+	card.fit_height_to_content()
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
+
+
+func _has_long_text() -> bool:
+	for option in _data.options:
+		if option.length() > LONG_TEXT_CHARS:
+			return true
+	return false
 
 
 func _remove_cards() -> void:

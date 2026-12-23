@@ -10,12 +10,15 @@ const BLANK_TEXT := "_______"
 const BLANK_LOOK := "[color=#176c91]" + BLANK_TEXT + "[/color]"
 const WORD_LOOK := "[color=#176c91][u]%s[/u][/color]"
 const WORD_CARD_HEIGHT := 96.0
+## Una frase larga usa letra más pequeña: desde cuántos caracteres y con qué tamaño.
+const LONG_SENTENCE_SIZES: Array[Vector2i] = [Vector2i(85, 32), Vector2i(45, 36)]
 
 @onready var _sentence: RichTextLabel = %SentenceText
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	super(data)
+	_fit_sentence_size((data as FillBlankExerciseData).sentence.length())
 	_show_sentence("")
 
 
@@ -44,6 +47,14 @@ func _show_answer(option_index: int, is_correct: bool) -> void:
 	super(option_index, is_correct)
 	if is_correct:
 		_show_sentence(_data.options[option_index])
+
+
+func _fit_sentence_size(length: int) -> void:
+	_sentence.remove_theme_font_size_override("normal_font_size")
+	for step in LONG_SENTENCE_SIZES:
+		if length >= step.x:
+			_sentence.add_theme_font_size_override("normal_font_size", step.y)
+			return
 
 
 ## Con `word` vacío, muestra el espacio por llenar.
