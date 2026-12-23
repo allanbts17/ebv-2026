@@ -5,9 +5,8 @@ extends Control
 ## sellos, «¡Los cinco sellos!». Con ellos, la Carta Sellada → su mensaje → «¡Expedición
 ## completada!»; abierta la carta, su mensaje se vuelve a ver desde el cuaderno y el mapa. El
 ## cuaderno se abre desde el mapa y desde las recompensas.
-## Es el dueño de los ajustes y del avance de la dificultad elegida en «Opciones»: cada una tiene su
-## archivo y al cambiar se carga el suyo. `PointSession` lo guarda al completar cada ejercicio;
-## aquí se guardan la entrega de cada sello y la carta abierta. Cada pantalla solo muestra su
+## GameProfile gestiona los ajustes y el avance separado por dificultad y modo debug.
+## PointSession confirma cada ejercicio; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
 ## del punto, que conserva el ejercicio como estaba. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
@@ -41,9 +40,7 @@ const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 @export var settings_path: String = GameSettings.GAME_PATH
 
 var _expedition_valid: bool = false
-var _progress: ExpeditionProgress
-var _store: ProgressStore
-var _settings: GameSettings
+var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
 ## «Ajustes de audio» sobre el punto en pausa, o nulo.
@@ -61,9 +58,10 @@ func _ready() -> void:
 	if not _expedition_valid:
 		push_warning("La expedición de GameFlow no es válida.")
 	_dialog.closed.connect(_tap_shield.block_for)
-	_settings = GameSettings.load_from(settings_path)
-	_settings.apply()
-	_load_progress()
+	var levels: Array[LevelData] = []
+	if _expedition_valid:
+		levels = expedition.levels
+	_profile = GameProfile.new(settings_path, progress_path_format, levels)
 	show_title()
 	if not _expedition_valid:
 		_show_content_error()
@@ -76,7 +74,7 @@ func _show_content_error() -> void:
 func show_title() -> void:
 	var title := TITLE_SCENE.instantiate() as TitleScreen
 	_replace_screen(title, Screen.TITLE)
-	title.set_sound_enabled(_settings.sound_enabled)
+	title.set_sound_enabled(_profile.settings.sound_enabled)
 	title.play_requested.connect(show_map)
 	title.help_requested.connect(show_help)
 	title.options_requested.connect(show_options)
@@ -97,7 +95,7 @@ func show_help() -> void:
 ## «Opciones» desde la portada: dificultad y audio.
 func show_options() -> void:
 	var screen := _open_reward(OPTIONS_SCENE, Screen.OPTIONS) as OptionsScreen
-	screen.show_options(_settings, true)
+	screen.show_options(_profile.settings, true)
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
 	screen.debug_toggled.connect(_toggle_debug.bind(screen))
@@ -111,8 +109,8 @@ func show_map() -> void:
 		return
 	var map := MAP_SCENE.instantiate() as WorldMap
 	_replace_screen(map, Screen.MAP)
-	map.set_sound_enabled(_settings.sound_enabled)
-	map.show_expedition(expedition, _progress)
+	map.set_sound_enabled(_profile.settings.sound_enabled)
+	map.show_expedition(expedition, _profile.progress)
 	map.back_requested.connect(show_title)
 	map.level_requested.connect(_on_level_requested)
 	map.notebook_requested.connect(show_notebook)
@@ -128,8 +126,8 @@ func show_level(level_index: int) -> void:
 	_level_index = level_index
 	var view := LEVEL_SCENE.instantiate() as LevelView
 	_replace_screen(view, Screen.LEVEL)
-	view.set_sound_enabled(_settings.sound_enabled)
-	view.show_level(_current_level(), _progress)
+	view.set_sound_enabled(_profile.settings.sound_enabled)
+	view.show_level(_current_level(), _profile.progress)
 	view.back_requested.connect(show_map)
 	view.point_requested.connect(_on_point_requested)
 	view.seal_requested.connect(_on_seal_requested)
@@ -149,7 +147,7 @@ func open_point(point_index: int) -> void:
 	session.pause_requested.connect(_show_pause)
 	session.point_completed.connect(show_point_complete.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
-	session.start(_current_level(), point_index, _progress, _store)
+	session.start(_current_level(), point_index, _profile.progress, _profile.store)
 	if ExpeditionProgress.unlock_all:
 		session.add_child(DEBUG_SKIP_SCENE.instantiate())
 
@@ -158,34 +156,33 @@ func open_point(point_index: int) -> void:
 func show_point_complete() -> void:
 	var level := _current_level()
 	var next_step := PointCompleteScreen.NextStep.LEVEL
-	if _progress.is_seal_pending(level):
+	if _profile.progress.is_seal_pending(level):
 		next_step = PointCompleteScreen.NextStep.SEAL
-	elif _progress.get_next_point(level) != -1:
+	elif _profile.progress.get_next_point(level) != -1:
 		next_step = PointCompleteScreen.NextStep.NEXT_POINT
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
-	screen.show_result(level, _point_index, _progress, next_step)
+	screen.show_result(level, _point_index, _profile.progress, next_step)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
 	match next_step:
 		PointCompleteScreen.NextStep.SEAL:
 			screen.primary_pressed.connect(show_level_complete)
 		PointCompleteScreen.NextStep.NEXT_POINT:
-			screen.primary_pressed.connect(open_point.bind(_progress.get_next_point(level)))
+			screen.primary_pressed.connect(open_point.bind(_profile.progress.get_next_point(level)))
 		PointCompleteScreen.NextStep.LEVEL:
 			screen.primary_pressed.connect(show_level.bind(_level_index))
 
 
 ## «¡Nivel completado!»: entrega el sello del nivel abierto y guarda que ya se entregó.
 func show_level_complete() -> void:
-	var candidate := _progress.snapshot()
-	if candidate.deliver_seal(_current_level()) and not _store.commit(_progress, candidate):
+	if not _profile.deliver_seal(_current_level()):
 		ProgressSaveDialog.open(_dialog, show_level_complete, "Volver")
 		return
 	var screen := _open_reward(LEVEL_DONE_SCENE, Screen.LEVEL_DONE) as LevelCompleteScreen
-	screen.show_level(expedition, _level_index, _progress)
+	screen.show_level(expedition, _level_index, _profile.progress)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_notebook)
-	if _progress.has_all_seals(expedition):
+	if _profile.progress.has_all_seals(expedition):
 		screen.primary_pressed.connect(show_seals_ready)
 	else:
 		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
@@ -194,7 +191,7 @@ func show_level_complete() -> void:
 ## «¡Nuevo nivel!»: anuncia el nivel que se acaba de desbloquear.
 func show_level_unlocked(level_index: int) -> void:
 	var screen := _open_reward(LEVEL_UNLOCKED_SCENE, Screen.LEVEL_UNLOCKED) as LevelUnlockedScreen
-	screen.show_unlocked(expedition, level_index, _progress)
+	screen.show_unlocked(expedition, level_index, _profile.progress)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_level.bind(level_index))
@@ -202,7 +199,7 @@ func show_level_unlocked(level_index: int) -> void:
 
 func show_notebook() -> void:
 	var screen := _open_reward(NOTEBOOK_SCENE, Screen.NOTEBOOK) as NotebookScreen
-	screen.show_notebook(expedition, _progress)
+	screen.show_notebook(expedition, _profile.progress)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_map)
 	screen.primary_pressed.connect(_open_letter)
@@ -212,7 +209,7 @@ func show_notebook() -> void:
 ## La Carta Sellada: colocar cada sello en su frase.
 func show_sealed_letter() -> void:
 	var screen := _open_reward(LETTER_SCENE, Screen.SEALED_LETTER) as SealedLetterScreen
-	screen.show_letter(expedition, _progress.difficulty)
+	screen.show_letter(expedition, _profile.progress.difficulty)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.letter_unlocked.connect(_on_letter_unlocked)
@@ -222,7 +219,7 @@ func show_sealed_letter() -> void:
 ## La carta desplegada con el mensaje final.
 func show_letter_message() -> void:
 	var screen := _open_reward(MESSAGE_SCENE, Screen.LETTER_MESSAGE) as LetterMessageScreen
-	screen.show_message(expedition, _progress.difficulty)
+	screen.show_message(expedition, _profile.progress.difficulty)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_summary)
@@ -232,7 +229,7 @@ func show_letter_message() -> void:
 ## «¡Expedición completada!».
 func show_summary() -> void:
 	var screen := _open_reward(SUMMARY_SCENE, Screen.SUMMARY) as ExpeditionSummaryScreen
-	screen.show_summary(expedition, _progress)
+	screen.show_summary(expedition, _profile.progress)
 	screen.back_requested.connect(show_title)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_title)
@@ -241,7 +238,7 @@ func show_summary() -> void:
 ## «¡Los cinco sellos!»: la Carta Sellada se puede abrir.
 func show_seals_ready() -> void:
 	var screen := _open_reward(SEALS_READY_SCENE, Screen.SEALS_READY) as SealsReadyScreen
-	screen.show_seals(expedition, _progress)
+	screen.show_seals(expedition, _profile.progress)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(_open_letter)
@@ -256,11 +253,11 @@ func get_screen_kind() -> Screen:
 
 
 func get_progress() -> ExpeditionProgress:
-	return _progress
+	return _profile.progress
 
 
 func get_settings() -> GameSettings:
-	return _settings
+	return _profile.settings
 
 
 func get_dialog() -> InfoDialog:
@@ -283,7 +280,7 @@ func _current_level() -> LevelData:
 func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
 	var screen := scene.instantiate() as RewardScreen
 	_replace_screen(screen, kind)
-	screen.set_sound_enabled(_settings.sound_enabled)
+	screen.set_sound_enabled(_profile.settings.sound_enabled)
 	screen.sound_toggled.connect(_toggle_sound)
 	return screen
 
@@ -302,7 +299,7 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 
 
 func _on_level_requested(level_index: int) -> void:
-	if _progress.is_level_unlocked(expedition, level_index):
+	if _profile.progress.is_level_unlocked(expedition, level_index):
 		show_level(level_index)
 		return
 	var previous := expedition.get_level(level_index - 1)
@@ -312,10 +309,10 @@ func _on_level_requested(level_index: int) -> void:
 
 func _on_point_requested(point_index: int) -> void:
 	var level := _current_level()
-	match _progress.get_point_state(level, point_index):
+	match _profile.progress.get_point_state(level, point_index):
 		ExpeditionProgress.PointState.LOCKED:
-			var next_point := _progress.get_next_point(level)
-			var is_in_progress := _progress.get_point_state(level, next_point) == ExpeditionProgress.PointState.IN_PROGRESS
+			var next_point := _profile.progress.get_next_point(level)
+			var is_in_progress := _profile.progress.get_point_state(level, next_point) == ExpeditionProgress.PointState.IN_PROGRESS
 			PointDialogs.open_locked(_dialog, point_index, next_point, is_in_progress, open_point.bind(next_point))
 		ExpeditionProgress.PointState.COMPLETED:
 			PointDialogs.open_replay(_dialog, point_index, open_point.bind(point_index))
@@ -342,8 +339,8 @@ func _confirm_exit() -> void:
 func _open_audio_settings() -> void:
 	_audio_settings = OPTIONS_SCENE.instantiate() as OptionsScreen
 	_screen_host.add_child(_audio_settings)
-	_audio_settings.show_options(_settings, false)
-	_audio_settings.set_sound_enabled(_settings.sound_enabled)
+	_audio_settings.show_options(_profile.settings, false)
+	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	_audio_settings.sound_toggled.connect(_toggle_sound)
 	_audio_settings.voice_toggled.connect(_toggle_voice.bind(_audio_settings))
 	_audio_settings.back_requested.connect(_return_to_pause)
@@ -368,57 +365,40 @@ func _close_audio_settings() -> void:
 
 
 func _toggle_sound() -> void:
-	_settings.sound_enabled = not _settings.sound_enabled
-	_settings.apply()
-	_settings.save()
+	_profile.toggle_sound()
 	if _audio_settings != null:
-		_audio_settings.set_sound_enabled(_settings.sound_enabled)
+		_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	if _screen.has_method(&"set_sound_enabled"):
-		_screen.call(&"set_sound_enabled", _settings.sound_enabled)
+		_screen.call(&"set_sound_enabled", _profile.settings.sound_enabled)
 
 
 func _toggle_voice(screen: OptionsScreen) -> void:
-	_settings.voice_enabled = not _settings.voice_enabled
-	_settings.apply()
-	_settings.save()
-	screen.set_voice_enabled(_settings.voice_enabled)
+	_profile.toggle_voice()
+	screen.set_voice_enabled(_profile.settings.voice_enabled)
 
 
 ## El modo debug tiene su propio avance, para no mezclarlo con el del niño.
 func _toggle_debug(screen: OptionsScreen) -> void:
-	_settings.debug_enabled = not _settings.debug_enabled
-	_settings.apply()
-	_settings.save()
-	_load_progress()
-	screen.set_debug_enabled(_settings.debug_enabled)
+	_profile.toggle_debug()
+	screen.set_debug_enabled(_profile.settings.debug_enabled)
 
 
 ## Cambia de dificultad: carga su avance, sin tocar el de la otra.
 func _on_difficulty_selected(difficulty: StringName) -> void:
-	_settings.difficulty = difficulty
-	_settings.save()
-	_load_progress()
+	_profile.select_difficulty(difficulty)
 
 
+## Recarga explícita para las pruebas de reapertura y aislamiento.
 func _load_progress() -> void:
-	if not _expedition_valid:
-		return
-	var path_format := progress_path_format
-	# Fuera del modo debug se descarta lo que no sigue el orden; en él se juega en cualquier orden.
-	var levels_to_check: Array[LevelData] = expedition.levels
-	if ExpeditionProgress.unlock_all:
-		path_format = path_format.replace("user://", "user://debug_")
-		levels_to_check = []
-	_store = ProgressStore.for_difficulty(_settings.difficulty, path_format)
-	_progress = _store.load_progress(levels_to_check)
+	_profile.reload_progress()
 
 
 ## Sin todos los sellos la carta explica qué falta; con ellos se abre.
 func _on_letter_requested() -> void:
-	if _progress.has_all_seals(expedition):
+	if _profile.progress.has_all_seals(expedition):
 		_open_letter()
 		return
-	var missing := expedition.get_level_count() - _progress.count_seals(expedition)
+	var missing := expedition.get_level_count() - _profile.progress.count_seals(expedition)
 	_dialog.open("Carta Sellada",
 			"Reúne los %d Sellos de Valor para abrirla. Te falta%s %d." % [
 				expedition.get_level_count(), "" if missing == 1 else "n", missing],
@@ -427,9 +407,9 @@ func _on_letter_requested() -> void:
 
 ## «¡Abrir la carta!» y «Ver mensaje»: la carta por resolver, o su mensaje si ya se abrió.
 func _open_letter() -> void:
-	if not _progress.has_all_seals(expedition):
+	if not _profile.progress.has_all_seals(expedition):
 		return
-	if _progress.is_letter_opened():
+	if _profile.progress.is_letter_opened():
 		show_letter_message()
 	else:
 		show_sealed_letter()
@@ -438,8 +418,7 @@ func _open_letter() -> void:
 ## Se guarda al encajar el último sello: si el juego se cierra antes de ver el mensaje, no hay que
 ## volver a colocarlos.
 func _on_letter_unlocked() -> void:
-	var candidate := _progress.snapshot()
-	if candidate.open_letter(expedition) and not _store.commit(_progress, candidate):
+	if not _profile.open_letter(expedition):
 		ProgressSaveDialog.open(_dialog, _retry_letter_save, "Volver al mapa", show_map,
 				"Si vuelves al mapa, tendrás que colocar los sellos de nuevo.")
 
@@ -448,12 +427,12 @@ func _retry_letter_save() -> void:
 	if _screen_kind != Screen.SEALED_LETTER:
 		return
 	_on_letter_unlocked()
-	if _progress.is_letter_opened():
+	if _profile.progress.is_letter_opened():
 		_reveal_letter_message()
 
 
 func _reveal_letter_message() -> void:
-	if _screen_kind != Screen.SEALED_LETTER or not _progress.is_letter_opened():
+	if _screen_kind != Screen.SEALED_LETTER or not _profile.progress.is_letter_opened():
 		return
 	show_letter_message()
 	(_screen as LetterMessageScreen).play_unfold()
@@ -461,12 +440,12 @@ func _reveal_letter_message() -> void:
 
 ## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
 func _read_message_aloud() -> void:
-	if not _settings.voice_enabled:
+	if not _profile.settings.voice_enabled:
 		_dialog.open("Escuchar mensaje", "La lectura en voz alta está desactivada. Puedes activarla en «Opciones», desde el inicio.",
 				"Entendido", SCROLL_IMAGE)
 		return
 	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.get_message_for(_progress.difficulty)]):
+	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.get_message_for(_profile.progress.difficulty)]):
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
 
@@ -475,9 +454,9 @@ func _read_message_aloud() -> void:
 ## falta; con el sello sin entregar, lo entrega; ya entregado, lo muestra.
 func _on_seal_requested() -> void:
 	var level := _current_level()
-	if _progress.is_seal_pending(level):
+	if _profile.progress.is_seal_pending(level):
 		show_level_complete()
-	elif _progress.has_seal(level):
+	elif _profile.progress.has_seal(level):
 		_show_seal_details(_level_index)
 	else:
 		_dialog.open("Sello del nivel",
@@ -488,7 +467,7 @@ func _on_seal_requested() -> void:
 ## El sello de un nivel, o cómo conseguirlo si aún falta.
 func _show_seal_details(level_index: int) -> void:
 	var level := expedition.get_level(level_index)
-	if not _progress.has_seal(level):
+	if not _profile.progress.has_seal(level):
 		_dialog.open("Sello bloqueado", "Completa %s para ganarlo." % level.title, "Entendido", PADLOCK_IMAGE)
 		return
 	var badge := SealBadge.new()
