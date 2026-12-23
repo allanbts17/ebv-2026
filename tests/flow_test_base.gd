@@ -25,6 +25,19 @@ class ScriptErrorCounter extends Logger:
 
 
 func _ready() -> void:
+	# El runner pide una ruta de datos aislada; si el SO ignora las variables de
+	# entorno, aborta antes de que _setup() pueda escribir archivos.
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--qa-user-root="):
+			var expected := argument.trim_prefix("--qa-user-root=").replace("\\", "/").trim_suffix("/")
+			var actual := OS.get_user_data_dir().replace("\\", "/").trim_suffix("/")
+			if OS.get_name() == "Windows":
+				expected = expected.to_lower()
+				actual = actual.to_lower()
+			if actual != expected and not actual.begins_with(expected + "/"):
+				push_error("QA: user:// no está aislado en %s (ruta real: %s)" % [expected, actual])
+				get_tree().quit(1)
+				return
 	OS.add_logger(_error_counter)
 	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
 	get_window().size = PORTRAIT_SIZE

@@ -30,11 +30,12 @@ def run_suite(scene, command, run_dir, timeout):
     env = os.environ.copy()
     # Linux/macOS: custom Godot user:// directory lives under the XDG data root.
     # Windows: override APPDATA and LOCALAPPDATA instead.
+    user_root = suite_dir / "userdata"
     for variable in ("XDG_DATA_HOME", "APPDATA", "LOCALAPPDATA"):
-        env[variable] = str(suite_dir / "userdata")
+        env[variable] = str(user_root)
     log = suite_dir / "suite.log"
-    code = run_logged([*command, "--path", str(ROOT), str(scene.relative_to(ROOT))],
-                      log, timeout, env)
+    code = run_logged([*command, "--path", str(ROOT), str(scene.relative_to(ROOT)),
+                       "--", f"--qa-user-root={user_root}"], log, timeout, env)
     output = log.read_text(encoding="utf-8", errors="replace")
     passed = (code == 0 and "Resultado: TODO PASA" in output
               and not re.search(r"^\s*FALLA |SCRIPT ERROR:|Parse Error:", output, re.M))
@@ -67,14 +68,24 @@ def main():
     args.results_dir.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=args.results_dir.resolve()))
     print(f"Results: {run_dir}", flush=True)
-    # Import exactly once before launching parallel games, so the import cache is not raced.
-    import_log = run_dir / "import.log"
+    # On a clean checkout Godot may load the theme before its assets have been
+    # imported. Finish that import and verify with a second editor invocation
+    # if it reported errors; never race importers or ignore persistent errors.
     env = os.environ.copy()
     env["XDG_DATA_HOME"] = str(run_dir / "import-userdata")
-    code = run_logged([executable, "--headless", "--editor", "--path", str(ROOT), "--import"],
-                      import_log, args.timeout, env)
-    if code or re.search(r"SCRIPT ERROR:|Parse Error:|^ERROR:", import_log.read_text(errors="replace"), re.M):
+    import_command = [executable, "--headless", "--editor", "--path", str(ROOT), "--import"]
+    import_log = run_dir / "import.log"
+    error_pattern = r"SCRIPT ERROR:|Parse Error:|^ERROR:"
+    code = run_logged(import_command, import_log, args.timeout, env)
+    output = import_log.read_text(encoding="utf-8", errors="replace")
+    if code == 0 and re.search(error_pattern, output, re.M):
+        import_log.rename(run_dir / "import-initial.log")
+        print("Initial import reported errors; verifying after assets are imported.", flush=True)
+        code = run_logged(import_command, import_log, args.timeout, env)
+        output = import_log.read_text(encoding="utf-8", errors="replace")
+    if code or re.search(error_pattern, output, re.M):
         print(f"Import failed ({code}): {import_log}", file=sys.stderr)
+        print("\n".join(output.splitlines()[-80:]), file=sys.stderr)
         return 1
     command = [executable] if args.visual else [executable, "--headless"]
     results = []
