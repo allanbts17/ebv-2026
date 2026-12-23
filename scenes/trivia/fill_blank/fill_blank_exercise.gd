@@ -16,9 +16,11 @@ const WORD_CARD_HEIGHT := 96.0
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	super(data)
-	for card in _cards:
-		card.custom_minimum_size.y = WORD_CARD_HEIGHT
 	_show_sentence("")
+
+
+func _card_min_height() -> float:
+	return WORD_CARD_HEIGHT
 
 
 func get_intro_message() -> String:

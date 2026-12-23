@@ -19,6 +19,9 @@ const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
+## Si está activo, lee la consigna automáticamente al empezar el ejercicio.
+var auto_narrate: bool = false
+
 var _data: TriviaExerciseData
 var _view: TriviaExerciseView
 var _attempts := AttemptTracker.new()
@@ -78,6 +81,8 @@ func start(data: TriviaExerciseData) -> void:
 	_prompt_label.text = data.prompt
 	_replace_view(TriviaViewFactory.create_view(data))
 	restart()
+	if auto_narrate:
+		PromptNarrator.speak(_prompt_label.text)
 
 
 func restart() -> void:

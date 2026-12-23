@@ -9,6 +9,12 @@ const SPEECH_RATE := 0.92
 
 ## Ajuste «Lectura en voz alta» (`GameSettings.apply`).
 static var is_enabled: bool = true
+## Último texto cuya lectura se solicitó (útil para pruebas cuando no hay voz disponible).
+static var last_requested_text: String = ""
+
+
+static func reset_last_request() -> void:
+	last_requested_text = ""
 
 
 static func is_available() -> bool:
@@ -18,7 +24,10 @@ static func is_available() -> bool:
 
 ## Devuelve falso si la lectura está desactivada o no hay voz disponible; el juego se puede jugar igual leyendo.
 static func speak(text: String) -> bool:
-	if not is_enabled or text.strip_edges().is_empty() or not is_available():
+	if not is_enabled or text.strip_edges().is_empty():
+		return false
+	last_requested_text = text
+	if not is_available():
 		return false
 	var voice: String = DisplayServer.tts_get_voices_for_language(LANGUAGE)[0]
 	DisplayServer.tts_stop()

@@ -22,21 +22,21 @@
 ### Dos niveles de dificultad (`GameSettings.difficulty`)
 | Clave | Nombre visible | Rango de edad | Criterios de diseño |
 |---|---|---|---|
-| `&"junior"` | Fácil (Pequeños Exploradores) | 5–9 años | Lectura mínima, apoyo visual obligatorio, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo, audio automático sugerido. |
+| `&"junior"` | Fácil (Pequeños Exploradores) | 5–9 años | Lectura mínima, apoyo visual en los formatos gráficos y lectura automática recomendada, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo, audio automático sugerido. |
 | `&"senior"` | Difícil (Grandes Arqueólogos) | 10–14 años | Mayor comprensión bíblica y aplicación reflexiva, 3 opciones (con distractores cercanos), 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos, audio bajo demanda. |
 
 ## 2. Catálogo oficial de los 12 tipos de trivia
 
 | # | Formato | Recurso Godot | Fácil (5–9 años) | Difícil (10–14 años) |
 |---|---|---|---|---|
-| 1 | Escoge la mejor opción | `ChoiceExerciseData` | 2 tarjetas con imagen | 3 tarjetas (incluye V/F o comprensión) |
-| 2 | Pareo | `PairingExerciseData` | 2–3 parejas con imagen y texto corto | 4 parejas concepto ↔ significado/situación |
+| 1 | Escoge la mejor opción | `ChoiceExerciseData` | 2 tarjetas (texto breve; imagen opcional donde aporte) | 3 tarjetas (incluye V/F o comprensión) |
+| 2 | Pareo | `PairingExerciseData` | 3 parejas de texto corto y directo | 4 parejas concepto ↔ significado/situación |
 | 3 | Ordena la palabra | `WordOrderExerciseData` | Palabras de 3–5 letras | Palabras de 6–8 letras (`MAX_LETTERS := 8`) |
 | 4 | ¿Quién o qué es? *(Ampliado)* | `WhoIsExerciseData` | 2 retratos u objetos muy distintos | 3 retratos u objetos cercanos con pista bíblica |
 | 5 | Ordena la historia | `StoryOrderExerciseData` | 3 viñetas claras | 4 viñetas con pasos intermedios |
 | 6 | Encuentra en la escena | `SceneSearchExerciseData` | 1–2 objetivos visibles | 3–4 objetivos o detalles específicos |
 | 7 | Arma la escena | `SceneBuildExerciseData` | 2–3 piezas sin distractores | 3–4 piezas, puede incluir 1 distractor |
-| 8 | Elige todas las que encajan | `SelectAllExerciseData` | 4–6 tarjetas con dibujo; indica cuántas | 5–6 tarjetas con mayor análisis |
+| 8 | Elige todas las que encajan | `SelectAllExerciseData` | 4–6 tarjetas de texto corto; indica cuántas | 5–6 tarjetas con mayor análisis |
 | 9 | Completa la frase | `FillBlankExerciseData` | 2 opciones cortas en lema simple | 3 opciones con distractores en versículo base |
 | 10 | Cuenta y reparte | `CountShareExerciseData` | 1 canasta y cantidades bajas | 2 canastas o proporciones compuestas |
 | 11 | ¿Qué harías tú? *(Nuevo)* | `WhatWouldYouDoExerciseData` *(o variante de `ChoiceExerciseData`)* | Situación cotidiana + 2 acciones ilustradas | Situación cotidiana + 3 acciones (incluye excusa común) |
@@ -117,7 +117,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Por qué pidió Dios construir el Santuario?
 
-  - `solution`: Opciones (2 con imagen): Para habitar cerca de su pueblo [CORRECTA] | Para guardar juguetes.
+  - `solution`: Opciones (2; imagen opcional): Para habitar cerca de su pueblo [CORRECTA] | Para guardar juguetes.
 
   - `hint`: "" *(sin pista)*
 
@@ -164,7 +164,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Une cada objeto con lo que hacía Aarón para prepararse.
 
-  - `solution`: 3 parejas con imagen: Vasija con agua ↔ Lavarse manos y pies | Túnica blanca ↔ Mostrar humildad | Mitra blanca ↔ Pensamientos puros.
+  - `solution`: 3 parejas: Vasija con agua ↔ Lavarse manos y pies | Túnica blanca ↔ Mostrar humildad | Mitra blanca ↔ Pensamientos puros.
 
   - `hint`: El agua sirve para limpiar, y la mitra va en la cabeza.
 
@@ -255,7 +255,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Hacia dónde miraban los rostros de los querubines?
 
-  - `solution`: Opciones (2 con imagen): Hacia el centro, donde brillaba la gloria de Dios [CORRECTA] | Hacia afuera, mirando al pueblo.
+  - `solution`: Opciones (2; imagen opcional): Hacia el centro, donde brillaba la gloria de Dios [CORRECTA] | Hacia afuera, mirando al pueblo.
 
   - `hint`: "" *(sin pista)*
 
@@ -280,7 +280,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Elige las 2 acciones que muestran reverencia en la iglesia.
 
-  - `solution`: 4 tarjetas con imagen: Orar en silencio [CORRECTA] | Escuchar la Biblia con atención [CORRECTA] | Jugar con el celular | Gritar y correr en el templo.
+  - `solution`: 4 tarjetas: Orar en silencio [CORRECTA] | Escuchar la Biblia con atención [CORRECTA] | Jugar con el celular | Gritar y correr en el templo.
 
   - `hint`: Busca las dos acciones tranquilas y respetuosas hacia Dios.
 
@@ -515,7 +515,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Une cada palabra del Santuario con su significado.
 
-  - `solution`: 3 parejas con imagen: Propiciatorio ↔ Tapa del Arca | Sangre del cordero ↔ Símbolo del perdón | Levitas ↔ Ayudantes del templo.
+  - `solution`: 3 parejas: Propiciatorio ↔ Tapa del Arca | Sangre del cordero ↔ Símbolo del perdón | Levitas ↔ Ayudantes del templo.
 
   - `hint`: El Propiciatorio cubría el Arca, y los levitas ayudaban a cuidar el templo.
 
@@ -537,7 +537,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Por qué hoy ya no ofrecemos animales en el Santuario para pedir perdón?
 
-  - `solution`: Opciones (2 con imagen): Porque Jesús dio su propia vida por nosotros [CORRECTA] | Porque ya no existen ovejas.
+  - `solution`: Opciones (2; imagen opcional): Porque Jesús dio su propia vida por nosotros [CORRECTA] | Porque ya no existen ovejas.
 
   - `hint`: "" *(sin pista)*
 
@@ -584,7 +584,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Elige los 3 regalos verdaderos que Dios nos ofrece en el Propiciatorio.
 
-  - `solution`: 6 tarjetas con imagen (cuadernillo pág. 77): Paz [CORRECTA] | Perdón [CORRECTA] | Amor [CORRECTA] | Enojo | Castigo | Miedo.
+  - `solution`: 6 tarjetas (cuadernillo pág. 77): Paz [CORRECTA] | Perdón [CORRECTA] | Amor [CORRECTA] | Enojo | Castigo | Miedo.
 
   - `hint`: Descarta los sentimientos que nos asustan o lastiman; busca los regalos de Dios.
 
@@ -606,7 +606,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Cómo recibimos el perdón de Dios?
 
-  - `solution`: Opciones (2 con imagen): Como un regalo, pidiéndolo con sinceridad a Jesús [CORRECTA] | Comprándolo con monedas de oro.
+  - `solution`: Opciones (2; imagen opcional): Como un regalo, pidiéndolo con sinceridad a Jesús [CORRECTA] | Comprándolo con monedas de oro.
 
   - `hint`: "" *(sin pista)*
 
@@ -653,7 +653,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: En el Tribunal de Misericordia, cuando alguien se arrepiente de un error, ¿qué dice Jesús?
 
-  - `solution`: Opciones (2 con imagen): «Yo ya pagué por ese error, perdónalo» [CORRECTA] | «Que se arregle solo».
+  - `solution`: Opciones (2; imagen opcional): «Yo ya pagué por ese error, perdónalo» [CORRECTA] | «Que se arregle solo».
 
   - `hint`: "" *(sin pista)*
 
@@ -819,7 +819,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Por qué nos dio Dios los Diez Mandamientos?
 
-  - `solution`: Opciones (2 con imagen): Porque nos ama y quiere protegernos [CORRECTA] | Para asustarnos y quitarnos la alegría.
+  - `solution`: Opciones (2; imagen opcional): Porque nos ama y quiere protegernos [CORRECTA] | Para asustarnos y quitarnos la alegría.
 
   - `hint`: "" *(sin pista)*
 
@@ -866,7 +866,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Cómo ayudaron las reglas en el fútbol y en las carreras de autos?
 
-  - `solution`: Opciones (2 con imagen): Para jugar limpio, con respeto y seguridad [CORRECTA] | Para que nadie pudiera jugar.
+  - `solution`: Opciones (2; imagen opcional): Para jugar limpio, con respeto y seguridad [CORRECTA] | Para que nadie pudiera jugar.
 
   - `hint`: "" *(sin pista)*
 
@@ -888,7 +888,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Elige las 2 acciones que honran el 4.º mandamiento (santificar el día sábado).
 
-  - `solution`: 4 tarjetas con imagen: Orar, cantar y aprender de Jesús [CORRECTA] | Visitar y ayudar a un enfermo [CORRECTA] | Hacer tareas del colegio | Ir de compras al centro comercial.
+  - `solution`: 4 tarjetas: Orar, cantar y aprender de Jesús [CORRECTA] | Visitar y ayudar a un enfermo [CORRECTA] | Hacer tareas del colegio | Ir de compras al centro comercial.
 
   - `hint`: Busca las dos actividades especiales para compartir con Dios y hacer el bien.
 
@@ -913,7 +913,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Une cada acción con el mandamiento que enseña.
 
-  - `solution`: 3 parejas con imagen: Obedecer y ayudar a papá y mamá ↔ Honra a tus padres | Devolver algo encontrado ↔ No hurtarás | Decir siempre la verdad ↔ No mentirás.
+  - `solution`: 3 parejas: Obedecer y ayudar a papá y mamá ↔ Honra a tus padres | Devolver algo encontrado ↔ No hurtarás | Decir siempre la verdad ↔ No mentirás.
 
   - `hint`: Devolver lo que no es tuyo tiene que ver con respetar lo ajeno.
 
@@ -1073,7 +1073,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Con qué escribió Dios los Diez Mandamientos en las tablas de piedra?
 
-  - `solution`: Opciones (2 con imagen): Con su propio dedo [CORRECTA] | Con un lápiz de madera.
+  - `solution`: Opciones (2; imagen opcional): Con su propio dedo [CORRECTA] | Con un lápiz de madera.
 
   - `hint`: "" *(sin pista)*
 
@@ -1170,7 +1170,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Cómo decidió Dios responder a las dudas y quejas del pueblo sobre el liderazgo de Aarón?
 
-  - `solution`: Opciones (2 con imagen): Con un milagro hermoso de flores y frutos [CORRECTA] | Con gritos y peleas.
+  - `solution`: Opciones (2; imagen opcional): Con un milagro hermoso de flores y frutos [CORRECTA] | Con gritos y peleas.
 
   - `hint`: "" *(sin pista)*
 
@@ -1239,7 +1239,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Marca las 3 cosas que aparecieron en la vara de Aarón.
 
-  - `solution`: 5 tarjetas con imagen: Brotes verdes [CORRECTA] | Flores de almendro [CORRECTA] | Almendras [CORRECTA] | Monedas de oro | Estrellas de metal.
+  - `solution`: 5 tarjetas: Brotes verdes [CORRECTA] | Flores de almendro [CORRECTA] | Almendras [CORRECTA] | Monedas de oro | Estrellas de metal.
 
   - `hint`: Busca los tres elementos vivos de una planta.
 
@@ -1286,7 +1286,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿A quién escoge Dios para servirle?
 
-  - `solution`: Opciones (2 con imagen): A quienes están dispuestos a ayudar con humildad [CORRECTA] | Solo a los más fuertes y rápidos.
+  - `solution`: Opciones (2; imagen opcional): A quienes están dispuestos a ayudar con humildad [CORRECTA] | Solo a los más fuertes y rápidos.
 
   - `hint`: "" *(sin pista)*
 
@@ -1333,7 +1333,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Elige las 2 formas en las que un niño puede florecer sirviendo hoy.
 
-  - `solution`: 4 tarjetas con imagen: Ayudar a un hermanito a recoger juguetes [CORRECTA] | Abrazar a un amigo triste [CORRECTA] | Burlarse de quien se equivoca | Dejar todo desordenado.
+  - `solution`: 4 tarjetas: Ayudar a un hermanito a recoger juguetes [CORRECTA] | Abrazar a un amigo triste [CORRECTA] | Burlarse de quien se equivoca | Dejar todo desordenado.
 
   - `hint`: Busca las dos acciones amables que bendicen a otros.
 
@@ -1377,7 +1377,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Une cada lugar con una forma de servir allí.
 
-  - `solution`: 3 parejas con imagen: En casa ↔ Ayudar a poner la mesa | En la escuela ↔ Explicar a un compañero | En la iglesia ↔ Cantar y repartir materiales.
+  - `solution`: 3 parejas: En casa ↔ Ayudar a poner la mesa | En la escuela ↔ Explicar a un compañero | En la iglesia ↔ Cantar y repartir materiales.
 
   - `hint`: Piensa qué actividad ocurre en cada uno de los tres lugares.
 
@@ -1568,7 +1568,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Une cada momento con lo que pasaba con el maná.
 
-  - `solution`: 3 parejas con imagen: Lunes a jueves ↔ Caía una porción diaria | Viernes ↔ Caía el doble | Sábado ↔ No caía maná y descansaban.
+  - `solution`: 3 parejas: Lunes a jueves ↔ Caía una porción diaria | Viernes ↔ Caía el doble | Sábado ↔ No caía maná y descansaban.
 
   - `hint`: El día antes del sábado Dios enviaba doble porción.
 
@@ -1659,7 +1659,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Elige las 2 características verdaderas del maná.
 
-  - `solution`: 4 tarjetas con imagen: Era blanco y dulce como hojuelas con miel [CORRECTA] | Caía cada mañana por 40 años [CORRECTA] | Caía los sábados por la tarde | Se guardaba un mes entero sin dañarse.
+  - `solution`: 4 tarjetas: Era blanco y dulce como hojuelas con miel [CORRECTA] | Caía cada mañana por 40 años [CORRECTA] | Caía los sábados por la tarde | Se guardaba un mes entero sin dañarse.
 
   - `hint`: Recuerda cómo sabía el maná y cuándo caía en el desierto.
 
@@ -1706,7 +1706,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: ¿Por qué no debemos desperdiciar la comida que tenemos en casa?
 
-  - `solution`: Opciones (2 con imagen): Porque es una bendición de Dios y muchas personas en el mundo pasan hambre [CORRECTA] | Porque la comida nunca se acaba.
+  - `solution`: Opciones (2; imagen opcional): Porque es una bendición de Dios y muchas personas en el mundo pasan hambre [CORRECTA] | Porque la comida nunca se acaba.
 
   - `hint`: "" *(sin pista)*
 
@@ -1775,7 +1775,7 @@ Recorrido vertical de época bíblica (de abajo hacia arriba en el mapa general)
 
   - `prompt`: Repaso final de la expedición: une los 3 tesoros con su valor.
 
-  - `solution`: 3 parejas con imagen: Querubines ↔ Reverencia | Tablas de la Ley ↔ Amor y respeto | Maná ↔ Confianza y gratitud.
+  - `solution`: 3 parejas: Querubines ↔ Reverencia | Tablas de la Ley ↔ Amor y respeto | Maná ↔ Confianza y gratitud.
 
   - `hint`: Recuerda el viaje desde El Campamento Base hasta El Santuario.
 

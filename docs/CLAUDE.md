@@ -58,11 +58,11 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
 
 ### Pendientes anotados (resolver al cargar el contenido real, paso 6)
 
-- **Ilustraciones de «Encuentra las diferencias»** (ángel, sacerdote con el Arca, vara florecida): prepararlas apaisadas, idealmente 4:3, y con los cambios bien separados. En el móvil las dos versiones comparten el alto y una ilustración vertical se vería muy pequeña. Medidas en `docs/BITACORA.md` (2026-12-21).
-- **Textos largos en «Escoge la mejor opción»:** sus tarjetas tienen altura fija y las opciones más largas del guion podrían no caber. Revisar con los textos reales; `ChoiceCard.fit_height_to_content()` ya resuelve esto en «¿Qué harías tú?».
+- **Ilustraciones de los 42 ejercicios gráficos (`assets/trivias/`):** hay **11 / 73** ilustraciones generadas y postprocesadas (`tarjetas/`: 6, `escenas/`: 2, `arma/`: 3 con transparencia real; `assets/arca/` se reutiliza intacto en N1 y N2). Faltan **62 / 73** por límite de cuota del generador (`HTTP 429`), empezando por los pares de «Encuentra las diferencias» (ángel, sacerdote con el Arca, vara florecida) en formato apaisado 4:3. Inventario exacto y prioridades en `assets/trivias/README.md`.
+- **«Pareo» y «Elige todas las que encajan» solo con texto:** ambos formatos usan tarjetas de texto en Fácil y Difícil; en «Escoge la mejor opción» la imagen es opcional donde aporte (`N3-P3-E3` semáforo y `N5-P1-E2` maná). Actualizado en el GDD y la planificación.
 - **Pruebas simultáneas:** con seis ventanas de prueba a la vez, «Cuenta y reparte» y «Elige todas las que encajan» perdieron clics; solas y de dos en dos pasan. Causa sin confirmar (posible interferencia entre ventanas).
-- **Lectura automática en Fácil:** la planificación la sugiere al abrir cada ejercicio; hoy la lectura es solo bajo demanda.
 - **Botón «atrás» de Android:** cierra la aplicación (comportamiento por defecto de Godot); decidir si debe abrir la pausa o volver de pantalla.
+- **Efectos de sonido y animaciones de celebración:** pendientes de integrar para el pulido final tras cargar los 150 ejercicios.
 - **Plataforma:** falta probar los formatos #11 y #12, las pantallas auxiliares, el selector de dificultad y la Carta Sellada en navegador y con toque real en Android.
 
 ## Código y verificación

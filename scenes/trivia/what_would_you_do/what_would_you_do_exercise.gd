@@ -19,9 +19,10 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	var situation := data as WhatWouldYouDoExerciseData
 	_situation_image.texture = situation.situation_image
 	_situation_card.visible = situation.has_situation_image()
-	for card in _cards:
-		card.set_text_size(ACTION_CAPTION_SIZE if _data.has_images() else ACTION_TEXT_SIZE)
-		card.fit_height_to_content()
+
+
+func _text_size() -> int:
+	return ACTION_CAPTION_SIZE if _data.has_images() else ACTION_TEXT_SIZE
 
 
 func get_intro_message() -> String:

@@ -14,6 +14,10 @@ func _run() -> void:
 	await _walk_selector()
 	await _walk_separate_progress()
 	await _walk_reopen()
+	PromptNarrator.stop()
+	var restore := GameSettings.new(_settings_path())
+	restore.voice_enabled = true
+	restore.apply()
 	_clear_files()
 	_run_finished = true
 
@@ -96,7 +100,9 @@ func _walk_separate_progress() -> void:
 	await _screenshot("dificultad_03_mapa")
 	await _click(_map().get_marker(0))
 	_check_level_layout(_level_view(), "nivel 1 en Difícil")
+	PromptNarrator.reset_last_request()
 	await _click(_level_view().get_marker(0))
+	_check(PromptNarrator.last_requested_text == "", "en Difícil no lee la consigna automáticamente")
 	_check(_session_exercise() == _level(0).senior_points[0].exercises[0] and _session().get_exercise_count() == 2,
 		"el punto 1 juega los ejercicios de Difícil")
 	await _solve_and_continue()
@@ -115,10 +121,16 @@ func _walk_separate_progress() -> void:
 	_check(_map().get_header().get_caption() == "FÁCIL · 5 A 9 AÑOS", "el mapa vuelve a Fácil")
 	await _click(_map().get_marker(0))
 	_check(_level_view().get_header().get_progress_text() == "0 de 5 puntos", "Fácil conserva su avance vacío")
+	PromptNarrator.reset_last_request()
 	await _click(_level_view().get_marker(0))
 	_check(_session_exercise() == _level(0).points[0].exercises[0] and _session().get_exercise_count() == 3,
 		"el mismo punto juega los ejercicios de Fácil")
+	var first_prompt := _session_exercise().prompt
+	_check(PromptNarrator.last_requested_text == first_prompt, "en Fácil lee la consigna al abrir el punto 1")
 	await _solve_and_continue()
+	var second_prompt := _session_exercise().prompt
+	_check(second_prompt != first_prompt and PromptNarrator.last_requested_text == second_prompt,
+		"en Fácil lee la consigna del ejercicio 2 al avanzar")
 	_check(_saved(JUNIOR).get_completed_exercises(_level(0), 0) == 1 and _saved(SENIOR).is_point_completed(_level(0), 0),
 		"avanzar en Fácil no toca Difícil")
 
@@ -135,6 +147,26 @@ func _walk_reopen() -> void:
 	await _click(_find(&"PlayButton") as Control)
 	await _click(_map().get_marker(0))
 	_check(_level_view().get_header().get_progress_text() == "1 de 5 puntos", "Difícil conserva su punto completado")
+	await _check_auto_narration()
+
+
+func _check_auto_narration() -> void:
+	# En Fácil con lectura desactivada no lee nada.
+	await _click(_header_back())
+	await _click(_header_back())
+	await _open_options()
+	await _click(_selector().get_button(JUNIOR))
+	await _close_options()
+	var settings := GameSettings.load_from(_settings_path())
+	settings.voice_enabled = false
+	settings.save()
+	settings.apply()
+	await _click(_find(&"PlayButton") as Control)
+	await _click(_map().get_marker(0))
+	PromptNarrator.reset_last_request()
+	await _click(_level_view().get_marker(0))
+	_check(PromptNarrator.last_requested_text == "", "en Fácil sin lectura activada no lee la consigna")
+	await _leave_point()
 
 
 func _open_options() -> void:
