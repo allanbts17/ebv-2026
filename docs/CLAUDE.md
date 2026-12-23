@@ -55,8 +55,10 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
    - `GameFlow` abre la pausa y sus ajustes de audio encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
 6. **[HECHO, 2026-12-22] Carga de la expedición real:**
    - 150 ejercicios en `data/expedicion/` (ver su README), abiertos por `scenes/game/game.tscn` y probados en `tests/content/`. Las pruebas de `tests/game/` siguen usando `data/expedicion_prueba/`.
-7. **(PRÓXIMO) Plataforma:**
-   - Exportación Web/PWA (incluyendo modo sin conexión) y prueba táctil en Android.
+7. **[HECHO, 2026-12-23] Exportación Web y PWA:**
+   - `tools/exportar_web.ps1` genera `build/web/` y `build/pwa/` (instalable y sin conexión). Ver `docs/Exportacion_Web.md`.
+8. **(PRÓXIMO) Prueba en dispositivos:**
+   - Publicada en https://ebv-2027.web.app (Firebase, proyecto `ebv-2027`). Falta probar con toque real en Android (y iPhone).
 
 ### Pendientes anotados
 
@@ -71,5 +73,6 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
 
 - Usa Godot 4.8, GDScript tipado, 2D y renderizador Compatibility. Diseña para retrato en móvil y centra el área de juego en ventana ancha.
 - Aplica POO y SOLID: la escena maneja la interacción, el `Resource` guarda los datos, el controlador gestiona la secuencia y el progreso, y la comunicación usa señales tipadas.
+- En los `Resource`, inicializa las listas empaquetadas con `PackedStringArray()` / `PackedInt32Array()`, nunca con `[]`: en el editor funciona, pero en el juego exportado llegan vacías.
 - Prueba cada trivia nueva por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
 - Actualiza `docs/BITACORA.md` al cerrar cada hito.

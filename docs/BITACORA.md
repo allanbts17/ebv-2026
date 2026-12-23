@@ -235,6 +235,22 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación visual y técnica.** Las 3 tripletas de `diferencias/` miden exactamente `1152×864` (4:3) y se comprobaron con mapas de diferencias: todas preservan la escena original con exactamente 3 cambios en Fácil y 5 en Difícil. Se documentaron las diferencias reales en `assets/trivias/README.md` (en `dif_sacerdote_arca_*` los cambios están en faja, cortinas, flecos de alfombra y cola del turbante). También se revisaron visualmente `pieza_vasija_barro`, `pieza_resplandor_divino`, `pieza_flores_almendro`, las 3 bases nuevas, `escena_arca_mal_acomodada`, `escena_salon_mandamientos`, `retrato_aaron` y `objeto_gafas_perdon`.
 - **Pendiente.** Solo **8 ilustraciones**, todas de Nivel 5: 4 piezas de `arma/` (`pieza_hojuelas_mana`, `pieza_vasija_mana_llena`, `pieza_tablas_juntas`, `pieza_vara_florecida`) y 4 objetos de `tarjetas/` (`objeto_tortas_cebada`, `objeto_biblia`, `objeto_mochila`, `objeto_lampara_aceite`). Efectos de sonido, animaciones de celebración, carga de los 150 ejercicios reales y pruebas Web/Android.
 
+## 2026-12-23 · PWA publicada en Firebase Hosting
+
+- **Resultado.** El juego está en https://ebv-2027.web.app (proyecto `ebv-2027`, plan sin cambiar). Pasos para actualizarlo en `docs/Exportacion_Web.md`.
+- **Decisión.** Allan eligió el identificador, porque `ebv-2026` estaba ocupado. Los archivos se sirven con `no-cache` para que los dispositivos detecten las versiones nuevas.
+- **Verificación.** Los archivos servidos son idénticos a los exportados y la primera descarga ronda los 30 MB. Chrome con móvil emulado abre la dirección, la considera instalable y vuelve a abrirla sin red.
+- **Pendiente.** Instalar y probar en Android e iPhone reales. Decidir el plan de Firebase antes del evento, por el límite diario de descarga.
+
+## 2026-12-23 · Exportación Web y PWA
+
+- **Resultado.** `tools/exportar_web.ps1` genera `build/web/` (página) y `build/pwa/` (instalable y sin conexión), de unos 53 MB sin comprimir. Guía en `docs/Exportacion_Web.md`. Plantillas oficiales de Godot 4.8 instaladas en la PC original.
+- **Error corregido.** En el juego exportado las respuestas llegaban vacías: 140 de los 150 ejercicios eran inválidos. Los datos declaraban `@export var x: PackedStringArray = []`; ahora usan `PackedStringArray()`. El editor y las pruebas no lo muestran, así que el script de exportación se detiene si reaparece y borra `.godot/exported`, que conserva conversiones antiguas.
+- **Sin conexión.** La página de carga propia guarda el motor y los datos desde la primera visita y permite abrir la dirección de la carpeta (`/`) sin internet.
+- **Nombre e icono.** El proyecto pasa a llamarse «El Cofre de los Tesoros», como el logo. La carpeta de datos en Windows sigue siendo `EBV2026`, para conservar el avance y las capturas. Icono nuevo con el Arca y pantalla de carga con el logo; se retiró el icono de Godot.
+- **Verificación.** Chrome en Windows con toque emulado (412×915) y ventana ancha (1280×720): ambas versiones cargan sin errores del juego y Chrome considera instalable la PWA. Con el servidor apagado tras la primera visita se abrió, se resolvió `N1-P1-E1` y, al cerrar y reabrir, continuó en el ejercicio 2. Pasan las 23 pruebas; `word_order_flow_test` perdió un toque en la primera ejecución, con otra ventana de Godot abriéndose a la vez, y pasó en las tres repeticiones.
+- **Pendiente.** Aprobación visual del icono y la pantalla de carga. Probar en Android e iPhone reales: instalación, toque, lectura en voz alta y botón «atrás». Los demás formatos no se han jugado en navegador.
+
 ## 2026-12-23 · Cierre del banco visual: últimas 8 ilustraciones de Nivel 5 (73 / 73)
 
 - **Resultado.** Se generaron, convirtieron a PNG, importaron a `512 px` (WebP 0.85) y conectaron en `data/expedicion/nivel_5/` las últimas **8 ilustraciones** pendientes de Nivel 5:
