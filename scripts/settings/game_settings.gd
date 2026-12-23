@@ -4,15 +4,22 @@ extends RefCounted
 ## Se cambian en «Opciones». Los sonidos (también con el botón de las cabeceras) silencian el bus
 ## principal; la lectura en voz alta es un ajuste aparte, porque la voz del sistema no pasa por él.
 
+## Muestra «Modo debug» en «Opciones». PONER EN FALSE ANTES DE COMPARTIR EL JUEGO: también apaga el
+## modo en los dispositivos que lo dejaron activado.
+const DEBUG_OPTION := true
+
 const GAME_PATH := "user://ajustes.json"
 const KEY_SOUND := "sound_enabled"
 const KEY_VOICE := "voice_enabled"
 const KEY_DIFFICULTY := "difficulty"
+const KEY_DEBUG := "debug_enabled"
 
 var path: String
 var sound_enabled: bool = true
 var voice_enabled: bool = true
 var difficulty: StringName = Difficulty.JUNIOR
+## Todo desbloqueado y con botón «Saltar», para revisar los ejercicios.
+var debug_enabled: bool = false
 
 
 func _init(file_path: String = GAME_PATH) -> void:
@@ -29,6 +36,8 @@ static func load_from(file_path: String = GAME_PATH) -> GameSettings:
 				settings.sound_enabled = parsed[KEY_SOUND]
 			if parsed.get(KEY_VOICE) is bool:
 				settings.voice_enabled = parsed[KEY_VOICE]
+			if parsed.get(KEY_DEBUG) is bool:
+				settings.debug_enabled = parsed[KEY_DEBUG]
 			var saved_difficulty: Variant = parsed.get(KEY_DIFFICULTY)
 			if saved_difficulty is String and Difficulty.is_valid(StringName(saved_difficulty)):
 				settings.difficulty = StringName(saved_difficulty)
@@ -42,6 +51,7 @@ func save() -> bool:
 		return false
 	file.store_string(JSON.stringify({
 		KEY_SOUND: sound_enabled, KEY_VOICE: voice_enabled, KEY_DIFFICULTY: String(difficulty),
+		KEY_DEBUG: debug_enabled,
 	}, "\t"))
 	file.close()
 	return true
@@ -50,6 +60,7 @@ func save() -> bool:
 func apply() -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), not sound_enabled)
 	PromptNarrator.is_enabled = voice_enabled
+	ExpeditionProgress.unlock_all = DEBUG_OPTION and debug_enabled
 	if not voice_enabled:
 		PromptNarrator.stop()
 

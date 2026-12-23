@@ -75,4 +75,5 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
 - Aplica POO y SOLID: la escena maneja la interacción, el `Resource` guarda los datos, el controlador gestiona la secuencia y el progreso, y la comunicación usa señales tipadas.
 - En los `Resource`, inicializa las listas empaquetadas con `PackedStringArray()` / `PackedInt32Array()`, nunca con `[]`: en el editor funciona, pero en el juego exportado llegan vacías.
 - Prueba cada trivia nueva por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
+- Para revisar cualquier ejercicio sin desbloquearlo, activa «Modo debug» en «Opciones». Solo aparece con `GameSettings.DEBUG_OPTION`; ponlo en `false` antes de compartir el juego.
 - Actualiza `docs/BITACORA.md` al cerrar cada hito.

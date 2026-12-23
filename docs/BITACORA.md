@@ -235,6 +235,13 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación visual y técnica.** Las 3 tripletas de `diferencias/` miden exactamente `1152×864` (4:3) y se comprobaron con mapas de diferencias: todas preservan la escena original con exactamente 3 cambios en Fácil y 5 en Difícil. Se documentaron las diferencias reales en `assets/trivias/README.md` (en `dif_sacerdote_arca_*` los cambios están en faja, cortinas, flecos de alfombra y cola del turbante). También se revisaron visualmente `pieza_vasija_barro`, `pieza_resplandor_divino`, `pieza_flores_almendro`, las 3 bases nuevas, `escena_arca_mal_acomodada`, `escena_salon_mandamientos`, `retrato_aaron` y `objeto_gafas_perdon`.
 - **Pendiente.** Solo **8 ilustraciones**, todas de Nivel 5: 4 piezas de `arma/` (`pieza_hojuelas_mana`, `pieza_vasija_mana_llena`, `pieza_tablas_juntas`, `pieza_vara_florecida`) y 4 objetos de `tarjetas/` (`objeto_tortas_cebada`, `objeto_biblia`, `objeto_mochila`, `objeto_lampara_aceite`). Efectos de sonido, animaciones de celebración, carga de los 150 ejercicios reales y pruebas Web/Android.
 
+## 2026-12-23 · Modo debug en «Opciones»
+
+- **Resultado.** «Opciones» ofrece «Modo debug»: abre todos los niveles y puntos, y «Saltar» (o la tecla N en PC) pasa al siguiente ejercicio. Publicado en https://ebv-2027.web.app para revisar en celulares.
+- **Flag.** `GameSettings.DEBUG_OPTION`, ahora en `true`. En `false` desaparece la opción y se apaga el modo donde haya quedado activado. **Ponerlo en `false` y volver a publicar antes de compartir el juego.**
+- **Arquitectura.** El ajuste activa `ExpeditionProgress.unlock_all`; el avance va en archivos `debug_…`, sin tocar el normal. Mientras el flag esté activo, el panel ocupa el lugar de la nota «Siempre puedes leer» y la brújula es algo menor.
+- **Verificación.** `tests/game/debug_mode_test.tscn` recorre los 150 ejercicios; pasan las otras cuatro pruebas del juego. Comprobado con toque emulado en la PWA.
+
 ## 2026-12-23 · PWA publicada en Firebase Hosting
 
 - **Resultado.** El juego está en https://ebv-2027.web.app (proyecto `ebv-2027`, plan sin cambiar). Pasos para actualizarlo en `docs/Exportacion_Web.md`.

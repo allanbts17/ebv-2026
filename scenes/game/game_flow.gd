@@ -30,6 +30,7 @@ const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_s
 const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
 const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
+const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 
@@ -88,6 +89,7 @@ func show_options() -> void:
 	screen.show_options(_settings, true)
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
+	screen.debug_toggled.connect(_toggle_debug.bind(screen))
 	screen.back_requested.connect(show_title)
 	screen.primary_pressed.connect(show_title)
 
@@ -127,6 +129,8 @@ func open_point(point_index: int) -> void:
 	session.point_completed.connect(show_point_complete.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _progress, _store)
+	if ExpeditionProgress.unlock_all:
+		session.add_child(DEBUG_SKIP_SCENE.instantiate())
 
 
 ## «¡Punto completado!» tras el último ejercicio del punto abierto, también al repetirlo.
@@ -354,6 +358,15 @@ func _toggle_voice(screen: OptionsScreen) -> void:
 	screen.set_voice_enabled(_settings.voice_enabled)
 
 
+## El modo debug tiene su propio avance, para no mezclarlo con el del niño.
+func _toggle_debug(screen: OptionsScreen) -> void:
+	_settings.debug_enabled = not _settings.debug_enabled
+	_settings.apply()
+	_settings.save()
+	_load_progress()
+	screen.set_debug_enabled(_settings.debug_enabled)
+
+
 ## Cambia de dificultad: carga su avance, sin tocar el de la otra.
 func _on_difficulty_selected(difficulty: StringName) -> void:
 	_settings.difficulty = difficulty
@@ -362,7 +375,10 @@ func _on_difficulty_selected(difficulty: StringName) -> void:
 
 
 func _load_progress() -> void:
-	_store = ProgressStore.for_difficulty(_settings.difficulty, progress_path_format)
+	var path_format := progress_path_format
+	if ExpeditionProgress.unlock_all:
+		path_format = path_format.replace("user://", "user://debug_")
+	_store = ProgressStore.for_difficulty(_settings.difficulty, path_format)
 	_progress = _store.load_progress()
 
 

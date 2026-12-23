@@ -19,6 +19,9 @@ enum LevelState { LOCKED, AVAILABLE, COMPLETED }
 const KEY_DONE := "done"
 const KEY_COMPLETED := "completed"
 
+## Modo debug (`GameSettings.apply`): ningún nivel ni punto se bloquea.
+static var unlock_all: bool = false
+
 var difficulty: StringName = Difficulty.JUNIOR
 
 ## Clave «nivel/punto» → { "done": int, "completed": bool }.
@@ -35,7 +38,7 @@ static func point_key(level: LevelData, point_index: int) -> String:
 func get_point_state(level: LevelData, point_index: int) -> PointState:
 	if is_point_completed(level, point_index):
 		return PointState.COMPLETED
-	if point_index > 0 and not is_point_completed(level, point_index - 1):
+	if not unlock_all and point_index > 0 and not is_point_completed(level, point_index - 1):
 		return PointState.LOCKED
 	if get_completed_exercises(level, point_index) > 0:
 		return PointState.IN_PROGRESS
@@ -87,7 +90,7 @@ func is_level_completed(level: LevelData) -> bool:
 func get_level_state(expedition: ExpeditionData, level_index: int) -> LevelState:
 	if is_level_completed(expedition.get_level(level_index)):
 		return LevelState.COMPLETED
-	if level_index > 0 and not is_level_completed(expedition.get_level(level_index - 1)):
+	if not unlock_all and level_index > 0 and not is_level_completed(expedition.get_level(level_index - 1)):
 		return LevelState.LOCKED
 	return LevelState.AVAILABLE
 
