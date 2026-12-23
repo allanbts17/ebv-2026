@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lupa.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_brujula.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_gafas_perdon.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("La lupa de exploración", "La brújula del mapa", "Las Gafas del Perdón")
+correct_index = 2
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "En nuestra clase sirvieron para recordar que, así como protegen nuestros ojos del brillo del sol, Jesús intercede para acercarnos a Dios sin miedo. ¿Qué somos?"
+hint = "Es un accesorio que se coloca delante de los ojos para poder ver la luz sin dañarse."
+explanation = "¡Muy bien! Jesús es el único intercesor que nos presenta confiadamente delante del Padre."

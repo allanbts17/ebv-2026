@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+word = "CONFIAR"
+prompt = "Ordena las letras para formar la actitud diaria que Dios nos enseña con el maná."
+hint = "Empieza con C y significa creer con seguridad en el cuidado de Dios."
+explanation = "¡Excelente! Confiar en Dios cada día abre las puertas de la paz y la gratitud."

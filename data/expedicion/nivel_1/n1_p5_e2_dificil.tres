@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Donde hay ___, allí habita Dios»"
+options = PackedStringArray("prisa", "reverencia", "distracción")
+correct_index = 1
+prompt = "Completa el lema del día."
+explanation = "¡Muy bien! La reverencia convierte nuestro corazón en un pequeño santuario para el Señor."

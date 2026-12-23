@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Hacia el centro, donde brillaba la gloria de Dios", "Hacia afuera, mirando al pueblo")
+correct_index = 0
+prompt = "¿Hacia dónde miraban los rostros de los querubines?"
+explanation = "¡Correcto! Ellos fijaban su mirada en Dios y nos enseñan a no distraernos al adorar."

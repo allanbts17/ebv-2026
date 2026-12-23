@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/game/game_flow.gd" id="1_flow"]
-[ext_resource type="Resource" path="res://data/expedicion_prueba/expedicion_prueba.tres" id="2_expedition"]
+[ext_resource type="Resource" path="res://data/expedicion/expedicion.tres" id="2_expedition"]
 [ext_resource type="PackedScene" path="res://scenes/ui/info_dialog.tscn" id="3_dialog"]
 [ext_resource type="Script" path="res://scripts/ui/tap_shield.gd" id="4_shield"]
 

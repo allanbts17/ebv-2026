@@ -9,6 +9,8 @@ extends TriviaExerciseView
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const LETTERS := "ABCDEF"
 const TEXT_SIZE := 32
+const LONG_TEXT_SIZE := 26
+const LONG_TEXT_CHARS := 45
 const CAPTION_SIZE := 27
 
 var _data: ChoiceExerciseData
@@ -60,6 +62,23 @@ func _letter_for(option_index: int) -> String:
 	return "" if _uses_row() else LETTERS[option_index]
 
 
+## Tamaño de letra para las opciones.
+func _text_size() -> int:
+	return CAPTION_SIZE if _data.has_images() else (LONG_TEXT_SIZE if _has_long_text() else TEXT_SIZE)
+
+
+func _has_long_text() -> bool:
+	for option in _data.options:
+		if option.length() > LONG_TEXT_CHARS:
+			return true
+	return false
+
+
+## Altura mínima propia de cada tarjeta; 0 conserva la de la escena.
+func _card_min_height() -> float:
+	return 0.0
+
+
 ## Marca la tarjeta elegida. Las subclases pueden mostrar algo más, como la frase completa.
 func _show_answer(option_index: int, is_correct: bool) -> void:
 	_cards[option_index].set_state(ChoiceCard.State.CORRECT if is_correct else ChoiceCard.State.WRONG)
@@ -69,7 +88,10 @@ func _add_card(option_index: int) -> void:
 	var card := CARD_SCENE.instantiate() as ChoiceCard
 	_card_box.add_child(card)
 	card.setup(_data.options[option_index], _data.get_option_image(option_index), _letter_for(option_index))
-	card.set_text_size(CAPTION_SIZE if _data.has_images() else TEXT_SIZE)
+	if _card_min_height() > 0.0:
+		card.custom_minimum_size.y = _card_min_height()
+	card.set_text_size(_text_size())
+	card.fit_height_to_content()
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
 

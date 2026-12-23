@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Para asustarnos y quitarnos la alegría", "Porque nos ama y quiere protegernos")
+correct_index = 1
+prompt = "¿Por qué nos dio Dios los Diez Mandamientos?"
+explanation = "¡Correcto! Los mandamientos son un cerco de amor protector que nos ayuda a vivir felices y en paz."

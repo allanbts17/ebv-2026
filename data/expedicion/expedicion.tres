@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ExpeditionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/expedition_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/progress/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1_campamento_base.tres" id="3"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_2_valle_aguas.tres" id="4"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_3_cumbre_piedra.tres" id="5"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_4_oasis_escondido.tres" id="6"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_5_santuario.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="8"]
+[ext_resource type="Resource" path="res://data/carta/carta_sellada.tres" id="9"]
+
+[resource]
+script = ExtResource("1")
+levels = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")])
+map_background = ExtResource("8")
+map_heights = PackedFloat32Array(0.86, 0.7, 0.51, 0.315, 0.13)
+letter = ExtResource("9")

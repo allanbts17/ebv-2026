@@ -5,7 +5,8 @@ extends TriviaExerciseData
 ## necesarias y algunas de sobra, para que haya que contar.
 
 const MAX_BASKETS := 3
-const MAX_TARGET := 6
+## Doce fichas caben dibujadas en una canasta (BasketTokens).
+const MAX_TARGET := 12
 const MAX_EXTRA_TOKENS := 4
 
 ## Nombre visible de cada canasta, como «Mochila» o «Ana».

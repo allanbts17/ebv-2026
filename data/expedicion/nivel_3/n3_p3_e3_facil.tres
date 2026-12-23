@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/provisional/semaforo_verde.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/provisional/semaforo_rojo.svg" id="3"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Luz verde — Obedece a Dios", "Luz roja — No obedece")
+correct_index = 0
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3")])
+prompt = "Semáforo de decisiones: «Ves una figura que todos tocan para 'tener suerte' y decides recordar que solo Dios tiene poder». ¿Luz verde o luz roja?"
+explanation = "¡Luz verde! Adoramos a Dios con el corazón, no a objetos ni figuras."

@@ -9,7 +9,7 @@ Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un n
 ## Reglas comunes
 - **Estructura definitiva:** 5 niveles × 5 puntos por nivel × 3 ejercicios por punto = **15 ejercicios por nivel** en cada dificultad (**75 Fácil + 75 Difícil = 150 ejercicios en total**). La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el avance correspondiente.
 - **Dos niveles de dificultad por edad:**
-  - **Fácil (5–9 años — Pequeños Exploradores):** lectura mínima, apoyo visual obligatorio, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo y audio automático sugerido.
+  - **Fácil (5–9 años — Pequeños Exploradores):** lectura mínima, apoyo visual en los formatos gráficos, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo y audio automático sugerido.
   - **Difícil (10–14 años — Grandes Arqueólogos):** mayor comprensión bíblica y aplicación cotidiana, 3 opciones con distractores cercanos, 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos y audio bajo demanda.
 - **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
 - **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; **la pista (`hint`) es opcional** y solo se muestra si ayuda a razonar sin hacer el ejercicio demasiado fácil o evidente (si el campo está vacío, se muestra solo un mensaje breve de ánimo). Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
@@ -44,7 +44,7 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 ### Relacionar, ordenar y completar
 
 #### 5. Pareo
-- **Cómo se juega:** Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas; una combinación equivocada se suelta y permite volver a elegir.
+- **Cómo se juega:** Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas; una combinación equivocada se suelta y permite volver a elegir. Ambos niveles funcionan con tarjetas de texto claro y breve (sin requerir imágenes).
 - **Regla de acierto:** Termina cuando se forman todas las parejas (3 en Fácil, 4 en Difícil).
 
 #### 6. Ordena la historia
@@ -62,7 +62,7 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 ### Seleccionar, contar, decidir y observar
 
 #### 9. Elige todas las que encajan
-- **Cómo se juega:** Marca o desmarca tarjetas y pulsa «Listo» al terminar.
+- **Cómo se juega:** Marca o desmarca tarjetas y pulsa «Listo» al terminar. Ambos niveles funcionan con tarjetas de texto claro y breve (sin requerir imágenes).
 - **Regla de acierto:** La selección debe incluir todos los elementos válidos. Si faltan o sobran tarjetas, la pista indica qué revisar.
 
 #### 10. Cuenta y reparte

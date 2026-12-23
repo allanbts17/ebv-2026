@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Solo a los más fuertes y rápidos", "A quienes están dispuestos a ayudar con humildad")
+correct_index = 1
+prompt = "¿A quién escoge Dios para servirle?"
+explanation = "¡Correcto! Dios no busca a los más famosos ni fuertes, sino a los que tienen un corazón dispuesto."

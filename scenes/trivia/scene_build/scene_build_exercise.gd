@@ -6,11 +6,15 @@ extends TriviaExerciseView
 ## Poner una pieza en un lugar ocupado devuelve la anterior. «Listo» (en el pie común) comprueba
 ## cuando todos los lugares tienen pieza; las bien puestas quedan fijas y las demás conservan la
 ## marca «revisa» hasta el siguiente toque. La ayuda resuelve el siguiente paso: devuelve las
-## piezas no fijas, señala un lugar libre y una pieza que encaja en él.
+## piezas no fijas, señala un lugar libre y una pieza que encaja en él. Las piezas que no van en la
+## escena (distractores) se quedan en la bandeja.
 
 const TILE_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const SLOT_SCENE: PackedScene = preload("res://scenes/trivia/scene_build/build_slot.tscn")
 const TILE_SIZE := Vector2(130, 132)
+## Con cinco piezas, la bandeja sigue en una sola fila.
+const NARROW_TILE_SIZE := Vector2(118, 132)
+const MAX_WIDE_TILES := 4
 const TILE_FONT_SIZE := 20
 ## Lado mínimo de una zona táctil, aunque la pieza se vea pequeña.
 const MIN_TOUCH_SIZE := Vector2(96.0, 96.0)
@@ -47,13 +51,14 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as SceneBuildExerciseData
 	assert(_data != null and _data.is_valid(), "Datos de «Arma la escena» no válidos.")
 	_remove_children()
-	_slots = OrderSlots.new(_data.get_piece_count())
+	_slots = OrderSlots.new(_data.get_slot_count())
 	_selected_piece = NONE
 	_is_checked = false
 	_clear_hint()
 	_base_image.texture = _data.base_image
-	for index in _data.get_piece_count():
+	for index in _data.get_slot_count():
 		_slot_buttons.append(_create_slot(index))
+	for index in _data.get_piece_count():
 		_tiles.append(_create_tile(index))
 	_refresh()
 
@@ -82,7 +87,7 @@ func reveal_help() -> void:
 
 
 func get_help_message() -> String:
-	return "Toca la pieza marcada «toca» y luego el lugar marcado «aquí». Después coloca las demás y pulsa «Listo»."
+	return "Toca la pieza marcada «toca» y luego el lugar marcado «aquí». Después completa los demás lugares y pulsa «Listo»."
 
 
 func get_intro_message() -> String:
@@ -184,7 +189,7 @@ func _create_slot(index: int) -> BuildSlot:
 func _create_tile(index: int) -> OrderBox:
 	var tile := TILE_SCENE.instantiate() as OrderBox
 	_tray.add_child(tile)
-	tile.setup(TILE_SIZE, TILE_FONT_SIZE)
+	tile.setup(TILE_SIZE if _data.get_piece_count() <= MAX_WIDE_TILES else NARROW_TILE_SIZE, TILE_FONT_SIZE)
 	tile.pressed.connect(_on_tile_pressed.bind(index))
 	return tile
 
@@ -205,7 +210,7 @@ func _refresh() -> void:
 	for piece_index in _tiles.size():
 		_show_tile(piece_index)
 	var placed := _data.get_piece_count() - _count_free_pieces()
-	_placed_label.text = "%d de %d piezas colocadas" % [placed, _data.get_piece_count()]
+	_placed_label.text = "%d de %d piezas colocadas" % [placed, _data.get_slot_count()]
 	_layout()
 
 
@@ -256,6 +261,10 @@ func _layout() -> void:
 	var base_rect := get_shown_base_rect()
 	_base_image.position = base_rect.position
 	_base_image.size = base_rect.size
+	var areas: Array[Rect2] = []
+	for area in _data.slot_areas:
+		areas.append(ImageFitting.to_shown(area, base_rect))
 	for slot in _slot_buttons:
-		var piece_rect := ImageFitting.to_shown(_data.slot_areas[slot.slot_index], base_rect)
+		var piece_rect := areas[slot.slot_index]
 		slot.place(ImageFitting.grow_to_min(piece_rect, MIN_TOUCH_SIZE), piece_rect)
+		slot.set_touch_areas(piece_rect, areas)

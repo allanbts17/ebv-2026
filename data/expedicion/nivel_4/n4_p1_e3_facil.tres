@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Con un milagro hermoso de flores y frutos", "Con gritos y peleas")
+correct_index = 0
+prompt = "¿Cómo decidió Dios responder a las dudas y quejas del pueblo sobre el liderazgo de Aarón?"
+explanation = "¡Sí! Dios siempre enseña con amor y mostró su elección con un milagro de vida."

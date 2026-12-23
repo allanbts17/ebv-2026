@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_monte_sinai.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Nube espesa", "Fuego", "Barrera")
+target_areas = Array[Rect2]([Rect2(0, 0, 1, 0.4), Rect2(0.38, 0.16, 0.24, 0.24), Rect2(0.02, 0.69, 0.97, 0.16)])
+prompt = "En esta escena del Monte Sinaí, encuentra los 3 elementos que anunció la Biblia: la nube espesa, el fuego y la barrera al pie del monte."
+hint = "Observa desde la cima del monte hasta la base donde esperaba el pueblo."
+explanation = "¡Excelente observación! Todo el monte mostró la majestad y santidad del Legislador."

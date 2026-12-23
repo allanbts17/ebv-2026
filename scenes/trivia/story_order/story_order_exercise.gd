@@ -2,11 +2,15 @@ class_name StoryOrderExerciseView
 extends OrderingExerciseView
 ## «Ordena la historia» (GDD §6): cada ficha es una viñeta. Tras un error se señala solo la
 ## primera posición que conviene revisar; las viñetas anteriores quedan fijas y las demás se
-## devuelven tocándolas.
+## devuelven tocándolas. Sin dibujos, las viñetas son más anchas para leer pies largos: tres en una
+## fila o cuatro en dos filas.
 
 const SLOT_SIZE := Vector2(150, 178)
 const PANEL_SIZE := Vector2(150, 156)
+const TEXT_PANEL_SIZE := Vector2(208, 166)
+const WIDE_TEXT_PANEL_SIZE := Vector2(318, 102)
 const CAPTION_FONT_SIZE := 22
+const WIDE_TEXT_FONT_SIZE := 20
 
 var _data: StoryOrderExerciseData
 
@@ -42,15 +46,23 @@ func _get_empty_slot_text(slot_index: int) -> String:
 
 
 func _get_slot_size() -> Vector2:
-	return SLOT_SIZE
+	return SLOT_SIZE if _has_images() else _text_panel_size()
 
 
 func _get_tile_size() -> Vector2:
-	return PANEL_SIZE
+	return PANEL_SIZE if _has_images() else _text_panel_size()
 
 
 func _get_font_size() -> int:
-	return CAPTION_FONT_SIZE
+	return WIDE_TEXT_FONT_SIZE if not _has_images() and _data.get_panel_count() > 3 else CAPTION_FONT_SIZE
+
+
+func _has_images() -> bool:
+	return not _data.images.is_empty()
+
+
+func _text_panel_size() -> Vector2:
+	return WIDE_TEXT_PANEL_SIZE if _data.get_panel_count() > 3 else TEXT_PANEL_SIZE
 
 
 func _select_wrong_slots(correct_by_slot: Array[bool]) -> Array[int]:

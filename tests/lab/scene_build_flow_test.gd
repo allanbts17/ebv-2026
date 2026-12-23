@@ -10,6 +10,7 @@ extends LabFlowTest
 const TENT_SAMPLE := 11
 const FLAGS_SAMPLE := 12
 const ARCA_SAMPLE := 20
+const DISTRACTOR_SAMPLE := 26
 const LEFT := 0
 const ROOF := 1
 const RIGHT := 2
@@ -37,6 +38,7 @@ func _run() -> void:
 	await _walk_restart_and_double_taps()
 	await _walk_distinct_pieces_and_layout()
 	await _walk_arca_sample()
+	await _walk_distractor_sample()
 	get_window().size = WIDE_SIZE
 	await _open_sample(TENT_SAMPLE)
 	await _frames(6)
@@ -212,7 +214,35 @@ func _walk_arca_sample() -> void:
 	await _click(_back())
 
 
+## Una pieza que no va en la escena: ponerla es un error, la ayuda no la señala y al acertar se
+## queda en la bandeja.
+func _walk_distractor_sample() -> void:
+	await _open_sample(DISTRACTOR_SAMPLE)
+	_check(_slots().size() == 1 and _tiles().size() == 2, "con un distractor hay más piezas que lugares")
+	for attempt in 2:
+		await _place(0, 0)
+		await _press_primary()
+		_check(_feedback_state() == TriviaFeedback.State.WRONG and not _round().is_solved(), "poner el distractor es un error (%d)" % (attempt + 1))
+		await _click(_slot(0))
+	await _press_help()
+	_check(_tiles()[1].state == TS.HINTED and _tiles()[0].state == TS.FILLED, "la ayuda señala la pieza que sí va")
+	await _place(1, 0)
+	_check(not _ready_button().disabled, "«Listo» no espera al distractor")
+	await _press_primary()
+	_check(_round().is_solved() and _tiles()[0].state == TS.FILLED, "se resuelve con el distractor en la bandeja")
+	await _click(_back())
+
+
+func _check_touch_areas() -> void:
+	var own := Rect2(0, 0, 50, 10)
+	var neighbors: Array[Rect2] = [own, Rect2(0, 12, 50, 10)]
+	_check(ImageFitting.owns_point(Vector2(5, 5), own, neighbors), "una zona recibe los toques de su zona real")
+	_check(not ImageFitting.owns_point(Vector2(5, 15), own, neighbors), "una zona agrandada cede los toques de su vecina")
+	_check(ImageFitting.owns_point(Vector2(5, 11), own, neighbors), "conserva el espacio entre las dos")
+
+
 func _check_data_and_slots() -> void:
+	_check_touch_areas()
 	var texture := PlaceholderTexture2D.new()
 	var data := SceneBuildExerciseData.new()
 	data.prompt = "Prueba"
@@ -228,6 +258,13 @@ func _check_data_and_slots() -> void:
 	_check(data.get_scene_bounds().is_equal_approx(Rect2(0, -0.5, 1.3, 1.5)), "la escena abarca los lugares que salen de la base")
 	data.slot_kinds = PackedStringArray(["x", "x"])
 	_check(not data.is_valid(), "rechaza lugares sin una pieza que encaje")
+	data.slot_areas = [Rect2(0, 0, 1, 1)]
+	data.slot_kinds = PackedStringArray(["x"])
+	_check(data.is_valid() and data.get_slot_count() == 1, "acepta una pieza de más de otra clase")
+	data.piece_kinds = PackedStringArray(["x", "x"])
+	_check(not data.is_valid(), "rechaza una pieza de más que también encajaría")
+	data.piece_kinds = PackedStringArray(["x", "y"])
+	data.slot_areas = [Rect2(0, -0.5, 1, 0.5), Rect2(1.0, 0.2, 0.3, 0.3)]
 	data.slot_kinds = PackedStringArray(["y", "x"])
 	data.piece_images = [texture]
 	_check(not data.is_valid(), "rechaza listas de distinto tamaño")
@@ -248,7 +285,7 @@ func _place(piece_index: int, slot_index: int) -> void:
 
 
 func _wait_remove_guard() -> void:
-	await get_tree().create_timer(SceneBuildExerciseView.REMOVE_GUARD_MSEC / 1000.0 + 0.05).timeout
+	await _wait(SceneBuildExerciseView.REMOVE_GUARD_MSEC / 1000.0 + 0.05)
 
 
 func _view() -> SceneBuildExerciseView:

@@ -22,6 +22,9 @@ const STATE_LOOKS := {
 const EMPTY_EDGE := Color("af8c5c")
 const EMPTY_TEXT := Color("79552b")
 const USED_ALPHA := 0.31
+## Los pies y nombres en letra pequeña llevan los renglones más juntos, para que quepan.
+const SMALL_FONT_SIZE := 22
+const TIGHT_LINE_SPACING := -6
 const TITLE_FONT: Font = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const BODY_FONT: Font = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 
@@ -41,6 +44,8 @@ func setup(box_size: Vector2, font_size: int, is_slot: bool = false, use_title_f
 	_is_slot = is_slot
 	_text_label.add_theme_font_override("font", TITLE_FONT if use_title_font else BODY_FONT)
 	_text_label.add_theme_font_size_override("font_size", font_size)
+	if font_size <= SMALL_FONT_SIZE:
+		_text_label.add_theme_constant_override("line_spacing", TIGHT_LINE_SPACING)
 	show_state(State.EMPTY)
 
 

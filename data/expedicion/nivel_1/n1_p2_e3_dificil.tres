@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("A Jesús, nuestro verdadero Sumo Sacerdote", "A los ángeles del cielo", "Al rey de Israel")
+correct_index = 0
+prompt = "¿A quién representaba el Sumo Sacerdote Aarón con su servicio en el Lugar Santísimo?"
+hint = "Es el único que dio su propia vida para ofrecernos perdón y salvación."
+explanation = "¡Exacto! El servicio de Aarón era una señal que apuntaba a Jesús y su sacrificio por nosotros."

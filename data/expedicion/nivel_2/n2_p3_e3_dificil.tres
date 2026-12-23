@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Porque es tan santa y brillante que necesitamos a Jesús como intercesor para acercarnos", "Porque está demasiado lejos para escucharnos", "Porque solo podemos orar cuando es de día")
+correct_index = 0
+prompt = "En la analogía de Las Gafas del Perdón, ¿por qué se compara la presencia de Dios con el sol?"
+hint = "Recuerda por qué no podemos mirar al sol directamente sin protección."
+explanation = "¡Brillante! A través de Jesús podemos disfrutar de la presencia, el amor y el perdón de Dios sin temor."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Lo ignoro y sigo corriendo", "Me acerco, le doy un abrazo y lo invito a jugar")
+correct_index = 1
+prompt = "Ves a un compañero triste en el recreo porque nadie juega con él. ¿Qué harías tú?"
+explanation = "¡Hermoso corazón de servicio! Animar a quien está triste hace florecer tu vida."

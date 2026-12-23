@@ -22,6 +22,8 @@ var target_index: int = SceneSearchProgress.NONE
 var target_name: String = ""
 var state: State = State.HIDDEN
 var _shows_found_name: bool = true
+var _own_area := Rect2()
+var _all_areas: Array[Rect2] = []
 
 @onready var _tag: PanelContainer = %Tag
 @onready var _status_label: Label = %StatusText
@@ -68,6 +70,17 @@ func _fit_tag() -> void:
 		_status_label.custom_minimum_size.x = max_width - padding
 	_tag.reset_size()
 	_tag.position = Vector2((size.x - _tag.size.x) / 2.0, size.y + TAG_GAP)
+
+
+## Zonas reales, en coordenadas del padre: la propia y las de todas. Un toque en la zona real de
+## una vecina le corresponde a ella, aunque esta zona agrandada la cubra.
+func set_touch_areas(own: Rect2, all_areas: Array[Rect2]) -> void:
+	_own_area = own
+	_all_areas = all_areas
+
+
+func _has_point(point: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, size).has_point(point) and ImageFitting.owns_point(point + position, _own_area, _all_areas)
 
 
 func _draw() -> void:

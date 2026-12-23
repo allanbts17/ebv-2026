@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_vara_original.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_vara_facil_3.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+original_image = ExtResource("2")
+scene_image = ExtResource("3")
+target_names = PackedStringArray("Brote junto a la flor", "Hojas de arriba", "Almendra y hoja de abajo")
+target_areas = Array[Rect2]([Rect2(0.765, 0.12, 0.145, 0.17), Rect2(0.28, 0.19, 0.2, 0.31), Rect2(0.19, 0.59, 0.21, 0.33)])
+prompt = "Encuentra las 3 diferencias en el dibujo de la vara florecida."
+hint = "Mira con cuidado al lado de la flor, las hojas de arriba y las almendras de abajo."
+explanation = "¡Excelente ojo! Así como observaste cada detalle de la vara, Dios ve cada gesto de servicio."

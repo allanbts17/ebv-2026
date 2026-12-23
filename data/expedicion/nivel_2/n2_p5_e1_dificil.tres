@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+word = "PERDÓN"
+prompt = "Ordena las letras para formar el valor principal que descubrimos en el Propiciatorio."
+hint = "Empieza con P y lleva tilde en la O."
+explanation = "¡Excelente! El Propiciatorio es el símbolo eterno del perdón y la misericordia de Dios."

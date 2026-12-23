@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_sacerdote_arca_original.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_sacerdote_arca_dificil_5.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+original_image = ExtResource("2")
+scene_image = ExtResource("3")
+target_names = PackedStringArray("Cola del turbante", "Faja del sacerdote", "Borla de la cortina derecha", "Borla de la cortina izquierda", "Flecos de la alfombra")
+target_areas = Array[Rect2]([Rect2(0.77, 0.195, 0.075, 0.1), Rect2(0.665, 0.52, 0.185, 0.42), Rect2(0.95, 0.385, 0.05, 0.21), Rect2(0, 0.39, 0.06, 0.22), Rect2(0, 0.84, 0.21, 0.16)])
+prompt = "Encuentra las 5 diferencias entre las dos escenas del sacerdote y el Arca."
+hint = "Revisa el turbante y la cintura del sacerdote, las dos cortinas y el borde de la alfombra."
+explanation = "¡Excelente atención! Cada detalle del Santuario nos recuerda cuánto cuida Dios nuestra relación con Él."

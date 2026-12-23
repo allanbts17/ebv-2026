@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_items = PackedStringArray("Obedecer y ayudar a papá y mamá", "Devolver algo encontrado", "Decir siempre la verdad")
+right_items = PackedStringArray("Honra a tus padres", "No hurtarás", "No mentirás")
+prompt = "Une cada acción con el mandamiento que enseña."
+hint = "Devolver lo que no es tuyo tiene que ver con respetar lo ajeno."
+explanation = "¡Genial! Obedecer los mandamientos es la mejor manera de mostrar amor cada día."

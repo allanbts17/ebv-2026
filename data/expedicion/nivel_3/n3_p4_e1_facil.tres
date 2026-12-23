@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Lo devuelvo o se lo entrego a la maestra", "Lo guardo en mi mochila rápido")
+correct_index = 0
+prompt = "Encuentras un lápiz muy bonito en el salón que no es tuyo. ¿Qué harías tú?"
+explanation = "¡Muy bien! Devolver lo que encuentras demuestra respeto por lo ajeno y amor a Dios."

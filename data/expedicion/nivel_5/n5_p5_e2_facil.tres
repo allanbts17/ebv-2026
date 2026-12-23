@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PairingExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/pairing_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_items = PackedStringArray("Querubines", "Tablas de la Ley", "Maná")
+right_items = PackedStringArray("Reverencia", "Amor y respeto", "Confianza y gratitud")
+prompt = "Repaso final de la expedición: une los 3 tesoros con su valor."
+hint = "Recuerda el viaje desde El Campamento Base hasta El Santuario."
+explanation = "¡Increíble! Ya recuerdas los grandes tesoros de toda la expedición."

@@ -78,7 +78,7 @@ func _check_store() -> void:
 	_check(store.load_progress().get_completed_exercises(_level(), 0) == 1, "carga el avance guardado")
 	store.clear()
 	_check(not FileAccess.file_exists(SCRATCH_PATH), "borra el archivo de avance")
-	_check(ProgressStore.for_difficulty(Difficulty.JUNIOR).path != TEST_PROGRESS_PATH, "las pruebas no usan el archivo del juego")
+	_check(ProgressStore.for_difficulty(Difficulty.JUNIOR).path != _progress_path(), "las pruebas no usan el archivo del juego")
 
 
 # --- Recorrido -----------------------------------------------------------------
@@ -188,14 +188,14 @@ func _walk_second_point_wide() -> void:
 
 
 func _walk_clear_progress() -> void:
-	await get_tree().create_timer(TriviaLab.TAP_GUARD_SECONDS).timeout
+	await _wait(TriviaLab.TAP_GUARD_SECONDS)
 	var button := _lab.find_child("ClearProgressButton", true, false) as Button
 	_scroll_to(button)
 	await _frames()
 	await _click(button)
 	_check(_point_text(0).contains("Disponible") and _point_text(1).contains("Bloqueado"),
 		"borrar el avance vuelve al inicio")
-	_check(not FileAccess.file_exists(TEST_PROGRESS_PATH), "borra el archivo de avance de prueba")
+	_check(not FileAccess.file_exists(_progress_path()), "borra el archivo de avance de prueba")
 
 
 # --- Ayudantes -----------------------------------------------------------------
@@ -210,7 +210,7 @@ func _click(target: Control) -> void:
 
 
 func _open_point(point_index: int) -> void:
-	await get_tree().create_timer(TriviaLab.TAP_GUARD_SECONDS).timeout
+	await _wait(TriviaLab.TAP_GUARD_SECONDS)
 	var button := _point_buttons()[point_index]
 	_scroll_to(button)
 	await _frames()
@@ -250,7 +250,7 @@ func _reload_lab() -> void:
 	remove_child(_lab)
 	_lab.queue_free()
 	_lab = LAB_SCENE.instantiate() as TriviaLab
-	_lab.progress_path = TEST_PROGRESS_PATH
+	_lab.progress_path = _progress_path()
 	add_child(_lab)
 	await _frames()
 
@@ -268,7 +268,7 @@ func _progress() -> ExpeditionProgress:
 
 
 func _saved() -> ExpeditionProgress:
-	return ProgressStore.new(TEST_PROGRESS_PATH).load_progress()
+	return ProgressStore.new(_progress_path()).load_progress()
 
 
 func _exercise() -> TriviaExerciseData:

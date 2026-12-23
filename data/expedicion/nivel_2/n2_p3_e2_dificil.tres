@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SelectAllExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/select_all_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Nos permite acercarnos a Dios con confianza", "Significa que hacer lo malo no importa", "Es un regalo que Jesús ya pagó", "Dios nos da una nueva oportunidad cuando fallamos", "Solo lo ganamos si nunca cometemos errores")
+correct_indices = PackedInt32Array(0, 2, 3)
+prompt = "Selecciona las 3 afirmaciones verdaderas sobre el perdón de Dios."
+hint = "Recuerda que el perdón es un regalo de gracia, no algo que ganamos por ser perfectos."
+explanation = "¡Muy bien! El perdón es gratuito para nosotros porque Jesús ya pagó el precio con su vida."

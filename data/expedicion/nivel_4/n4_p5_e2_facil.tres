@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Aquí estoy, Señor. No quiero poder... quiero ___»"
+options = PackedStringArray("servir", "mandar")
+correct_index = 0
+prompt = "Completa la oración de Aarón."
+explanation = "¡Exacto! Servir a Dios y a los demás con alegría es un tesoro que Dios honra."

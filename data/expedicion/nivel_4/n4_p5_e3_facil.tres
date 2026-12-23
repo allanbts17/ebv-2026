@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/base_vara_seca.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_hojas_verdes.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_flores_almendro.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_almendras.png" id="5"]
+
+[sub_resource type="AtlasTexture" id="Recorte_1"]
+atlas = ExtResource("2")
+region = Rect2(0, 86, 1152, 708)
+
+[sub_resource type="AtlasTexture" id="Recorte_2"]
+atlas = ExtResource("3")
+region = Rect2(82, 60, 336, 378)
+
+[sub_resource type="AtlasTexture" id="Recorte_3"]
+atlas = ExtResource("4")
+region = Rect2(106, 90, 302, 334)
+
+[sub_resource type="AtlasTexture" id="Recorte_4"]
+atlas = ExtResource("5")
+region = Rect2(114, 114, 284, 288)
+
+[resource]
+script = ExtResource("1")
+base_image = SubResource("Recorte_1")
+piece_names = PackedStringArray("Hojas verdes", "Flores", "Almendras")
+piece_images = Array[Texture2D]([SubResource("Recorte_2"), SubResource("Recorte_3"), SubResource("Recorte_4")])
+piece_kinds = PackedStringArray("hojas_verdes", "flores", "almendras")
+slot_areas = Array[Rect2]([Rect2(0.2, 0.3171, 0.2, 0.3659), Rect2(0.42, 0.0976, 0.2, 0.3598), Rect2(0.62, 0.3415, 0.18, 0.2963)])
+slot_kinds = PackedStringArray("hojas_verdes", "flores", "almendras")
+prompt = "Haz florecer la vara seca de Aarón colocando las hojas verdes, las flores de almendro y las almendras."
+hint = "Coloca los brotes, las flores y los frutos a lo largo del tallo seco."
+explanation = "¡Maravilloso! La vara cobró vida y ganaste el Sello de Servicio en El Oasis Escondido."

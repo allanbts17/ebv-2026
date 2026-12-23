@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_moises.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_pastor.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Moisés", "Un pastor de ovejas cualquiera")
+correct_index = 0
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3")])
+prompt = "Subí al Monte Sinaí y recibí de Dios las dos Tablas de la Ley. ¿Quién soy?"
+explanation = "¡Muy bien! Moisés subió al Monte Sinaí y recibió las Tablas escritas por el propio dedo de Dios."

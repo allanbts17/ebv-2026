@@ -89,6 +89,7 @@ func _point() -> PointData:
 
 func _show_exercise(exercise_index: int) -> void:
 	_exercise_index = exercise_index
+	PromptNarrator.stop()
 	if _round != null:
 		_round_host.remove_child(_round)
 		_round.queue_free()
@@ -101,6 +102,7 @@ func _show_exercise(exercise_index: int) -> void:
 	else:
 		_round.back_requested.connect(exit_requested.emit, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
+	_round.auto_narrate = _progress.difficulty == Difficulty.JUNIOR
 	_round.start(_point().get_exercise(exercise_index))
 
 

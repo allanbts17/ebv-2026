@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Dios siempre ___. Debemos recibirlo con gratitud y compartirlo con otros»"
+options = PackedStringArray("provee", "duda", "olvida")
+correct_index = 0
+prompt = "Completa la enseñanza central de la EBV."
+hint = "Habla de cómo Dios nos da todo lo que necesitamos cada día."
+explanation = "¡Muy bien! Dios cuida, Dios provee y Dios nunca falla."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_santuario.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_casa_comun.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("El Santuario", "Una casa común")
+correct_index = 0
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3")])
+prompt = "Es la tienda especial donde Dios habitaba en medio de su pueblo. ¿Qué es?"
+explanation = "¡Muy bien! Dios pidió construir el Santuario para estar cerca de su pueblo y enseñarles su amor."

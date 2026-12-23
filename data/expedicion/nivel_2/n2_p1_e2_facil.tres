@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_sacerdote_arca_original.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_sacerdote_arca_facil_3.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+original_image = ExtResource("2")
+scene_image = ExtResource("3")
+target_names = PackedStringArray("Faja del sacerdote", "Borla de la cortina", "Flecos de la alfombra")
+target_areas = Array[Rect2]([Rect2(0.665, 0.5, 0.185, 0.44), Rect2(0.95, 0.38, 0.05, 0.22), Rect2(0, 0.83, 0.21, 0.17)])
+prompt = "Encuentra las 3 diferencias en la escena del sacerdote junto al Arca."
+hint = "Fíjate bien en la ropa del sacerdote, en la cortina y en el borde de la alfombra."
+explanation = "¡Gran vista de explorador! El sacerdote se acercaba al Arca con mucho cuidado y respeto."

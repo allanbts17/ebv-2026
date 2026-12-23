@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Voy solo un ratito para que no se burlen de mí", "La veo en silencio pensando que así no importa", "Agradezco la invitación y elijo actividades que honren a Dios en sábado")
+correct_index = 2
+prompt = "Es sábado por la tarde y unos compañeros te invitan a ver una película secular que no honra a Dios. ¿Qué harías tú?"
+explanation = "¡Excelente decisión! El sábado es un regalo especial para disfrutar con Dios y hacer el bien."

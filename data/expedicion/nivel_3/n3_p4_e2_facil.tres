@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Si me amáis, guardad mis ___»"
+options = PackedStringArray("juguetes", "mandamientos")
+correct_index = 1
+prompt = "Completa la frase de Jesús (Juan 14:15)."
+explanation = "¡Exacto! Obedecer a Dios es nuestra manera de decirle: «Te amo, Padre»."
