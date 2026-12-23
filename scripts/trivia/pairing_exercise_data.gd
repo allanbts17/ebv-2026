@@ -7,8 +7,8 @@ extends TriviaExerciseData
 const MIN_PAIRS := 2
 const MAX_PAIRS := 4
 
-@export var left_items: PackedStringArray = []
-@export var right_items: PackedStringArray = []
+@export var left_items: PackedStringArray = PackedStringArray()
+@export var right_items: PackedStringArray = PackedStringArray()
 
 
 func get_format_name() -> String:

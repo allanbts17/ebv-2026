@@ -6,7 +6,7 @@ extends TriviaExerciseData
 const MIN_PANELS := 3
 const MAX_PANELS := 4
 
-@export var captions: PackedStringArray = []
+@export var captions: PackedStringArray = PackedStringArray()
 ## Opcional: un dibujo por viñeta, en el mismo orden. Vacío = solo texto.
 @export var images: Array[Texture2D] = []
 

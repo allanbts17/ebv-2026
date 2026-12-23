@@ -6,9 +6,9 @@ extends TriviaExerciseData
 const MIN_OPTIONS := 3
 const MAX_OPTIONS := 6
 
-@export var options: PackedStringArray = []
+@export var options: PackedStringArray = PackedStringArray()
 ## Posiciones de `options` que encajan. Debe haber al menos una que encaje y una que no.
-@export var correct_indices: PackedInt32Array = []
+@export var correct_indices: PackedInt32Array = PackedInt32Array()
 ## Muestra cuántas hay que elegir («Elegidas: 1 de 3»). Si es falso, solo cuenta las elegidas.
 @export var announce_count: bool = true
 

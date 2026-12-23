@@ -10,7 +10,7 @@ const UNIT_RECT := Rect2(0.0, 0.0, 1.0, 1.0)
 
 @export var scene_image: Texture2D
 ## Nombre de cada objetivo; aparece al encontrarlo.
-@export var target_names: PackedStringArray = []
+@export var target_names: PackedStringArray = PackedStringArray()
 ## Zona de cada objetivo, en el mismo orden que `target_names`.
 @export var target_areas: Array[Rect2] = []
 

@@ -10,9 +10,9 @@ const MAX_TARGET := 12
 const MAX_EXTRA_TOKENS := 4
 
 ## Nombre visible de cada canasta, como «Mochila» o «Ana».
-@export var basket_names: PackedStringArray = []
+@export var basket_names: PackedStringArray = PackedStringArray()
 ## Fichas que pide cada canasta, en el mismo orden.
-@export var basket_targets: PackedInt32Array = []
+@export var basket_targets: PackedInt32Array = PackedInt32Array()
 ## Fichas de más en la bandeja.
 @export var extra_tokens: int = 2
 

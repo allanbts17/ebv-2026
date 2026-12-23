@@ -6,7 +6,7 @@ extends TriviaExerciseData
 const MIN_OPTIONS := 2
 const MAX_OPTIONS := 3
 
-@export var options: PackedStringArray = []
+@export var options: PackedStringArray = PackedStringArray()
 @export var correct_index: int = 0
 ## Opcional: un dibujo por opción, en el mismo orden. Vacío = solo texto.
 @export var option_images: Array[Texture2D] = []
