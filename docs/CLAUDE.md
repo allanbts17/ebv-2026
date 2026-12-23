@@ -16,6 +16,8 @@ Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `pro
 | Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Banco completo de los **150 ejercicios** (5 niveles × 5 puntos × 3 ejercicios × 2 dificultades), control anti-repetición, frases de los 5 sellos y mensaje final de la Carta. |
 | Informe de continuidad | `docs/Informe de continuidad EBV 2026.md` | Resumen ejecutivo del estado del proyecto para retomar sesiones. |
 | Pendientes | `docs/PENDIENTES.md` | Lista vigente de lo que falta, en orden de trabajo. |
+| Guion de diálogos | `docs/GUION_DIALOGOS.md` | Guion de intervenciones de Emma y Lucca (inicio, 5 niveles, final y eventos extra). |
+| Plan del sistema de diálogos | `docs/PLAN_SISTEMA_DIALOGOS.md` | Especificación técnica paso a paso del sistema propio de diálogos (`Resource` + `DialogueOverlay` + bus `Voice`) para implementar en Godot 4.8. |
 | Bitácora | `docs/BITACORA.md` | Registra hitos, decisiones de alcance y pruebas. |
 | Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, pruebas y recursos. |
 | Guía visual | `DESIGN.md` | Identidad visual y especificaciones de las pantallas aprobadas. |
@@ -58,8 +60,9 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
    - 150 ejercicios en `data/expedicion/` (ver su README), abiertos por `scenes/game/game.tscn` y probados en `tests/content/`. Las pruebas de `tests/game/` siguen usando `data/expedicion_prueba/`.
 7. **[HECHO, 2026-12-23] Exportación Web y PWA:**
    - `tools/exportar_web.ps1` genera `build/web/` y `build/pwa/` (instalable y sin conexión). Ver `docs/Exportacion_Web.md`.
-8. **(PRÓXIMO) Revisión, pulido, audio y prueba en dispositivos:**
+8. **(PRÓXIMO) Revisión, pulido, sistema de diálogos, audio y prueba en dispositivos:**
    - Lista completa y orden en [`docs/PENDIENTES.md`](PENDIENTES.md). Sus «Propuestas sin confirmar» requieren la aprobación de Allan.
+   - **Sistema de diálogos de Emma y Lucca (aprobado por Allan):** seguir la especificación detallada en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y el guion en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md) (sistema propio ligero en GDScript + `Resource` con ventana/texto configurables tipo Dialogic, sin addons externos; no generar audios definitivos hasta aprobar guion y contenido).
    - Publicada en https://ebv-2027.web.app (Firebase, proyecto `ebv-2027`).
 
 ### Notas de trabajo

@@ -45,11 +45,20 @@ Los actuales son temporales, aunque estén integrados.
 - [ ] Decidir qué ocurre con el celular en horizontal.
 - [ ] Repasar todas las pantallas y los 12 formatos: textos sin cortar, zonas táctiles cómodas y sin solapamientos.
 
-## 6. Narraciones
+## 6. Sistema de diálogos y narraciones
 
 Hoy `PromptNarrator` es provisional: usa la primera voz en español del sistema y lee solo la consigna y el mensaje de la carta. La calidad varía según el dispositivo y puede no haber voz.
 
-- [ ] Decidir la voz: grabada, generada y guardada como audio, o la del sistema mejor elegida.
+### 6.1 Sistema de diálogos de Emma y Lucca
+Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y borrador de textos en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md).
+
+- [ ] Revisar y aprobar el guion de Emma y Lucca (`docs/GUION_DIALOGOS.md`) y definir si se añaden eventos extra.
+- [ ] Implementar el sistema propio de diálogos (`DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` + `DialogueOverlay` configurable con retrato, texto y audio en bus `Voice`).
+- [ ] Revisar el diseño visual en `scenes/lab/dialogue_lab.tscn` antes de integrarlo en `GameFlow`.
+- [ ] Integrar las 12 escenas en `GameFlow` con persistencia de diálogos vistos (`seen_dialogues`) y cubrirlo con `tests/game/dialogue_test.gd`.
+
+### 6.2 Narraciones y producción de audio
+- [ ] Confirmar voces definitivas (ya hay voces creadas de **Emma** y **Lucca** en ElevenLabs; esperar a cerrar contenido y guion antes de generar en lote).
 - [ ] Narrar también opciones, pistas, explicaciones e instrucciones, sobre todo en Fácil.
 - [ ] Mejorar ritmo, pausas y pronunciación de nombres bíblicos y citas.
 - [ ] Indicar que se está leyendo y permitir repetir o detener.
