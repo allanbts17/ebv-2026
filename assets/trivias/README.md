@@ -20,14 +20,18 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 |---|---|---|
 | `dif_angel_original.png` | `N1-P3-E2` | Base (ángel tocando trompeta) |
 | `dif_angel_facil_3.png` | `N1-P3-E2` (F) | **3:** (1) borde del cuello de la túnica, (2) franjas de mangas/puños, (3) anillos de la trompeta |
-| `dif_angel_dificil_5.png` | `N1-P3-E2` (D) | **5:** (1) borde del cuello, (2) franjas de mangas/puños, (3) anillos de la trompeta, (4) listón detrás de la espalda, (5) líneas/espiral del viento en las nubes |
+| `dif_angel_dificil_5.png` | `N1-P3-E2` (D) | **5:** (1) borde del cuello, (2) franjas de mangas/puños, (3) anillos de la trompeta, (4) listón detrás de la espalda, (5) espiral del viento a la izquierda *(la de la derecha también faltaba y se restauró)* |
 | `dif_sacerdote_arca_original.png` | `N2-P1-E2` | Base (sacerdote junto al Arca) |
-| `dif_sacerdote_arca_facil_3.png` | `N2-P1-E2` (F) | **3:** (1) faja del sacerdote, (2) borla/amarre de la cortina derecha, (3) flecos del borde inferior izquierdo de la alfombra *(también cambian los flecos traseros pequeños)* |
+| `dif_sacerdote_arca_facil_3.png` | `N2-P1-E2` (F) | **3:** (1) faja del sacerdote, (2) borla/amarre de la cortina derecha, (3) flecos del borde inferior izquierdo de la alfombra *(los flecos traseros también cambiaban y se restauraron)* |
 | `dif_sacerdote_arca_dificil_5.png` | `N2-P1-E2` (D) | **5:** (1) cola del turbante/mitra, (2) faja del sacerdote, (3) borla cortina derecha, (4) borla cortina izquierda, (5) flecos de la alfombra |
 | `dif_vara_original.png` | `N4-P3-E1` | Base (vara florecida de Aarón) |
 | `dif_vara_facil_3.png` | `N4-P3-E1` (F) | **3:** (1) brote/hoja superior junto a la flor, (2) hojas del ramillete superior central, (3) almendra y hojita inferior izquierda |
 | `dif_vara_dificil_5.png` | `N4-P3-E1` (D) | **5:** (1) capullo superior de la flor, (2) capullo inferior de la flor, (3) nudo del tronco central, (4) hoja del ramillete superior, (5) almendra izquierda |
 
+> **Retoque (2026-12-22):** en `dif_angel_dificil_5`, `dif_sacerdote_arca_facil_3` y `dif_sacerdote_arca_dificil_5` se copiaron del original los cambios que sobraban, para que haya exactamente 3 y 5. Las versiones anteriores están en git (`9b9af8d`).
+>
+> **Importación:** WebP con pérdida (calidad 0,85), hasta 512 px en `tarjetas/` y piezas; unos 6,4 MB en total frente a unos 150 MB de originales.
+>
 > **Nota para cargar `.tres`:** al redactar `target_names`, `target_areas` y `hint` de `N1-P3-E2`, `N2-P1-E2` y `N4-P3-E1`, usar las diferencias reales listadas arriba (en `dif_sacerdote_arca_*` las ediciones se centraron en cortinas, faja y alfombra en lugar de pata/varal).
 
 ### `escenas/` (8 / 8 · 1152×864 · 4:3)
@@ -73,6 +77,8 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 - **Objetos (14 / 18):** `objeto_brujula.png`, `objeto_cinturon_lino.png`, `objeto_gafas_perdon.png`, `objeto_lupa.png`, `objeto_mana.png`, `objeto_mesa_comun.png`, `objeto_mitra.png`, `objeto_panes_proposicion.png`, `objeto_piedra_desierto.png`, `objeto_propiciatorio.png`, `objeto_rama_palmera.png`, `objeto_tunica_lino.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`.
 
 ## Pendientes de generar (8 · todas de Nivel 5)
+
+Mientras tanto el juego usa dibujos provisionales con el mismo nombre en `assets/provisional/`.
 
 ### `arma/` (4 piezas 1:1 sobre fondo blanco puro o transparente · `N5-P5-E3`)
 - `pieza_hojuelas_mana.png` (Fácil)
