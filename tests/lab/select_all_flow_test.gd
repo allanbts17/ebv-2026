@@ -198,7 +198,7 @@ func _select(option_indices: Array) -> void:
 
 
 func _wait_toggle_guard() -> void:
-	await get_tree().create_timer(SelectAllExerciseView.TOGGLE_GUARD_MSEC / 1000.0).timeout
+	await _wait(SelectAllExerciseView.TOGGLE_GUARD_MSEC / 1000.0)
 
 
 func _status_of(card: ChoiceCard) -> String:

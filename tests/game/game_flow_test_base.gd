@@ -5,6 +5,8 @@ extends FlowTestBase
 ## comprobaciones de composición.
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
+## Datos ficticios y cortos: los ejercicios reales se prueban en `tests/content/`.
+const TEST_EXPEDITION: ExpeditionData = preload("res://data/expedicion_prueba/expedicion_prueba.tres")
 const Look := MedalBadge.Look
 ## Un marcador debe ser cómodo de tocar (DESIGN.md §6, holgado en unidades lógicas).
 const MIN_TOUCH := 96.0
@@ -120,6 +122,7 @@ func _none_overlap(controls: Array) -> bool:
 
 func _open_game() -> void:
 	_game = GAME_SCENE.instantiate() as GameFlow
+	_game.expedition = TEST_EXPEDITION
 	_game.progress_path_format = _progress_format()
 	_game.settings_path = _settings_path()
 	add_child(_game)
@@ -156,14 +159,14 @@ func _wait_shield() -> void:
 
 
 func _close_dialog() -> void:
-	await get_tree().create_timer(InfoDialog.CLOSE_GUARD_MSEC / 1000.0).timeout
+	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
 	await _click(_dialog().get_close_button())
 	_check(not _dialog().is_open(), "el aviso se cierra")
 
 
 ## Pulsa una de las acciones de un aviso (`InfoDialog.open_choices`).
 func _choose(choice_index: int) -> void:
-	await get_tree().create_timer(InfoDialog.CLOSE_GUARD_MSEC / 1000.0).timeout
+	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
 	await _click(_dialog().get_choice_buttons()[choice_index])
 
 
@@ -193,7 +196,7 @@ func _solve() -> void:
 		var baskets := _find(&"Baskets").get_children().filter(func(node: Node) -> bool: return node is CountBasket)
 		for basket_index in baskets.size():
 			for token in (exercise as CountShareExerciseData).basket_targets[basket_index]:
-				await get_tree().create_timer(CountShareExerciseView.PRESS_GUARD_MSEC / 1000.0 + 0.02).timeout
+				await _wait(CountShareExerciseView.PRESS_GUARD_MSEC / 1000.0 + 0.02)
 				await _click((baskets[basket_index] as CountBasket).get_plus_button())
 		await _click(_find(&"PrimaryButton") as Control)
 	else:

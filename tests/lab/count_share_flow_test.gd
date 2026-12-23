@@ -186,7 +186,7 @@ func _check_data_and_state() -> void:
 ## que la vista ignora.
 func _tap(button: Button, times: int = 1) -> void:
 	for tap in times:
-		await get_tree().create_timer(CountShareExerciseView.PRESS_GUARD_MSEC / 1000.0 + 0.02).timeout
+		await _wait(CountShareExerciseView.PRESS_GUARD_MSEC / 1000.0 + 0.02)
 		await _click(button)
 
 

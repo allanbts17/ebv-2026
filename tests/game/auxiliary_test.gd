@@ -123,7 +123,7 @@ func _walk_pause() -> void:
 	_check_dialog("pausa", ["Continuar ejercicio", "Ajustes de audio", "Volver al nivel"])
 	await _screenshot("auxiliar_05_pausa")
 	# Un doble toque en «Continuar ejercicio» no debe tocar el ejercicio que hay debajo.
-	await get_tree().create_timer(InfoDialog.CLOSE_GUARD_MSEC / 1000.0).timeout
+	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
 	_double_click(_dialog().get_choice_buttons()[0])
 	await _frames()
 	_check(not _dialog().is_open() and _game.get_tap_shield().is_blocking(), "al continuar se ignora un segundo toque")

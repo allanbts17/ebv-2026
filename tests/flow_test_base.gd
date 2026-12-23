@@ -94,6 +94,15 @@ func _frames(count: int = 3) -> void:
 		await get_tree().process_frame
 
 
+## Espera al menos ese tiempo real. Un temporizador avanza por fotogramas y, si uno se atasca
+## (varias ventanas a la vez), vence antes; el juego mide los dobles toques con el reloj.
+func _wait(seconds: float) -> void:
+	var end_msec := Time.get_ticks_msec() + ceili(seconds * 1000.0)
+	await get_tree().create_timer(seconds).timeout
+	while Time.get_ticks_msec() < end_msec:
+		await get_tree().process_frame
+
+
 func _resize_window(new_size: Vector2i) -> void:
 	get_window().size = new_size
 	await _frames(4)

@@ -4,23 +4,27 @@ extends FlowTestBase
 ## de cada ronda. Cada prueba implementa `_run()`.
 
 const LAB_SCENE: PackedScene = preload("res://scenes/lab/trivia_lab.tscn")
-## Las pruebas no tocan el avance de prueba del laboratorio que usa una persona.
-const TEST_PROGRESS_PATH := "user://test_progreso.json"
 
 var _lab: TriviaLab
 var _completed_count: int = 0
 
 
+## Archivo de avance propio de cada prueba: no toca el que usa una persona ni el de otra prueba
+## abierta a la vez.
+func _progress_path() -> String:
+	return "user://%s_progreso.json" % (get_script() as Script).resource_path.get_file().get_basename()
+
+
 func _setup() -> void:
-	ProgressStore.new(TEST_PROGRESS_PATH).clear()
+	ProgressStore.new(_progress_path()).clear()
 	_lab = LAB_SCENE.instantiate() as TriviaLab
-	_lab.progress_path = TEST_PROGRESS_PATH
+	_lab.progress_path = _progress_path()
 	add_child(_lab)
 
 
 ## Abre un ejemplo del catálogo y cuenta los avances de su ronda.
 func _open_sample(sample_index: int) -> void:
-	await get_tree().create_timer(TriviaLab.TAP_GUARD_SECONDS).timeout
+	await _wait(TriviaLab.TAP_GUARD_SECONDS)
 	var button := _sample_list().get_child(sample_index) as Control
 	(_lab.find_child("CatalogScroll", true, false) as ScrollContainer).ensure_control_visible(button)
 	await _frames()

@@ -151,7 +151,7 @@ func _walk_errors_and_help() -> void:
 	_check(screen.get_phrase(3).mark == Mark.WRONG and not screen.get_token(1).selected and not screen.get_token(1).placed,
 		"un sello equivocado marca la frase y vuelve a la bandeja")
 	_check(screen.get_status_text().begins_with("Perdón no encaja") and screen.get_primary_button().disabled, "un error anima a probar otra vez, sin ayuda")
-	await get_tree().create_timer(0.5).timeout
+	await _wait(0.5)
 	await _screenshot("carta_07_error")
 	await _pick(1)
 	_check(screen.get_phrase(3).mark == Mark.READY, "el siguiente toque quita la marca de error")
@@ -198,7 +198,7 @@ func _walk_open_letter() -> void:
 		and screen.get_phrases().all(func(phrase: LetterPhrase) -> bool: return phrase.mark == Mark.SOLVED),
 		"las cinco frases se ven iluminadas antes del mensaje")
 	_check_letter_layout("carta completa")
-	await get_tree().create_timer(0.6).timeout
+	await _wait(0.6)
 	await _screenshot("carta_10_completa")
 	await _wait_letter_opening()
 	_check(_game.get_screen_kind() == GameFlow.Screen.LETTER_MESSAGE, "la carta se despliega y muestra el mensaje")
@@ -297,11 +297,11 @@ func _place(seal: int) -> void:
 
 
 func _wait_press_guard() -> void:
-	await get_tree().create_timer(SealedLetterScreen.PRESS_GUARD_MSEC / 1000.0 + 0.02).timeout
+	await _wait(SealedLetterScreen.PRESS_GUARD_MSEC / 1000.0 + 0.02)
 
 
 func _wait_letter_opening() -> void:
-	await get_tree().create_timer(SealedLetterScreen.OPEN_DELAY_SECONDS + LetterMessageScreen.UNFOLD_SECONDS + 0.2).timeout
+	await _wait(SealedLetterScreen.OPEN_DELAY_SECONDS + LetterMessageScreen.UNFOLD_SECONDS + 0.2)
 	await _wait_shield()
 
 
