@@ -38,6 +38,9 @@ func _run() -> void:
 	await _click(_skip_button())
 	_check(_session().get_exercise_index() == 1, "«Saltar» pasa al siguiente ejercicio")
 	_check(_store().load_progress().is_empty(), "el avance normal no cambia")
+	_game.call("_load_progress")
+	_check(_game.get_progress().get_completed_exercises(REAL_EXPEDITION.get_level(4), 4) == 1,
+			"al recargar se conserva el avance fuera de orden del modo debug")
 
 	for difficulty in Difficulty.ALL:
 		_game.call("_on_difficulty_selected", difficulty)

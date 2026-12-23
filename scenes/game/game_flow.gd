@@ -125,6 +125,7 @@ func open_point(point_index: int) -> void:
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
 	session.pause_enabled = true
+	session.save_dialog = _dialog
 	session.pause_requested.connect(_show_pause)
 	session.point_completed.connect(show_point_complete.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
@@ -156,8 +157,10 @@ func show_point_complete() -> void:
 
 ## «¡Nivel completado!»: entrega el sello del nivel abierto y guarda que ya se entregó.
 func show_level_complete() -> void:
-	if _progress.deliver_seal(_current_level()):
-		_store.save(_progress)
+	var candidate := _progress.snapshot()
+	if candidate.deliver_seal(_current_level()) and not _store.commit(_progress, candidate):
+		ProgressSaveDialog.open(_dialog, show_level_complete, "Volver")
+		return
 	var screen := _open_reward(LEVEL_DONE_SCENE, Screen.LEVEL_DONE) as LevelCompleteScreen
 	screen.show_level(expedition, _level_index, _progress)
 	screen.back_requested.connect(show_level.bind(_level_index))
@@ -303,6 +306,9 @@ func _on_point_requested(point_index: int) -> void:
 # --- Pausa ----------------------------------------------------------------------
 
 func _show_pause() -> void:
+	# No sustituir un aviso modal activo (por ejemplo, un guardado fallido).
+	if _dialog.is_open():
+		return
 	PromptNarrator.stop()
 	PointDialogs.open_pause(_dialog, _screen as PointSession, Callable(), _open_audio_settings, _confirm_exit)
 
@@ -376,10 +382,13 @@ func _on_difficulty_selected(difficulty: StringName) -> void:
 
 func _load_progress() -> void:
 	var path_format := progress_path_format
+	# Fuera del modo debug se descarta lo que no sigue el orden; en él se juega en cualquier orden.
+	var levels_to_check: Array[LevelData] = expedition.levels
 	if ExpeditionProgress.unlock_all:
 		path_format = path_format.replace("user://", "user://debug_")
+		levels_to_check = []
 	_store = ProgressStore.for_difficulty(_settings.difficulty, path_format)
-	_progress = _store.load_progress()
+	_progress = _store.load_progress(levels_to_check)
 
 
 ## Sin todos los sellos la carta explica qué falta; con ellos se abre.
@@ -407,11 +416,23 @@ func _open_letter() -> void:
 ## Se guarda al encajar el último sello: si el juego se cierra antes de ver el mensaje, no hay que
 ## volver a colocarlos.
 func _on_letter_unlocked() -> void:
-	if _progress.open_letter(expedition):
-		_store.save(_progress)
+	var candidate := _progress.snapshot()
+	if candidate.open_letter(expedition) and not _store.commit(_progress, candidate):
+		ProgressSaveDialog.open(_dialog, _retry_letter_save, "Volver al mapa", show_map,
+				"Si vuelves al mapa, tendrás que colocar los sellos de nuevo.")
+
+
+func _retry_letter_save() -> void:
+	if _screen_kind != Screen.SEALED_LETTER:
+		return
+	_on_letter_unlocked()
+	if _progress.is_letter_opened():
+		_reveal_letter_message()
 
 
 func _reveal_letter_message() -> void:
+	if _screen_kind != Screen.SEALED_LETTER or not _progress.is_letter_opened():
+		return
 	show_letter_message()
 	(_screen as LetterMessageScreen).play_unfold()
 
