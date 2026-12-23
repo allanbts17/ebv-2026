@@ -6,57 +6,82 @@ Banco visual para los **42 ejercicios dependientes de imagen** (`docs/Planificac
 
 ## Estado actual (2026-12-22)
 
-- **Generadas y listas:** **11 / 73** ilustraciones (convertidas a PNG; las piezas sueltas de `arma/` tienen fondo blanco removido a transparencia).
-- **Pendientes por límite de cuota del generador (`HTTP 429 RESOURCE_EXHAUSTED` en `gemini-nano-banana-3`, reinicio ~5 h):** **62 / 73** ilustraciones.
+- **Generadas e integradas:** **65 / 73** ilustraciones en PNG (11 del lote inicial + 54 importadas desde `Downloads`, normalizadas y verificadas).
+- **Pendientes (todas de Nivel 5):** **8 / 73** ilustraciones (4 piezas en `arma/` y 4 objetos en `tarjetas/`).
+- **Carpetas completas al 100 %:** `diferencias/` (9/9), `escenas/` (8/8), bases de `arma/` (4/4), retratos (7/7) y lugares (11/11).
 
-## Generadas (11)
+## Inventario integrado (65)
 
-### `tarjetas/` (6 / 36 · 1024×1024 · 1:1)
-| Archivo | Descripción | Uso |
+### `diferencias/` (9 / 9 · 1152×864 · 4:3 exacto)
+
+Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotDifferenceExerciseData.is_valid()`. Diferencias reales verificadas visualmente y con mapa de píxeles:
+
+| Archivo | Uso | Diferencias reales frente al `original` |
 |---|---|---|
-| `retrato_moises.png` | Retrato de Moisés con cayado y dos tablas | `N3-P1-E1` (F) |
-| `retrato_rey_terrenal.png` | Rey bíblico con corona y manto púrpura | `N2-P3-E1` (F) |
-| `retrato_pastor.png` | Joven pastor bíblico con oveja | `N3-P1-E1` (F) |
-| `objeto_tunica_lino.png` | Túnica blanca sencilla de lino | `N1-P2-E1` (D) |
-| `objeto_propiciatorio.png` | Tapa dorada del Arca con querubines | `N2-P1-E1` (F) |
-| `objeto_mesa_comun.png` | Mesa sencilla rústica de madera | `N2-P1-E1` (F) |
+| `dif_angel_original.png` | `N1-P3-E2` | Base (ángel tocando trompeta) |
+| `dif_angel_facil_3.png` | `N1-P3-E2` (F) | **3:** (1) borde del cuello de la túnica, (2) franjas de mangas/puños, (3) anillos de la trompeta |
+| `dif_angel_dificil_5.png` | `N1-P3-E2` (D) | **5:** (1) borde del cuello, (2) franjas de mangas/puños, (3) anillos de la trompeta, (4) listón detrás de la espalda, (5) líneas/espiral del viento en las nubes |
+| `dif_sacerdote_arca_original.png` | `N2-P1-E2` | Base (sacerdote junto al Arca) |
+| `dif_sacerdote_arca_facil_3.png` | `N2-P1-E2` (F) | **3:** (1) faja del sacerdote, (2) borla/amarre de la cortina derecha, (3) flecos del borde inferior izquierdo de la alfombra *(también cambian los flecos traseros pequeños)* |
+| `dif_sacerdote_arca_dificil_5.png` | `N2-P1-E2` (D) | **5:** (1) cola del turbante/mitra, (2) faja del sacerdote, (3) borla cortina derecha, (4) borla cortina izquierda, (5) flecos de la alfombra |
+| `dif_vara_original.png` | `N4-P3-E1` | Base (vara florecida de Aarón) |
+| `dif_vara_facil_3.png` | `N4-P3-E1` (F) | **3:** (1) brote/hoja superior junto a la flor, (2) hojas del ramillete superior central, (3) almendra y hojita inferior izquierda |
+| `dif_vara_dificil_5.png` | `N4-P3-E1` (D) | **5:** (1) capullo superior de la flor, (2) capullo inferior de la flor, (3) nudo del tronco central, (4) hoja del ramillete superior, (5) almendra izquierda |
 
-### `escenas/` (2 / 8 · 1152×864 · 4:3)
+> **Nota para cargar `.tres`:** al redactar `target_names`, `target_areas` y `hint` de `N1-P3-E2`, `N2-P1-E2` y `N4-P3-E1`, usar las diferencias reales listadas arriba (en `dif_sacerdote_arca_*` las ediciones se centraron en cortinas, faja y alfombra en lugar de pata/varal).
+
+### `escenas/` (8 / 8 · 1152×864 · 4:3)
 | Archivo | Descripción | Uso |
 |---|---|---|
 | `escena_arca_iluminada.png` | Arca iluminada en el Lugar Santísimo (tapa dorada + resplandor central) | `N2-P5-E2` (F) |
-| `escena_doce_varas.png` | Interior del Tabernáculo con varas secas y 1 vara florecida *(nota visual: muestra 10 secas + 1 florecida = 11 en total; la consigna pide tocar la única florecida)* | `N4-P2-E2` (F) |
+| `escena_arca_mal_acomodada.png` | Arca con vasija de maná, vara florecida y candelabro afuera | `N2-P5-E2` (D) |
+| `escena_salon_mandamientos.png` | Salón con niño devolviendo lápiz/cuaderno y niña recogiendo libros *(origen: `escena_salon_obediencia.jpg`)* | `N3-P4-E3` (F) |
+| `escena_monte_sinai.png` | Monte Sinaí con nube, fuego y barrera al pie | `N3-P4-E3` (D) |
+| `escena_doce_varas.png` | Interior del Tabernáculo con varas secas y 1 vara florecida *(muestra 10 secas + 1 florecida = 11; la consigna pide tocar la única florecida)* | `N4-P2-E2` (F) |
+| `escena_vara_signos_vida.png` | Vara florecida al amanecer con brotes, flores y almendras *(origen: `escena_vara_amanecer.jpg`)* | `N4-P2-E2` (D) |
+| `escena_mana_promesas.png` | Desierto al amanecer con hojuelas brillantes *(origen: `escena_desierto_mana_brillante.jpg`)* | `N5-P1-E3` (F) |
+| `escena_campamento_mana.png` | Campamento al amanecer con sol, canasta y hojuelas *(origen: `escena_campamento_mana_manana.jpg`)* | `N5-P1-E3` (D) |
 
-### `arma/` (3 / 20)
-| Archivo | Dimensiones | Uso |
+### `arma/` (16 / 20)
+**Bases (4 / 4 · 1152×864 · 4:3):**
+| Archivo | Uso |
+|---|---|
+| `base_propiciatorio.png` | `N2-P5-E3` (F/D) |
+| `base_arca_abierta.png` | `N3-P5-E3` (F/D) y `N5-P5-E3` (D) |
+| `base_vara_seca.png` | `N4-P5-E3` (F/D) |
+| `base_arca_interior_parcial.png` | `N5-P5-E3` (F) |
+
+**Piezas sueltas (12 / 16 · 1024×1024 · alfa transparente verificado):**
+| Archivo | Uso | Nota |
 |---|---|---|
-| `base_arca_interior_parcial.png` | 1152×864 (4:3) | `N5-P5-E3` (F) |
-| `pieza_candelabro.png` | 1024×1024 (alfa transparente) | Distractor `N1-P5-E3` (D) y `N5-P5-E3` (D) |
-| `pieza_borde_dorado.png` | 1024×1024 (alfa transparente) | `N2-P5-E3` (F/D) |
+| `pieza_candelabro.png` | Distractor `N1-P5-E3` (D) y `N5-P5-E3` (D) | Fondo blanco removido |
+| `pieza_borde_dorado.png` | `N2-P5-E3` (F/D) | Fondo blanco removido |
+| `pieza_resplandor_divino.png` | `N2-P5-E3` (D) | Origen: `pieza_resplandor.png` |
+| `pieza_vasija_barro.png` | Distractor `N2-P5-E3` (D) | Fondo blanco removido |
+| `pieza_tabla_1.png` | `N3-P5-E3` (F/D) | Transparente de origen |
+| `pieza_tabla_2.png` | `N3-P5-E3` (F/D) | Transparente de origen |
+| `pieza_figura_barro.png` | Distractor `N3-P5-E3` (D) | Origen: `pieza_estatuilla_barro.png` |
+| `pieza_hojas_verdes.png` | `N4-P5-E3` (F/D) | Transparente de origen |
+| `pieza_flores_almendro.png` | `N4-P5-E3` (F/D) | Transparente de origen |
+| `pieza_almendras.png` | `N4-P5-E3` (F/D) | Transparente de origen |
+| `pieza_corona_oro.png` | Distractor `N4-P5-E3` (D) | Origen: `pieza_corona_rey.png` |
+| `pieza_vasija_base.png` | `N5-P5-E3` (F) | Origen: `pieza_vasija_mana_vacia.png` |
 
-### `diferencias/` (0 / 9)
-Ninguna generada todavía (prioridad #1 al reponer cuota).
+### `tarjetas/` (32 / 36 · 1024×1024 · 1:1)
+- **Retratos (7 / 7):** `retrato_aaron.png`, `retrato_explorador.png`, `retrato_jesus.png`, `retrato_moises.png`, `retrato_pastor.png`, `retrato_rey_terrenal.png`, `retrato_soldado.png`.
+- **Lugares y días (11 / 11):** `lugar_atrio.png`, `lugar_casa_comun.png`, `lugar_dia_cosecha.png`, `lugar_dia_expiacion.png`, `lugar_dia_trompetas.png`, `lugar_lugar_santisimo.png`, `lugar_lugar_santo.png`, `lugar_monte_carmelo.png`, `lugar_monte_olivos.png`, `lugar_monte_sinai.png`, `lugar_santuario.png`.
+- **Objetos (14 / 18):** `objeto_brujula.png`, `objeto_cinturon_lino.png`, `objeto_gafas_perdon.png`, `objeto_lupa.png`, `objeto_mana.png`, `objeto_mesa_comun.png`, `objeto_mitra.png`, `objeto_panes_proposicion.png`, `objeto_piedra_desierto.png`, `objeto_propiciatorio.png`, `objeto_rama_palmera.png`, `objeto_tunica_lino.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`.
 
-## Pendientes de generar (62)
+## Pendientes de generar (8 · todas de Nivel 5)
 
-### Prioridad 1 · `diferencias/` (9 · 4:3 apaisadas; originales + ediciones exactas)
-- `dif_angel_original.png`, `dif_angel_facil_3.png`, `dif_angel_dificil_5.png` (`N1-P3-E2`)
-- `dif_sacerdote_arca_original.png`, `dif_sacerdote_arca_facil_3.png`, `dif_sacerdote_arca_dificil_5.png` (`N2-P1-E2`)
-- `dif_vara_original.png`, `dif_vara_facil_3.png`, `dif_vara_dificil_5.png` (`N4-P3-E1`)
+### `arma/` (4 piezas 1:1 sobre fondo blanco puro o transparente · `N5-P5-E3`)
+- `pieza_hojuelas_mana.png` (Fácil)
+- `pieza_vasija_mana_llena.png` (Fácil y Difícil)
+- `pieza_tablas_juntas.png` (Difícil) *(opcional si se reutilizan `pieza_tabla_1` + `pieza_tabla_2`)*
+- `pieza_vara_florecida.png` (Difícil)
 
-### Prioridad 2 · `escenas/` (6 · 4:3 apaisadas)
-- `escena_arca_mal_acomodada.png` (`N2-P5-E2` D)
-- `escena_salon_mandamientos.png` (`N3-P4-E3` F)
-- `escena_monte_sinai.png` (`N3-P4-E3` D)
-- `escena_vara_signos_vida.png` (`N4-P2-E2` D)
-- `escena_mana_promesas.png` (`N5-P1-E3` F)
-- `escena_campamento_mana.png` (`N5-P1-E3` D)
-
-### Prioridad 3 · `arma/` (17 · 3 bases 4:3 + 14 piezas 1:1 sobre blanco puro)
-- Bases: `base_propiciatorio.png`, `base_arca_abierta.png`, `base_vara_seca.png`
-- Piezas: `pieza_resplandor_divino.png`, `pieza_vasija_barro.png`, `pieza_tabla_1.png`, `pieza_tabla_2.png`, `pieza_figura_barro.png`, `pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`, `pieza_corona_oro.png`, `pieza_vasija_base.png`, `pieza_hojuelas_mana.png`, `pieza_vasija_mana_llena.png`, `pieza_tablas_juntas.png`, `pieza_vara_florecida.png`
-
-### Prioridad 4 · `tarjetas/` (30 · 1:1 cuadradas)
-- Retratos (4): `retrato_aaron.png`, `retrato_jesus.png`, `retrato_explorador.png`, `retrato_soldado.png`
-- Lugares y días (11): `lugar_santuario.png`, `lugar_casa_comun.png`, `lugar_atrio.png`, `lugar_lugar_santo.png`, `lugar_lugar_santisimo.png`, `lugar_dia_expiacion.png`, `lugar_dia_cosecha.png`, `lugar_dia_trompetas.png`, `lugar_monte_sinai.png`, `lugar_monte_olivos.png`, `lugar_monte_carmelo.png`
-- Objetos (15): `objeto_cinturon_lino.png`, `objeto_mitra.png`, `objeto_gafas_perdon.png`, `objeto_brujula.png`, `objeto_lupa.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`, `objeto_rama_palmera.png`, `objeto_mana.png`, `objeto_piedra_desierto.png`, `objeto_panes_proposicion.png`, `objeto_tortas_cebada.png`, `objeto_biblia.png`, `objeto_mochila.png`, `objeto_lampara_aceite.png`
+### `tarjetas/` (4 objetos 1:1)
+- `objeto_tortas_cebada.png` (`N5-P1-E1` D)
+- `objeto_biblia.png` (`N5-P3-E1` D)
+- `objeto_mochila.png` (`N5-P3-E1` D)
+- `objeto_lampara_aceite.png` (`N5-P3-E1` D)
