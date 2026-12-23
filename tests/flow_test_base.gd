@@ -111,6 +111,9 @@ func _resize_window(new_size: Vector2i) -> void:
 # --- Resultados ----------------------------------------------------------------
 
 func _screenshot(file_name: String) -> void:
+	if DisplayServer.get_name() == "headless" or "--no-screenshots" in OS.get_cmdline_user_args():
+		await _frames(2)
+		return
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [SCREENSHOT_DIR, file_name])
