@@ -287,3 +287,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Regresión:** nueva escena `tests/game/progress_integrity_test.tscn` con 52 comprobaciones: corrupción semántica en ambas dificultades, conservación de progreso válido, escritura/renombrado fallidos, reintento, salida, sellos y carta. Se ejecutaron también las 23 escenas existentes (contenido, juego, laboratorio y tema): 24 suites, 2.936 comprobaciones exitosas y 0 fallos de aserción o de script.
 - **Entorno:** Godot 4.8 en Linux headless. Se omitieron únicamente las capturas gráficas en una copia de trabajo temporal para poder ejecutar las pruebas; ese cambio no forma parte de la rama. El resultado no acredita revisión visual, persistencia del navegador ni Android/Windows real, ni durabilidad ante corte eléctrico. Pendiente repetir en los destinos de exportación.
 - **Integración en `main` (2026-12-23):** conflicto en `GameFlow._load_progress()` con el modo debug, que juega en cualquier orden: su avance, en archivo aparte, no se sanea al cargar (comprobación nueva en `debug_mode_test`). Las 25 escenas de prueba pasan en Windows con ventana real. Pendiente comprobar el guardado en el navegador y en Android.
+
+## 2026-12-23 · Cierre de correcciones pendientes de la auditoría QA
+
+- **Base:** main `8fd0d4c` (posterior a la corrida 03); H03, H04 y L03 ya estaban integrados y fueron revalidados.
+- **Ramas:** `qa/fix-trivia-validation` (M02–M04); `qa/fix-headless-ci` (M06); `qa/refactor-game-flow` (L02, basada en la primera por GameFlow). `qa/verify-all-fixes` integra las propuestas únicamente para comprobarlas. Sin cambios directos a main.
+- **Evidencia:** 26/26 suites, 2.983 comprobaciones correctas, cero fallos o errores de script en Godot 4.8 headless. Exportación PCK del preset Web: 150 ejercicios válidos y sus 150 vistas instanciadas desde el paquete. Se mantienen pendientes pruebas físicas, voz y guardado en dispositivos y navegador.
+- **Informe:** [QA_CORRECCIONES_2026-12-23.md](QA_CORRECCIONES_2026-12-23.md), con estado de los 13 hallazgos, commits, comprobaciones y enlaces a GitHub Actions.

@@ -25,6 +25,19 @@ class ScriptErrorCounter extends Logger:
 
 
 func _ready() -> void:
+	# El runner pide una ruta de datos aislada; si el SO ignora las variables de
+	# entorno, aborta antes de que _setup() pueda escribir archivos.
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--qa-user-root="):
+			var expected := argument.trim_prefix("--qa-user-root=").replace("\\", "/").trim_suffix("/")
+			var actual := OS.get_user_data_dir().replace("\\", "/").trim_suffix("/")
+			if OS.get_name() == "Windows":
+				expected = expected.to_lower()
+				actual = actual.to_lower()
+			if actual != expected and not actual.begins_with(expected + "/"):
+				push_error("QA: user:// no está aislado en %s (ruta real: %s)" % [expected, actual])
+				get_tree().quit(1)
+				return
 	OS.add_logger(_error_counter)
 	DirAccess.make_dir_recursive_absolute(SCREENSHOT_DIR)
 	get_window().size = PORTRAIT_SIZE
@@ -111,6 +124,9 @@ func _resize_window(new_size: Vector2i) -> void:
 # --- Resultados ----------------------------------------------------------------
 
 func _screenshot(file_name: String) -> void:
+	if DisplayServer.get_name() == "headless" or "--no-screenshots" in OS.get_cmdline_user_args():
+		await _frames(2)
+		return
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [SCREENSHOT_DIR, file_name])
