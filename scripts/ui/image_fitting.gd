@@ -42,3 +42,27 @@ static func owns_point(point: Vector2, own: Rect2, neighbors: Array[Rect2]) -> b
 		if neighbor.has_point(point):
 			return false
 	return true
+
+
+## En búsquedas, si dos zonas reales se superponen, gana el centro más cercano.
+## Los centros distintos garantizan un punto propio incluso para zonas contenidas.
+static func owns_search_point(point: Vector2, own: Rect2, neighbors: Array[Rect2]) -> bool:
+	if not own.has_point(point):
+		for neighbor in neighbors:
+			if neighbor.has_point(point):
+				return false
+		return true
+	var own_distance := point.distance_squared_to(own.get_center())
+	for neighbor in neighbors:
+		if neighbor == own or not neighbor.has_point(point):
+			continue
+		var distance := point.distance_squared_to(neighbor.get_center())
+		if distance < own_distance:
+			return false
+		# Desempate estable por centro, independiente del orden de los nodos.
+		if distance == own_distance:
+			var center := neighbor.get_center()
+			var own_center := own.get_center()
+			if center.x < own_center.x or (center.x == own_center.x and center.y < own_center.y):
+				return false
+	return true

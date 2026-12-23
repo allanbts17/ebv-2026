@@ -31,7 +31,7 @@ func get_option_image(option_index: int) -> Texture2D:
 func is_valid() -> bool:
 	var has_valid_option_count := options.size() >= MIN_OPTIONS and options.size() <= MAX_OPTIONS
 	var has_valid_solution := correct_index >= 0 and correct_index < options.size()
-	return super() and has_valid_option_count and has_valid_solution and _has_valid_images()
+	return super() and has_valid_option_count and has_valid_solution and has_nonblank_texts(options) and _has_valid_images()
 
 
 func _has_valid_images() -> bool:

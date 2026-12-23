@@ -130,22 +130,12 @@ func _check_targets(context: String) -> void:
 	var data := view._data
 	for target_index in data.get_target_count():
 		var center := ImageFitting.to_shown(data.target_areas[target_index], shown).get_center()
-		if _covers_center(data, target_index):
-			continue
 		var owner_index := -1
 		for child in layer.get_children():
 			var target := child as SceneTarget
 			if target != null and target.visible and target.target_index >= 0 and target._has_point(center - target.position):
 				owner_index = target.target_index
 		_check(owner_index == target_index, "%s: «%s» se toca en su lugar" % [context, data.target_names[target_index]])
-
-
-## Un objetivo grande puede rodear a otro más pequeño, como la nube al fuego.
-func _covers_center(data: SceneSearchExerciseData, target_index: int) -> bool:
-	for other in range(target_index + 1, data.get_target_count()):
-		if data.target_areas[other].has_point(data.target_areas[target_index].get_center()):
-			return true
-	return false
 
 
 # --- Solución por formato -----------------------------------------------------------
@@ -192,12 +182,10 @@ func _solve_ordering(exercise: TriviaExerciseData) -> void:
 func _solve_search(data: SceneSearchExerciseData) -> void:
 	var view := _exercise_view() as SceneSearchExerciseView
 	var image := view.find_child("SceneImage", true, false) as Control
-	# De la última a la primera: las de encima antes que la grande que las rodea.
-	for target_index in range(data.get_target_count() - 1, -1, -1):
+	# El centro real de cada objetivo es inequívoco incluso en zonas superpuestas.
+	for target_index in data.get_target_count():
 		var area := ImageFitting.to_shown(data.target_areas[target_index], view.get_shown_image_rect())
 		var spot := area.get_center()
-		if _covers_center(data, target_index):
-			spot = area.position + area.size * Vector2(0.12, 0.4)
 		await _wait_ready()
 		await _click_at(image.get_global_transform() * spot)
 

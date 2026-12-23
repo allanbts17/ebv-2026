@@ -50,7 +50,7 @@ func count_extra(selected: Array[int]) -> int:
 func is_valid() -> bool:
 	var has_valid_option_count := options.size() >= MIN_OPTIONS and options.size() <= MAX_OPTIONS
 	var has_valid_solution := correct_indices.size() >= 1 and correct_indices.size() < options.size()
-	return super() and has_valid_option_count and has_valid_solution and _has_valid_indices()
+	return super() and has_valid_option_count and has_valid_solution and has_nonblank_texts(options) and _has_valid_indices()
 
 
 func _has_valid_indices() -> bool:
