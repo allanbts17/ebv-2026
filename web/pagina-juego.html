@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="theme-color" content="#FAE5B6">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	background-color: $GODOT_SPLASH_COLOR;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	padding: 1.5rem;
+	background-color: $GODOT_SPLASH_COLOR;
+	color: #594332;
+	font: 600 1.15rem/1.4 'Trebuchet MS', 'Segoe UI', Roboto, sans-serif;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.25rem;
+	text-align: center;
+}
+
+#status-splash {
+	min-height: 0;
+	max-width: min(100%, 26rem);
+	max-height: 70%;
+	object-fit: contain;
+}
+
+#status-progress {
+	appearance: none;
+	flex: none;
+	width: min(80%, 20rem);
+	height: 1.1rem;
+	border: 2px solid #B77B23;
+	border-radius: 1rem;
+	background: #FFFDF4;
+	overflow: hidden;
+}
+
+#status-progress::-webkit-progress-bar {
+	background: #FFFDF4;
+}
+
+#status-progress::-webkit-progress-value {
+	background: #F5B83D;
+}
+
+#status-progress::-moz-progress-bar {
+	background: #F5B83D;
+}
+
+#status-notice {
+	max-width: 32rem;
+	white-space: pre-line;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">Tu navegador no puede mostrar este juego.</canvas>
+
+		<noscript>Activa JavaScript en el navegador para jugar.</noscript>
+
+		<div id="status">
+			<img id="status-splash" src="$GODOT_SPLASH" alt="$GODOT_PROJECT_NAME" onerror="this.onerror = null; this.src = 'index.icon.png';">
+			<progress id="status-progress" aria-label="Cargando"></progress>
+			<div id="status-notice" role="status">Preparando la expedición…</div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	function showFailure(err) {
+		console.error(err);
+		const detail = err instanceof Error ? err.message : String(err || '');
+		statusProgress.remove();
+		statusNotice.textContent = `No se pudo abrir el juego. Revisa la conexión y vuelve a intentarlo.\n${detail}`;
+	}
+
+	// Solo en la exportación PWA. Godot registra el service worker al terminar de cargar, así que
+	// el motor y los datos de la primera visita no pasan por él y el juego no abriría sin conexión
+	// hasta la segunda. Aquí toma el control antes de la descarga y los guarda desde la primera.
+	async function prepareOffline() {
+		if (!GODOT_CONFIG['serviceWorker'] || !('serviceWorker' in navigator) || navigator.serviceWorker.controller) {
+			return;
+		}
+		const controlled = new Promise((resolve) => {
+			navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+		});
+		await engine.installServiceWorker();
+		const registration = await navigator.serviceWorker.ready;
+		registration.active.postMessage('claim');
+		await controlled;
+	}
+
+	// El service worker guarda «index.html», pero no la dirección de la carpeta («/»), que es la
+	// que se suele compartir. Se copia para que también abra sin conexión.
+	async function cacheFolderUrl() {
+		if (!GODOT_CONFIG['serviceWorker'] || !('caches' in window)) {
+			return;
+		}
+		for (const name of await caches.keys()) {
+			const cache = await caches.open(name);
+			const page = await cache.match('index.html');
+			if (page && !(await cache.match('./'))) {
+				await cache.put('./', page);
+			}
+		}
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		showFailure(new Error(`A este navegador le falta: ${missing.join(', ')}`));
+		return;
+	}
+
+	// Sin service worker el juego funciona igual, solo que necesita conexión: nunca bloquea la carga.
+	const timeLimit = new Promise((resolve) => {
+		setTimeout(resolve, 8000);
+	});
+	Promise.race([prepareOffline(), timeLimit])
+		.catch((err) => console.warn('Modo sin conexión no disponible:', err))
+		.then(() => engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.max = total;
+					statusProgress.value = current;
+				} else {
+					statusProgress.removeAttribute('value');
+				}
+			},
+		}))
+		.then(() => {
+			statusOverlay.remove();
+			cacheFolderUrl().catch((err) => console.warn('No se guardó la dirección de la carpeta:', err));
+		}, showFailure);
+}());
+		</script>
+	</body>
+</html>

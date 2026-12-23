@@ -10,10 +10,14 @@ config_version=5
 
 [application]
 
-config/name="EBV2026"
+config/name="El Cofre de los Tesoros"
 run/main_scene="res://scenes/game/game.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/EBV2026"
+boot_splash/bg_color=Color(0.9804, 0.898, 0.7137, 1)
+boot_splash/image="res://assets/branding/pantalla-carga.png"
+config/icon="res://assets/branding/icono.png"
 
 [audio]
 
