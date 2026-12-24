@@ -387,3 +387,9 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Pantallas.** «Opciones» ya no lleva la brújula y el resumen final une las cifras en una fila, para caber sin desplazarse.
 - **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
 - **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
+
+## 2026-12-24 · Publicación desde GitHub
+
+- **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
+- **Verificación.** En Windows, un clon limpio se importó, exportó la PWA y cargó en Chrome. Los workflows aún no se han ejecutado en GitHub.
+- **Pendiente.** Crear el secreto `FIREBASE_SERVICE_ACCOUNT` y hacer un primer push a `beta/…`.

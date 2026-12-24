@@ -1,0 +1,30 @@
+# Cada push a release/** reemplaza la versión oficial: https://ebv-2027.web.app
+name: Publicar release (dirección oficial)
+on:
+  push:
+    branches: ['release/**']
+permissions:
+  contents: read
+concurrency:
+  group: publicar-oficial
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/exportar-pwa
+      - name: Publicar en la dirección oficial
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase.json
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT (ver docs/Exportacion_Web.md)."
+            exit 1
+          fi
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx --yes firebase-tools@15.20.0 deploy --only hosting --project ebv-2027 --non-interactive
+          echo "### Publicado en https://ebv-2027.web.app" >> "$GITHUB_STEP_SUMMARY"
