@@ -18,6 +18,15 @@ const VIEW_SCENES := {
 	"scene_build_exercise_data.gd": "scene_build/scene_build_exercise.tscn",
 	"select_all_exercise_data.gd": "select_all/select_all_exercise.tscn",
 	"count_share_exercise_data.gd": "count_share/count_share_exercise.tscn",
+	"catch_exercise_data.gd": "catch/catch_exercise.tscn",
+	"bubble_exercise_data.gd": "bubbles/bubble_exercise.tscn",
+	"stamp_sort_exercise_data.gd": "stamp_sort/stamp_sort_exercise.tscn",
+	"lantern_search_exercise_data.gd": "lantern_search/lantern_search_exercise.tscn",
+	"excavation_exercise_data.gd": "excavation/excavation_exercise.tscn",
+	"memory_exercise_data.gd": "memory/memory_exercise.tscn",
+	"combination_lock_exercise_data.gd": "combination_lock/combination_lock_exercise.tscn",
+	"water_path_exercise_data.gd": "water_path/water_path_exercise.tscn",
+	"jigsaw_exercise_data.gd": "jigsaw/jigsaw_exercise.tscn",
 }
 
 @export_multiline var prompt: String = ""

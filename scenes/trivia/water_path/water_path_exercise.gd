@@ -1,0 +1,125 @@
+class_name WaterPathExerciseView
+extends ClueExerciseView
+## «Flujo de agua»: girar losetas hasta que el agua llegue al árbol. No hay errores: el agua
+## muestra al instante hasta dónde llega. Tras varios giros sin resolverlo se ofrece ayuda.
+
+const TURNS_BEFORE_HELP := 14
+const TOP_SPACE := 74.0
+const BOTTOM_SPACE := 86.0
+const MAX_TILE := 150.0
+
+var _data: WaterPathExerciseData
+var _board: WaterPathBoard
+var _tiles: Array[PathTile] = []
+## Vueltas acumuladas de cada loseta, para que la animación siempre gire hacia delante.
+var _total_turns: Array[int] = []
+var _turn_count: int = 0
+var _hinted_cell: int = -1
+
+@onready var _stage: Control = %Stage
+@onready var _ends: PathEnds = %Ends
+
+
+func _ready() -> void:
+	_stage.resized.connect(_layout)
+
+
+func show_exercise(data: TriviaExerciseData) -> void:
+	_data = data as WaterPathExerciseData
+	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
+	for tile in _tiles:
+		_stage.remove_child(tile)
+		tile.queue_free()
+	_tiles.clear()
+	_total_turns.clear()
+	_board = WaterPathBoard.new(_data)
+	for cell in _board.tiles.size():
+		var tile := PathTile.new(_board.tiles[cell], _board.rotations[cell])
+		tile.accessibility_name = "Loseta %d" % (cell + 1)
+		tile.pressed.connect(_on_tile_pressed.bind(cell))
+		_stage.add_child(tile)
+		_tiles.append(tile)
+		_total_turns.append(_board.rotations[cell])
+	_turn_count = 0
+	_hinted_cell = -1
+	_ends.bloom = 0.0
+	_restart_clue_wait()
+	_refresh_water()
+	_layout()
+
+
+func clear_marks() -> void:
+	pass
+
+
+func reveal_help() -> void:
+	_mark_cell(_board.next_wrong_cell())
+
+
+func offers_help() -> bool:
+	return _turn_count >= TURNS_BEFORE_HELP
+
+
+func get_help_message() -> String:
+	return "Gira la loseta con contorno azul hasta que el agua siga su camino."
+
+
+func get_intro_message() -> String:
+	return "Toca una loseta para girarla y guía el agua hasta el árbol."
+
+
+func get_board() -> WaterPathBoard:
+	return _board
+
+
+func _show_clue() -> void:
+	_mark_cell(_board.next_wrong_cell())
+
+
+func _on_tile_pressed(cell: int) -> void:
+	if not _is_interactive or not _board.rotate_tile(cell):
+		return
+	_turn_count += 1
+	_total_turns[cell] += 1
+	_tiles[cell].turn(_total_turns[cell])
+	_refresh_water()
+	if _board.is_solved():
+		_mark_cell(-1)
+		create_tween().tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		TouchFx.burst(_stage, _ends.tree, PathTile.WATER, 20)
+		answered.emit(true)
+		return
+	if _hinted_cell != -1 and _board.next_wrong_cell() != _hinted_cell:
+		_mark_cell(-1)
+		_restart_clue_wait()
+	interacted.emit()
+
+
+func _refresh_water() -> void:
+	var wet := _board.get_wet_cells()
+	for cell in _tiles.size():
+		if _tiles[cell].is_wet != wet.has(cell):
+			_tiles[cell].is_wet = wet.has(cell)
+
+
+func _mark_cell(marked: int) -> void:
+	_hinted_cell = marked
+	for cell in _tiles.size():
+		HintOutline.mark(_tiles[cell], cell == marked)
+	if marked != -1:
+		_tiles[marked].move_to_front()
+
+
+func _layout() -> void:
+	if _tiles.is_empty():
+		return
+	var side := minf(minf(_stage.size.x / _board.columns, (_stage.size.y - TOP_SPACE - BOTTOM_SPACE) / _board.rows), MAX_TILE)
+	var grid := Vector2(side * _board.columns, side * _board.rows)
+	var spare := _stage.size.y - TOP_SPACE - BOTTOM_SPACE - grid.y
+	var origin := Vector2((_stage.size.x - grid.x) / 2.0, TOP_SPACE + spare / 2.0)
+	for cell in _tiles.size():
+		_tiles[cell].size = Vector2.ONE * side
+		_tiles[cell].position = origin + Vector2(cell % _board.columns, cell / _board.columns) * side
+	_ends.spring = origin + Vector2((_data.start_column + 0.5) * side, -34.0)
+	_ends.tree = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
+	_ends.queue_redraw()

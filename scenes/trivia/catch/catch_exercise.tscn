@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/trivia/catch/catch_exercise.gd" id="1_view"]
+[ext_resource type="Script" path="res://scenes/trivia/arcade/arcade_field.gd" id="2_field"]
+[ext_resource type="Script" path="res://scenes/trivia/scene_search/found_slots.gd" id="3_slots"]
+[ext_resource type="Texture2D" path="res://assets/provisional/canasta-prueba.svg" id="4_basket"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start"]
+content_margin_left = 26.0
+content_margin_top = 12.0
+content_margin_right = 26.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 0.969, 0.902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.847, 0.733, 0.541, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[node name="CatchExercise" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+script = ExtResource("1_view")
+
+[node name="CountRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="FoundSlots" type="Control" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("3_slots")
+
+[node name="ProgressLabel" type="Label" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 28
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ScenePanel"
+
+[node name="Field" type="Control" parent="Card"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_field")
+scenery = 0
+
+[node name="Items" type="Control" parent="Card/Field"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Basket" type="TextureRect" parent="Card/Field"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("4_basket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartLabel" type="Label" parent="Card/Field"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_start")
+text = "Toca para empezar"
