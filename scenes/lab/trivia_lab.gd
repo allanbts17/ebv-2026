@@ -3,11 +3,15 @@ extends Control
 ## Laboratorio con datos ficticios: juega los puntos de un nivel de práctica, con avance guardado,
 ## o cada formato de trivia por separado.
 
+## Se pidió volver al juego, desde el catálogo.
+signal exit_requested
+
 const ROUND_SCENE: PackedScene = preload("res://scenes/trivia/trivia_round.tscn")
 const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tscn")
 ## Al volver de una ronda, el catálogo ignora toques durante este tiempo para que el segundo
 ## toque de un doble toque en «Continuar» no abra otro ejemplo.
 const TAP_GUARD_SECONDS := 0.4
+const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const ROUND_CAPTION := "Laboratorio · Datos de prueba"
 const LAB_PROGRESS_PATH := "user://lab_progreso.json"
 const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
@@ -23,6 +27,9 @@ const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
 @export var practice_level: LevelData
 ## Archivo del avance de prueba, separado del avance del juego. Asignar antes de añadir la escena.
 @export var progress_path: String = LAB_PROGRESS_PATH
+
+## Abierto desde el juego (modo debug): ofrece volver. Asignar antes de añadir la escena.
+var can_exit: bool = false
 
 var _round: TriviaRound
 var _session: PointSession
@@ -44,7 +51,8 @@ func _ready() -> void:
 	_progress = _store.load_progress([practice_level])
 	_catalog_header.set_texts("Datos de prueba · no es contenido de la EBV", "Laboratorio de trivias")
 	_catalog_header.set_progress("%d ejemplos" % samples.size())
-	_catalog_header.set_left_action(null, "")
+	_catalog_header.set_left_action(BACK_ICON if can_exit else null, "Volver al juego" if can_exit else "")
+	_catalog_header.left_pressed.connect(_on_exit_pressed)
 	_catalog_header.set_right_action(null, "")
 	_clear_progress_button.pressed.connect(_on_clear_progress_pressed)
 	for sample in samples:
@@ -183,6 +191,11 @@ func _on_sample_pressed(sample: TriviaExerciseData) -> void:
 func _on_point_pressed(point_index: int) -> void:
 	if _accepts_taps():
 		open_point(point_index)
+
+
+func _on_exit_pressed() -> void:
+	if can_exit and _accepts_taps():
+		exit_requested.emit()
 
 
 func _on_clear_progress_pressed() -> void:

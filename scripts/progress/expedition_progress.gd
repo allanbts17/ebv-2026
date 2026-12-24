@@ -11,6 +11,7 @@ extends RefCounted
 ##   completado!») una sola vez: repetir sus puntos no lo vuelve a entregar.
 ## - Con todos los sellos se puede abrir la Carta Sellada. Abrirla queda guardado: después su
 ##   mensaje se consulta sin volver a colocar los sellos.
+## - Cada escena de diálogo aparece sola una vez.
 ## Cada dificultad tiene su propio avance: `difficulty` dice qué ejercicios cuenta.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
@@ -29,6 +30,8 @@ var _points: Dictionary[String, Dictionary] = {}
 ## Identificadores de los niveles cuyo sello ya se entregó.
 var _delivered_seals: Dictionary[String, bool] = {}
 var _letter_opened: bool = false
+## Identificadores de las escenas de diálogo ya vistas.
+var _seen_dialogues: Dictionary[String, bool] = {}
 
 
 static func point_key(level: LevelData, point_index: int) -> String:
@@ -153,6 +156,29 @@ func open_letter(expedition: ExpeditionData) -> bool:
 	return true
 
 
+# --- Diálogos -------------------------------------------------------------------
+
+func has_seen_dialogue(id: StringName) -> bool:
+	return _seen_dialogues.has(String(id))
+
+
+## Devuelve falso si ya estaba vista.
+func mark_dialogue_seen(id: StringName) -> bool:
+	if has_seen_dialogue(id):
+		return false
+	_seen_dialogues[String(id)] = true
+	return true
+
+
+func get_seen_dialogues() -> PackedStringArray:
+	return PackedStringArray(_seen_dialogues.keys())
+
+
+## Para volver a verlas (modo debug).
+func clear_seen_dialogues() -> void:
+	_seen_dialogues.clear()
+
+
 # --- Ejercicios -------------------------------------------------------------------
 
 ## Registra el ejercicio completado. Solo avanza si es el siguiente pendiente de un punto
@@ -177,23 +203,28 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 	return true
 
 
+## Los diálogos vistos no cuentan como avance.
 func is_empty() -> bool:
 	return _points.is_empty() and _delivered_seals.is_empty() and not _letter_opened
 
 
-## Avance de los puntos, para guardar; los sellos entregados y la carta van aparte
-## (`get_delivered_seals`, `is_letter_opened`).
+## Avance de los puntos, para guardar; los sellos entregados, la carta
+## y los diálogos vistos van aparte (`get_delivered_seals`, `is_letter_opened`, `get_seen_dialogues`).
 func to_dict() -> Dictionary:
 	return _points.duplicate(true)
 
 
 ## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
-static func from_dict(source: Dictionary, delivered_seals: Array = [], letter_opened: bool = false) -> ExpeditionProgress:
+static func from_dict(source: Dictionary, delivered_seals: Array = [], letter_opened: bool = false,
+		seen_dialogues: Array = []) -> ExpeditionProgress:
 	var progress := ExpeditionProgress.new()
 	progress._letter_opened = letter_opened
 	for level_id: Variant in delivered_seals:
 		if level_id is String:
 			progress._delivered_seals[level_id] = true
+	for dialogue_id: Variant in seen_dialogues:
+		if dialogue_id is String:
+			progress._seen_dialogues[dialogue_id] = true
 	for key: Variant in source:
 		var entry: Variant = source[key]
 		if not (key is String and entry is Dictionary):
@@ -224,6 +255,7 @@ func replace_with(other: ExpeditionProgress) -> void:
 	_points = other._points.duplicate(true)
 	_delivered_seals = other._delivered_seals.duplicate()
 	_letter_opened = other._letter_opened
+	_seen_dialogues = other._seen_dialogues.duplicate()
 
 
 ## Solo conserva la cadena válida de puntos desbloqueados. Una entrada incoherente se vuelve

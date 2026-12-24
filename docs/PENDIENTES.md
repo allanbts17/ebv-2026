@@ -52,12 +52,16 @@ Hoy `PromptNarrator` es provisional: usa la primera voz en español del sistema 
 ### 6.1 Sistema de diálogos de Emma y Lucca
 Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y borrador de textos en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md).
 
-- [ ] Revisar y aprobar el guion de Emma y Lucca (`docs/GUION_DIALOGOS.md`) y definir si se añaden eventos extra.
-- [ ] Implementar el sistema propio de diálogos (`DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` + `DialogueOverlay` configurable con retrato, texto y audio en bus `Voice`).
-- [ ] Revisar el diseño visual en `scenes/lab/dialogue_lab.tscn` antes de integrarlo en `GameFlow`.
-- [ ] Integrar las 12 escenas en `GameFlow` con persistencia de diálogos vistos (`seen_dialogues`) y cubrirlo con `tests/game/dialogue_test.gd`.
+- [x] Guion de Emma y Lucca aprobado por Allan (2026-12-23).
+- [ ] Definir si se añaden eventos extra (`docs/GUION_DIALOGOS.md`, sección 8).
+- [x] Implementar el sistema propio de diálogos (`DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` + `DialogueOverlay` configurable con retrato, texto y audio en bus `Voice`).
+- [x] Disposición de los retratos: «Los dos», elegida por Allan (2026-12-23).
+- [ ] Prueba de Allan en el juego: ventana, letra y ritmo.
+- [ ] Dibujos de expresiones de Emma y Lucca, a cargo de Allan: 12, con los nombres de `assets/personajes/README.md`. Se conectan solos.
+- [x] Integrar las 12 escenas en `GameFlow` con persistencia de diálogos vistos (`seen_dialogues`) y cubrirlo con `tests/game/dialogue_test.gd`.
 
 ### 6.2 Narraciones y producción de audio
+- [ ] Voces de los diálogos, a cargo de Allan: 27, con los nombres de `assets/audio/dialogues/README.md`. Se conectan solas.
 - [ ] Confirmar voces definitivas (ya hay voces creadas de **Emma** y **Lucca** en ElevenLabs; esperar a cerrar contenido y guion antes de generar en lote).
 - [ ] Narrar también opciones, pistas, explicaciones e instrucciones, sobre todo en Fácil.
 - [ ] Mejorar ritmo, pausas y pronunciación de nombres bíblicos y citas.
@@ -81,7 +85,7 @@ El juego no tiene archivos de audio.
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un punto y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, uso sin conexión y los 12 formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
-- [ ] Al compartir el juego: `GameSettings.DEBUG_OPTION` en `false`, exportar y publicar. Por ahora sigue en `true` por decisión de Allan.
+- [ ] Al compartir el juego: `GameSettings.DEBUG_OPTION` en `false` (también oculta «Laboratorios»), volver a excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA), exportar y publicar. Por ahora sigue en `true` por decisión de Allan.
 
 ## Propuestas sin confirmar
 

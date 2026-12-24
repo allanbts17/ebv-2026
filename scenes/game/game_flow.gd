@@ -9,11 +9,13 @@ extends Control
 ## archivo y al cambiar se carga el suyo. `PointSession` lo guarda al completar cada ejercicio;
 ## aquí se guardan la entrega de cada sello y la carta abierta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
-## del punto, que conserva el ejercicio como estaba. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
+## del punto, que conserva el ejercicio como estaba. Las escenas de Emma y Lucca aparecen una vez
+## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
 	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
 	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS,
+	LABS, LAB,
 }
 
 const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
@@ -30,6 +32,7 @@ const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_s
 const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
 const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
+const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
 const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
@@ -51,6 +54,7 @@ var _level_index: int = -1
 var _point_index: int = -1
 
 @onready var _screen_host: Control = %ScreenHost
+@onready var _dialogue: DialogueOverlay = %DialogueOverlay
 @onready var _dialog: InfoDialog = %InfoDialog
 @onready var _tap_shield: TapShield = %TapShield
 
@@ -59,6 +63,7 @@ func _ready() -> void:
 	if expedition == null or not expedition.is_valid():
 		push_error("La expedición de GameFlow no es válida.")
 	_dialog.closed.connect(_tap_shield.block_for)
+	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	_settings = GameSettings.load_from(settings_path)
 	_settings.apply()
 	_load_progress()
@@ -90,8 +95,18 @@ func show_options() -> void:
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
 	screen.debug_toggled.connect(_toggle_debug.bind(screen))
+	screen.secondary_pressed.connect(show_labs)
 	screen.back_requested.connect(show_title)
 	screen.primary_pressed.connect(show_title)
+
+
+## «Laboratorios», desde «Opciones» con el modo debug activado.
+func show_labs() -> void:
+	var screen := _open_reward(LABS_SCENE, Screen.LABS) as LabsScreen
+	screen.show_labs()
+	screen.lab_requested.connect(_open_lab)
+	screen.back_requested.connect(show_options)
+	screen.primary_pressed.connect(show_options)
 
 
 func show_map() -> void:
@@ -104,6 +119,7 @@ func show_map() -> void:
 	map.notebook_requested.connect(show_notebook)
 	map.letter_requested.connect(_on_letter_requested)
 	map.sound_toggled.connect(_toggle_sound)
+	_play_dialogue(DialogueCatalog.INTRO)
 
 
 ## Abre la vista de un nivel desbloqueado.
@@ -117,6 +133,9 @@ func show_level(level_index: int) -> void:
 	view.point_requested.connect(_on_point_requested)
 	view.seal_requested.connect(_on_seal_requested)
 	view.sound_toggled.connect(_toggle_sound)
+	# Un avance anterior a los diálogos puede tener el nivel ya completado: no se presenta de nuevo.
+	if not _progress.is_level_completed(_current_level()):
+		_play_dialogue(DialogueCatalog.level_start_id(_current_level()))
 
 
 ## Juega un punto desbloqueado del nivel abierto.
@@ -169,6 +188,7 @@ func show_level_complete() -> void:
 		screen.primary_pressed.connect(show_seals_ready)
 	else:
 		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
+	_play_dialogue(DialogueCatalog.level_end_id(_current_level()))
 
 
 ## «¡Nuevo nivel!»: anuncia el nivel que se acaba de desbloquear.
@@ -216,6 +236,7 @@ func show_summary() -> void:
 	screen.back_requested.connect(show_title)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_title)
+	_play_dialogue(DialogueCatalog.FINALE)
 
 
 ## «¡Los cinco sellos!»: la Carta Sellada se puede abrir.
@@ -241,6 +262,11 @@ func get_progress() -> ExpeditionProgress:
 
 func get_settings() -> GameSettings:
 	return _settings
+
+
+## La ventana de los diálogos de Emma y Lucca.
+func get_dialogue() -> DialogueOverlay:
+	return _dialogue
 
 
 func get_dialog() -> InfoDialog:
@@ -270,6 +296,7 @@ func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
 
 func _replace_screen(screen: Control, kind: Screen) -> void:
 	_dialog.dismiss()
+	_dialogue.stop()
 	_close_audio_settings()
 	PromptNarrator.stop()
 	if _screen != null:
@@ -301,6 +328,29 @@ func _on_point_requested(point_index: int) -> void:
 			PointDialogs.open_replay(_dialog, point_index, open_point.bind(point_index))
 		_:
 			open_point(point_index)
+
+
+# --- Diálogos -------------------------------------------------------------------
+
+## Muestra una escena sobre la pantalla actual si existe y aún no se ha visto.
+func _play_dialogue(id: StringName) -> void:
+	if expedition.dialogues == null or _progress.has_seen_dialogue(id):
+		return
+	var sequence := expedition.dialogues.get_sequence(id)
+	if sequence == null:
+		return
+	_dialogue.default_style = expedition.dialogues.default_style
+	_dialogue.voice_enabled = _settings.voice_enabled and _settings.sound_enabled
+	_dialogue.play(sequence)
+
+
+## Terminada o saltada, no vuelve a salir. Si no se puede guardar no se interrumpe al niño: vale para
+## esta partida y, como mucho, reaparece al volver a abrir el juego.
+func _on_dialogue_finished(sequence_id: StringName, _was_skipped: bool) -> void:
+	_tap_shield.block_for()
+	var candidate := _progress.snapshot()
+	if candidate.mark_dialogue_seen(sequence_id) and not _store.commit(_progress, candidate):
+		_progress.mark_dialogue_seen(sequence_id)
 
 
 # --- Pausa ----------------------------------------------------------------------
@@ -364,12 +414,16 @@ func _toggle_voice(screen: OptionsScreen) -> void:
 	screen.set_voice_enabled(_settings.voice_enabled)
 
 
-## El modo debug tiene su propio avance, para no mezclarlo con el del niño.
+## El modo debug tiene su propio avance, para no mezclarlo con el del niño. Al activarlo se pueden ver
+## otra vez todos los diálogos.
 func _toggle_debug(screen: OptionsScreen) -> void:
 	_settings.debug_enabled = not _settings.debug_enabled
 	_settings.apply()
 	_settings.save()
 	_load_progress()
+	if _settings.debug_enabled and not _progress.get_seen_dialogues().is_empty():
+		_progress.clear_seen_dialogues()
+		_store.save(_progress)
 	screen.set_debug_enabled(_settings.debug_enabled)
 
 
@@ -378,6 +432,14 @@ func _on_difficulty_selected(difficulty: StringName) -> void:
 	_settings.difficulty = difficulty
 	_settings.save()
 	_load_progress()
+
+
+## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego.
+func _open_lab(scene_path: String) -> void:
+	var lab := (load(scene_path) as PackedScene).instantiate() as Control
+	lab.set(&"can_exit", true)
+	lab.connect(&"exit_requested", show_labs)
+	_replace_screen(lab, Screen.LAB)
 
 
 func _load_progress() -> void:

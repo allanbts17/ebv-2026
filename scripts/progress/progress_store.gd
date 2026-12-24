@@ -5,10 +5,10 @@ extends RefCounted
 
 ## Un archivo por dificultad: «progreso_junior.json» y «progreso_senior.json».
 const GAME_PATH_FORMAT := "user://progreso_%s.json"
-## La versión 4 guarda los sellos entregados («delivered_seals») y la carta abierta
+## La versión 5 añade los diálogos vistos («seen_dialogues»). La 4 guarda los sellos entregados («delivered_seals») y la carta abierta
 ## («letter_opened»), que reemplazan a las pistas y al tesoro del desenlace provisional. Un
 ## archivo sin esas claves se lee igual: los sellos ganados quedan por entregar y la carta por abrir.
-const FORMAT_VERSION := 4
+const FORMAT_VERSION := 5
 
 var path: String
 var difficulty: StringName
@@ -45,8 +45,9 @@ func _read_progress() -> ExpeditionProgress:
 		return ExpeditionProgress.new()
 	var delivered: Variant = parsed.get("delivered_seals", [])
 	var letter_opened: Variant = parsed.get("letter_opened", false)
+	var seen_dialogues: Variant = parsed.get("seen_dialogues", [])
 	return ExpeditionProgress.from_dict(parsed["points"], delivered if delivered is Array else [],
-			letter_opened is bool and letter_opened)
+			letter_opened is bool and letter_opened, seen_dialogues if seen_dialogues is Array else [])
 
 
 ## Escribe primero en el mismo directorio y reemplaza el archivo solo cuando termina la
@@ -62,6 +63,7 @@ func save(progress: ExpeditionProgress) -> bool:
 		"points": progress.to_dict(),
 		"delivered_seals": Array(progress.get_delivered_seals()),
 		"letter_opened": progress.is_letter_opened(),
+		"seen_dialogues": Array(progress.get_seen_dialogues()),
 	}
 	var serialized := JSON.stringify(data, "\t")
 	file.store_string(serialized)

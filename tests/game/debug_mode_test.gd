@@ -7,7 +7,7 @@ const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicio
 
 func _setup() -> void:
 	await super()
-	_game.expedition = REAL_EXPEDITION
+	_game.expedition = _without_dialogues(REAL_EXPEDITION)
 
 
 func _clear_files() -> void:
@@ -26,7 +26,10 @@ func _run() -> void:
 		_check((_game.get_screen() as OptionsScreen).get_debug_switch() == null, "sin el flag no se ofrece el modo debug")
 		_run_finished = true
 		return
+	_game.show_options()
+	_check(not (_game.get_screen() as OptionsScreen).get_secondary_button().visible, "sin el modo debug no se ofrecen los laboratorios")
 	await _toggle_debug(true)
+	await _walk_labs()
 	_game.show_map()
 	await _frames()
 	await _click(_map().get_marker(4))
@@ -69,6 +72,38 @@ func _run() -> void:
 	_check(_skip_button() == null, "al apagarlo no aparece «Saltar»")
 	_clear_files()
 	_run_finished = true
+
+
+## «Laboratorios» abre cada uno dentro del juego y permite volver.
+func _walk_labs() -> void:
+	var options := _game.get_screen() as OptionsScreen
+	_check(options.get_secondary_button().visible, "con el modo debug se ofrecen los laboratorios")
+	_check_reward_layout(options, "opciones con laboratorios")
+	await _click(options.get_secondary_button())
+	var labs := _game.get_screen() as LabsScreen
+	_check(labs != null and labs.get_lab_buttons().size() == 2, "la pantalla ofrece los dos laboratorios")
+	_check_reward_layout(labs, "laboratorios")
+	await _screenshot("debug_laboratorios")
+	await _click(labs.get_lab_buttons()[0])
+	var trivia_lab := _game.get_screen() as TriviaLab
+	_check(trivia_lab != null, "abre el de trivias")
+	await _screenshot("debug_laboratorio_trivias")
+	trivia_lab.open_sample(trivia_lab.samples[0])
+	await _frames()
+	await _click(trivia_lab.find_child("RoundHost", true, false).find_child("LeftButton", true, false) as Control)
+	_check(_game.get_screen() == trivia_lab, "volver de un ejemplo deja en su catálogo")
+	await _click(trivia_lab.find_child("CatalogHeader", true, false).find_child("LeftButton", true, false) as Control)
+	_check(_game.get_screen() is LabsScreen, "desde el catálogo se vuelve a los laboratorios")
+	await _click((_game.get_screen() as LabsScreen).get_lab_buttons()[1])
+	var dialogue_lab := _game.get_screen() as DialogueLab
+	_check(dialogue_lab != null, "abre el de diálogos")
+	await _screenshot("debug_laboratorio_dialogos")
+	dialogue_lab.open_scene(DialogueLab.CATALOG.sequences[0])
+	_check(dialogue_lab.get_overlay().is_open() and _game.get_progress().get_seen_dialogues().is_empty(), "reproduce una escena sin marcarla como vista")
+	dialogue_lab.get_overlay().stop()
+	await _click(dialogue_lab.get_exit_button())
+	await _click((_game.get_screen() as LabsScreen).get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.OPTIONS, "«Listo» vuelve a las opciones")
 
 
 func _toggle_debug(expected: bool) -> void:

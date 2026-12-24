@@ -287,3 +287,19 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Regresión:** nueva escena `tests/game/progress_integrity_test.tscn` con 52 comprobaciones: corrupción semántica en ambas dificultades, conservación de progreso válido, escritura/renombrado fallidos, reintento, salida, sellos y carta. Se ejecutaron también las 23 escenas existentes (contenido, juego, laboratorio y tema): 24 suites, 2.936 comprobaciones exitosas y 0 fallos de aserción o de script.
 - **Entorno:** Godot 4.8 en Linux headless. Se omitieron únicamente las capturas gráficas en una copia de trabajo temporal para poder ejecutar las pruebas; ese cambio no forma parte de la rama. El resultado no acredita revisión visual, persistencia del navegador ni Android/Windows real, ni durabilidad ante corte eléctrico. Pendiente repetir en los destinos de exportación.
 - **Integración en `main` (2026-12-23):** conflicto en `GameFlow._load_progress()` con el modo debug, que juega en cualquier orden: su avance, en archivo aparte, no se sanea al cargar (comprobación nueva en `debug_mode_test`). Las 25 escenas de prueba pasan en Windows con ventana real. Pendiente comprobar el guardado en el navegador y en Android.
+
+## 2026-12-23 · Sistema de diálogos de Emma y Lucca
+
+- **Resultado.** Las 12 escenas del guion (27 líneas) aparecen en el juego: presentación al entrar al mapa, inicio y cierre de cada nivel, y despedida tras la Carta Sellada. Cada una sale una vez por dificultad y queda vista al terminarla o saltarla. Laboratorio en `scenes/lab/dialogue_lab.tscn`, con tres disposiciones de los retratos.
+- **Arquitectura.** Datos en `scripts/dialogue/` y `data/dialogos/`; ventana en `scenes/dialogue/`. `ExpeditionData.dialogues` es opcional: sin catálogo, el recorrido no cambia. `GameFlow` decide cuándo aparece cada escena. El avance pasa a la versión 5 (`seen_dialogues`) y lee los archivos anteriores. Bus de audio `Voice`, dentro de `Master`.
+- **Recursos por nombre.** Las voces y expresiones se conectan solas al dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README. Comprobado también en un paquete exportado, con archivos de muestra.
+- **Decisiones.** Lucca ya no menciona la lupa, porque en el dibujo la lleva Emma. Las expresiones del guion se agrupan en 12 dibujos. Silenciar los sonidos también calla las voces. Si no se puede guardar que una escena se vio, no se interrumpe al niño.
+- **Verificación.** Godot 4.8 (Windows, ventana real). Pruebas nuevas: `dialogue_flow_test`, `dialogue_script_test` (cada línea en vertical, alargado y ancho) y `dialogue_test`. Pasan las 28 escenas de prueba. `point_flow_test` falló una vez («pasado el instante, el ejercicio responde») al ejecutarse junto a otras y mientras se copiaba el proyecto; pasó sola en cuatro repeticiones, sin causa confirmada.
+- **Pendiente.** Aprobación visual y del guion, 12 expresiones y 27 voces (Allan). Probar las voces en navegador, Android e iPhone cuando existan. La versión publicada en Firebase no incluye este cambio.
+
+## 2026-12-23 · Laboratorios dentro del juego
+
+- **Resultado.** Con «Modo debug» activado, «Opciones» muestra «Laboratorios», que abre el de trivias y el de diálogos y permite volver. No cambian el avance del juego.
+- **Exportación.** Los presets Web y PWA ya incluyen los laboratorios (unos 300 KB) para probarlos en dispositivos. Sin ellos o con `DEBUG_OPTION` en `false`, el botón no aparece. Hay que volver a excluirlos en la versión final (`docs/PENDIENTES.md`, sección 8).
+- **Decisiones de Allan.** Guion de diálogos aprobado y disposición con los dos personajes.
+- **Verificación.** De las 28 pruebas, 27 pasan a la primera. `pairing_flow_test` falló una vez al ejecutarse junto a otras (se perdió un toque y arrastró 9 comprobaciones) y pasó en 11 repeticiones: 2 sola y 9 de tres en tres. Sospecha sin confirmar: otra ventana de prueba que se abre entre pulsar y soltar quita el foco.

@@ -62,7 +62,7 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
    - `tools/exportar_web.ps1` genera `build/web/` y `build/pwa/` (instalable y sin conexión). Ver `docs/Exportacion_Web.md`.
 8. **(PRÓXIMO) Revisión, pulido, sistema de diálogos, audio y prueba en dispositivos:**
    - Lista completa y orden en [`docs/PENDIENTES.md`](PENDIENTES.md). Sus «Propuestas sin confirmar» requieren la aprobación de Allan.
-   - **Sistema de diálogos de Emma y Lucca (aprobado por Allan):** seguir la especificación detallada en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y el guion en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md) (sistema propio ligero en GDScript + `Resource` con ventana/texto configurables tipo Dialogic, sin addons externos; no generar audios definitivos hasta aprobar guion y contenido).
+   - **Sistema de diálogos de Emma y Lucca [IMPLEMENTADO, 2026-12-23]:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`, laboratorio en `scenes/lab/dialogue_lab.tscn`. Guion y disposición «Los dos» aprobados. Faltan 12 expresiones y 27 voces, que Allan entregará y se conectan solas por su nombre (`assets/personajes/README.md`, `assets/audio/dialogues/README.md`). Si cambia un texto, actualizar el guion y el `.tres`. Especificación en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y el guion en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md).
    - Publicada en https://ebv-2027.web.app (Firebase, proyecto `ebv-2027`).
 
 ### Notas de trabajo
@@ -77,5 +77,5 @@ Las Fases 1 a 7 (base visual, las 10 trivias originales, punto jugable, portada 
 - Aplica POO y SOLID: la escena maneja la interacción, el `Resource` guarda los datos, el controlador gestiona la secuencia y el progreso, y la comunicación usa señales tipadas.
 - En los `Resource`, inicializa las listas empaquetadas con `PackedStringArray()` / `PackedInt32Array()`, nunca con `[]`: en el editor funciona, pero en el juego exportado llegan vacías.
 - Prueba cada trivia nueva por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
-- Para revisar cualquier ejercicio sin desbloquearlo, activa «Modo debug» en «Opciones». Solo aparece con `GameSettings.DEBUG_OPTION`; ponlo en `false` antes de compartir el juego.
+- Para revisar cualquier ejercicio sin desbloquearlo, activa «Modo debug» en «Opciones». Solo aparece con `GameSettings.DEBUG_OPTION`; ponlo en `false` antes de compartir el juego. Con él activado, «Opciones» ofrece también «Laboratorios» (`scenes/debug/labs_screen.gd`): trivias y diálogos.
 - Actualiza `docs/BITACORA.md` al cerrar cada hito.

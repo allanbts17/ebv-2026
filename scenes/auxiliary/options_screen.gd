@@ -44,8 +44,8 @@ func show_options(settings: GameSettings, with_difficulty: bool) -> void:
 		_debug_switch.pressed.connect(debug_toggled.emit)
 	else:
 		_add_panel(RewardPanel.Look.BLUE, "Siempre puedes leer", "El audio es opcional y puedes jugar con o sin sonido.")
-	_secondary_button.visible = false
-	_set_actions("", "Listo")
+	_set_actions("Laboratorios", "Listo")
+	_show_labs_action(_debug_switch != null and settings.debug_enabled)
 
 
 ## El botón de sonido de la cabecera y el interruptor son el mismo ajuste.
@@ -61,6 +61,7 @@ func set_voice_enabled(is_enabled: bool) -> void:
 
 func set_debug_enabled(is_enabled: bool) -> void:
 	_debug_switch.is_on = is_enabled
+	_show_labs_action(is_enabled)
 
 
 ## Nulo en «Ajustes de audio».
@@ -79,6 +80,11 @@ func get_voice_switch() -> SettingSwitch:
 ## Nulo si no se ofrece el modo debug.
 func get_debug_switch() -> SettingSwitch:
 	return _debug_switch
+
+
+## «Laboratorios», solo con el modo debug activado.
+func _show_labs_action(is_debug: bool) -> void:
+	_secondary_button.visible = is_debug and LabsScreen.is_available()
 
 
 func _add_switch(title: String, text: String, is_on: bool) -> SettingSwitch:
