@@ -28,7 +28,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ### Reglas comunes de ronda
 - **Acierto:** Muestra la `explanation` y habilita «Continuar».
 - **Error:** Permite corregir sin *Game Over* definitivo. En **Atrapa en la canasta** y **Revienta burbujas**, equivocarse **resta 1 acierto** al contador (mínimo 0) para dar emoción y evitar toques al azar.
-- **Sin cronómetro:** Ningún ejercicio falla por tiempo agotado.
+- **Tiempo:** Cada punto tiene un reloj que suma el tiempo de sus ejercicios. Si se agota, se repite el punto con más tiempo. Ver «Tiempo y puntuación» en el GDD.
 
 ---
 

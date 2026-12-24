@@ -44,6 +44,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 - **Pruebas dinámicas:** los 9 formatos nuevos aparecen una vez en cada nivel. Sus apoyos dependen de `TriviaExerciseView.with_clues` (activo en Fácil), no de los datos. La pausa detiene el ejercicio con `process_mode`. Ejemplos en el laboratorio (`TriviaLab.new_samples`) y diseño en `docs/PLAN_NUEVAS_PRUEBAS.md`.
 - **Carta Sellada:** textos en `data/carta/carta_sellada.tres`, reglas en `scripts/letter/`, pantallas en `scenes/letter/`.
 - **Pausa y avisos:** `GameFlow` abre la pausa encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
+- **Tiempo y puntaje:** reglas en `data/puntuacion/reglas.tres` (`ScoringRules`), que debe tener el tiempo de cada formato nuevo; código en `scripts/scoring/`. `PointSession` lleva el intento (`PointRun`) y el avance guarda los puntajes (`ScoreBook`). `SandClock` y `StarRow` son dibujos provisionales. El puntaje nunca bloquea niveles, sellos ni carta.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.
 - **Exportar y publicar:** `tools/exportar_web.ps1` o `/publicar`. Ver [`docs/Exportacion_Web.md`](Exportacion_Web.md).
 - **Pruebas:** máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`.

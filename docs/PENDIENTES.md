@@ -29,8 +29,15 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [x] Llevarlas a los niveles, detenerlas en la pausa y añadirlas al GDD.
 - [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
 
+### Tiempo y puntuación (2026-12-24)
+
+- [x] Reloj por punto, puntos, estrellas, rangos, «Mis puntos» y «Jugar sin tiempo».
+- [ ] Ajustar los segundos de cada formato en `data/puntuacion/reglas.tres`, probando en celular y con niños de ambos rangos.
+- [ ] Acabado visual con el estilo nuevo: reloj de arena, estrellas, insignias de rango, animaciones y sonidos. Hoy el reloj y las estrellas se dibujan por código.
+
 ## 3. Estética general
 
+- [ ] Definir el estilo gráfico nuevo que quiere Allan y probarlo en dos o tres pantallas antes de rehacer los mapas y pulir el resto.
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
 - [ ] Animaciones de celebración al acertar y al completar punto, nivel y carta; transiciones entre pantallas.

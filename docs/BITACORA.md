@@ -378,3 +378,12 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** Por decisión de Allan, la versión de referencia es la Reina-Valera 1960. En el juego y en la planificación: `N3-P5-E1` usa solo palabras de Juan 14:15 y su pista ya no da la respuesta; `N5-P3-E2` cita Juan 6:35 con el texto exacto; `N1-P5-E2` separa el lema de la cita de Salmos 46:10; `N2-P1-E3` parafrasea Éxodo 25:22 sin comillas; `N5-P1-E1` cita solo «trigo de los cielos» (Salmos 78:24); en `N3-P4-E2` el agua baja de la cumbre al campamento.
 - **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
 - **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).
+
+## 2026-12-24 · Tiempo, puntuación, estrellas y rangos
+
+- **Resultado.** Cada punto tiene un reloj de arena con los segundos que quedan. Si se agota, se repite ese punto con un 25 % más de tiempo. Cada ejercicio da puntos según los errores, la ayuda y la rapidez; hay estrellas por punto, mejor puntaje por modo, cinco rangos, la pantalla «Mis puntos» (desde el mapa) y «Jugar sin tiempo» en «Opciones». Las reglas completas están en el GDD, «Tiempo y puntuación».
+- **Decisiones de Allan.** Cambia la regla anterior de «sin límite de tiempo». Se repite el punto y no el nivel. El reloj muestra también el número. El acabado visual espera al estilo gráfico nuevo.
+- **Arquitectura.** Valores en `data/puntuacion/reglas.tres`; modelo en `scripts/scoring/`; `PointSession` corre el reloj. El archivo de avance pasa a la versión 6; los anteriores se leen igual y sus puntos completados quedan sin puntaje hasta repetirlos.
+- **Pantallas.** «Opciones» ya no lleva la brújula y el resumen final une las cifras en una fila, para caber sin desplazarse.
+- **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
+- **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
