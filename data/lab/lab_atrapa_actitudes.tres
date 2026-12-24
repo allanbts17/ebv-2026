@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+good_items = PackedStringArray("Perdonar", "Ayudar", "Compartir", "Obedecer", "Confiar", "Dar gracias")
+bad_items = PackedStringArray("Mentir", "Burlarse", "Gritar", "Empujar", "Presumir")
+target_count = 5
+speed = 200.0
+prompt = "[Prueba] Atrapa las buenas actitudes."
+hint = "Busca lo que hace bien a los demás."
+explanation = "Con esas actitudes servimos a los demás."

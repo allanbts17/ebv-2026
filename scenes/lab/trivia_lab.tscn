@@ -31,6 +31,23 @@
 [ext_resource type="Resource" path="res://data/lab/lab_diferencias_cinco.tres" id="28_dif_cinco"]
 [ext_resource type="Resource" path="res://data/lab/lab_arma_distractor.tres" id="30_arma_distractor"]
 [ext_resource type="Resource" path="res://data/lab/lab_que_es_lampara.tres" id="29_que_lampara"]
+[ext_resource type="Resource" path="res://data/lab/lab_sello_arca.tres" id="n00_sello_arca"]
+[ext_resource type="Resource" path="res://data/lab/lab_sello_actitudes.tres" id="n01_sello_actitudes"]
+[ext_resource type="Resource" path="res://data/lab/lab_linterna_campamento.tres" id="n02_linterna_campamento"]
+[ext_resource type="Resource" path="res://data/lab/lab_linterna_vara.tres" id="n03_linterna_vara"]
+[ext_resource type="Resource" path="res://data/lab/lab_memorama_iguales.tres" id="n04_memorama_iguales"]
+[ext_resource type="Resource" path="res://data/lab/lab_memorama_conceptos.tres" id="n05_memorama_conceptos"]
+[ext_resource type="Resource" path="res://data/lab/lab_rompecabezas_4.tres" id="n06_rompecabezas_4"]
+[ext_resource type="Resource" path="res://data/lab/lab_rompecabezas_9.tres" id="n07_rompecabezas_9"]
+[ext_resource type="Resource" path="res://data/lab/lab_atrapa_arca.tres" id="n08_atrapa_arca"]
+[ext_resource type="Resource" path="res://data/lab/lab_atrapa_actitudes.tres" id="n09_atrapa_actitudes"]
+[ext_resource type="Resource" path="res://data/lab/lab_candado_santuario.tres" id="n10_candado_santuario"]
+[ext_resource type="Resource" path="res://data/lab/lab_candado_salmo.tres" id="n11_candado_salmo"]
+[ext_resource type="Resource" path="res://data/lab/lab_excava_arca.tres" id="n12_excava_arca"]
+[ext_resource type="Resource" path="res://data/lab/lab_excava_luz.tres" id="n13_excava_luz"]
+[ext_resource type="Resource" path="res://data/lab/lab_agua_corta.tres" id="n14_agua_corta"]
+[ext_resource type="Resource" path="res://data/lab/lab_agua_perdon.tres" id="n15_agua_perdon"]
+[ext_resource type="Resource" path="res://data/lab/lab_burbujas_confianza.tres" id="n16_burbujas_confianza"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
 bg_color = Color(0.976, 0.898, 0.745, 1)
@@ -44,6 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
 samples = Array[ExtResource("2_data_type")]([ExtResource("3_linterna"), ExtResource("4_pincel"), ExtResource("5_herramientas"), ExtResource("6_mochila"), ExtResource("7_mapa"), ExtResource("8_brujula"), ExtResource("9_lupa"), ExtResource("10_planta"), ExtResource("11_corta"), ExtResource("12_lamparas"), ExtResource("13_conchas"), ExtResource("14_tienda"), ExtResource("15_banderas"), ExtResource("16_elige_herramientas"), ExtResource("17_elige_desierto"), ExtResource("18_completa_brujula"), ExtResource("19_completa_tienda"), ExtResource("20_cuenta_mochila"), ExtResource("21_cuenta_galletas"), ExtResource("22_querubines"), ExtResource("23_arma_arca"), ExtResource("25_que_lapices"), ExtResource("26_que_brujula"), ExtResource("27_dif_tres"), ExtResource("28_dif_cinco"), ExtResource("29_que_lampara"), ExtResource("30_arma_distractor")])
+new_samples = Array[ExtResource("2_data_type")]([ExtResource("n00_sello_arca"), ExtResource("n01_sello_actitudes"), ExtResource("n02_linterna_campamento"), ExtResource("n03_linterna_vara"), ExtResource("n04_memorama_iguales"), ExtResource("n05_memorama_conceptos"), ExtResource("n06_rompecabezas_4"), ExtResource("n07_rompecabezas_9"), ExtResource("n08_atrapa_arca"), ExtResource("n09_atrapa_actitudes"), ExtResource("n10_candado_santuario"), ExtResource("n11_candado_salmo"), ExtResource("n12_excava_arca"), ExtResource("n13_excava_luz"), ExtResource("n14_agua_corta"), ExtResource("n15_agua_perdon"), ExtResource("n16_burbujas_confianza")])
 practice_level = ExtResource("24_nivel_prueba")
 
 [node name="Letterbox" type="ColorRect" parent="."]
@@ -112,6 +130,29 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
 [node name="CatalogList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="NewTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Pruebas nuevas"
+
+[node name="CluesRow" type="HBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CluesLabel" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList/CluesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "Modo con pistas: brillos, más calma y señales si te detienes. Solo cambia las pruebas nuevas."
+autowrap_mode = 3
+
+[node name="NewSampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14

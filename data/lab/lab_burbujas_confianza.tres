@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BubbleExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/bubble_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+good_items = PackedStringArray("Fe", "Paz", "Esperanza", "Creer", "Orar", "Descansar")
+bad_items = PackedStringArray("Miedo", "Duda", "Enojo", "Queja", "Rendirse")
+target_count = 5
+speed = 120.0
+prompt = "[Prueba] Revienta las palabras que muestran confianza."
+hint = "Confiar es descansar en Dios."
+explanation = "Confiar en Dios nos da paz y esperanza."

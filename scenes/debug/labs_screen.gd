@@ -9,7 +9,7 @@ const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const LABS: Array[Dictionary] = [
 	{
 		"title": "Trivias", "path": "res://scenes/lab/trivia_lab.tscn",
-		"text": "Los 12 formatos por separado y un nivel de práctica, con datos ficticios.",
+		"text": "Las 9 pruebas nuevas, los 12 formatos y un nivel de práctica, con datos ficticios.",
 	},
 	{
 		"title": "Diálogos", "path": "res://scenes/lab/dialogue_lab.tscn",

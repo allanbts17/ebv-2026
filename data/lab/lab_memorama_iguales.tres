@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_biblia.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lampara_aceite.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="t2"]
+
+[resource]
+script = ExtResource("1_data")
+first_texts = PackedStringArray("Biblia", "Lámpara", "Vara")
+second_texts = PackedStringArray("Biblia", "Lámpara", "Vara")
+first_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2")])
+second_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2")])
+prompt = "[Prueba] Encuentra las tres parejas iguales."
+hint = "Recuerda dónde viste cada dibujo."
+explanation = "¡Qué buena memoria! Encontraste todas las parejas."

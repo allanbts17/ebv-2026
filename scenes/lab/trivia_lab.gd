@@ -23,6 +23,8 @@ const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
 
 ## Ejemplos ficticios del laboratorio. No es contenido de la EBV.
 @export var samples: Array[TriviaExerciseData] = []
+## Ejemplos de las pruebas dinámicas (docs/PLAN_NUEVAS_PRUEBAS.md), aparte de los 12 formatos.
+@export var new_samples: Array[TriviaExerciseData] = []
 ## Nivel ficticio para probar el punto jugable.
 @export var practice_level: LevelData
 ## Archivo del avance de prueba, separado del avance del juego. Asignar antes de añadir la escena.
@@ -36,12 +38,15 @@ var _session: PointSession
 var _progress: ExpeditionProgress
 var _store: ProgressStore
 var _ignore_taps_until_msec: int = 0
+var _clues_switch := SettingSwitch.new("Modo con pistas")
 
 @onready var _catalog: Control = %Catalog
 @onready var _catalog_header: ScreenHeader = %CatalogHeader
 @onready var _point_list: VBoxContainer = %PointList
 @onready var _clear_progress_button: Button = %ClearProgressButton
 @onready var _sample_list: VBoxContainer = %SampleList
+@onready var _new_sample_list: VBoxContainer = %NewSampleList
+@onready var _clues_row: HBoxContainer = %CluesRow
 @onready var _status_label: Label = %StatusLabel
 @onready var _round_host: Control = %RoundHost
 
@@ -50,13 +55,18 @@ func _ready() -> void:
 	_store = ProgressStore.new(progress_path)
 	_progress = _store.load_progress([practice_level])
 	_catalog_header.set_texts("Datos de prueba · no es contenido de la EBV", "Laboratorio de trivias")
-	_catalog_header.set_progress("%d ejemplos" % samples.size())
+	_catalog_header.set_progress("%d ejemplos" % _count_samples())
 	_catalog_header.set_left_action(BACK_ICON if can_exit else null, "Volver al juego" if can_exit else "")
 	_catalog_header.left_pressed.connect(_on_exit_pressed)
 	_catalog_header.set_right_action(null, "")
 	_clear_progress_button.pressed.connect(_on_clear_progress_pressed)
 	for sample in samples:
 		_sample_list.add_child(_create_sample_button(sample))
+	for sample in new_samples:
+		_new_sample_list.add_child(_create_sample_button(sample))
+	_clues_switch.is_on = false
+	_clues_switch.pressed.connect(func() -> void: _clues_switch.is_on = not _clues_switch.is_on)
+	_clues_row.add_child(_clues_switch)
 	_show_catalog()
 
 
@@ -67,6 +77,7 @@ func open_sample(sample: TriviaExerciseData) -> void:
 	_round.completed.connect(_on_round_completed)
 	_round.back_requested.connect(_show_catalog, CONNECT_DEFERRED)
 	_round.set_context(ROUND_CAPTION, 0, 1)
+	_round.with_clues = _clues_switch.is_on
 	_round.start(sample)
 	_set_catalog_visible(false)
 
@@ -83,6 +94,14 @@ func open_point(point_index: int) -> void:
 	_session.exit_requested.connect(_show_catalog)
 	_session.start(practice_level, point_index, _progress, _store)
 	_set_catalog_visible(false)
+
+
+func get_clues_switch() -> SettingSwitch:
+	return _clues_switch
+
+
+func _count_samples() -> int:
+	return samples.size() + new_samples.size()
 
 
 func get_progress() -> ExpeditionProgress:
@@ -121,7 +140,7 @@ func _refresh_points() -> void:
 		_point_list.add_child(_create_point_button(point_index))
 	var done := _progress.count_completed_points(practice_level)
 	_catalog_header.set_progress("%d de %d puntos completados · %d ejemplos" % [
-		done, practice_level.get_point_count(), samples.size()], done, practice_level.get_point_count())
+		done, practice_level.get_point_count(), _count_samples()], done, practice_level.get_point_count())
 
 
 func _create_point_button(point_index: int) -> Button:

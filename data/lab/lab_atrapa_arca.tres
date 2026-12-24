@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_tablas_juntas.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_brujula.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lupa.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mochila.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_corona_oro.png" id="t6"]
+
+[resource]
+script = ExtResource("1_data")
+good_items = PackedStringArray("Tablas", "Maná", "Vara")
+bad_items = PackedStringArray("Brújula", "Lupa", "Mochila", "Corona")
+good_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2")])
+bad_images = Array[Texture2D]([ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6")])
+target_count = 4
+speed = 150.0
+prompt = "[Prueba] Atrapa lo que se guardó dentro del Arca."
+hint = "Eran las tablas, el maná y la vara."
+explanation = "Las tablas, el maná y la vara recordaban lo que Dios hizo por su pueblo."
