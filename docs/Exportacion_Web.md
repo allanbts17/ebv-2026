@@ -20,7 +20,7 @@ Si Godot está en otra carpeta: `-Godot "C:\ruta\Godot_console.exe"`. `-Servir` 
 
 ## Publicar
 
-La PWA está en **https://ebv-2027.web.app** (Firebase Hosting, proyecto `ebv-2027`, nombre visible «ebv-2026»; el identificador `ebv-2026` ya estaba ocupado). La configuración está en `firebase.json` y `.firebaserc`. Para publicar una versión nueva:
+La PWA está en **https://ebv-2027.web.app** (Firebase Hosting, proyecto `ebv-2027`, nombre visible «ebv-2026»; el identificador `ebv-2026` ya estaba ocupado). La configuración está en `firebase.json` y `.firebaserc`. Con Claude Code, `/publicar` exporta, comprueba, pide confirmación, sube y verifica; también ofrece una dirección de prueba temporal para el celular. A mano:
 
 ```powershell
 ./tools/exportar_web.ps1 -Preset PWA
