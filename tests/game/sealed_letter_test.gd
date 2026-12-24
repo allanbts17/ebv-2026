@@ -1,7 +1,7 @@
 extends GameFlowTestBase
 ## La Carta Sellada con clics de ratón: reglas y datos, «¡Los cinco sellos!», colocar los sellos con
 ## aciertos, errores, ayuda tras dos errores y dobles toques, el guardado al encajar el último, el
-## mensaje de cada dificultad, el resumen y la consulta posterior.
+## mensaje, el resumen y la consulta posterior.
 ## Ejecutar: godot --path . res://tests/game/sealed_letter_test.tscn
 
 const Outcome := SealedLetter.Outcome
@@ -32,15 +32,13 @@ func _check_data() -> void:
 	letter.tray_order = PackedInt32Array([0, 0, 1, 2, 3])
 	_check(not letter.is_valid(5) and not _expedition().is_valid(), "la bandeja debe traer cada sello una vez")
 	letter.tray_order = saved_order
-	var saved_phrases := letter.senior_phrases
-	letter.senior_phrases = PackedStringArray(["a", "b ___", "c ___", "d ___", "e ___"])
+	var saved_phrases := letter.phrases
+	letter.phrases = PackedStringArray(["a", "b ___", "c ___", "d ___", "e ___"])
 	_check(not letter.is_valid(5), "cada frase necesita su espacio")
-	letter.senior_phrases = saved_phrases
+	letter.phrases = saved_phrases
 	_check(_expedition().is_valid(), "la expedición vuelve a ser válida")
-	_check(letter.get_phrases_for(Difficulty.JUNIOR)[0].begins_with("Jesús es santo")
-		and letter.get_phrases_for(Difficulty.SENIOR)[0].begins_with("Es santo y digno"), "cada dificultad tiene sus frases")
-	_check(letter.get_message_for(Difficulty.JUNIOR).begins_with("¡Desbloqueaste la Carta")
-		and letter.get_message_for(Difficulty.SENIOR).contains("Lucas 11:28"), "cada dificultad tiene su mensaje")
+	_check(letter.phrases[0].begins_with("Jesús es santo y digno") and letter.message.contains("Lucas 11:28"),
+		"los dos modos comparten las frases y el mensaje")
 
 
 func _check_rules() -> void:
@@ -163,7 +161,7 @@ func _walk_errors_and_help() -> void:
 	_check(screen.get_status_text() == "Perdón va en la frase señalada. ¡Colócalo tú!", "la ayuda pide colocarlo")
 	await _screenshot("carta_08_ayuda")
 	await _place(1)
-	_check(screen.get_phrase(1).mark == Mark.SOLVED and screen.get_phrase(1).get_phrase_text() == "Jesús nos limpia y nos regala su Perdón.",
+	_check(screen.get_phrase(1).mark == Mark.SOLVED and screen.get_phrase(1).get_phrase_text() == "Dio su vida en la cruz para cubrir nuestros errores con Perdón.",
 		"el acierto ilumina la frase completa")
 	_check(screen.get_phrase(1).get_badge().look == SealBadge.Look.EARNED and screen.get_token(1).disabled
 		and screen.get_header().get_progress_text() == "1 de 5 sellos", "el sello queda en la carta")
@@ -207,8 +205,8 @@ func _walk_open_letter() -> void:
 func _walk_message_and_summary() -> void:
 	var message := _message()
 	var letter := _expedition().letter
-	_check(message.get_message_title() == "Una promesa de amor para ti" and message.get_message_text() == letter.junior_message,
-		"muestra el mensaje de Fácil")
+	_check(message.get_message_title() == "Una promesa de amor para ti" and message.get_message_text() == letter.message,
+		"muestra el mensaje")
 	_check(message.get_seal_count() == 5, "la carta abierta luce los cinco sellos")
 	_check_reward_layout(message, "mensaje Fácil")
 	_check(message.get_listen_button().size.y >= MIN_TOUCH, "«Escuchar mensaje» es cómodo de tocar")
@@ -239,11 +237,11 @@ func _walk_message_and_summary() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver al inicio» lleva a la portada")
 
 
-## En Difícil: frases propias, espacios sin símbolo y salir mientras la carta se abre.
+## En Reto: las mismas frases, espacios sin símbolo y salir mientras la carta se abre.
 func _walk_senior_letter() -> void:
 	await _click(_find(&"OptionsButton") as Control)
 	await _click((_find(&"DifficultySelector") as DifficultySelector).get_button(Difficulty.SENIOR))
-	_check(not _game.get_progress().is_letter_opened(), "la carta de Difícil sigue cerrada aunque la de Fácil esté abierta")
+	_check(not _game.get_progress().is_letter_opened(), "la carta de Reto sigue cerrada aunque la de Fácil esté abierta")
 	for level in _expedition().levels:
 		_complete_points(_game.get_progress(), level, level.get_point_count())
 		_game.get_progress().deliver_seal(level)
@@ -251,27 +249,27 @@ func _walk_senior_letter() -> void:
 	_game.show_sealed_letter()
 	await _wait_shield()
 	var screen := _letter()
-	_check(screen.get_phrase(3).get_phrase_text().begins_with("No vino para mandar"), "usa las frases de Difícil")
+	_check(screen.get_phrase(3).get_phrase_text().begins_with("No vino para mandar"), "usa las mismas frases")
 	_check(screen.get_phrases().all(func(phrase: LetterPhrase) -> bool: return phrase.get_badge().look == SealBadge.Look.BLANK),
-		"en Difícil los espacios no muestran el símbolo")
-	_check_letter_layout("carta Difícil")
-	await _screenshot("carta_13_dificil")
+		"en Reto los espacios no muestran el símbolo")
+	_check_letter_layout("carta Reto")
+	await _screenshot("carta_13_reto")
 	await _resize_window(WIDE_SIZE)
-	_check_letter_layout("carta Difícil en ancho")
+	_check_letter_layout("carta Reto en ancho")
 	await _resize_window(PORTRAIT_SIZE)
 	for seal in 5:
 		await _place(seal)
-	_check_letter_layout("carta Difícil completa")
+	_check_letter_layout("carta Reto completa")
 	await _click(_header_back())
 	await _wait_letter_opening()
 	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "si se sale mientras se abre, el mensaje no aparece encima del mapa")
 	_check(_saved(Difficulty.SENIOR).is_letter_opened(), "aun así la carta queda abierta")
 	await _click(_map().get_letter_button())
-	_check(_message().get_message_text() == _expedition().letter.senior_message, "muestra el mensaje de Difícil")
-	_check_reward_layout(_message(), "mensaje Difícil")
-	await _screenshot("carta_14_mensaje_dificil")
+	_check(_message().get_message_text() == _expedition().letter.message, "muestra el mismo mensaje")
+	_check_reward_layout(_message(), "mensaje Reto")
+	await _screenshot("carta_14_mensaje_reto")
 	await _resize_window(WIDE_SIZE)
-	_check_reward_layout(_message(), "mensaje Difícil en ancho")
+	_check_reward_layout(_message(), "mensaje Reto en ancho")
 	await _resize_window(PORTRAIT_SIZE)
 
 

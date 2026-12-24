@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExcavationExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/excavation_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_varal_arca.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_rama_palmera.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+item_names = PackedStringArray("Un varal del Arca", "Una rama de palmera", "La vara de Aarón")
+correct_index = 2
+item_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Aparta la arena para descubrir y tocar el objeto seco que floreció con flores de almendro en una sola noche."
+hint = "Llevaba escrito el nombre del líder de la tribu de Leví."
+explanation = "¡La desenterraste! Dios hizo florecer la vara de Aarón para confirmar su llamado al servicio fiel."

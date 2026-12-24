@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheels = Array[PackedStringArray]([PackedStringArray("pan", "oro", "camino"), PackedStringArray("piedra", "vida", "arena"), PackedStringArray("sueño", "frío", "hambre")])
+solution_indices = PackedInt32Array(0, 1, 2)
+sentence = "«Yo soy el ___ de ___; el que a mí viene, nunca tendrá ___»."
+prompt = "Alinea las 3 ruedas para abrir la gran promesa de Jesús en Juan 6:35."
+hint = "Jesús se comparó con el pan que da vida eterna y satisface el corazón."
+explanation = "¡Candado abierto! Jesús es el Pan de Vida que nunca se acaba."

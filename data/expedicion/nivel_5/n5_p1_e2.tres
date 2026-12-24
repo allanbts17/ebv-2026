@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Hojuela de maná", "Pan del cielo", "Gratitud", "Confianza", "Promesa fiel")
+bad_items = PackedStringArray("Quejarse", "Desperdiciar", "Acumular de más", "Dudar de Dios")
+target_count = 5
+speed = 175.0
+prompt = "¡La Lluvia del Cielo! Mueve tu canasta para atrapar 5 hojuelas de maná y promesas de Dios (¡esquiva las quejas y el desperdicio!)."
+hint = "Recoge el maná fresco y la gratitud; evita las actitudes que desconfían de Dios."
+explanation = "¡Excelente cosecha! Cada mañana durante 40 años Dios recordó a su pueblo que nunca los dejaría sin alimento."

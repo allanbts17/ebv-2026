@@ -8,7 +8,7 @@ extends Control
 ## GameProfile gestiona los ajustes y el avance separado por dificultad y modo debug.
 ## PointSession confirma cada ejercicio; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
-## del punto, que conserva el ejercicio como estaba. Las escenas de Emma y Lucca aparecen una vez
+## del punto, que conserva el ejercicio como estaba. Las escenas de Sofía y Mateo aparecen una vez
 ## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
@@ -229,7 +229,7 @@ func show_notebook() -> void:
 ## La Carta Sellada: colocar cada sello en su frase.
 func show_sealed_letter() -> void:
 	var screen := _open_reward(LETTER_SCENE, Screen.SEALED_LETTER) as SealedLetterScreen
-	screen.show_letter(expedition, _profile.progress.difficulty)
+	screen.show_letter(expedition, Difficulty.shows_guides(_profile.progress.difficulty))
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.letter_unlocked.connect(_on_letter_unlocked)
@@ -239,7 +239,7 @@ func show_sealed_letter() -> void:
 ## La carta desplegada con el mensaje final.
 func show_letter_message() -> void:
 	var screen := _open_reward(MESSAGE_SCENE, Screen.LETTER_MESSAGE) as LetterMessageScreen
-	screen.show_message(expedition, _profile.progress.difficulty)
+	screen.show_message(expedition)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_summary)
@@ -281,7 +281,7 @@ func get_settings() -> GameSettings:
 	return _profile.settings
 
 
-## La ventana de los diálogos de Emma y Lucca.
+## La ventana de los diálogos de Sofía y Mateo.
 func get_dialogue() -> DialogueOverlay:
 	return _dialogue
 
@@ -374,12 +374,23 @@ func _show_pause() -> void:
 	if _dialog.is_open():
 		return
 	PromptNarrator.stop()
-	PointDialogs.open_pause(_dialog, _screen as PointSession, Callable(), _open_audio_settings, _confirm_exit)
+	# Detiene lo que se mueve en el ejercicio: canasta, burbujas y animaciones.
+	_screen.process_mode = Node.PROCESS_MODE_DISABLED
+	PointDialogs.open_pause(_dialog, _screen as PointSession, _resume_point, _open_audio_settings, _confirm_exit)
+
+
+func _resume_point() -> void:
+	_screen.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func _confirm_exit() -> void:
 	var session := _screen as PointSession
-	PointDialogs.open_exit(_dialog, session.is_replay(), Callable(), session.leave)
+	PointDialogs.open_exit(_dialog, session.is_replay(), _resume_point, _leave_point)
+
+
+func _leave_point() -> void:
+	_resume_point()
+	(_screen as PointSession).leave()
 
 
 ## Encima del punto, sin cerrarlo: al volver sigue la misma pausa y el mismo ejercicio.
@@ -501,7 +512,7 @@ func _read_message_aloud() -> void:
 				"Entendido", SCROLL_IMAGE)
 		return
 	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.get_message_for(_profile.progress.difficulty)]):
+	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message]):
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
 

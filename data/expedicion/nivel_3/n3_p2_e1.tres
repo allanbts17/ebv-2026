@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CountShareExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/count_share_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+basket_names = PackedStringArray("Tabla 1", "Tabla 2")
+basket_targets = PackedInt32Array(4, 6)
+prompt = "Reparte los Diez Mandamientos en las dos tablas: coloca 4 en la Tabla 1 (amor a Dios) y 6 en la Tabla 2 (amor al prójimo)."
+hint = "En total suman 10: los primeros cuatro nos enseñan a amar a Dios y los últimos seis a amar a los demás."
+explanation = "¡Perfecto! Cuatro mandamientos guían nuestra relación con Dios y seis nuestra relación con el prójimo."

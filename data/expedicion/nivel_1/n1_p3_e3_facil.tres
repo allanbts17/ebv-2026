@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
 
-[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_angel_original.png" id="2"]
 
 [resource]
 script = ExtResource("1")
-options = PackedStringArray("Hacia el centro, donde brillaba la gloria de Dios", "Hacia afuera, mirando al pueblo")
-correct_index = 0
-prompt = "¿Hacia dónde miraban los rostros de los querubines?"
-explanation = "¡Correcto! Ellos fijaban su mirada en Dios y nos enseñan a no distraernos al adorar."
+puzzle_image = ExtResource("2")
+columns = 2
+rows = 2
+prompt = "Arma la ilustración del ángel que anuncia la santidad de Dios."
+hint = "Empieza ubicando las esquinas del cielo y las alas del ángel."
+explanation = "¡Hermoso trabajo! Así como los ángeles adoran en el cielo, cada acto de reverencia entrena nuestro corazón para estar con Dios."

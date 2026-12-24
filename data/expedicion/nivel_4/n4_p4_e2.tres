@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Me quedo callado para no meterme en problemas", "Me río con los demás para encajar", "Me acerco con cariño y le explico con paciencia y respeto")
+correct_index = 2
+prompt = "Un compañero más pequeño está triste porque no entiende su tarea y otros se ríen de él. ¿Qué harías tú?"
+hint = "Piensa en cómo actuaría Jesús, nuestro mayor ejemplo de líder que sirve."
+explanation = "¡Gran liderazgo! Un verdadero líder al estilo de Jesús defiende, anima y ayuda a crecer."

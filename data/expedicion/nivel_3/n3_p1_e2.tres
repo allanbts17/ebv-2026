@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("El pueblo se prepara por dos días y Moisés pone una barrera", "Nube espesa, fuego y trompeta cubren el monte", "Todo queda en silencio y Dios habla desde la nube", "Moisés recibe las dos Tablas escritas por el dedo de Dios")
+prompt = "Ordena lo que sucedió cuando Dios entregó los Diez Mandamientos en el Monte Sinaí."
+hint = "Primero el pueblo debía prepararse; al final Moisés recibió las tablas de piedra."
+explanation = "¡Muy bien! Dios escribió los Diez Mandamientos con su propio dedo porque su Ley de amor no cambia."

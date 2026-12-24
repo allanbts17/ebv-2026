@@ -10,9 +10,10 @@ extends Resource
 @export var title: String = ""
 ## Tema de la lección («Reverencia»), en la cabecera de la vista del nivel.
 @export var theme: String = ""
-## Los puntos del recorrido en Fácil (5–9 años).
+## Los puntos del recorrido.
 @export var points: Array[PointData] = []
-## Los mismos puntos del mapa con los ejercicios de Difícil (10–14 años). Vacío = usa `points`.
+## Los mismos puntos para «Reto», que comparten los ejercicios salvo los que cambian un parámetro
+## (piezas del rompecabezas, número de diferencias). Vacío = usa `points`.
 @export var senior_points: Array[PointData] = []
 
 @export_group("Escenario")

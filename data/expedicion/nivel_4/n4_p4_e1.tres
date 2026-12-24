@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Ayudar en casa", "Orar por enfermos", "Abrazar al triste", "Explicar tareas", "Compartir Biblia", "Obedecer alegre")
+bad_items = PackedStringArray("Mandar sin ayudar", "Burlarse", "Presumir", "Ignorar al triste", "Quejarse")
+target_count = 5
+speed = 170.0
+prompt = "¡Lluvia de llamado! Atrapa 5 hojas y flores con formas de servir a Dios hoy y esquiva las actitudes egoístas."
+hint = "Atrapa solo las acciones que bendicen a otros sin buscar protagonismo."
+explanation = "¡Tu vida florece! Servimos a Dios cada día con nuestras manos, palabras y corazón."

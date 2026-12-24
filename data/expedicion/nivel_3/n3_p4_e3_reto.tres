@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_salon_mandamientos.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+puzzle_image = ExtResource("2")
+columns = 3
+rows = 3
+prompt = "Arma la escena del salón donde los niños ponen los mandamientos en acción ayudando y devolviendo lo ajeno."
+hint = "Fíjate en las mesas y los libros para unir las piezas del salón."
+explanation = "¡Excelente! Cuando devolvemos lo que no es nuestro y ayudamos con alegría, cumplimos la Ley de amor."

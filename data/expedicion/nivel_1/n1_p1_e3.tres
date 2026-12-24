@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WaterPathExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/water_path_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/metas/meta_lavacro.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+tiles = PackedInt32Array(1, 2, 2, 1, 2, 2, 1, 1, 3, 3, 1, 2, 3, 1, 2, 2)
+rotations = PackedInt32Array(1, 0, 1, 1, 3, 2, 3, 0, 2, 0, 1, 3, 3, 2, 3, 1)
+start_column = 0
+goal_column = 3
+goal_name = "el lavacro"
+goal_image = ExtResource("2")
+prompt = "Antes de entrar al Santuario, Aarón debía lavarse con agua limpia. Gira los canales para llevar el agua hasta el lavacro."
+hint = "Sigue el agua azul desde arriba y gira la siguiente loseta hasta conectar con la salida de abajo."
+explanation = "¡Agua limpia en el lavacro! Lavarse manos y pies recordaba que nos acercamos a Dios con respeto y pureza."

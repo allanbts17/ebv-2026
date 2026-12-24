@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Pido perdón a Dios y a mi amigo, y ayudo a repararlo o devolverlo", "Lo escondo para que nadie se dé cuenta", "Culpo a otro compañero")
+correct_index = 0
+prompt = "Sin querer dañaste el cuaderno de un compañero o tomaste algo sin permiso y ahora te sientes culpable. ¿Qué harías tú?"
+hint = "Reconocer el error con sinceridad abre el camino a la paz y la restauración."
+explanation = "¡Valiente decisión! Pedir perdón con sinceridad y reparar el daño refleja el corazón de Jesús."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("Se quita sus ropas de gala con joyas", "Se lava manos y pies con agua limpia", "Se viste de lino blanco y entra con humildad")
+prompt = "Ordena cómo se preparaba el Sumo Sacerdote Aarón para entrar al Lugar Santísimo en el Día de la Expiación."
+hint = "Antes de vestirse de blanco debía quitarse las joyas y lavarse con agua."
+explanation = "¡Correcto! Para Dios lo más importante no es mostrar poder, sino tener un corazón humilde."

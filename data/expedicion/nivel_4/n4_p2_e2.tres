@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheels = Array[PackedStringArray]([PackedStringArray("Brotes verdes", "Piedras", "Arena"), PackedStringArray("Espinas", "Flores de almendro", "Ramas secas"), PackedStringArray("Uvas", "Higos", "Almendras maduras")])
+solution_indices = PackedInt32Array(0, 1, 2)
+prompt = "Alinea las 3 ruedas con los 3 signos de vida que aparecieron en la vara de Aarón (Números 17:8)."
+hint = "Una planta viva primero echa brotes, luego flores y finalmente su fruto seco."
+explanation = "¡Candado abierto! En una sola noche la rama seca dio brotes, flores y almendras maduras."

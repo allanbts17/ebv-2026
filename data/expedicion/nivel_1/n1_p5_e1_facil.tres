@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
-
-[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
-
-[resource]
-script = ExtResource("1")
-word = "ARCA"
-prompt = "Ordena las letras para formar el nombre del Cofre del Tesoro."
-explanation = "¡Lo lograste! El Arca del Pacto guardaba los tesoros más preciosos de Dios."

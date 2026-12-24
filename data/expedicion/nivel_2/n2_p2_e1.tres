@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("El pecado separa al ser humano de Dios", "Un cordero sin mancha toma el lugar del culpable", "El sacerdote rocía la sangre sobre el Propiciatorio", "Dios perdona y abre un camino para volver a Él")
+prompt = "Ordena lo que sucedía en el Día de la Expiación, el gran día del perdón."
+hint = "Empieza por el problema del pecado y termina con el perdón y la restauración."
+explanation = "¡Excelente! Aquel sacrificio anunciaba a Jesús, quien entregó su propia vida una sola vez y para siempre por nosotros."

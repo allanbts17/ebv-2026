@@ -45,6 +45,7 @@ func _run() -> void:
 	_check(_game.get_progress().get_completed_exercises(REAL_EXPEDITION.get_level(4), 4) == 1,
 			"al recargar se conserva el avance fuera de orden del modo debug")
 
+	await _walk_arcade_pause()
 	for difficulty in Difficulty.ALL:
 		_game.call("_on_difficulty_selected", difficulty)
 		_debug_store(difficulty).clear()
@@ -72,6 +73,34 @@ func _run() -> void:
 	_check(_skip_button() == null, "al apagarlo no aparece «Saltar»")
 	_clear_files()
 	_run_finished = true
+
+
+## La pausa detiene la canasta, también con los ajustes de audio y la confirmación de salida abiertos.
+func _walk_arcade_pause() -> void:
+	_game.show_level(0)
+	_game.open_point(3)
+	await _wait_shield()
+	var view := _round()._view as CatchExerciseView
+	_check(view != null, "el punto 4 del nivel 1 empieza con la canasta")
+	await _click(view._field)
+	await _wait(0.6)
+	_check(view.is_running() and view.get_items().size() > 0, "la canasta está en marcha")
+	await _click(_header_back())
+	var item := view.get_items()[0]
+	var stopped_at := item.position.y
+	await _wait(0.5)
+	_check(is_equal_approx(item.position.y, stopped_at), "la pausa detiene los objetos")
+	await _choose(1)
+	await _wait(0.4)
+	await _click(_game.get_audio_settings().get_primary_button())
+	await _choose(2)
+	await _wait(0.4)
+	_check(is_equal_approx(item.position.y, stopped_at), "siguen detenidos en los ajustes y al confirmar la salida")
+	await _choose(0)
+	await _wait(0.5)
+	_check(item.position.y > stopped_at, "al seguir jugando continúan desde donde estaban")
+	await _leave_point()
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "desde la pausa se puede salir al nivel")
 
 
 ## «Laboratorios» abre cada uno dentro del juego y permite volver.

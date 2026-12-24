@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheels = Array[PackedStringArray]([PackedStringArray("Guardia", "Mediador", "Acusador"), PackedStringArray("olvidó", "pagó", "dudó"), PackedStringArray("miedo", "castigo", "perdón")])
+solution_indices = PackedInt32Array(1, 1, 2)
+sentence = "Jesús, nuestro ___, ya ___ para darnos ___."
+prompt = "Alinea las 3 ruedas para completar la gran verdad del Tribunal de Misericordia."
+hint = "Piensa en el título de Jesús cuando aboga por nosotros y en lo que hizo en la cruz."
+explanation = "¡Candado abierto! El perdón no dice «no pasó nada», sino «alguien ya pagó por ti», y ese alguien es Jesús."

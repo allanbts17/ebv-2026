@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+first_texts = PackedStringArray("Querubines", "Propiciatorio", "Tablas de la Ley", "Maná")
+second_texts = PackedStringArray("Reverencia", "Perdón", "Amor y respeto", "Confianza y gratitud")
+prompt = "¡Repaso maestro de la expedición! Voltea las cartas y une cada tesoro del Arca con el valor que nos enseña."
+hint = "Recuerda tu viaje desde El Campamento Base hasta El Santuario."
+explanation = "¡Dominio total! Reuniste la sabiduría de los tesoros del Arca del Pacto."

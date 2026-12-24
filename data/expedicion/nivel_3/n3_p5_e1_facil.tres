@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
-
-[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
-
-[resource]
-script = ExtResource("1")
-word = "AMOR"
-prompt = "Ordena las letras para formar la razón por la que obedecemos a Dios."
-explanation = "¡Lo lograste! Obedecer es vivir con amor hacia Dios y hacia nuestro prójimo."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_label = "Servicio humilde"
+right_label = "Buscar solo poder"
+cards = PackedStringArray("Dar órdenes sin mover un dedo", "Ayudar aunque nadie te esté mirando", "Orar cuando el servicio es difícil", "Ayudar solo si te dan un premio", "Escuchar y animar a un compañero triste", "Presumir para que todos te aplaudan")
+card_sides = PackedInt32Array(1, 0, 0, 1, 0, 1)
+prompt = "Sella cada tarjeta indicando si refleja «Servicio humilde» o «Buscar solo poder»."
+hint = "Recuerda la oración de Aarón: «Señor, no quiero poder... quiero servir»."
+explanation = "¡Excelente discernimiento! Jesús es nuestro líder y nos enseñó a servir con humildad."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_campamento_mana.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+puzzle_image = ExtResource("2")
+columns = 3
+rows = 3
+prompt = "Arma la escena del campamento al amanecer recogiendo el maná fresco."
+hint = "Busca el sol naciente en la parte superior y la canasta abajo."
+explanation = "¡Excelente! Cada mañana es una nueva oportunidad para dar gracias y confiar en Dios."

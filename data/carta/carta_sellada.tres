@@ -6,8 +6,6 @@
 script = ExtResource("1_letter")
 id = &"carta_sellada"
 tray_order = PackedInt32Array(2, 4, 0, 3, 1)
-junior_phrases = PackedStringArray("Jesús es santo y merece toda nuestra ___.", "Jesús nos limpia y nos regala su ___.", "Jesús nos cuida con reglas de ___.", "Jesús nos enseña a ayudar con ___.", "Jesús nunca nos falla; en Él ponemos nuestra ___.")
-senior_phrases = PackedStringArray("Es santo y digno de adoración; ante Su presencia guardamos ___.", "Dio su propia vida en la cruz para cubrir nuestros errores con ___.", "Escribió su Ley eterna para guiarnos en ___.", "No vino para mandar, sino para darnos ejemplo de humildad y ___.", "Es el Pan de Vida que nos sostiene cada día; por eso vivimos con gratitud y ___.")
+phrases = PackedStringArray("Jesús es santo y digno de adoración; ante Su presencia guardamos ___.", "Dio su vida en la cruz para cubrir nuestros errores con ___.", "Escribió su Ley eterna para guiarnos en ___.", "No vino para mandar, sino para darnos ejemplo de humildad y ___.", "Es el Pan de Vida que nos sostiene cada día; en Él ponemos nuestra ___.")
 message_title = "Una promesa de amor para ti"
-junior_message = "¡Desbloqueaste la Carta de la Promesa! Cada valor que descubriste te muestra cómo es Jesús. Él te dice hoy: \"Mi mayor tesoro eres tú. Quiero caminar contigo cada día, vivir en tu corazón y prepararte un hogar hermoso en el cielo\"."
-senior_message = "¡Misión cumplida, explorador! Estos cinco valores juntos revelan el carácter de Jesús y su promesa de amor para ti. El mayor tesoro del universo no es oro ni plata: es Jesús caminando contigo hoy, haciendo de tu corazón un pequeño santuario, y preparándote un hogar eterno en el cielo. \"¡Bienaventurados los que oyen la palabra de Dios y la guardan!\" (Lucas 11:28)."
+message = "¡Misión cumplida, explorador! Estos cinco valores juntos revelan el carácter de Jesús y su promesa de amor para ti. El mayor tesoro del universo no es oro ni plata: es Jesús caminando contigo hoy, haciendo de tu corazón un pequeño santuario, y preparándote un hogar eterno en el cielo. \"¡Bienaventurados los que oyen la palabra de Dios y la guardan!\" (Lucas 11:28)."

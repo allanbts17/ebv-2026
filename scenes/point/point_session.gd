@@ -128,7 +128,11 @@ func _show_exercise(exercise_index: int) -> void:
 	else:
 		_round.back_requested.connect(leave, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
-	_round.auto_narrate = _progress.difficulty == Difficulty.JUNIOR
+	# Los dos modos comparten los ejercicios: «Fácil» añade lectura automática, pista y apoyos.
+	var is_easy := Difficulty.shows_guides(_progress.difficulty)
+	_round.auto_narrate = is_easy
+	_round.with_clues = is_easy
+	_round.shows_hint = is_easy
 	_round.start(_point().get_exercise(exercise_index))
 
 

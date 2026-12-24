@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+first_texts = PackedStringArray("Propiciatorio", "Expiación", "Cordero sin mancha", "Levitas")
+second_texts = PackedStringArray("Tapa de oro donde Dios perdona", "Día anual del perdón", "Alguien inocente toma nuestro lugar", "Ayudantes que cuidaban el templo")
+prompt = "Voltea las cartas y relaciona cada símbolo del Día del Perdón con su significado."
+hint = "Recuerda que la Expiación ocurría una vez al año y los levitas servían en el Santuario."
+explanation = "¡Perfecto! Cada símbolo del Santuario apuntaba al amor redentor de Jesús."

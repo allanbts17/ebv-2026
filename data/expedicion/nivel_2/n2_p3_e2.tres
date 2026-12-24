@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Paz", "Perdón", "Amor", "Misericordia", "Gracia", "Nueva vida")
+bad_items = PackedStringArray("Enojo", "Castigo", "Miedo", "Rechazo", "Rencor")
+target_count = 5
+speed = 170.0
+prompt = "¡Regalos del Propiciatorio! Atrapa 5 regalos verdaderos que Dios nos da en Jesús y esquiva lo que no viene de Él."
+hint = "Atrapa solo los sentimientos de paz y amor que Dios regala al perdonarnos."
+explanation = "¡Excelente! En Jesús recibimos paz, perdón y una nueva oportunidad, nunca miedo ni rechazo."

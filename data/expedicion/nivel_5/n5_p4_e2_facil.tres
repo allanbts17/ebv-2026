@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
 
-[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_campamento_mana.png" id="2"]
 
 [resource]
 script = ExtResource("1")
-options = PackedStringArray("Porque la comida nunca se acaba", "Porque es una bendición de Dios y muchas personas en el mundo pasan hambre")
-correct_index = 1
-prompt = "¿Por qué no debemos desperdiciar la comida que tenemos en casa?"
-explanation = "¡Correcto! Cada fruta y cada plato es fruto del trabajo, de la tierra y de la bendición de Dios."
+puzzle_image = ExtResource("2")
+columns = 2
+rows = 2
+prompt = "Arma la escena del campamento al amanecer recogiendo el maná fresco."
+hint = "Busca el sol naciente en la parte superior y la canasta abajo."
+explanation = "¡Excelente! Cada mañana es una nueva oportunidad para dar gracias y confiar en Dios."

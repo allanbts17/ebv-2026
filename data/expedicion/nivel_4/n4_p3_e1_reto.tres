@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_vara_original.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_vara_dificil_5.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+original_image = ExtResource("2")
+scene_image = ExtResource("3")
+target_names = PackedStringArray("Nudo del tallo", "Capullo de arriba", "Capullo de abajo", "Hojas de arriba", "Almendra izquierda")
+target_areas = Array[Rect2]([Rect2(0.525, 0.44, 0.085, 0.09), Rect2(0.77, 0.13, 0.055, 0.11), Rect2(0.78, 0.33, 0.08, 0.08), Rect2(0.265, 0.245, 0.195, 0.255), Rect2(0.24, 0.74, 0.14, 0.18)])
+prompt = "Observa con cuidado y toca las diferencias en la ilustración de la vara florecida de Aarón."
+hint = "Compara los brotes junto a la flor, el tallo central, las hojas y las almendras."
+explanation = "¡Gran ojo de explorador! Así como viste cada detalle, Dios ve y valora cada gesto de servicio."

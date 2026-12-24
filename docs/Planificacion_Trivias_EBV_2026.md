@@ -22,6 +22,9 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 | **Carta Sellada** | Muestra el símbolo tenue del sello en cada espacio | Muestra `?` sin símbolo guía |
 | **Ayuda tras 2 errores** | Disponible en ambos modos («Ver ayuda») | Disponible en ambos modos («Ver ayuda») |
 
+### Citas bíblicas
+- Todo versículo entre comillas usa el texto exacto de la **Reina-Valera 1960**. Las paráfrasis van sin comillas, con su referencia.
+
 ### Reglas comunes de ronda
 - **Acierto:** Muestra la `explanation` y habilita «Continuar».
 - **Error:** Permite corregir sin *Game Over* definitivo. En **Atrapa en la canasta** y **Revienta burbujas**, equivocarse **resta 1 acierto** al contador (mínimo 0) para dar emoción y evitar toques al azar.
@@ -178,7 +181,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `prompt`: Completa el lema del Día 1: «Donde hay ___, allí habita Dios».
 - `solution`: Opciones (3): reverencia **[CORRECTA]** | ruido | distracción.
 - `hint`: Es el valor que nos enseñaron los querubines sobre el Arca.
-- `explanation`: ¡Exacto! «Donde hay reverencia, allí habita Dios» (Salmos 46:10; Isaías 6:3).
+- `explanation`: ¡Exacto! Ese es nuestro lema. Y la Biblia nos invita: «Estad quietos, y conoced que yo soy Dios» (Salmos 46:10).
 
 #### `N1-P5-E3` · Arma la escena (Reto final del Nivel 1)
 - `prompt`: Arma el Arca del Pacto colocando la tapa dorada y los dos querubines enfrentados (deja fuera el objeto que no va sobre el Arca).
@@ -209,7 +212,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `prompt`: Mueve la luz dentro del Lugar Santísimo para alumbrar y tocar el Propiciatorio y el resplandor de Dios entre los querubines.
 - `solution`: 2 objetivos sobre `escena_arca_iluminada.png` (`light_radius = 0.18`): la tapa dorada (Propiciatorio) y la luz brillante en el centro.
 - `hint`: Apunta la luz justo a la tapa del Arca y al espacio entre las alas.
-- `explanation`: ¡Los descubriste! Dios prometió: «Allí me presentaré y te hablaré desde el Propiciatorio» (Éxodo 25:22).
+- `explanation`: ¡Los descubriste! Dios prometió encontrarse con su pueblo y hablarle desde el Propiciatorio (Éxodo 25:22).
 
 ### Punto 2 · El Día del Perdón
 
@@ -396,7 +399,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `explanation`: ¡Muy bien! «La Ley de Dios es amor en acción. Yo quiero vivirla cada día».
 
 #### `N3-P4-E2` · Flujo de agua
-- `prompt`: Las reglas de Dios son un camino seguro que protege la vida. Gira las losetas para abrir el paso limpio hacia la cumbre.
+- `prompt`: Las reglas de Dios son un camino seguro que protege la vida. Gira las losetas para que el agua baje desde la cumbre hasta el campamento.
 - `solution`: Cuadrícula 4×4 (`start_column = 2`, `goal_column = 0`, camino continuo rodeando rocas).
 - `hint`: Empieza desde la entrada de arriba y gira cada pieza hasta que la corriente llegue abajo.
 - `explanation`: ¡Camino abierto! Obedecer a Dios no nos quita la alegría: nos protege y nos llena de paz.
@@ -411,11 +414,11 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N3-P5-E1` · Candado antiguo
 - `prompt`: Alinea las 3 ruedas para abrir la frase de Jesús en Juan 14:15 y recordar por qué obedecemos.
-- `solution`: 3 ruedas («Si me `[amáis]`, guardad mis `[mandamientos]` con `[amor]`»):
+- `solution`: 3 ruedas («Si me `[amáis]`, `[guardad]` mis `[mandamientos]`», Reina-Valera 1960):
   - Rueda 1: teméis | **[amáis]** | olvidáis
-  - Rueda 2: juguetes | **[mandamientos]** | adornos
-  - Rueda 3: miedo | prisa | **[amor]**
-- `hint`: Jesús dijo: «Si me amáis, guardad mis mandamientos».
+  - Rueda 2: romped | **[guardad]** | esconded
+  - Rueda 3: juguetes | **[mandamientos]** | adornos
+- `hint`: Jesús habla de amarlo y de obedecer lo que Dios nos pide.
 - `explanation`: ¡Candado abierto! Obedecer a Dios es nuestra manera de decirle: «Te amo, Padre».
 
 #### `N3-P5-E2` · Ordena la palabra
@@ -562,7 +565,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `prompt`: Aparta la arena del desierto para desenterrar el alimento blanco y dulce con sabor a miel que cayó del cielo durante 40 años.
 - `solution`: 3 montículos con imagen (`tarjetas/`): El Maná (`objeto_mana.png`) **[CORRECTA]** | Una piedra del desierto (`objeto_piedra_desierto.png`) | Tortas de cebada (`objeto_tortas_cebada.png`).
 - `hint`: Parecían hojuelas blancas y redondas como escarcha sobre el suelo.
-- `explanation`: ¡Lo encontraste! El salmista lo llamó «trigo del cielo» y «pan de ángeles» (Salmos 78:24–25).
+- `explanation`: ¡Lo encontraste! El salmista lo llamó «trigo de los cielos» (Salmos 78:24).
 
 #### `N5-P1-E2` · Atrapa en la canasta
 - `prompt`: ¡La Lluvia del Cielo! Mueve tu canasta para atrapar 5 hojuelas de maná y promesas de Dios (¡esquiva las quejas y el desperdicio!).
@@ -614,9 +617,9 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N5-P3-E2` · Candado antiguo
 - `prompt`: Alinea las 3 ruedas para abrir la gran promesa de Jesús en Juan 6:35.
-- `solution`: 3 ruedas («Yo soy el `[Pan]` de `[Vida]`; el que viene a mí nunca tendrá `[hambre]`»):
-  - Rueda 1: **[Pan]** | Oro | Camino
-  - Rueda 2: Piedra | **[Vida]** | Arena
+- `solution`: 3 ruedas («Yo soy el `[pan]` de `[vida]`; el que a mí viene, nunca tendrá `[hambre]`», Reina-Valera 1960):
+  - Rueda 1: **[pan]** | oro | camino
+  - Rueda 2: piedra | **[vida]** | arena
   - Rueda 3: sueño | frío | **[hambre]**
 - `hint`: Jesús se comparó con el pan que da vida eterna y satisface el corazón.
 - `explanation`: ¡Candado abierto! Jesús es el Pan de Vida que nunca se acaba.

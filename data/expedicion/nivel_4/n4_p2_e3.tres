@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BubbleExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/bubble_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Flores de almendro", "Almendras", "Saguaro del desierto", "Orquídeas", "Lotos en el agua")
+bad_items = PackedStringArray("Monedas de oro", "Flores de papel", "Corona de metal", "Estrellas plásticas")
+target_count = 4
+speed = 160.0
+prompt = "Revienta 4 burbujas con maravillas reales de vida que Dios creó (la vara y la naturaleza del Día 4)."
+hint = "Recuerda las plantas resistentes de la clase (saguaros, orquídeas, lotos) y los frutos de la vara."
+explanation = "¡Excelente! El poder de Dios hace que incluso lo que parecía seco vuelva a vivir."

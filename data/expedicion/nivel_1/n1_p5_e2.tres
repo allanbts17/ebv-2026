@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FillBlankExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/fill_blank_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sentence = "«Donde hay ___, allí habita Dios»"
+options = PackedStringArray("ruido", "reverencia", "distracción")
+correct_index = 1
+prompt = "Completa el lema del Día 1."
+hint = "Es el valor que nos enseñaron los querubines sobre el Arca."
+explanation = "¡Exacto! Ese es nuestro lema. Y la Biblia nos invita: «Estad quietos, y conoced que yo soy Dios» (Salmos 46:10)."

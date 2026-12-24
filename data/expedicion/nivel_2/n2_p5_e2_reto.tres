@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_arca_mal_acomodada.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+puzzle_image = ExtResource("2")
+columns = 3
+rows = 3
+prompt = "Arma la escena del Arca y descubre los objetos que estaban alrededor de ella."
+hint = "Ubica primero la caja dorada del Arca en el centro."
+explanation = "¡Armado! Recuerda que el candelabro iba en el Lugar Santo, mientras que las Tablas, la Vara y el Maná iban dentro del Arca."

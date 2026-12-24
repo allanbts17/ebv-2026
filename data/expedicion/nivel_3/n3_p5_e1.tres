@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheels = Array[PackedStringArray]([PackedStringArray("teméis", "amáis", "olvidáis"), PackedStringArray("romped", "guardad", "esconded"), PackedStringArray("juguetes", "mandamientos", "adornos")])
+solution_indices = PackedInt32Array(1, 1, 1)
+sentence = "«Si me ___, ___ mis ___»."
+prompt = "Alinea las 3 ruedas para abrir la frase de Jesús en Juan 14:15 y recordar por qué obedecemos."
+hint = "Jesús habla de amarlo y de obedecer lo que Dios nos pide."
+explanation = "¡Candado abierto! Obedecer a Dios es nuestra manera de decirle: «Te amo, Padre»."

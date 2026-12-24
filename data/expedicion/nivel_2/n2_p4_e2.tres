@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_label = "Verdad de Jesús"
+right_label = "Idea equivocada"
+cards = PackedStringArray("El perdón significa que hacer lo malo no importa", "Jesús ya pagó por nuestros errores en la cruz", "Si fallamos, Dios nos abandona para siempre", "Cuando nos arrepentimos, Dios nos recibe con amor", "Jesús es nuestro Mediador ante el Padre", "Todavía necesitamos sacrificar animales hoy")
+card_sides = PackedInt32Array(1, 0, 1, 0, 0, 1)
+prompt = "En el «Tribunal de Misericordia», sella si cada frase es «Verdad de Jesús» o «Idea equivocada»."
+hint = "Recuerda la conclusión del Tribunal: el perdón no dice «no pasó nada», sino «alguien ya pagó por ti»."
+explanation = "¡Excelente juicio! Gracias a Jesús podemos acercarnos confiadamente al trono de la gracia (Hebreos 4:16)."

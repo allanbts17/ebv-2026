@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CountShareExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/count_share_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+basket_names = PackedStringArray("Día normal", "Viernes")
+basket_targets = PackedInt32Array(3, 6)
+prompt = "En «La Lluvia del Cielo», coloca 3 hojuelas en la canasta de un día normal (lunes a jueves) y 6 hojuelas (doble porción) en la canasta del viernes."
+hint = "El viernes caía el doble para que el sábado pudieran descansar sin recoger maná."
+explanation = "¡Perfecto! Cada semana Dios hacía un triple milagro para enseñarles a confiar y guardar el sábado."
