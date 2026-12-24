@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/title/explorer_rig.gd" id="1_rig"]
 [ext_resource type="Texture2D" path="res://assets/personajes/mateo/base.webp" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/personajes/mateo/ojos_expresiones.svg" id="3_expr"]
+[ext_resource type="Texture2D" path="res://assets/personajes/mateo/bocas.svg" id="4_mouth"]
 
 [node name="MateoRig" type="Control"]
 layout_mode = 3
@@ -10,3 +12,7 @@ mouse_filter = 2
 script = ExtResource("1_rig")
 rig_kind = 0
 base_texture = ExtResource("2_base")
+expression_sheet = ExtResource("3_expr")
+expression_patch_rect = Rect2(114, 94, 108, 68)
+mouth_sheet = ExtResource("4_mouth")
+mouth_patch_rect = Rect2(142, 164, 74, 36)

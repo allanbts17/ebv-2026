@@ -13,14 +13,20 @@ const LAYOUT_NAMES: Dictionary[DialogueStyle.PortraitLayout, String] = {
 	DialogueStyle.PortraitLayout.FLOATING_SIDE: "Quien habla",
 	DialogueStyle.PortraitLayout.INSIDE_LEFT_RIGHT: "Dentro",
 }
+const LIPSYNC_NAMES: Dictionary[VoiceLipSync.Mode, String] = {
+	VoiceLipSync.Mode.CARTOON_VISEMES: "Lipsync: Caricatura",
+	VoiceLipSync.Mode.VOLUME: "Lipsync: Volumen",
+}
 const INSIDE_PORTRAIT_SIZE := Vector2(170, 230)
 
 ## Abierto desde el juego (modo debug): ofrece volver. Asignar antes de añadir la escena.
 var can_exit: bool = false
 
 var _layout: DialogueStyle.PortraitLayout = DialogueStyle.PortraitLayout.ABOVE_BOX
+var _lip_sync_mode: VoiceLipSync.Mode = VoiceLipSync.Mode.CARTOON_VISEMES
 
 @onready var _layout_row: HBoxContainer = %LayoutRow
+@onready var _lip_sync_row: HBoxContainer = %LipSyncRow
 @onready var _scene_list: VBoxContainer = %SceneList
 @onready var _overlay: DialogueOverlay = %DialogueOverlay
 @onready var _exit_button: Button = %ExitButton
@@ -37,6 +43,14 @@ func _ready() -> void:
 		button.button_group = group
 		button.button_pressed = layout == _layout
 		button.pressed.connect(set_portrait_layout.bind(layout))
+	var lip_group := ButtonGroup.new()
+	for mode in LIPSYNC_NAMES:
+		var button := _add_button(_lip_sync_row, LIPSYNC_NAMES[mode])
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.toggle_mode = true
+		button.button_group = lip_group
+		button.button_pressed = mode == _lip_sync_mode
+		button.pressed.connect(set_lip_sync_mode.bind(mode))
 	for sequence in CATALOG.sequences:
 		_add_button(_scene_list, "%s · %d líneas" % [sequence.id, sequence.lines.size()]).pressed.connect(open_scene.bind(sequence))
 
@@ -45,11 +59,17 @@ func set_portrait_layout(layout: DialogueStyle.PortraitLayout) -> void:
 	_layout = layout
 
 
+func set_lip_sync_mode(mode: VoiceLipSync.Mode) -> void:
+	_lip_sync_mode = mode
+	_overlay.lip_sync_mode = mode
+
+
 func open_scene(sequence: DialogueSequence) -> void:
 	var style := CATALOG.default_style.duplicate() as DialogueStyle
 	style.portrait_layout = _layout
 	if _layout == DialogueStyle.PortraitLayout.INSIDE_LEFT_RIGHT:
 		style.portrait_size = INSIDE_PORTRAIT_SIZE
+	_overlay.lip_sync_mode = _lip_sync_mode
 	_overlay.default_style = style
 	_overlay.play(sequence)
 

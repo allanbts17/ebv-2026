@@ -9,12 +9,48 @@ enum RigKind { BOY, GIRL }
 
 const GRID_COLS := 16
 const GRID_ROWS := 32
+const EXPRESSION_SHEET_FRAMES := 8
+const MOUTH_SHEET_FRAMES := 9
+const BLINK_MID_FRAME := 0
+const BLINK_CLOSED_FRAME := 1
+const BLINK_INTERVAL_BOY := 3.4
+const BLINK_INTERVAL_GIRL := 3.9
+
+## Mapa de nombre de expresión -> frame en `ojos_expresiones.svg` (-1 = ojos de `base_texture`).
+const EXPRESSION_FRAMES: Dictionary = {
+	&"default": -1,
+	&"alegre": 2,
+	&"asombro": 3,
+	&"carino": 4,
+	&"celebrando": 5,
+	&"risa": 6,
+	&"curiosidad": 7,
+	&"cansancio": 7,
+}
+
+## Boca en reposo por expresión (-1 = boca de `base_texture`, 0..8 = frame en `bocas.svg`).
+const RESTING_MOUTH_FRAMES: Dictionary = {
+	&"default": 0,
+	&"alegre": 0,
+	&"asombro": 4,
+	&"carino": 0,
+	&"celebrando": 3,
+	&"risa": 3,
+	&"curiosidad": 8,
+	&"cansancio": 8,
+}
 
 @export var rig_kind: RigKind = RigKind.BOY
 @export var base_texture: Texture2D
 @export var blink_sheet: Texture2D
 ## Rectángulo (en píxeles de `base_texture`) donde se coloca el parche 3×1 de parpadeo.
 @export var blink_patch_rect: Rect2 = Rect2(114.0, 106.0, 110.0, 56.0)
+## Hoja horizontal 8×1 de ojos/cejas vectoriales (parpadeo + expresiones) anclada a `Head`.
+@export var expression_sheet: Texture2D
+@export var expression_patch_rect: Rect2 = Rect2(114.0, 94.0, 108.0, 68.0)
+## Hoja horizontal 7×1 de bocas vectoriales (lipsync + reposo) anclada a `Head`.
+@export var mouth_sheet: Texture2D
+@export var mouth_patch_rect: Rect2 = Rect2(142.0, 166.0, 68.0, 34.0)
 @export var phase_offset: float = 0.0
 @export var speed_scale: float = 1.0
 @export var playing: bool = true
@@ -24,11 +60,17 @@ var _mesh: Polygon2D
 var _skeleton: Skeleton2D
 var _anim_player: AnimationPlayer
 var _blink_sprite: Sprite2D
+var _expression_sprite: Sprite2D
+var _mouth_sprite: Sprite2D
 var _lens_glint: Polygon2D
 var _bones: Dictionary = {}
 var _tex_size: Vector2 = Vector2(356.0, 720.0)
 var _current_blink_frame: int = 0
 var _preview_blink_locked: bool = false
+var _expression: StringName = &"default"
+var _mouth_override_frame: int = -1
+var _modular_blink_elapsed: float = 0.0
+var _modular_blink_phase: int = 0
 
 
 func _ready() -> void:
@@ -43,6 +85,35 @@ func _ready() -> void:
 		_anim_player.play(&"idle")
 		if phase_offset > 0.0:
 			_anim_player.advance(phase_offset)
+	set_process(expression_sheet != null and playing)
+	_apply_expression_visuals()
+	_apply_mouth_visuals()
+
+
+func _process(delta: float) -> void:
+	if _expression_sprite == null or _preview_blink_locked:
+		return
+	if _expression == &"celebrando" or _expression == &"risa":
+		_modular_blink_elapsed = 0.0
+		if _modular_blink_phase != 0:
+			_modular_blink_phase = 0
+			_apply_expression_visuals()
+		return
+	var interval := BLINK_INTERVAL_BOY if rig_kind == RigKind.BOY else BLINK_INTERVAL_GIRL
+	_modular_blink_elapsed = fmod(_modular_blink_elapsed + delta, interval)
+	var blink_start := interval - 0.22
+	var phase := 0
+	if _modular_blink_elapsed >= blink_start:
+		var t := _modular_blink_elapsed - blink_start
+		if t < 0.06:
+			phase = 1
+		elif t < 0.16:
+			phase = 2
+		else:
+			phase = 1
+	if phase != _modular_blink_phase:
+		_modular_blink_phase = phase
+		_apply_expression_visuals()
 
 
 func _layout_rig() -> void:
@@ -69,6 +140,7 @@ func _build_rig() -> void:
 	_build_bones()
 	_build_mesh_and_weights()
 	_build_blink_overlay()
+	_build_face_overlays()
 	if rig_kind == RigKind.GIRL:
 		_build_lens_glint()
 	_build_animation()
@@ -257,6 +329,43 @@ func _build_blink_overlay() -> void:
 	head_bone.add_child(_blink_sprite)
 
 
+func _build_face_overlays() -> void:
+	var head_bone := _bones["Head"] as Bone2D
+	var head_rest_global := Vector2(178, 200) if rig_kind == RigKind.BOY else Vector2(158, 175)
+	if expression_sheet != null:
+		_expression_sprite = Sprite2D.new()
+		_expression_sprite.name = "ExpressionOverlay"
+		_expression_sprite.texture = expression_sheet
+		_expression_sprite.hframes = EXPRESSION_SHEET_FRAMES
+		_expression_sprite.vframes = 1
+		_expression_sprite.frame = 0
+		_expression_sprite.visible = false
+		_expression_sprite.centered = true
+		_expression_sprite.position = expression_patch_rect.get_center() - head_rest_global
+		var tex_frame_size := Vector2(
+				expression_sheet.get_size().x / float(EXPRESSION_SHEET_FRAMES),
+				expression_sheet.get_size().y)
+		if tex_frame_size.x > 0.0 and tex_frame_size.y > 0.0:
+			_expression_sprite.scale = expression_patch_rect.size / tex_frame_size
+		head_bone.add_child(_expression_sprite)
+	if mouth_sheet != null:
+		_mouth_sprite = Sprite2D.new()
+		_mouth_sprite.name = "MouthOverlay"
+		_mouth_sprite.texture = mouth_sheet
+		_mouth_sprite.hframes = MOUTH_SHEET_FRAMES
+		_mouth_sprite.vframes = 1
+		_mouth_sprite.frame = 0
+		_mouth_sprite.visible = false
+		_mouth_sprite.centered = true
+		_mouth_sprite.position = mouth_patch_rect.get_center() - head_rest_global
+		var mouth_frame_size := Vector2(
+				mouth_sheet.get_size().x / float(MOUTH_SHEET_FRAMES),
+				mouth_sheet.get_size().y)
+		if mouth_frame_size.x > 0.0 and mouth_frame_size.y > 0.0:
+			_mouth_sprite.scale = mouth_patch_rect.size / mouth_frame_size
+		head_bone.add_child(_mouth_sprite)
+
+
 func _build_lens_glint() -> void:
 	var mag_bone := _bones["Magnifier"] as Bone2D
 	_lens_glint = Polygon2D.new()
@@ -431,6 +540,76 @@ func set_blink_for_preview(frame: int) -> void:
 
 func clear_blink_preview() -> void:
 	_preview_blink_locked = false
+
+
+func set_expression(expression: StringName) -> void:
+	_expression = expression if EXPRESSION_FRAMES.has(expression) else &"default"
+	_modular_blink_phase = 0
+	if _anim_player != null:
+		match _expression:
+			&"cansancio":
+				_anim_player.speed_scale = speed_scale * 0.72
+			&"celebrando", &"risa":
+				_anim_player.speed_scale = speed_scale * 1.18
+			_:
+				_anim_player.speed_scale = speed_scale
+	_apply_expression_visuals()
+	_apply_mouth_visuals()
+
+
+func get_expression() -> StringName:
+	return _expression
+
+
+## Frame de boca para lipsync (`0..8`), o `-1` para volver a la boca en reposo de la expresión.
+func set_mouth_frame(frame: int) -> void:
+	var clamped := -1 if frame < 0 else clampi(frame, 0, MOUTH_SHEET_FRAMES - 1)
+	if clamped == _mouth_override_frame:
+		return
+	_mouth_override_frame = clamped
+	_apply_mouth_visuals()
+
+
+func get_mouth_frame() -> int:
+	if _mouth_sprite == null or not _mouth_sprite.visible:
+		return -1
+	return _mouth_sprite.frame
+
+
+func has_modular_face() -> bool:
+	return _expression_sprite != null or _mouth_sprite != null
+
+
+func _apply_expression_visuals() -> void:
+	if _expression_sprite == null:
+		return
+	if _modular_blink_phase == 1:
+		_expression_sprite.visible = true
+		_expression_sprite.frame = BLINK_MID_FRAME
+		return
+	if _modular_blink_phase == 2:
+		_expression_sprite.visible = true
+		_expression_sprite.frame = BLINK_CLOSED_FRAME
+		return
+	var frame: int = int(EXPRESSION_FRAMES.get(_expression, -1))
+	if frame < 0:
+		_expression_sprite.visible = false
+	else:
+		_expression_sprite.visible = true
+		_expression_sprite.frame = frame
+
+
+func _apply_mouth_visuals() -> void:
+	if _mouth_sprite == null:
+		return
+	var target_frame := _mouth_override_frame
+	if target_frame < 0:
+		target_frame = int(RESTING_MOUTH_FRAMES.get(_expression, -1))
+	if target_frame < 0:
+		_mouth_sprite.visible = false
+	else:
+		_mouth_sprite.visible = true
+		_mouth_sprite.frame = target_frame
 
 
 func advance(delta: float) -> void:

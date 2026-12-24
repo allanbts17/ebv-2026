@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="60" viewBox="0 0 864 60">
+  <defs>
+    <radialGradient id="sSkin" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#dc7d40" stop-opacity="1"/>
+      <stop offset="84%" stop-color="#dc7d40" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#dc7d40" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9573b" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#d9573b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(0, 0)">
+    <path d="M 6 22 L 42 22 L 42 38 Q 24 36 6 38 Z" fill="#dc7d40"/>
+    <path d="M 8 37 Q 24 35 40 37" fill="none" stroke="#2b1813" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M 64 22 L 100 22 L 100 38 Q 82 36 64 38 Z" fill="#dc7d40"/>
+    <path d="M 66 37 Q 82 35 98 37" fill="none" stroke="#2b1813" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(108, 0)">
+    
+      <ellipse cx="24" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="82" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+    <path d="M 9 40 Q 24 46 39 40" fill="none" stroke="#2b1813" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M 67 40 Q 82 46 97 40" fill="none" stroke="#2b1813" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(216, 0)">
+    
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    <ellipse cx="18" cy="54" rx="12" ry="5" fill="url(#sBlush)"/>
+    <ellipse cx="88" cy="54" rx="12" ry="5" fill="url(#sBlush)"/>
+    <g transform="translate(0 -1.5) rotate(-2.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 -1.5) rotate(2.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+  <g transform="translate(324, 0)">
+    
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    <g transform="translate(0 -4.2) rotate(-4.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 -4.2) rotate(4.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+  <g transform="translate(432, 0)">
+    
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    <ellipse cx="18" cy="53" rx="13.5" ry="5.5" fill="url(#sBlush)"/>
+    <ellipse cx="88" cy="53" rx="13.5" ry="5.5" fill="url(#sBlush)"/>
+    <g transform="translate(0 -0.8) rotate(-6.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 -0.8) rotate(6.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+  <g transform="translate(540, 0)">
+    
+      <ellipse cx="24" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="82" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    <ellipse cx="18" cy="53" rx="14" ry="6" fill="url(#sBlush)"/>
+    <ellipse cx="88" cy="53" rx="14" ry="6" fill="url(#sBlush)"/>
+    <path d="M 10 42 Q 24 27 38 42" fill="none" stroke="#2b1813" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M 68 42 Q 82 27 96 42" fill="none" stroke="#2b1813" stroke-width="4.2" stroke-linecap="round"/>
+    <g transform="translate(0 -3.0) rotate(-4.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 -3.0) rotate(4.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+  <g transform="translate(648, 0)">
+    
+      <ellipse cx="24" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="82" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    <ellipse cx="18" cy="53" rx="15" ry="6" fill="url(#sBlush)"/>
+    <ellipse cx="88" cy="53" rx="15" ry="6" fill="url(#sBlush)"/>
+    <path d="M 10 41 Q 24 29 38 41" fill="none" stroke="#2b1813" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M 13 45 Q 24 42 35 45" fill="none" stroke="#ad5228" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M 68 41 Q 82 29 96 41" fill="none" stroke="#2b1813" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M 71 45 Q 82 42 93 45" fill="none" stroke="#ad5228" stroke-width="2.0" stroke-linecap="round"/>
+    <g transform="translate(0 -1.8) rotate(-5.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 -1.8) rotate(5.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+  <g transform="translate(756, 0)">
+    
+      <ellipse cx="24" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="82" cy="39" rx="20.5" ry="18" fill="url(#sSkin)"/>
+      <ellipse cx="25" cy="14" rx="16.5" ry="9.5" transform="rotate(-12 25 14)" fill="url(#sSkin)"/>
+      <ellipse cx="78" cy="13.5" rx="18.5" ry="10" transform="rotate(10 78 13.5)" fill="url(#sSkin)"/>
+    
+      <ellipse cx="24" cy="39" rx="15.2" ry="14.4" fill="#ffffff"/>
+      <ellipse cx="27.0" cy="38.2" rx="10.2" ry="10.4" fill="#542c1a"/>
+      <ellipse cx="27.0" cy="38.2" rx="6.0" ry="6.2" fill="#2b1813"/>
+      <circle cx="30.4" cy="35.6" r="2.7" fill="#ffffff"/>
+      <path d="M 5.6 35.5 Q 17.9 21.4 28.6 22.9 Q 38.4 28.6 39.8 38.7 Q 32.4 28.1 24.0 27.5 Q 13.1 28.6 9.0 41.6 Q 7.4 38.4 5.6 35.5 Z" fill="#2b1813"/>
+    
+      <ellipse cx="82" cy="39" rx="15.2" ry="14.4" fill="#ffffff"/>
+      <ellipse cx="85.0" cy="38.2" rx="10.2" ry="10.4" fill="#542c1a"/>
+      <ellipse cx="85.0" cy="38.2" rx="6.0" ry="6.2" fill="#2b1813"/>
+      <circle cx="88.4" cy="35.6" r="2.7" fill="#ffffff"/>
+      <path d="M 100.4 35.5 Q 88.1 21.4 77.4 22.9 Q 67.6 28.6 66.2 38.7 Q 73.6 28.1 82.0 27.5 Q 92.9 28.6 97.0 41.6 Q 98.6 38.4 100.4 35.5 Z" fill="#2b1813"/>
+    <g transform="translate(0 -3.5) rotate(-7.0 24 12)"><path d="M 8 18 Q 14 8 34 8 Q 38 8 38 12 Q 38 15 34 15 Q 20 15 11 21 Q 7 21 8 18 Z" fill="#3d2116"/></g>
+    <g transform="translate(0 1.5) rotate(-3.0 82 12)"><path d="M 68 12 Q 68 8 72 8 Q 92 8 98 18 Q 99 21 95 21 Q 86 15 72 15 Q 68 15 68 12 Z" fill="#3d2116"/></g>
+  </g>
+</svg>
