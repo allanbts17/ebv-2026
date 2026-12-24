@@ -348,3 +348,9 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 
 - **Resultado.** Por decisión de Allan, el rompecabezas acepta piezas equivocadas y se comprueba con «Listo» cuando el tablero está lleno. Las correctas quedan fijas y las demás se marcan para seguir cambiándolas. Colocar una pieza sobre otra las intercambia.
 - **Verificación.** Solo `new_puzzle_flow_test`, por indicación de Allan.
+
+## 2026-12-24 · Publicación con las pruebas dinámicas
+
+- **Resultado.** https://ebv-2027.web.app sirve la versión del commit `b2dc75d`: añade las 9 pruebas dinámicas en los laboratorios del modo debug. Los niveles no cambian.
+- **Verificación.** La exportación (53,7 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas del juego no se han pasado completas con este código.
+- **Pendiente.** Probar las pruebas dinámicas en celulares reales. `DEBUG_OPTION` sigue en `true`.
