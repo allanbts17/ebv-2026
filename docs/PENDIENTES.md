@@ -53,9 +53,11 @@ Migración por etapas según `DESIGN.md`.
 - [ ] Validar visualmente el rig y Oasis en el juego; crear parches vectoriales de parpadeo alineados y expresiones derivadas.
 - [x] Etapa 2: rediseñar e integrar en rama de revisión Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general; mantener 9:16 y ajustar los 25 puntos de nivel al sendero.
 - [ ] Revisar individualmente los nuevos mapas en las pantallas completas y aprobarlos. Comprobar hitboxes reales y aspecto en celular; ver `docs/design/mapas-vectoriales.md`.
-- [ ] Etapa 3: migrar objetos, iconos y recursos de juegos por familia.
-- [ ] Inventariar los demás recursos y decidir cuáles se conservan, se pulen o se rehacen.
-- [ ] Reemplazar la canasta provisional de «Cuenta y reparte» y «Atrapa en la canasta» (`assets/provisional/`).
+- [x] Etapa 3A: seis recompensas/iconos, 18 tarjetas de objetos y canasta compartida (25 PNG), integrados en rama de revisión; aprobación visual pendiente.
+- [ ] Etapa 3B: escenas, diferencias, retratos y piezas de montaje con controles precisos; no cambiar respuestas.
+- [ ] Etapa 3C: metas de flujo, sellos e iconografía de dinámicas (incluye reloj y estrellas dibujados por código).
+- [x] Inventariar recursos gráficos y comprobar qué tarjetas usan los 83 archivos de ejercicios/variantes vigentes. Ver `docs/design/objetos-vectoriales.md`.
+- [x] Reemplazar la canasta provisional en «Cuenta y reparte» y «Atrapa en la canasta», con área de captura alineada al PNG nuevo; regresión y revisión visual completa pendientes.
 - [ ] Opcional: viñetas dibujadas para las 5 «Ordena la historia» (19 en total), hoy solo texto, y metas de «Flujo de agua» con el nuevo estilo vectorial de detalle intermedio (hoy SVG).
 - [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
 

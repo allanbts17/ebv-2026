@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/trivia/catch/catch_exercise.gd" id="1_view"]
 [ext_resource type="Script" path="res://scenes/trivia/arcade/arcade_field.gd" id="2_field"]
 [ext_resource type="Script" path="res://scenes/trivia/scene_search/found_slots.gd" id="3_slots"]
-[ext_resource type="Texture2D" path="res://assets/provisional/canasta-prueba.svg" id="4_basket"]
+[ext_resource type="Texture2D" path="res://assets/trivias/objetos/canasta.png" id="4_basket"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start"]
 content_margin_left = 26.0

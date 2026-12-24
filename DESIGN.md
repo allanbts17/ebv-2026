@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.13 · 24 de diciembre de 2026**
+**Versión 0.14 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -44,7 +44,7 @@ Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](do
 |---|---|---|
 | 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; revisión visual sobre pantalla real; parpadeo vectorial pendiente. |
 | 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Integrados en rama de revisión, con los 25 puntos recalibrados contando el Oasis. [Registro de fondos y coordenadas](docs/design/mapas-vectoriales.md). | Importación y geometría aislada verificadas; revisión de pantallas completas y aprobación individual de Allan pendientes. |
-| 3 · Objetos, iconografía y ejercicios | Cofres, brújulas, pergaminos, estrellas, sellos, candados, piezas del Arca y recursos de dinámicas. Inventariar, priorizar y sustituir por familias coherentes. | Transparencia, escala/lectura, licencias y estados funcionales. |
+| 3 · Objetos, iconografía y ejercicios | 3A: seis iconos de aventura, 18 tarjetas de objetos y canasta compartida integrados en rama de revisión. 3B: escenas, retratos, piezas del Arca y diferencias; preservar zonas de interacción y soluciones. 3C: metas, sellos y recursos restantes de dinámicas. [Registro de objetos](docs/design/objetos-vectoriales.md). | Transparencia, escala/lectura, licencias y estados funcionales. |
 | 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
 | 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
 
@@ -97,11 +97,11 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | `cards/` | SVG normal, selected, correct, wrong, help |
 | `icons/` | Navegación y feedback SVG |
 | `markers/` | Medallones de punto disponible, completado y bloqueado; original editable |
-| `rewards/` | Cofre, estrella, pergamino, libro, candado y brújula; PNG originales transparentes 512 × 512; alternativas SVG para estrella y cofre |
+| `rewards/` | Cofre, estrella, pergamino, libro, candado y brújula; PNG transparentes 512 × 512 de apariencia vectorial; alternativas SVG históricas para estrella y cofre |
 | `fonts/` | Fuentes locales |
 | `licenses/` | Licencias y procedencia de recursos externos |
 
-- Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección provisional combina medallones vectoriales y objetos de Grab3D. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
+- Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección combina medallones vectoriales y los seis objetos de aventura regenerados con la estética aprobada; las fuentes Grab3D anteriores quedan registradas como antecedente histórico. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
 - Marcadores: disponible, completado y bloqueado deben distinguirse por icono/forma/etiqueta. El estado «en curso» emplea el medallón disponible con resplandor suave y etiqueta explícita. Los números de nivel/punto son datos de UI, no dibujarlos dentro de una copia de la imagen.
 - Botones: normal, presionado, foco y deshabilitado. Añadir respuesta visual al toque, mantener texto legible y evitar activar un control deshabilitado.
 - Tarjetas de respuesta: normal, seleccionada, correcta, incorrecta y ayuda. Usar mensajes alentadores; el error no debe avergonzar ni detener permanentemente el avance.
@@ -208,3 +208,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.12 (2026-12-24):** nueva dirección vectorial y adaptación de exploradores; seis fondos migrados en rama de revisión, anclas verificadas en prueba aislada y compatibilidad con tiempo y puntuación de main.
 
 - **0.13 (2026-12-24):** revisión solicitada por Allan: topografía más orgánica y asimétrica en la Cumbre, el Valle y el mapa general; ajustar anclas sin cambiar las reglas del juego.
+
+- **0.14 (2026-12-24):** etapa 3A: 25 PNG vectoriales de apariencia 2D, incluida la canasta, con alfa y geometría validadas. Las escenas y diferencias se migrarán con sus zonas interactivas.
