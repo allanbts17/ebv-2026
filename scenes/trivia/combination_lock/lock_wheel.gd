@@ -11,6 +11,8 @@ const ARROW_HEIGHT := 96.0
 const GAP := 8.0
 const SWIPE_STEP := 54.0
 const TURN_SECONDS := 0.16
+## Con menos alto, la ventana muestra solo la opción elegida, para que se lea bien.
+const MIN_THREE_ROWS_HEIGHT := 165.0
 
 var options := PackedStringArray()
 var selected: int = 0
@@ -123,9 +125,9 @@ func _draw_window() -> void:
 	elif state == State.WRONG:
 		look = UiPalette.CARDS.wrong
 	var area := Rect2(Vector2.ZERO, _window.size)
-	var row := area.size.y / 3.0
+	var row := area.size.y / (3.0 if area.size.y >= MIN_THREE_ROWS_HEIGHT else 1.0)
 	_window.draw_style_box(TriviaPalette.make_box(Color("e3c791"), Color("79552b")), area)
-	var face := Rect2(4.0, row, area.size.x - 8.0, row)
+	var face := Rect2(4.0, (area.size.y - row) / 2.0, area.size.x - 8.0, row)
 	var face_box := TriviaPalette.make_box(look.fill, look.edge)
 	face_box.set_border_width_all(5)
 	_window.draw_style_box(face_box, face)

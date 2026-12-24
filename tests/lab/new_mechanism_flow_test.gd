@@ -67,6 +67,12 @@ func _walk_lock() -> void:
 	await _check_solved("candado")
 	await _open_new("candado_santuario")
 	await _screenshot("nueva_33_candado_tres")
+	_check(not (_view() as CombinationLockExerciseView)._sentence_panel.visible, "sin frase no se muestra su recuadro")
+	var data := _round()._data.duplicate() as CombinationLockExerciseData
+	data.sentence = "Primero ___ y luego ___."
+	_check(not data.is_valid(), "candado: la frase necesita un espacio por rueda")
+	data.sentence = "Primero ___, luego ___ y al final ___."
+	_check(data.is_valid(), "candado: acepta una frase con sus tres espacios")
 
 
 func _turn_to_solution(index: int) -> void:

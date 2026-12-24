@@ -60,9 +60,9 @@ func _fit_sentence_size(length: int) -> void:
 ## Con `word` vacío, muestra el espacio por llenar.
 func _show_sentence(word: String) -> void:
 	var parts := (_data as FillBlankExerciseData).get_sentence_parts()
-	var gap := BLANK_LOOK if word.is_empty() else WORD_LOOK % _escape(word)
-	_sentence.text = _escape(parts[0]) + gap + _escape(parts[1])
+	var gap := BLANK_LOOK if word.is_empty() else WORD_LOOK % escape(word)
+	_sentence.text = escape(parts[0]) + gap + escape(parts[1])
 
 
-static func _escape(text: String) -> String:
+static func escape(text: String) -> String:
 	return text.replace("[", "[lb]")

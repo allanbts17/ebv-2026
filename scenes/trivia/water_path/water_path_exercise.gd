@@ -1,6 +1,6 @@
 class_name WaterPathExerciseView
 extends ClueExerciseView
-## «Flujo de agua»: girar losetas hasta que el agua llegue al árbol. No hay errores: el agua
+## «Flujo de agua»: girar losetas hasta que el agua llegue a la meta. No hay errores: el agua
 ## muestra al instante hasta dónde llega. Tras varios giros sin resolverlo se ofrece ayuda.
 
 const TURNS_BEFORE_HELP := 14
@@ -43,6 +43,9 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_turn_count = 0
 	_hinted_cell = -1
 	_ends.bloom = 0.0
+	_ends.goal_image = _data.goal_image
+	# En la última columna el dibujo va a la izquierda para no salirse del área.
+	_ends.goal_side = -1.0 if _data.goal_column == _data.columns - 1 else 1.0
 	_restart_clue_wait()
 	_refresh_water()
 	_layout()
@@ -65,7 +68,7 @@ func get_help_message() -> String:
 
 
 func get_intro_message() -> String:
-	return "Toca una loseta para girarla y guía el agua hasta el árbol."
+	return "Toca una loseta para girarla y guía el agua hasta %s." % _data.goal_name
 
 
 func get_board() -> WaterPathBoard:
@@ -86,7 +89,7 @@ func _on_tile_pressed(cell: int) -> void:
 	if _board.is_solved():
 		_mark_cell(-1)
 		create_tween().tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		TouchFx.burst(_stage, _ends.tree, PathTile.WATER, 20)
+		TouchFx.burst(_stage, _ends.goal, PathTile.WATER, 20)
 		answered.emit(true)
 		return
 	if _hinted_cell != -1 and _board.next_wrong_cell() != _hinted_cell:
@@ -121,5 +124,5 @@ func _layout() -> void:
 		_tiles[cell].size = Vector2.ONE * side
 		_tiles[cell].position = origin + Vector2(cell % _board.columns, cell / _board.columns) * side
 	_ends.spring = origin + Vector2((_data.start_column + 0.5) * side, -34.0)
-	_ends.tree = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
+	_ends.goal = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
 	_ends.queue_redraw()

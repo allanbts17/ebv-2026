@@ -11,10 +11,20 @@ const MAX_OPTIONS := 5
 @export var wheels: Array[PackedStringArray] = []
 ## Posición correcta de cada rueda.
 @export var solution_indices: PackedInt32Array = PackedInt32Array()
+## Opcional: frase que se forma con las ruedas, con un espacio `___` por rueda y en su orden.
+@export_multiline var sentence: String = ""
 
 
 func get_format_name() -> String:
 	return "Candado antiguo"
+
+
+func has_sentence() -> bool:
+	return not sentence.is_empty()
+
+
+func get_sentence_parts() -> PackedStringArray:
+	return sentence.split(FillBlankExerciseData.BLANK)
 
 
 ## Posición inicial: ninguna rueda empieza resuelta.
@@ -35,4 +45,4 @@ func is_valid() -> bool:
 		for option in options:
 			if options.count(option) > 1:
 				return false
-	return true
+	return not has_sentence() or sentence.count(FillBlankExerciseData.BLANK) == wheels.size()

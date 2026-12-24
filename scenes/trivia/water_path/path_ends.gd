@@ -1,13 +1,20 @@
 class_name PathEnds
 extends Control
-## Manantial sobre la loseta de entrada y árbol bajo la de salida: seco hasta que llega el agua.
+## Manantial sobre la loseta de entrada y meta junto a la de salida: un dibujo o, si no lo hay, un
+## árbol seco. Cobra vida cuando llega el agua.
 
 const TRUNK := Color("7d5630")
 const SOIL := Color("c99a5b")
+const GOAL_SIZE := 88.0
+## La meta se ve apagada hasta que llega el agua.
+const GOAL_DIM := Color(0.72, 0.66, 0.58)
 
 var spring := Vector2.ZERO
-var tree := Vector2.ZERO
-## Parte del árbol que ya reverdeció (0 a 1).
+var goal := Vector2.ZERO
+## Lado de la salida en que va el dibujo: 1 derecha, -1 izquierda.
+var goal_side: float = 1.0
+var goal_image: Texture2D
+## Parte de la meta que ya cobró vida (0 a 1).
 var bloom: float = 0.0:
 	set(value):
 		bloom = value
@@ -23,9 +30,13 @@ func _draw() -> void:
 	draw_circle(spring + Vector2(0, -6), 32.0, PathTile.WATER)
 	draw_circle(spring + Vector2(-9, -15), 8.0, PathTile.WATER_LIGHT)
 	draw_line(spring, spring + Vector2(0, 44), PathTile.WATER, 30.0)
-	draw_line(tree + Vector2(0, -44), tree + Vector2(0, -6), PathTile.DRY.lerp(PathTile.WATER, bloom), 26.0)
-	draw_circle(tree + Vector2(0, 2), 24.0, SOIL.lerp(PathTile.WATER, bloom))
-	var base := tree + Vector2(74, 34)
+	draw_line(goal + Vector2(0, -44), goal + Vector2(0, -6), PathTile.DRY.lerp(PathTile.WATER, bloom), 26.0)
+	draw_circle(goal + Vector2(0, 2), 24.0, SOIL.lerp(PathTile.WATER, bloom))
+	var base := goal + Vector2(74.0 * goal_side, 34.0)
+	if goal_image != null:
+		var side := GOAL_SIZE * (1.0 + 0.1 * bloom)
+		draw_texture_rect(goal_image, Rect2(base - Vector2(side / 2.0, side), Vector2.ONE * side), false, GOAL_DIM.lerp(Color.WHITE, bloom))
+		return
 	draw_line(base, base + Vector2(0, -44), TRUNK, 13.0)
 	draw_line(base + Vector2(0, -28), base + Vector2(-24, -56), TRUNK, 7.0)
 	draw_line(base + Vector2(0, -34), base + Vector2(24, -62), TRUNK, 7.0)

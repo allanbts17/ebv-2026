@@ -14,6 +14,8 @@ var _has_changed: bool = false
 
 @onready var _stage: Control = %Stage
 @onready var _body: LockBody = %Body
+@onready var _sentence_panel: Control = %SentencePanel
+@onready var _sentence: RichTextLabel = %SentenceText
 
 
 func _ready() -> void:
@@ -34,6 +36,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 		_wheels.append(wheel)
 	_has_changed = false
 	_body.opening = 0.0
+	_sentence_panel.visible = _data.has_sentence()
+	_refresh_sentence()
 	_restart_clue_wait()
 	_layout()
 
@@ -103,18 +107,36 @@ func get_wheels() -> Array[LockWheel]:
 	return _wheels
 
 
+## Texto visible de la frase, sin formato.
+func get_sentence_text() -> String:
+	return _sentence.get_parsed_text()
+
+
 func _show_clue() -> void:
 	_mark_wheel(_next_wrong_wheel())
 
 
 func _on_wheel_turned() -> void:
 	_has_changed = true
+	_refresh_sentence()
 	_restart_clue_wait()
 	clear_marks()
 	for index in _wheels.size():
 		if HintOutline.is_marked(_wheels[index]) and _is_wheel_right(index):
 			HintOutline.mark(_wheels[index], false)
 	interacted.emit()
+
+
+## La frase se lee con lo que marca ahora cada rueda.
+func _refresh_sentence() -> void:
+	if not _data.has_sentence():
+		return
+	var parts := _data.get_sentence_parts()
+	var text := FillBlankExerciseView.escape(parts[0])
+	for index in _wheels.size():
+		text += FillBlankExerciseView.WORD_LOOK % FillBlankExerciseView.escape(_wheels[index].get_selected_text())
+		text += FillBlankExerciseView.escape(parts[index + 1])
+	_sentence.text = text
 
 
 func _is_wheel_right(index: int) -> bool:

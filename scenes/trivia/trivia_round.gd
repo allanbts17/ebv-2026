@@ -26,6 +26,8 @@ const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 var auto_narrate: bool = false
 ## «Modo con pistas» de los formatos que lo ofrecen. Asignar antes de `start()`.
 var with_clues: bool = false
+## Muestra la pista escrita (`hint`) tras un error. Sin ella queda qué revisar o un mensaje de ánimo.
+var shows_hint: bool = true
 
 var _data: TriviaExerciseData
 var _view: TriviaExerciseView
@@ -170,7 +172,7 @@ func _on_answered(is_correct: bool) -> void:
 		_feedback.show_success(_data.explanation)
 	else:
 		_attempts.register_failure()
-		_feedback.show_error(_data.hint, _view.get_error_detail())
+		_feedback.show_error(_data.hint if shows_hint else "", _view.get_error_detail())
 		_resume_after_guard()
 	_refresh_actions()
 
@@ -180,7 +182,9 @@ func _on_answered(is_correct: bool) -> void:
 func _resume_after_guard() -> void:
 	_view.set_interactive(false)
 	var generation := _generation
-	await get_tree().create_timer(INPUT_GUARD_SECONDS).timeout
+	# El mismo reloj que `is_accepting_input()`: un temporizador se retrasa si el equipo va lento.
+	while is_inside_tree() and generation == _generation and not is_accepting_input():
+		await get_tree().process_frame
 	if generation == _generation and not _is_solved and is_instance_valid(_view):
 		_view.set_interactive(true)
 		_refresh_actions()
