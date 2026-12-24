@@ -303,3 +303,9 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Exportación.** Los presets Web y PWA ya incluyen los laboratorios (unos 300 KB) para probarlos en dispositivos. Sin ellos o con `DEBUG_OPTION` en `false`, el botón no aparece. Hay que volver a excluirlos en la versión final (`docs/PENDIENTES.md`, sección 8).
 - **Decisiones de Allan.** Guion de diálogos aprobado y disposición con los dos personajes.
 - **Verificación.** De las 28 pruebas, 27 pasan a la primera. `pairing_flow_test` falló una vez al ejecutarse junto a otras (se perdió un toque y arrastró 9 comprobaciones) y pasó en 11 repeticiones: 2 sola y 9 de tres en tres. Sospecha sin confirmar: otra ventana de prueba que se abre entre pulsar y soltar quita el foco.
+
+## 2026-12-23 · Publicación con diálogos y modo debug
+
+- **Resultado.** El commit `e880097` está publicado en https://ebv-2027.web.app. Incluye los diálogos de Emma y Lucca, el modo debug con los laboratorios y la protección del avance (H03/H04).
+- **Verificación.** Pasan las 28 pruebas a la primera. La exportación (53,6 MB) carga sin errores en un navegador oculto con tamaño de celular, y los 15 archivos publicados coinciden con los locales.
+- **Pendiente.** Probar en celulares reales los diálogos y la lectura del avance guardado con la versión anterior. Faltan 27 voces y 12 expresiones. `DEBUG_OPTION` sigue en `true`: el modo debug está visible para todos.
