@@ -28,6 +28,11 @@ func toggle_voice() -> void:
 	_apply_and_save()
 
 
+func toggle_timer() -> void:
+	settings.timer_enabled = not settings.timer_enabled
+	_apply_and_save()
+
+
 ## Al activarlo se pueden ver otra vez todos los diálogos.
 func toggle_debug() -> void:
 	settings.debug_enabled = not settings.debug_enabled

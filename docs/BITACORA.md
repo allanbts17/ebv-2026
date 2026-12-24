@@ -379,9 +379,25 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
 - **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).
 
+## 2026-12-24 · Tiempo, puntuación, estrellas y rangos
+
+- **Resultado.** Cada punto tiene un reloj de arena con los segundos que quedan. Si se agota, se repite ese punto con un 25 % más de tiempo. Cada ejercicio da puntos según los errores, la ayuda y la rapidez; hay estrellas por punto, mejor puntaje por modo, cinco rangos, la pantalla «Mis puntos» (desde el mapa) y «Jugar sin tiempo» en «Opciones». Las reglas completas están en el GDD, «Tiempo y puntuación».
+- **Decisiones de Allan.** Cambia la regla anterior de «sin límite de tiempo». Se repite el punto y no el nivel. El reloj muestra también el número. El acabado visual espera al estilo gráfico nuevo.
+- **Arquitectura.** Valores en `data/puntuacion/reglas.tres`; modelo en `scripts/scoring/`; `PointSession` corre el reloj. El archivo de avance pasa a la versión 6; los anteriores se leen igual y sus puntos completados quedan sin puntaje hasta repetirlos.
+- **Pantallas.** «Opciones» ya no lleva la brújula y el resumen final une las cifras en una fila, para caber sin desplazarse.
+- **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
+- **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
+
 ## 2026-12-24 · Migración visual vectorial — etapa 1
 
 - **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
 - **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
 - **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
 - **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+
+## 2026-12-24 · Migración visual vectorial — etapa 2: mapas
+
+- **Resultado.** Rediseñados los cinco fondos restantes siguiendo el Oasis aprobado; los seis mapas mantienen WebP 756 × 1344 y las rutas originales de recursos. Se reajustaron las 25 coordenadas de punto, incluida la separación de los marcadores del Oasis; el mapa general conserva las alturas originales de sus cinco zonas. Sin modificar el contenido de los ejercicios o el flujo.
+- **Continuidad.** Se incorporan los cambios de la etapa 1 sobre el main actualizado (tiempo, puntuación, estrellas y rangos). La portada y sus recursos de branding siguen intactos.
+- **Verificación.** Godot 4.8 headless: importación de seis texturas y prueba aislada de geometría con `ImageBoard` e `ImageFitting` reales del repositorio, cinco controles con huella 164 × 175 por nivel, en tableros 720 × 1000, 720 × 920 y 1200 × 1000. Sin solapes ni anclas fuera del tablero en esas configuraciones. Los tres solapes iniciales se corrigieron. No equivale a una prueba de los botones reales ni a una regresión completa.
+- **Pendiente.** Allan debe revisar visualmente cada nuevo mapa en la pantalla real; comprobar los marcadores e interacciones definitivos con el juego completo. Continuar etapa 3 con objetos, iconografía y recursos de ejercicios. No publicar ni fusionar automáticamente.

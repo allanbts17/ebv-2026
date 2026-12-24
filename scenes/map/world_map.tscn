@@ -67,9 +67,15 @@ theme_type_variation = &"FooterPanel"
 
 [node name="Actions" type="HBoxContainer" parent="Footer"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 
 [node name="NotebookButton" type="Button" parent="Footer/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_action")
+
+[node name="ScoreButton" type="Button" parent="Footer/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

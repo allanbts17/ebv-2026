@@ -15,7 +15,19 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Reto, 10–14 años) �
 - **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
 - **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; la pista escrita (`hint`) solo se muestra en Fácil; en Reto aparece qué revisar o un mensaje breve de ánimo. Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
 - **Progreso por modo:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. El avance se guarda **de forma separada para cada modo** (`progreso_junior.json` y `progreso_senior.json`). Al completar todos los puntos del nivel, el **Sello de Valor** pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
-- **Accesibilidad:** Botones grandes, consigna breve, audio opcional, interacción de dos toques para seleccionar y colocar, y sin límite de tiempo.
+- **Accesibilidad:** Botones grandes, consigna breve, audio opcional, interacción de dos toques para seleccionar y colocar, y opción de jugar sin tiempo.
+
+## Tiempo y puntuación
+- **Reloj por punto:** suma el tiempo de sus ejercicios según el formato y el modo; Fácil siempre da más que Reto. Se ve como reloj de arena con los segundos que quedan y avisa en los últimos 15.
+- **Cuándo se detiene:** en la pausa, durante la lectura automática de la consigna y mientras se lee la explicación del acierto.
+- **Tiempo agotado:** se repite el punto desde el primer ejercicio, con un 25 % más de tiempo cada vez. Un punto ya completado no se pierde.
+- **Puntos por ejercicio:** 100 sin errores, 70 con un error, 50 con dos o más y 30 con «Ver ayuda». Sin errores ni ayuda se suma un premio por rapidez de hasta 50.
+- **Sin trucos:** «Reiniciar» no borra los errores, y salir del punto conserva el tiempo y los errores.
+- **Estrellas por punto:** 1 al completarlo, 2 desde 210 puntos y 3 desde 300.
+- **Mejor puntaje:** se guarda el mejor de cada punto, separado por modo. Repetir solo puede mejorarlo.
+- **Rangos:** Ayudante de campo (0), Explorador (1500), Descubridor (3000), Arqueólogo (4500) y Gran Arqueólogo (6500). El máximo es 11 250, o 7500 sin tiempo.
+- **«Jugar sin tiempo»:** en «Opciones». Quita el reloj y el premio por rapidez.
+- **No bloquea nada:** los niveles, los sellos y la Carta Sellada no dependen del puntaje.
 
 ## Datos para preparar una ronda
 Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 75 ejercicios y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.

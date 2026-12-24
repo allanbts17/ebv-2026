@@ -45,7 +45,8 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	_header.set_texts(level.get_caption(), level.title)
 	_header.set_progress("%d de %d puntos" % [completed, point_count], completed, point_count)
 	for point_index in point_count:
-		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index))
+		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index),
+				progress.get_point_stars(level, point_index))
 	_next_point = progress.get_next_point(level)
 	_show_seal(_next_point == -1)
 	_show_play_action(progress)

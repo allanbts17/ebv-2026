@@ -29,7 +29,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 ## Gráficos y uso en Godot
 
 - Los recursos de `assets/ui/`, `assets/arca/` y `assets/branding/` están aprobados para producción.
-- **`assets/mapa/`:** seis mapas WebP. Oasis Escondido es el piloto aprobado de la nueva estética vectorial de detalle intermedio; los otros cinco se migrarán por separado. Consulta las etapas de `DESIGN.md` antes de cambiar recursos. Mantén escenas desacopladas de imágenes.
+- **`assets/mapa/`:** seis mapas WebP. los seis fondos están migrados a la estética vectorial de detalle intermedio en la rama de revisión. Oasis Escondido es el piloto aprobado; la aprobación visual individual del resto está pendiente. Ver `docs/design/mapas-vectoriales.md`. Consulta las etapas de `DESIGN.md` antes de cambiar recursos. Mantén escenas desacopladas de imágenes.
 - **Personajes:** conservar `assets/branding/` y la portada original. Usar `assets/personajes/{mateo,sofia}/base.webp` en diálogos; sus rigs mantienen respiración y gestos, y requieren nuevos parches vectoriales para el parpadeo.
 - Muestra siempre los fondos conservando su proporción y calcula las áreas táctiles sobre el rectángulo visible de la imagen tras escalarla.
 
@@ -45,6 +45,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 - **Pruebas dinámicas:** los 9 formatos nuevos aparecen una vez en cada nivel. Sus apoyos dependen de `TriviaExerciseView.with_clues` (activo en Fácil), no de los datos. La pausa detiene el ejercicio con `process_mode`. Ejemplos en el laboratorio (`TriviaLab.new_samples`) y diseño en `docs/PLAN_NUEVAS_PRUEBAS.md`.
 - **Carta Sellada:** textos en `data/carta/carta_sellada.tres`, reglas en `scripts/letter/`, pantallas en `scenes/letter/`.
 - **Pausa y avisos:** `GameFlow` abre la pausa encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
+- **Tiempo y puntaje:** reglas en `data/puntuacion/reglas.tres` (`ScoringRules`), que debe tener el tiempo de cada formato nuevo; código en `scripts/scoring/`. `PointSession` lleva el intento (`PointRun`) y el avance guarda los puntajes (`ScoreBook`). `SandClock` y `StarRow` son dibujos provisionales. El puntaje nunca bloquea niveles, sellos ni carta.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.
 - **Exportar y publicar:** `tools/exportar_web.ps1` o `/publicar`. Ver [`docs/Exportacion_Web.md`](Exportacion_Web.md).
 - **Pruebas:** máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`.

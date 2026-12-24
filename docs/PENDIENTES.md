@@ -29,8 +29,16 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [x] Llevarlas a los niveles, detenerlas en la pausa y añadirlas al GDD.
 - [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
 
+### Tiempo y puntuación (2026-12-24)
+
+- [x] Reloj por punto, puntos, estrellas, rangos, «Mis puntos» y «Jugar sin tiempo».
+- [ ] Ajustar los segundos de cada formato en `data/puntuacion/reglas.tres`, probando en celular y con niños de ambos rangos.
+- [ ] Acabado visual con el estilo nuevo: reloj de arena, estrellas, insignias de rango, animaciones y sonidos. Hoy el reloj y las estrellas se dibujan por código.
+
 ## 3. Estética general
 
+- [x] Definir el estilo gráfico nuevo y aprobar el piloto del Oasis con los exploradores adaptados (24-12-2026).
+- [ ] Probar la dirección en dos o tres pantallas completas de Godot y aprobar los cinco fondos nuevos.
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
 - [ ] Animaciones de celebración al acertar y al completar punto, nivel y carta; transiciones entre pantallas.
@@ -43,7 +51,8 @@ Migración por etapas según `DESIGN.md`.
 
 - [x] Etapa 1: integrar las bases de diálogo vectoriales de Mateo y Sofía y el mapa piloto Oasis Escondido (756 × 1344); recalibrar sus cinco puntos.
 - [ ] Validar visualmente el rig y Oasis en el juego; crear parches vectoriales de parpadeo alineados y expresiones derivadas.
-- [ ] Etapa 2: rediseñar y aprobar individualmente Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Mantener relación 9:16 y revisar posiciones de medallones.
+- [x] Etapa 2: rediseñar e integrar en rama de revisión Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general; mantener 9:16 y ajustar los 25 puntos de nivel al sendero.
+- [ ] Revisar individualmente los nuevos mapas en las pantallas completas y aprobarlos. Comprobar hitboxes reales y aspecto en celular; ver `docs/design/mapas-vectoriales.md`.
 - [ ] Etapa 3: migrar objetos, iconos y recursos de juegos por familia.
 - [ ] Inventariar los demás recursos y decidir cuáles se conservan, se pulen o se rehacen.
 - [ ] Reemplazar la canasta provisional de «Cuenta y reparte» y «Atrapa en la canasta» (`assets/provisional/`).

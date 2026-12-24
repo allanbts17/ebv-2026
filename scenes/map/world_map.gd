@@ -1,16 +1,18 @@
 class_name WorldMap
 extends VBoxContainer
 ## Mapa general (mapa.html): cabecera con el avance de niveles, el mapa original completo con un
-## botón por nivel que alterna de lado del camino, y un pie con el cuaderno y la Carta Sellada.
+## botón por nivel que alterna de lado del camino, y un pie con el cuaderno, los puntos y la Carta Sellada.
 ## Solo muestra el estado y avisa lo que se tocó; las reglas viven en `ExpeditionProgress`.
 
 signal back_requested
 signal level_requested(level_index: int)
 signal notebook_requested
+signal score_requested
 signal letter_requested
 signal sound_toggled
 
 const BOOK_ICON: Texture2D = preload("res://assets/ui/rewards/book.png")
+const STAR_ICON: Texture2D = preload("res://assets/ui/rewards/star-pickup.png")
 const SCROLL_ICON: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 ## Los botones van del 36 % al 97,6 % del ancho o, del otro lado, del 2,4 % al 64 %.
@@ -27,6 +29,7 @@ var _sound_enabled: bool = true
 @onready var _board: ImageBoard = %Board
 @onready var _camp: Control = %Camp
 @onready var _notebook_button: FooterAction = %NotebookButton
+@onready var _score_button: FooterAction = %ScoreButton
 @onready var _letter_button: FooterAction = %LetterButton
 
 
@@ -38,6 +41,11 @@ func _ready() -> void:
 	_notebook_button.set_look(FooterAction.Look.BLUE)
 	_notebook_button.set_icon_texture(BOOK_ICON)
 	_notebook_button.pressed.connect(notebook_requested.emit)
+	_score_button.set_look(FooterAction.Look.BLUE)
+	_score_button.set_icon_texture(STAR_ICON)
+	_score_button.pressed.connect(score_requested.emit)
+	for button: FooterAction in [_notebook_button, _score_button, _letter_button]:
+		button.set_compact()
 	_letter_button.set_icon_texture(SCROLL_ICON)
 	_letter_button.pressed.connect(letter_requested.emit)
 	_board.place(_camp, CAMP_ANCHOR, Vector2(0.5, 1.0))
@@ -56,6 +64,7 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 		_markers[level_index].show_level(expedition.get_level(level_index), progress.get_level_state(expedition, level_index))
 	var seals := progress.count_seals(expedition)
 	_notebook_button.set_texts("Mi cuaderno", "%d de %d sellos" % [seals, level_count])
+	_score_button.set_texts("Mis puntos", "%d puntos" % progress.get_total_score(expedition))
 	var letter_ready := progress.has_all_seals(expedition)
 	_letter_button.set_look(FooterAction.Look.GOLD if letter_ready else FooterAction.Look.NEUTRAL)
 	var detail := "Bloqueada"
@@ -90,6 +99,10 @@ func get_header() -> ScreenHeader:
 
 func get_notebook_button() -> FooterAction:
 	return _notebook_button
+
+
+func get_score_button() -> FooterAction:
+	return _score_button
 
 
 func get_letter_button() -> FooterAction:

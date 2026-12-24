@@ -56,6 +56,6 @@ theme = "Reverencia"
 points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_facil"), SubResource("Punto_4"), SubResource("Punto_5")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_reto"), SubResource("Punto_4"), SubResource("Punto_5")])
 background = ExtResource("21")
-point_positions = PackedVector2Array(0.54, 0.89, 0.59, 0.68, 0.26, 0.57, 0.75, 0.39, 0.34, 0.23)
+point_positions = PackedVector2Array(0.58, 0.9, 0.42, 0.7, 0.45, 0.5, 0.77, 0.39, 0.3, 0.23)
 seal_name = "Reverencia"
 seal_icon = ExtResource("22")

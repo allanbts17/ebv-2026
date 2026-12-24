@@ -12,12 +12,15 @@ const GAME_PATH := "user://ajustes.json"
 const KEY_SOUND := "sound_enabled"
 const KEY_VOICE := "voice_enabled"
 const KEY_DIFFICULTY := "difficulty"
+const KEY_TIMER := "timer_enabled"
 const KEY_DEBUG := "debug_enabled"
 
 var path: String
 var sound_enabled: bool = true
 var voice_enabled: bool = true
 var difficulty: StringName = Difficulty.JUNIOR
+## Reloj de arena de los puntos. En «Opciones» se ofrece al revés: «Jugar sin tiempo».
+var timer_enabled: bool = true
 ## Todo desbloqueado y con botón «Saltar», para revisar los ejercicios.
 var debug_enabled: bool = false
 
@@ -36,6 +39,8 @@ static func load_from(file_path: String = GAME_PATH) -> GameSettings:
 				settings.sound_enabled = parsed[KEY_SOUND]
 			if parsed.get(KEY_VOICE) is bool:
 				settings.voice_enabled = parsed[KEY_VOICE]
+			if parsed.get(KEY_TIMER) is bool:
+				settings.timer_enabled = parsed[KEY_TIMER]
 			if parsed.get(KEY_DEBUG) is bool:
 				settings.debug_enabled = parsed[KEY_DEBUG]
 			var saved_difficulty: Variant = parsed.get(KEY_DIFFICULTY)
@@ -51,7 +56,7 @@ func save() -> bool:
 		return false
 	file.store_string(JSON.stringify({
 		KEY_SOUND: sound_enabled, KEY_VOICE: voice_enabled, KEY_DIFFICULTY: String(difficulty),
-		KEY_DEBUG: debug_enabled,
+		KEY_TIMER: timer_enabled, KEY_DEBUG: debug_enabled,
 	}, "\t"))
 	file.close()
 	return true

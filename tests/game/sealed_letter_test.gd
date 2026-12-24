@@ -218,7 +218,7 @@ func _walk_message_and_summary() -> void:
 		await _close_dialog()
 	await _click(message.get_primary_button())
 	var summary := _game.get_screen() as ExpeditionSummaryScreen
-	_check(summary != null and summary.get_stat_texts() == ["5 / 5", "5 / 5"], "el resumen cuenta niveles y sellos")
+	_check(summary != null and summary.get_stat_texts() == ["5 / 5", "5 / 5", "0 puntos"], "el resumen cuenta niveles, sellos y puntos")
 	_check_reward_layout(summary, "resumen")
 	await _screenshot("carta_12_resumen")
 	await _resize_window(WIDE_SIZE)

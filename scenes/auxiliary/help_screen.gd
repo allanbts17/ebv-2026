@@ -25,7 +25,7 @@ func show_steps(map_image: Texture2D) -> void:
 	_add_hero(logo, "¡Hola, explorador!", "Tu misión es abrir la Carta Sellada.")
 	_add_panel(RewardPanel.Look.PAPER, "Explora el mapa", "Entra a un nivel y toca un punto disponible.",
 			_square_of(map_image))
-	_add_panel(RewardPanel.Look.PAPER, "Resuelve los ejercicios", "Lee o escucha. Puedes volver a intentarlo.", POINT_IMAGE)
+	_add_panel(RewardPanel.Look.PAPER, "Resuelve los ejercicios", "Gana estrellas antes de que se acabe la arena.", POINT_IMAGE)
 	_add_panel(RewardPanel.Look.PAPER, "Gana los sellos", "Completa cada nivel para guardar su sello.", BOOK_IMAGE)
 	_add_panel(RewardPanel.Look.PAPER, "Abre la Carta Sellada", "Reúne los cinco sellos y descubre su mensaje.", SCROLL_IMAGE)
 	_secondary_button.visible = false

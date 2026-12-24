@@ -35,7 +35,11 @@ static func speak(text: String) -> bool:
 	return true
 
 
+static func is_speaking() -> bool:
+	return DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH) and DisplayServer.tts_is_speaking()
+
+
 ## Calla la lectura en curso: al pausar, al cambiar de pantalla o al desactivar la lectura.
 static func stop() -> void:
-	if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH) and DisplayServer.tts_is_speaking():
+	if is_speaking():
 		DisplayServer.tts_stop()
