@@ -35,6 +35,11 @@ func set_progress(text: String, filled: int = 0, total: int = 0) -> void:
 	_progress_row.visible = not text.is_empty()
 
 
+## Añade un control al final de la línea de avance (el reloj de arena).
+func add_status(control: Control) -> void:
+	_progress_row.add_child(control)
+
+
 ## `description` es el nombre accesible del botón (tooltip). Sin ícono, el botón se oculta.
 func set_left_action(icon: Texture2D, description: String) -> void:
 	_configure_action(_left_button, icon, description)

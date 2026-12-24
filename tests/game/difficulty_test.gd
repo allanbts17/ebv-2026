@@ -113,7 +113,7 @@ func _walk_separate_progress() -> void:
 		and (reto_exercise.hint.is_empty() or not feedback.get_message().contains(reto_exercise.hint)), "en Reto un error anima sin dar la pista")
 	await _solve_and_continue()
 	await _solve_and_continue()
-	_check(_point_done() != null and _point_done().get_panels()[0].get_text() == "2 de 2 · ¡Lo lograste!",
+	_check(_point_done() != null and _find(&"ScoreRows").get_child_count() == 2,
 		"la recompensa cuenta los ejercicios de Reto")
 	_check(_saved(SENIOR).is_point_completed(_level(0), 0) and _saved(JUNIOR).is_empty(), "solo cambia el avance de Reto")
 

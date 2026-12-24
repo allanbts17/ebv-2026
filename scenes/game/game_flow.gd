@@ -13,7 +13,7 @@ extends Control
 
 enum Screen {
 	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
-	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS,
+	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS, SCORE,
 	LABS, LAB,
 }
 
@@ -31,6 +31,7 @@ const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_s
 const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
 const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
+const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
 const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
 const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
@@ -103,6 +104,7 @@ func show_options() -> void:
 	screen.show_options(_profile.settings, true)
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
+	screen.timer_toggled.connect(_toggle_timer.bind(screen))
 	screen.debug_toggled.connect(_toggle_debug.bind(screen))
 	screen.secondary_pressed.connect(show_labs)
 	screen.back_requested.connect(show_title)
@@ -129,6 +131,7 @@ func show_map() -> void:
 	map.back_requested.connect(show_title)
 	map.level_requested.connect(_on_level_requested)
 	map.notebook_requested.connect(show_notebook)
+	map.score_requested.connect(show_score)
 	map.letter_requested.connect(_on_letter_requested)
 	map.sound_toggled.connect(_toggle_sound)
 	_play_dialogue(DialogueCatalog.INTRO)
@@ -162,9 +165,11 @@ func open_point(point_index: int) -> void:
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
 	session.pause_enabled = true
+	session.timer_enabled = _profile.settings.timer_enabled
 	session.save_dialog = _dialog
 	session.pause_requested.connect(_show_pause)
-	session.point_completed.connect(show_point_complete.unbind(1))
+	session.time_expired.connect(_on_time_expired)
+	session.point_completed.connect(_on_point_completed.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _profile.progress, _profile.store)
 	if ExpeditionProgress.unlock_all:
@@ -172,7 +177,8 @@ func open_point(point_index: int) -> void:
 
 
 ## «¡Punto completado!» tras el último ejercicio del punto abierto, también al repetirlo.
-func show_point_complete() -> void:
+## Sin `result` no muestra el puntaje.
+func show_point_complete(result: PointResult = null) -> void:
 	var level := _current_level()
 	var next_step := PointCompleteScreen.NextStep.LEVEL
 	if _profile.progress.is_seal_pending(level):
@@ -180,7 +186,7 @@ func show_point_complete() -> void:
 	elif _profile.progress.get_next_point(level) != -1:
 		next_step = PointCompleteScreen.NextStep.NEXT_POINT
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
-	screen.show_result(level, _point_index, _profile.progress, next_step)
+	screen.show_result(level, _point_index, _profile.progress, next_step, result)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
 	match next_step:
@@ -224,6 +230,15 @@ func show_notebook() -> void:
 	screen.secondary_pressed.connect(show_map)
 	screen.primary_pressed.connect(_open_letter)
 	screen.seal_selected.connect(_show_seal_details)
+
+
+## «Mis puntos», desde el mapa.
+func show_score() -> void:
+	var screen := _open_reward(SCORE_SCENE, Screen.SCORE) as ScoreScreen
+	screen.show_score(expedition, _profile.progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(show_map)
 
 
 ## La Carta Sellada: colocar cada sello en su frase.
@@ -347,6 +362,10 @@ func _on_point_requested(point_index: int) -> void:
 			open_point(point_index)
 
 
+func _on_point_completed() -> void:
+	show_point_complete((_screen as PointSession).get_result())
+
+
 # --- Diálogos -------------------------------------------------------------------
 
 ## Muestra una escena sobre la pantalla actual si existe y aún no se ha visto.
@@ -381,6 +400,18 @@ func _show_pause() -> void:
 
 func _resume_point() -> void:
 	_screen.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+## Detiene el punto como la pausa, hasta que el niño decide.
+func _on_time_expired() -> void:
+	var session := _screen as PointSession
+	session.process_mode = Node.PROCESS_MODE_DISABLED
+	PointDialogs.open_time_up(_dialog, session.is_replay(), _retry_point, _leave_point)
+
+
+func _retry_point() -> void:
+	_resume_point()
+	(_screen as PointSession).retry()
 
 
 func _confirm_exit() -> void:
@@ -433,6 +464,11 @@ func _toggle_sound() -> void:
 func _toggle_voice(screen: OptionsScreen) -> void:
 	_profile.toggle_voice()
 	screen.set_voice_enabled(_profile.settings.voice_enabled)
+
+
+func _toggle_timer(screen: OptionsScreen) -> void:
+	_profile.toggle_timer()
+	screen.set_timer_enabled(_profile.settings.timer_enabled)
 
 
 ## El modo debug tiene su propio avance, para no mezclarlo con el del niño. Al activarlo se pueden ver

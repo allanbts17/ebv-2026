@@ -1,7 +1,7 @@
 class_name ExpeditionSummaryScreen
 extends RewardScreen
 ## «¡Expedición completada!» (recompensas.html, resumen final): el logo, los niveles y los sellos
-## reunidos y el tema que se aprendió en cada nivel. Pie: «Mi cuaderno» y «Volver al inicio».
+## reunidos, el puntaje con su rango y el tema que se aprendió en cada nivel. Pie: «Mi cuaderno» y «Volver al inicio».
 
 const LOGO_IMAGE: Texture2D = preload("res://assets/branding/logo-exploradores.webp")
 const CHECK_ICON: Texture2D = preload("res://assets/ui/icons/check.svg")
@@ -34,8 +34,12 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	var stats := HBoxContainer.new()
 	stats.name = "Stats"
 	stats.add_theme_constant_override(&"separation", 16)
-	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Niveles completados"))
-	stats.add_child(_make_stat("%d / %d" % [progress.count_seals(expedition), level_count], "Sellos ganados"))
+	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Niveles"))
+	stats.add_child(_make_stat("%d / %d" % [progress.count_seals(expedition), level_count], "Sellos"))
+	var total := progress.get_total_score(expedition)
+	var score_stat := _make_stat("%d puntos" % total, ScoringRules.load_default().get_rank_name(total))
+	score_stat.size_flags_stretch_ratio = 1.6
+	stats.add_child(score_stat)
 	_content.add_child(stats)
 
 	var themes_panel := _add_panel(RewardPanel.Look.PAPER, "Mis descubrimientos", "")
@@ -49,7 +53,7 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	_set_actions("Mi cuaderno", "Volver al inicio")
 
 
-## Textos de las dos cifras («5 / 5»).
+## Textos de las cifras («5 / 5», «4200 puntos»).
 func get_stat_texts() -> Array[String]:
 	var texts: Array[String] = []
 	for label in _stats:
@@ -74,7 +78,7 @@ func _make_stat(value: String, caption: String) -> PanelContainer:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", -4)
 	tile.add_child(column)
-	var number := _make_label(STAT_FONT, 46, value, STAT_COLOR)
+	var number := _make_label(STAT_FONT, 40, value, STAT_COLOR)
 	column.add_child(number)
 	column.add_child(_make_label(LABEL_FONT, 24, caption, UiPalette.INK))
 	_stats.append(number)

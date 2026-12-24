@@ -1,7 +1,7 @@
 class_name PointMarker
 extends MarkerButton
 ## Botón de un punto sobre la ilustración del nivel: medallón con el número y, debajo, un rótulo
-## con «Punto N» y su estado (nivel-1.html). El rótulo monta un poco sobre el medallón. El alto
+## con «Punto N» y su estado (nivel-1.html), o sus estrellas si se completó con puntaje. El rótulo monta un poco sobre el medallón. El alto
 ## total (unos 175) guarda la proporción del prototipo, para que los puntos cercanos del nivel, a un
 ## 20 % de distancia, no se toquen.
 
@@ -9,6 +9,8 @@ const MEDAL_SIZE := Vector2(96, 117)
 const MIN_WIDTH := 164.0
 const TITLE_SIZE := 27
 const STATUS_SIZE := 20
+## La fila de estrellas ocupa el mismo alto que el estado al que sustituye.
+const STAR_SIZE := 28.0
 ## El rótulo sube sobre la base del medallón (margin-top: -10px del prototipo).
 const SIGN_OVERLAP := 18
 const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
@@ -25,6 +27,7 @@ const LOOKS: Dictionary[ExpeditionProgress.PointState, MedalBadge.Look] = {
 }
 
 var _sign: PanelContainer
+var _stars: StarRow
 var _state: ExpeditionProgress.PointState
 
 
@@ -50,13 +53,24 @@ func _init() -> void:
 		texts.add_child(label)
 	_title_label.add_theme_font_size_override(&"font_size", TITLE_SIZE)
 	_status_label.add_theme_font_size_override(&"font_size", STATUS_SIZE)
+	_stars = StarRow.new(0, STAR_SIZE)
+	texts.add_child(_stars)
 	column.add_child(_sign)
 
 
 ## `point_index` desde 0.
-func show_point(point_index: int, state: ExpeditionProgress.PointState) -> void:
+func show_point(point_index: int, state: ExpeditionProgress.PointState, stars: int = 0) -> void:
 	_state = state
 	_show(LOOKS[state], point_index + 1, "Punto %d" % (point_index + 1), STATE_NAMES[state], _sign)
+	_stars.filled = stars
+	_stars.visible = stars > 0
+	_status_label.visible = stars == 0
+	if stars > 0:
+		accessibility_name += ", %d de %d estrellas" % [stars, StarRow.TOTAL]
+
+
+func get_stars() -> int:
+	return _stars.filled
 
 
 func get_state() -> ExpeditionProgress.PointState:

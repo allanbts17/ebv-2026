@@ -300,7 +300,7 @@ func _walk_point_resume_and_finish() -> void:
 	_check(done.get_hero_title() == "¡Gran trabajo!" and done.get_hero_text() == "Resolviste los ejercicios del punto 1.",
 		"felicita por el punto")
 	var panels := done.get_panels()
-	_check(panels[0].get_text() == "3 de 3 · ¡Lo lograste!" and panels[0].has_mark(), "cuenta los ejercicios resueltos")
+	_check(panels[0].get_title().ends_with(" puntos") and panels[0].get_text() == "¡Lo lograste!" and panels[0].has_mark(), "muestra el puntaje")
 	_check(panels[1].get_title() == "El Campamento Base" and panels[1].get_text() == "1 de 5 puntos completados",
 		"muestra el avance del nivel")
 	_check(done.get_point_track().get_marks() == [Mark.DONE, Mark.NEXT, Mark.PENDING, Mark.PENDING, Mark.PENDING],

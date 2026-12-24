@@ -11,6 +11,9 @@ extends VBoxContainer
 
 signal completed(used_help: bool)
 signal back_requested
+## Cada error y cada «Ver ayuda», para el puntaje. «Reiniciar» no los deshace.
+signal mistake_made
+signal help_used
 
 ## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
@@ -18,6 +21,9 @@ const INPUT_GUARD_SECONDS := 0.35
 ## Una consigna larga usa letra más pequeña para dejar sitio al ejercicio: desde cuántos
 ## caracteres y con qué tamaño, de más larga a más corta.
 const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
+## La voz tarda un poco en empezar, y si se quedara colgada no debe detener el reloj para siempre.
+const NARRATION_START_MSEC := 1000
+const NARRATION_MAX_MSEC := 20000
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
@@ -36,6 +42,9 @@ var _used_help: bool = false
 var _is_solved: bool = false
 var _has_completed: bool = false
 var _actions_changed_msec: int = -100000
+## Lectura automática de la consigna en curso.
+var _is_narrating: bool = false
+var _narration_msec: int = 0
 ## Invalida las esperas pendientes al reiniciar.
 var _generation: int = 0
 var _caption: String = ""
@@ -75,6 +84,10 @@ func show_pause_action() -> void:
 	_header.set_left_action(PAUSE_ICON, "Pausa")
 
 
+func show_clock(clock: SandClock) -> void:
+	_header.add_status(clock)
+
+
 ## Con la lectura en voz alta desactivada no se ofrece escuchar la consigna.
 func refresh_voice() -> void:
 	_audio_button.visible = _view != null and PromptNarrator.is_enabled
@@ -103,7 +116,8 @@ func start(data: TriviaExerciseData) -> void:
 	_show_prompt(data.prompt)
 	restart()
 	if auto_narrate:
-		PromptNarrator.speak(_prompt_label.text)
+		_is_narrating = PromptNarrator.speak(_prompt_label.text)
+		_narration_msec = Time.get_ticks_msec()
 
 
 func restart() -> void:
@@ -134,6 +148,19 @@ func get_title() -> String:
 
 func is_solved() -> bool:
 	return _is_solved
+
+
+func is_playable() -> bool:
+	return _view != null
+
+
+## Se está leyendo la consigna al empezar: el tiempo aún no corre. Escucharla otra vez con el botón
+## no lo detiene.
+func is_narrating() -> bool:
+	if _is_narrating:
+		var msec := Time.get_ticks_msec() - _narration_msec
+		_is_narrating = msec < NARRATION_START_MSEC or (msec < NARRATION_MAX_MSEC and PromptNarrator.is_speaking())
+	return _is_narrating
 
 
 ## Falso durante el instante que sigue a un cambio de la acción principal o a un error.
@@ -172,6 +199,7 @@ func _on_answered(is_correct: bool) -> void:
 		_feedback.show_success(_data.explanation)
 	else:
 		_attempts.register_failure()
+		mistake_made.emit()
 		_feedback.show_error(_data.hint if shows_hint else "", _view.get_error_detail())
 		_resume_after_guard()
 	_refresh_actions()
@@ -200,6 +228,7 @@ func _on_help_pressed() -> void:
 	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
 	_used_help = true
+	help_used.emit()
 	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
 	_refresh_actions()
