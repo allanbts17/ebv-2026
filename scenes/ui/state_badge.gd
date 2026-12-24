@@ -36,10 +36,15 @@ func _draw() -> void:
 	var look: Dictionary = LOOKS[kind]
 	var radius := minf(size.x, size.y) / 2.0
 	var center := size / 2.0
+	if radius <= 4.0:
+		return
 	if outlined:
-		draw_circle(center, radius, Color.WHITE)
+		draw_circle(center, radius, Color.WHITE, true, -1.0, true)
 		radius -= maxf(2.0, radius * 0.1)
-	draw_circle(center, radius, look.fill)
+	var fill: Color = look.fill
+	draw_circle(center, radius, fill, true, -1.0, true)
+	draw_arc(center, radius - 1.0, 0.0, TAU, 32, fill.darkened(0.24), 2.0, true)
+	draw_arc(center, radius - 3.0, PI * 1.15, PI * 1.75, 12, fill.lightened(0.25), 1.5, true)
 	var symbol: String = look.symbol
 	if symbol.is_empty():
 		var icon_size := Vector2.ONE * radius * 1.5
@@ -50,3 +55,4 @@ func _draw() -> void:
 	var baseline := center.y + (SYMBOL_FONT.get_ascent(font_size) - SYMBOL_FONT.get_descent(font_size)) / 2.0
 	draw_string(SYMBOL_FONT, Vector2(center.x - text_size.x / 2.0, baseline), symbol,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, look.ink)
+

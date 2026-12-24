@@ -93,6 +93,9 @@ func show_mark(new_mark: Mark) -> void:
 	box.border_color = colors.edge
 	box.set_border_width_all(4 if is_solved or mark == Mark.WRONG else 3)
 	box.set_corner_radius_all(CORNER_RADIUS)
+	box.shadow_color = Color(colors.edge, 0.38)
+	box.shadow_offset = Vector2(0, 3)
+	box.shadow_size = 1
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus", &"disabled"]:
 		add_theme_stylebox_override(state, box)
 	_text_label.add_theme_color_override(&"font_color", colors.text)
@@ -123,3 +126,4 @@ func _draw_outline() -> void:
 ## Button no consulta el tamaño de sus hijos: la frase crece con su texto.
 func _fit_to_content() -> void:
 	custom_minimum_size.y = maxf(_row.get_combined_minimum_size().y + 20.0, MIN_HEIGHT)
+

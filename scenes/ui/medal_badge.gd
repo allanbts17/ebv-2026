@@ -15,7 +15,7 @@ const TEXTURES: Dictionary[Look, Texture2D] = {
 const NUMBER_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 ## Resplandor «en curso» (#FFF3A9 del prototipo nivel-1.html).
 const GLOW_COLOR := Color("fff3a9")
-const SHADOW_COLOR := Color("5c3b2866")
+const SHADOW_COLOR := Color("5c3b2840")
 ## El número va en el disco del medallón, que empieza al 17 % del alto (prototipo).
 const NUMBER_TOP := 0.17
 const NUMBER_HEIGHT := 0.42
@@ -74,5 +74,6 @@ func _draw() -> void:
 		for step in 6:
 			var radius := size.x * (0.62 - step * 0.035)
 			draw_circle(disc_center, radius, Color(GLOW_COLOR, 0.12 + step * 0.05))
-	draw_texture_rect(get_texture(), Rect2(rect.position + Vector2(0, 4), rect.size), false, SHADOW_COLOR)
+	draw_texture_rect(get_texture(), Rect2(rect.position + Vector2(0, 3), rect.size), false, SHADOW_COLOR)
 	draw_texture_rect(get_texture(), rect, false)
+

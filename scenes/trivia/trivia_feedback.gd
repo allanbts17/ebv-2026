@@ -76,9 +76,13 @@ func _show(new_state: State, title: String, message: String) -> void:
 	box.set_border_width_all(3)
 	box.set_corner_radius_all(PANEL_RADIUS)
 	box.set_content_margin_all(PANEL_MARGIN)
+	box.shadow_color = Color(look.border, 0.40)
+	box.shadow_size = 1
+	box.shadow_offset = Vector2(0, 4)
 	add_theme_stylebox_override("panel", box)
 	_badge.kind = look.badge
 	_title_label.text = title
 	_message_label.text = message
 	for label: Label in [_title_label, _message_label]:
 		label.add_theme_color_override("font_color", look.text)
+

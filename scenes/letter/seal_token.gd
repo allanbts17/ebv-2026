@@ -72,9 +72,12 @@ func show_state(is_selected: bool, is_hinted: bool, is_placed: bool) -> void:
 	modulate.a = USED_ALPHA if placed else 1.0
 	var box := StyleBoxFlat.new()
 	box.bg_color = SELECTED_FILL if selected else FILL
-	box.border_color = EDGE
+	box.border_color = ACTIVE_EDGE if selected else EDGE
 	box.set_border_width_all(3)
 	box.set_corner_radius_all(CORNER_RADIUS)
+	box.shadow_color = Color("b7956044")
+	box.shadow_size = 1
+	box.shadow_offset = Vector2(0, 3)
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus", &"disabled"]:
 		add_theme_stylebox_override(state, box)
 	var state_name := "en la carta" if placed else ("elegido" if selected else "en la bandeja")
@@ -104,3 +107,4 @@ func _draw_outline() -> void:
 		_outline.draw_style_box(box, rect)
 	elif hinted:
 		DashedOutline.draw(_outline, rect, ACTIVE_EDGE, 5.0, CORNER_RADIUS)
+

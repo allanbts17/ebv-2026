@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.17 · 24 de diciembre de 2026**
+**Versión 0.18 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -38,21 +38,21 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 
 ### Migración visual por etapas (24 de diciembre de 2026)
 
-Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](docs/design/prototypes/oasis-vectorial-aprobado.webp). Las posiciones de guías en esa muestra son orientativas para la futura revisión de UI; no cambiar todavía el flujo ni introducir controles nuevos. Arte original del evento suministrado por Allan; adaptaciones mediante generación de imagen a partir de esos originales, revisadas por Allan. No son recursos de terceros descargados.
+Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](docs/design/prototypes/oasis-vectorial-aprobado.webp). Los guías adaptados se muestran decorativamente en las esquinas inferiores de los niveles si hay espacio sin cubrir controles; se reducen o se omiten cuando no caben. No cambian el flujo ni introducen controles. Arte original del evento suministrado por Allan; adaptaciones mediante generación de imagen a partir de esos originales, revisadas por Allan. No son recursos de terceros descargados.
 
 | Etapa | Alcance | Validación |
 |---|---|---|
 | 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; Allan revisó la PWA de etapas 1–3A y autorizó continuar; parpadeo vectorial pendiente. |
 | 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Integrados en rama de revisión, con los 25 puntos recalibrados contando el Oasis. [Registro de fondos y coordenadas](docs/design/mapas-vectoriales.md). | Importación y geometría aislada verificadas; Allan revisó la PWA de etapas 1–3A y autorizó continuar; comprobar hitboxes en distintos dispositivos. |
 | 3 · Objetos, iconografía y ejercicios | 3A: seis iconos de aventura, 18 tarjetas de objetos y canasta compartida integrados en rama de revisión. 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna migradas, con anclas revisadas. [Registro de escenas y tarjetas](docs/design/escenas-tarjetas-vectoriales.md). 3B2: 34 recursos de Arca, montaje y diferencias migrados; seis conjuntos de zonas recalibrados, dimensiones y soluciones preservadas. [Registro de montaje y diferencias](docs/design/montaje-diferencias-vectoriales.md). 3C: metas, cinco símbolos de sellos, reloj, estrellas y elementos de dinámicas migrados; [registro](docs/design/dinamicas-vectoriales.md). [Registro de objetos](docs/design/objetos-vectoriales.md). | Transparencia, escala/lectura, licencias y estados funcionales. |
-| 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
+| 4 · Interfaz y pantallas | Familia compartida rediseñada: 18 SVG, tema, barras y tarjetas de estados, medallones, ventanas, trivias, cuaderno, puntuación, Carta Sellada, diálogos, navegación y auxiliares. Guías adaptados en los cinco niveles, sin ocupar zonas táctiles. [Registro de etapa 4](docs/design/interfaz-vectorial.md). | Beta integrada para revisión de Allan; conservar tamaños y semántica, comprobar pantallas en dispositivos. |
 | 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
 
 Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. **Geografía orgánica:** priorizar la asimetría natural sobre la repetición decorativa. Las mesetas tienen alturas, tamaños y siluetas diferentes; los acantilados presentan salientes y estratos irregulares. Los senderos combinan tramos diagonales, curvas de radios y longitudes variables y descansos diferentes, sin ondulaciones uniformes ni terrazas concéntricas. Los ríos alternan pozas, estrechamientos y orillas disparejas. Conservar el estilo vectorial de detalle intermedio (no fotorealismo) y una ruta única y continua, con los puntos legibles. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
 
 ## 3. Sistema de color
 
-La fuente de valores exactos es [`assets/ui/palette.json`](assets/ui/palette.json). Los botones usan degradado de arriba a abajo, relieve y texto separado del dibujo.
+La fuente de valores exactos es [`assets/ui/palette.json`](assets/ui/palette.json). Los botones de etapa 4 usan dos planos de color (superior e inferior), relieve corto y texto separado del dibujo; los valores de la paleta se conservan.
 
 | Botón | Superior | Inferior | Borde/sombra | Texto | Contraste mínimo de extremos* |
 |---|---|---|---|---|---:|
@@ -216,3 +216,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.16 (2026-12-24):** etapa 3B2: 34 recursos vectoriales, regiones de seis variantes reajustadas y diferencias importadas sin pérdida; geometría de montaje conservada. Pendiente validación interactiva en PWA.
 
 - **0.17 (2026-12-24):** etapa 3C: diez SVG originales, siete controles adaptados; estados y geometría funcional conservados. La revisión se publica por el pipeline de ramas `beta/**` sin sustituir la oficial. Siguiente: interfaz gráfica.
+
+- **0.18 (2026-12-24):** etapa 4: tema vectorial de planos y relieves, 18 SVG y ajustes de pantallas; los guías aparecen en los niveles sin interceptar toques. Mantiene rutas, fuentes, estados, dimensiones funcionales y código de progreso. Pendiente revisión visual y etapa 5.

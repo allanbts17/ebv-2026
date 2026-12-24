@@ -43,7 +43,8 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
 - [ ] Animaciones de celebración al acertar y al completar punto, nivel y carta; transiciones entre pantallas.
 - [x] Registrar la dirección vectorial de detalle intermedio y la adaptación aprobada de Mateo y Sofía en `DESIGN.md` (24-12-2026).
-- [ ] Migrar la interfaz por pantallas tras la familia de mapas y objetos; revisar con Allan antes de cada integración.
+- [x] Etapa 4: migrar familia de componentes, cabeceras, botones, tarjetas, medallones, trivias, recompensas, cuaderno, Carta Sellada, diálogos y auxiliares; guías decorativos sin invadir marcadores. [Registro](design/interfaz-vectorial.md).
+- [ ] Revisar la beta de etapa 4 en pantallas reales, especialmente mapa, trivia, diálogo, Carta Sellada, opciones y accesibilidad. No se da por aprobada sin revisión de Allan.
 
 ## 4. Mapas y recursos visuales
 

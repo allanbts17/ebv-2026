@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/theme/header_panel.svg" id="t_header"]
 [ext_resource type="Texture2D" path="res://assets/theme/footer_panel.svg" id="t_footer"]
 [ext_resource type="Texture2D" path="res://assets/theme/scene_stage.svg" id="t_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/normal.svg" id="t_paper"]
 
 ; Botones: SVG aprobados de 280 × 64 importados a escala 1,5 (420 × 96). Los márgenes de
 ; nueve segmentos conservan las esquinas (radio 19) y el relieve inferior (8 px en el SVG).
@@ -144,7 +145,7 @@ texture_margin_left = 32.0
 texture_margin_top = 32.0
 texture_margin_right = 32.0
 texture_margin_bottom = 44.0
-modulate_color = Color(1, 1, 1, 0.72)
+modulate_color = Color(1, 1, 1, 0.93)
 
 [sub_resource type="StyleBoxFlat" id="focus_ring"]
 draw_center = false
@@ -221,43 +222,27 @@ texture_margin_top = 3.0
 
 ; Paneles de papel: consigna, recuadros y tarjetas de información.
 
-[sub_resource type="StyleBoxFlat" id="paper_panel"]
+[sub_resource type="StyleBoxTexture" id="paper_panel"]
 content_margin_left = 20.0
 content_margin_top = 18.0
 content_margin_right = 20.0
 content_margin_bottom = 18.0
-bg_color = Color(1, 0.9922, 0.9569, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.8471, 0.7333, 0.5412, 1)
-corner_radius_top_left = 29
-corner_radius_top_right = 29
-corner_radius_bottom_right = 29
-corner_radius_bottom_left = 29
-shadow_color = Color(0.8157, 0.6784, 0.451, 0.333)
-shadow_size = 1
-shadow_offset = Vector2(0, 6)
+texture = ExtResource("t_paper")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 33.0
 
-[sub_resource type="StyleBoxFlat" id="stage_panel"]
+[sub_resource type="StyleBoxTexture" id="stage_panel"]
 content_margin_left = 18.0
 content_margin_top = 18.0
 content_margin_right = 18.0
 content_margin_bottom = 18.0
-bg_color = Color(1, 0.9725, 0.902, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.8471, 0.7333, 0.5412, 1)
-corner_radius_top_left = 29
-corner_radius_top_right = 29
-corner_radius_bottom_right = 29
-corner_radius_bottom_left = 29
-shadow_color = Color(0.7765, 0.6157, 0.3843, 0.333)
-shadow_size = 1
-shadow_offset = Vector2(0, 5)
+texture = ExtResource("t_scene")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
 
 [sub_resource type="StyleBoxTexture" id="scene_panel"]
 content_margin_left = 10.0
@@ -285,7 +270,7 @@ texture_margin_bottom = 36.0
 default_font = ExtResource("f_baloo600")
 default_font_size = 30
 Button/colors/font_color = Color(0.349, 0.2627, 0.1961, 1)
-Button/colors/font_disabled_color = Color(0.349, 0.2627, 0.1961, 0.6)
+Button/colors/font_disabled_color = Color(0.349, 0.2627, 0.1961, 0.86)
 Button/colors/font_focus_color = Color(0.349, 0.2627, 0.1961, 1)
 Button/colors/font_hover_color = Color(0.349, 0.2627, 0.1961, 1)
 Button/colors/font_hover_pressed_color = Color(0.349, 0.2627, 0.1961, 1)
@@ -314,6 +299,7 @@ BlueButton/styles/hover_pressed = SubResource("blue_pressed")
 BlueButton/styles/normal = SubResource("blue_normal")
 BlueButton/styles/pressed = SubResource("blue_pressed")
 CaptionLabel/base_type = &"Label"
+CaptionLabel/colors/font_color = Color(0.4745, 0.3333, 0.1686, 1)
 CaptionLabel/fonts/font = ExtResource("f_baloo700")
 CaptionLabel/font_sizes/font_size = 22
 CelebrationLabel/base_type = &"Label"
@@ -391,3 +377,4 @@ ScreenTitle/fonts/font = ExtResource("f_lilita")
 ScreenTitle/font_sizes/font_size = 38
 StagePanel/base_type = &"PanelContainer"
 StagePanel/styles/panel = SubResource("stage_panel")
+
