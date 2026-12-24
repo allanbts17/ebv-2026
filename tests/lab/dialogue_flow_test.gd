@@ -14,6 +14,7 @@ func _run() -> void:
 	await _walk_keyboard()
 	await _walk_voice()
 	await _walk_expressions()
+	await _walk_modular_face_and_lipsync()
 	await _walk_layouts()
 	_run_finished = true
 
@@ -145,6 +146,31 @@ func _walk_expressions() -> void:
 	await _tap()
 	await _tap()
 	_check(_overlay.get_speaker_portrait().is_animated(), "y vuelve a la figura base si falta otro")
+	_overlay.stop()
+
+
+func _walk_modular_face_and_lipsync() -> void:
+	_lab.open_scene(_scene(&"n3_inicio"))
+	var mateo_rig := _overlay.get_speaker_portrait().get_rig()
+	_check(mateo_rig != null and mateo_rig.has_modular_face(), "Mateo tiene rostro modular en diálogo")
+	_check(mateo_rig != null and mateo_rig.get_expression() == &"cansancio", "Mateo adopta la expresión cansancio del guion")
+	await _tap()
+	await _tap()
+	var sofia_rig := _overlay.get_speaker_portrait().get_rig()
+	_check(sofia_rig != null and sofia_rig.has_modular_face(), "Sofía tiene rostro modular en diálogo")
+	_check(sofia_rig != null and sofia_rig.get_expression() == &"alegre", "Sofía adopta la expresión alegre del guion")
+	var lipsync := VoiceLipSync.new()
+	_check(lipsync.update_from_db(-60.0, 0.1) == 0, "lipsync mantiene boca cerrada en silencio")
+	_check(lipsync.update_from_db(-8.0, 0.2) == 3, "lipsync abre la boca al máximo con voz fuerte")
+	_check(lipsync.sample_from_bus(0.016, false) == -1, "lipsync vuelve a reposo cuando deja de hablar")
+	lipsync.set_clip("intro_juego_01_sofia")
+	_check(lipsync.has_viseme_cues(), "lipsync carga los visemas precalculados de Sofía")
+	var seen_o := false
+	for step in 80:
+		if lipsync.sample(0.05, true, step * 0.05) == 4:
+			seen_o = true
+			break
+	_check(seen_o, "el modo caricatura usa el visema O en el diálogo de Sofía")
 	_overlay.stop()
 
 

@@ -25,6 +25,11 @@ const NAME_INSET := 26.0
 
 ## Lectura en voz alta y sonidos activados. Sin ella se ve el diálogo, pero no suena.
 var voice_enabled: bool = true
+## Modo de lipsync: `CARTOON_VISEMES` (vocales y consonantes precalculadas) o `VOLUME`.
+var lip_sync_mode: VoiceLipSync.Mode = VoiceLipSync.Mode.CARTOON_VISEMES:
+	set(value):
+		lip_sync_mode = value
+		_lip_sync.mode = value
 
 var _sequence: DialogueSequence
 var _line_index: int = -1
@@ -34,6 +39,7 @@ var _typed_chars: float = 0.0
 var _is_typing: bool = false
 var _ignore_input_until_msec: int = 0
 var _fade: Tween
+var _lip_sync := VoiceLipSync.new()
 
 @onready var _dim: ColorRect = %Dim
 @onready var _left_portrait: DialoguePortrait = %LeftPortrait
@@ -64,13 +70,19 @@ func _ready() -> void:
 	_box.minimum_size_changed.connect(_layout)
 
 
-## Escribe el texto poco a poco.
+## Escribe el texto poco a poco y mueve la boca de quien habla al ritmo del audio.
 func _process(delta: float) -> void:
-	_typed_chars += delta * _style.typewriter_chars_per_sec
-	if int(_typed_chars) >= _text_label.get_total_character_count():
-		_complete_text()
-	else:
-		_text_label.visible_characters = int(_typed_chars)
+	if _is_typing:
+		_typed_chars += delta * _style.typewriter_chars_per_sec
+		if int(_typed_chars) >= _text_label.get_total_character_count():
+			_complete_text()
+		else:
+			_text_label.visible_characters = int(_typed_chars)
+	if _voice_player.playing and _sequence != null and _line_index >= 0:
+		var mouth_frame := _lip_sync.sample(delta, true, _voice_player.get_playback_position())
+		get_speaker_portrait().set_mouth_frame(mouth_frame)
+	elif not _is_typing:
+		set_process(false)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -110,6 +122,7 @@ func stop() -> void:
 	_is_typing = false
 	set_process(false)
 	_voice_player.stop()
+	_reset_lip_sync()
 	_sequence = null
 	_line_index = -1
 
@@ -167,6 +180,10 @@ func get_listen_button() -> Button:
 	return _listen_button
 
 
+func get_lip_sync() -> VoiceLipSync:
+	return _lip_sync
+
+
 ## El retrato de quien habla.
 func get_speaker_portrait() -> DialoguePortrait:
 	if _style.portrait_layout == DialogueStyle.PortraitLayout.INSIDE_LEFT_RIGHT:
@@ -200,11 +217,11 @@ func _show_line(line_index: int) -> void:
 	_typed_chars = 0.0
 	_is_typing = _style.typewriter_chars_per_sec > 0.0
 	_text_label.visible_characters = 0 if _is_typing else -1
-	set_process(_is_typing)
 	_next_button.text = _sequence.closing_text if line_index == _sequence.lines.size() - 1 else NEXT_TEXT
 	_voice = _sequence.get_voice(line_index)
 	_listen_button.visible = _voice != null and voice_enabled
 	_play_voice()
+	_sync_process_state()
 	_layout()
 	line_shown.emit(line_index, line)
 
@@ -230,12 +247,13 @@ func _show_speaker(line: DialogueLine, animate: bool) -> void:
 		portrait.visible = portrait.get_character() != null and not is_inside and (shows_both or portrait == speaker) \
 				and _has_line_at(DialogueCharacter.StageSide.LEFT if portrait == _left_portrait else DialogueCharacter.StageSide.RIGHT)
 		portrait.set_active(portrait == speaker or not _style.dim_inactive_speaker, animate)
+	_reset_lip_sync()
 
 
 func _complete_text() -> void:
 	_is_typing = false
-	set_process(false)
 	_text_label.visible_characters = -1
+	_sync_process_state()
 
 
 func _on_advance_requested() -> void:
@@ -275,16 +293,34 @@ func _guard_input() -> void:
 
 func _play_voice() -> void:
 	_voice_player.stop()
+	_reset_lip_sync()
 	if _voice != null and voice_enabled:
+		var clip_id := _voice.resource_path.get_file().get_basename() if not _voice.resource_path.is_empty() else ""
+		_lip_sync.mode = lip_sync_mode
+		_lip_sync.set_clip(clip_id)
 		_voice_player.stream = _voice
 		_voice_player.play()
 	_listen_button.text = SPEAKING_TEXT if _voice_player.playing else LISTEN_TEXT
+	_sync_process_state()
 
 
 func _on_voice_finished() -> void:
+	_reset_lip_sync()
+	_sync_process_state()
 	_listen_button.text = LISTEN_TEXT
 	if visible and _style.auto_advance_after_voice:
 		_go_to_next_line()
+
+
+func _reset_lip_sync() -> void:
+	_lip_sync.reset()
+	for portrait: DialoguePortrait in [_left_portrait, _right_portrait, _inside_portrait]:
+		if portrait != null:
+			portrait.set_mouth_frame(-1)
+
+
+func _sync_process_state() -> void:
+	set_process(_is_typing or _voice_player.playing)
 
 
 # --- Aspecto --------------------------------------------------------------------

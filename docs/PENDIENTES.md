@@ -41,16 +41,20 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
 - [ ] Animaciones de celebración al acertar y al completar punto, nivel y carta; transiciones entre pantallas.
-- [ ] Actualizar `DESIGN.md` con lo que se decida.
+- [x] Registrar la dirección vectorial de detalle intermedio y la adaptación aprobada de Mateo y Sofía en `DESIGN.md` (24-12-2026).
+- [ ] Migrar la interfaz por pantallas tras la familia de mapas y objetos; revisar con Allan antes de cada integración.
 
 ## 4. Mapas y recursos visuales
 
-Los actuales son temporales, aunque estén integrados.
+Migración por etapas según `DESIGN.md`.
 
-- [ ] Rehacer o pulir los 6 mapas de `assets/mapa/` (hoy 756 × 1344), con más resolución y un estilo común. Si cambia la composición, ajustar las posiciones de los medallones.
+- [x] Etapa 1: integrar las bases de diálogo vectoriales de Mateo y Sofía y el mapa piloto Oasis Escondido (756 × 1344); recalibrar sus cinco puntos.
+- [ ] Validar visualmente el rig y Oasis en el juego; crear parches vectoriales de parpadeo alineados y expresiones derivadas.
+- [ ] Etapa 2: rediseñar y aprobar individualmente Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Mantener relación 9:16 y revisar posiciones de medallones.
+- [ ] Etapa 3: migrar objetos, iconos y recursos de juegos por familia.
 - [ ] Inventariar los demás recursos y decidir cuáles se conservan, se pulen o se rehacen.
 - [ ] Reemplazar la canasta provisional de «Cuenta y reparte» y «Atrapa en la canasta» (`assets/provisional/`).
-- [ ] Opcional: viñetas dibujadas para las 5 «Ordena la historia» (19 en total), hoy solo texto, y metas de «Flujo de agua» con el estilo de las acuarelas (hoy SVG).
+- [ ] Opcional: viñetas dibujadas para las 5 «Ordena la historia» (19 en total), hoy solo texto, y metas de «Flujo de agua» con el nuevo estilo vectorial de detalle intermedio (hoy SVG).
 - [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
 
 ## 5. Adaptación a pantallas

@@ -393,3 +393,19 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
 - **Verificación.** En Windows, un clon limpio se importó, exportó la PWA y cargó en Chrome. Los workflows aún no se han ejecutado en GitHub.
 - **Pendiente.** Crear el secreto `FIREBASE_SERVICE_ACCOUNT` y hacer un primer push a `beta/…`.
+
+## 2026-12-24 · Migración visual vectorial — etapa 1
+
+- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
+- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
+- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
+- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+
+## 2026-12-24 · Expresiones modulares vectoriales y lipsync (visemas y volumen)
+
+- **Resultado.** Los rigs de diálogo de Mateo y Sofía (`scenes/dialogue/mateo_rig.tscn` y `sofia_rig.tscn`) incorporan rostro modular sobre `ExplorerRig`, anclado al hueso `Head`, conservando la respiración, los gestos y la portada original intacta. Cada personaje cuenta con dos hojas SVG vectoriales:
+  - `ojos_expresiones.svg` (8 frames): parpadeo vectorial (recuperado para los nuevos diseños) + `alegre`, `asombro`, `carino`, `celebrando`, `risa` y `curiosidad` (Sofía) / `cansancio` (Mateo). En `alegre`, `asombro` y `carino` se conservan intactos los ojos de `base.webp` (mirada enfocada al jugador, un solo brillo natural y párpado original) y se cambian cejas con el grosor original y rubor; en `parpadeo` y `cansancio` bajan párpados rellenos del color de la piel.
+  - `bocas.svg` (9 frames): visemas tipo caricatura (`0` cerrada/M-B-P, `1` L/T/D/N/S, `2` A media, `3` A grande, `4` O, `5` U/W, `6` E/I, `7` F/V y `8` reposo especial).
+- **Lipsync.** `VoiceLipSync` (`scripts/dialogue/voice_lip_sync.gd`) admite dos modos: `CARTOON_VISEMES` (activo por defecto, leyendo `assets/audio/dialogues/lipsync.json` sincronizado con `get_playback_position()`) y `VOLUME` (pico en tiempo real del bus `Voice`). `tools/generar_lipsync.py` genera los timelines de visemas en español para los 27 audios `.ogg` usando `ffmpeg` (15 KB totales). `DialogueLab` incluye selector `Lipsync: Caricatura / Volumen` para compararlos en vivo.
+- **Verificación.** Allan revisó y aprobó las expresiones y el lipsync en `dialogue_lab.tscn`. Pasan las 3 suites de diálogo (`dialogue_flow_test`, `dialogue_script_test`, `dialogue_test`: 254 checks exitosos en Godot 4.8).
+- **Pendiente.** Comprobar reproducción y sincronización de lipsync en exportación Web/PWA y celular real.
