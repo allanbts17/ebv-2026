@@ -19,7 +19,9 @@ const SYMBOL_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf"
 const WAX := Color("b3452b")
 const WAX_EDGE := Color("80301d")
 const FACE := Color("fff4d8")
-const FACE_EDGE := Color("e8a72b")
+const FACE_EDGE := Color("d39a43")
+const WAX_HIGHLIGHT := Color("da7b4c")
+const FACE_HIGHLIGHT := Color("fffaf0")
 const LOCKED_FILL := Color("e7d5b5")
 const LOCKED_EDGE := Color("b79560")
 const SPACE_FILL := Color("fff4db")
@@ -63,12 +65,15 @@ func _draw() -> void:
 		Look.EARNED:
 			_draw_wax(center + Vector2(0, radius * 0.05), radius, WAX_EDGE)
 			_draw_wax(center, radius * 0.96, WAX)
+			draw_arc(center, radius * 0.85, PI * 1.10, PI * 1.85, 24, WAX_HIGHLIGHT, maxf(1.5, radius * 0.065), true)
 			draw_circle(center, radius * 0.7, FACE, true, -1.0, true)
+			draw_arc(center, radius * 0.63, PI * 1.1, PI * 1.9, 24, FACE_HIGHLIGHT, maxf(1.0, radius * 0.05), true)
 			draw_arc(center, radius * 0.7, 0.0, TAU, 48, FACE_EDGE, maxf(2.0, radius * 0.06), true)
 			_draw_symbol(center, radius * 0.96, Color.WHITE)
 		Look.LOCKED:
-			draw_circle(center, radius * 0.92, LOCKED_FILL, true, -1.0, true)
-			draw_arc(center, radius * 0.92, 0.0, TAU, 48, LOCKED_EDGE, 2.5, true)
+			draw_circle(center, radius * 0.94, LOCKED_EDGE, true, -1.0, true)
+			draw_circle(center, radius * 0.88, LOCKED_FILL, true, -1.0, true)
+			draw_arc(center, radius * 0.80, 0.0, TAU, 48, LOCKED_EDGE, maxf(1.0, radius * 0.03), true)
 			_draw_symbol(center, radius, FAINT)
 		Look.GUIDE:
 			_draw_space(center, radius)
@@ -106,5 +111,6 @@ static func _wax_outline(center: Vector2, radius: float) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	for index in OUTLINE_POINTS:
 		var angle := TAU * index / OUTLINE_POINTS
-		points.append(center + Vector2.from_angle(angle) * radius * (0.95 + 0.05 * cos(angle * SCALLOPS)))
+		points.append(center + Vector2.from_angle(angle) * radius * (0.94 + 0.035 * cos(angle * SCALLOPS) + 0.012 * sin(angle * 5.0 + 0.7)))
 	return points
+

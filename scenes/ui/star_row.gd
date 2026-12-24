@@ -1,11 +1,10 @@
 class_name StarRow
 extends Control
-## Las estrellas de un punto: las ganadas en dorado y las que faltan vacías. Dibujo provisional por
-## código, hasta el estilo visual nuevo.
+## Estrellas de puntuación: ilustraciones vectoriales con silueta igual y estados contrastados.
 
 const TOTAL := 3
-const EMPTY_FILL := Color("fff6de")
-const INNER_RATIO := 0.5
+const EARNED: Texture2D = preload("res://assets/ui/dynamics/star-earned.svg")
+const EMPTY: Texture2D = preload("res://assets/ui/dynamics/star-empty.svg")
 const GAP_RATIO := 0.12
 
 var star_size: float = 40.0:
@@ -32,12 +31,6 @@ func _get_minimum_size() -> Vector2:
 func _draw() -> void:
 	var origin := (size - _get_minimum_size()) / 2.0
 	for index in TOTAL:
-		var center := origin + Vector2(star_size * (0.5 + index * (1.0 + GAP_RATIO)), star_size * 0.53)
-		var points := PackedVector2Array()
-		for corner in 10:
-			var radius := star_size * 0.48 * (1.0 if corner % 2 == 0 else INNER_RATIO)
-			points.append(center + Vector2.UP.rotated(TAU * corner / 10.0) * radius)
-		var gold: Dictionary = UiPalette.BUTTONS.gold
-		draw_colored_polygon(points, gold.bottom if index < filled else EMPTY_FILL)
-		points.append(points[0])
-		draw_polyline(points, gold.edge, maxf(star_size * 0.06, 2.0), true)
+		var top_left := origin + Vector2(star_size * index * (1.0 + GAP_RATIO), 0.0)
+		draw_texture_rect(EARNED if index < filled else EMPTY, Rect2(top_left, Vector2.ONE * star_size), false)
+

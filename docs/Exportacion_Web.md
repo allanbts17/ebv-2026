@@ -31,6 +31,17 @@ Cada dispositivo nuevo descarga unos 30 MB. El plan gratuito limita la descarga 
 
 En otro alojamiento: sube todo el contenido de la carpeta, con **HTTPS** y compresión para `.wasm`.
 
+### Desde GitHub
+
+Al subir una rama, GitHub Actions exporta la PWA y la publica, sin ejecutar pruebas ni pedir confirmación:
+
+| Rama | Workflow | Destino |
+|---|---|---|
+| `beta/…` | `publicar-beta.yml` | Dirección temporal propia de la rama; caduca a los 7 días del último push. El enlace aparece en el resumen de la ejecución (pestaña *Actions*). |
+| `release/…` | `publicar-release.yml` | **Oficial**, https://ebv-2027.web.app. |
+
+La rama debe contener estos archivos. Ambos usan el secreto `FIREBASE_SERVICE_ACCOUNT` del repositorio (*Settings → Secrets and variables → Actions*): el JSON completo de la clave de una cuenta de servicio de `ebv-2027` con permiso para Firebase Hosting. Nunca se guarda en git.
+
 ## Instalar y usar sin conexión
 
 1. Abrir la dirección con internet y esperar a que aparezca la portada. Ya queda guardado.

@@ -426,3 +426,15 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado:** 34 ilustraciones (20 montaje, 5 Arca, 9 diferencias) en rama de vista previa, seis recursos de diferencias recalibrados, nueve importaciones sin pérdida.
 - **Verificación local:** 34 texturas importadas correctamente en Godot 4.8; seis variantes con 3/5 zonas y cero píxeles fuera de sus zonas, incluso después de importar; superposiciones de montaje revisadas visualmente.
 - **Pendiente:** prueba de interacción completa en PWA y etapa 3C. [Registro](design/montaje-diferencias-vectoriales.md).
+
+## 2026-12-24 · Publicación desde GitHub
+
+- **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
+- **Verificación.** En Windows, un clon limpio se importó, exportó la PWA y cargó en Chrome. Los workflows aún no se han ejecutado en GitHub.
+- **Pendiente.** Crear el secreto `FIREBASE_SERVICE_ACCOUNT` y hacer un primer push a `beta/…`.
+
+## 2026-12-24 · Etapa 3C: metas, sellos y dinámicas
+
+- **Resultado:** diez SVG originales (dos metas, cinco símbolos de valor, dos estados de estrella y marco de reloj), siete controles visuales ajustados. Los símbolos y metas conservan sus rutas, tamaños y significado; se conservan los estados, animaciones, reglas, datos, zonas táctiles y geometría del tablero.
+- **Verificación:** GitHub QA de etapa 3B2 terminó correctamente (`51642902189`). Godot 4.8: importación aislada de las diez texturas, dimensiones/alfa correctas; prueba de los controles reales con reloj, estrellas, sellos, losetas, manantial, candado y burbuja (0 fallos). Inspección de las diez imágenes rasterizadas por el motor. Pendiente regresión completa de esta revisión y revisión de las dinámicas en pantalla real.
+- **Publicación:** se incorporan los cambios de infraestructura de `main` (`3029a60`) al conjunto visual de 3B2. Allan solicitó una rama beta con pipeline, sin exportación manual. No publicar en `release/…` ni modificar la versión oficial. Siguiente: etapa 4, interfaz. [Registro](design/dinamicas-vectoriales.md).

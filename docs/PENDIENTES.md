@@ -58,7 +58,8 @@ Migración por etapas según `DESIGN.md`.
 - [ ] Revisar la PWA de etapa 3B1 y comprobar las búsquedas reales con linterna.
 - [x] Etapa 3B2: 34 recursos de diferencias, Arca y montaje; preservar cantidad de objetivos y escalas, recalibrar seis conjuntos de zonas. [Registro](design/montaje-diferencias-vectoriales.md).
 - [ ] Revisar en PWA el montaje y las zonas de diferencias de la etapa 3B2.
-- [ ] Etapa 3C: metas de flujo, sellos e iconografía de dinámicas (incluye reloj y estrellas dibujados por código).
+- [x] Etapa 3C: dos metas, cinco símbolos de sellos, estrellas, reloj y ajustes decorativos de losetas, manantial, candado y burbujas. [Registro](design/dinamicas-vectoriales.md).
+- [ ] Revisar las dinámicas y los estados de sello/reloj/estrellas en la beta de la etapa 3C.
 - [x] Inventariar recursos gráficos y comprobar qué tarjetas usan los 83 archivos de ejercicios/variantes vigentes. Ver `docs/design/objetos-vectoriales.md`.
 - [x] Reemplazar la canasta provisional en «Cuenta y reparte» y «Atrapa en la canasta», con área de captura alineada al PNG nuevo; regresión y revisión visual completa pendientes.
 - [ ] Opcional: viñetas dibujadas para las 5 «Ordena la historia» (19 en total), hoy solo texto, y metas de «Flujo de agua» con el nuevo estilo vectorial de detalle intermedio (hoy SVG).

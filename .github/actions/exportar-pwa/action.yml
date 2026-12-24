@@ -1,0 +1,30 @@
+name: Exportar PWA
+description: Instala Godot 4.8 y exporta el juego en build/pwa. No ejecuta pruebas.
+runs:
+  using: composite
+  steps:
+    - name: Instalar Godot y las plantillas web
+      shell: bash
+      run: |
+        base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+        engine=Godot_v4.8-stable_linux.x86_64
+        templates=Godot_v4.8-stable_export_templates.tpz
+        mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
+        for file in "$engine.zip" "$templates" SHA512-SUMS.txt; do
+          curl --fail --silent --show-error --location --retry 3 --remote-name "$base/$file"
+        done
+        sha512sum --check --ignore-missing --strict SHA512-SUMS.txt
+        unzip -q "$engine.zip"
+        chmod +x "$engine"
+        target="$HOME/.local/share/godot/export_templates/4.8.stable"
+        mkdir -p "$target"
+        unzip -q -j "$templates" 'templates/web_nothreads_*' templates/version.txt -d "$target"
+        rm "$templates" "$engine.zip"
+        echo "GODOT=$RUNNER_TEMP/godot/$engine" >> "$GITHUB_ENV"
+    # Un checkout nuevo no trae .godot/: hay que importar los recursos antes de exportar.
+    - name: Importar recursos
+      shell: bash
+      run: '"$GODOT" --headless --path . --import'
+    - name: Exportar
+      shell: pwsh
+      run: ./tools/exportar_web.ps1 -Preset PWA
