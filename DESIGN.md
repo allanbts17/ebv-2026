@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.11 · 24 de diciembre de 2026**
+**Versión 0.18 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -23,7 +23,7 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Composición de la pantalla de inicio | Aprobada al avanzar a la siguiente pantalla |
 | Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
 | Nueva dirección vectorial y adaptación de Mateo y Sofía | Aprobada el 24 de diciembre de 2026 — [muestra de Oasis](docs/design/prototypes/oasis-vectorial-aprobado.webp) |
-| Mapa general | Composición aprobada el 17 de diciembre de 2026; arte vectorial pendiente |
+| Mapa general | Composición aprobada el 17 de diciembre de 2026; nuevo arte integrado en etapa 2, pendiente de revisión visual final |
 | El Campamento Base (vista de nivel) | Aprobado el 17 de diciembre de 2026 |
 | Diez formatos de trivia | Aprobados el 17 de diciembre de 2026 |
 | Cuatro vistas de nivel restantes, cuaderno, pistas y final | Aprobados visualmente el 17 de diciembre de 2026 |
@@ -33,26 +33,26 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 - Logo de portada: `res://assets/branding/logo-exploradores.webp`, que incluye a los dos niños y el lema «Una promesa de amor para ti». Conservar proporción, no deformar ni recortar los personajes o el lema. Usar en fondo claro que favorezca su lectura.
 - Fuera de la portada, usar las versiones adaptadas aprobadas `assets/personajes/mateo/base.webp` y `assets/personajes/sofia/base.webp` con transparencia; las expresiones futuras deben seguir este mismo acabado. Mantener los archivos de branding originales y su animación. No crear versiones nuevas del personaje sin revisión.
 - Los logos alternativos aportados se muestran en el prototipo, pero no forman todavía parte del conjunto aprobado del repositorio. Su uso en carga, cabeceras u otras pantallas requiere revisión.
-- Mapas integrados (el Oasis es el piloto del nuevo estilo; los otros conservan temporalmente el arte anterior): `assets/mapa/mapa-general.webp`, `assets/mapa/mapa-campamento-base.webp`, `assets/mapa/mapa-valle-aguas.webp`, `assets/mapa/mapa-cumbre-piedra.webp`, `assets/mapa/mapa-oasis-escondido.webp` y `assets/mapa/mapa-santuario.webp`; ilustración y piezas del Arca en `assets/arca/`. Usar estos archivos del repositorio, sin reemplazarlos por fondos de prueba. Mantener proporciones y la correspondencia de cada gráfico con su función.
+- Mapas integrados (los seis fondos ya tienen el acabado vectorial de detalle intermedio; el Oasis es la referencia aprobada y los otros cinco son propuestas integradas en la rama de revisión): `assets/mapa/mapa-general.webp`, `assets/mapa/mapa-campamento-base.webp`, `assets/mapa/mapa-valle-aguas.webp`, `assets/mapa/mapa-cumbre-piedra.webp`, `assets/mapa/mapa-oasis-escondido.webp` y `assets/mapa/mapa-santuario.webp`; ilustración y piezas del Arca en `assets/arca/`. Usar estos archivos del repositorio, sin reemplazarlos por fondos de prueba. Mantener proporciones y la correspondencia de cada gráfico con su función.
 - Conservar los originales en el historial de Git y proteger los archivos de branding. El estilo vectorial describe el acabado gráfico; los mapas y personajes aprobados son ilustraciones rasterizadas, no archivos SVG editables. No vectorizar artificialmente ilustraciones complejas. Usar SVG editable para componentes gráficos escalables y PNG/WebP para arte rasterizado. No ampliar un raster suponiendo que es vectorial.
 
 ### Migración visual por etapas (24 de diciembre de 2026)
 
-Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](docs/design/prototypes/oasis-vectorial-aprobado.webp). Las posiciones de guías en esa muestra son orientativas para la futura revisión de UI; no cambiar todavía el flujo ni introducir controles nuevos. Arte original del evento suministrado por Allan; adaptaciones mediante generación de imagen a partir de esos originales, revisadas por Allan. No son recursos de terceros descargados.
+Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](docs/design/prototypes/oasis-vectorial-aprobado.webp). Los guías adaptados se muestran decorativamente en las esquinas inferiores de los niveles si hay espacio sin cubrir controles; se reducen o se omiten cuando no caben. No cambian el flujo ni introducen controles. Arte original del evento suministrado por Allan; adaptaciones mediante generación de imagen a partir de esos originales, revisadas por Allan. No son recursos de terceros descargados.
 
 | Etapa | Alcance | Validación |
 |---|---|---|
-| 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; revisión visual sobre pantalla real; parpadeo vectorial pendiente. |
-| 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Producir y aprobar cada fondo por separado, respetando rutas, landmarks y formato 9:16. | Alinear medallones con el sendero, comprobar hitboxes en móvil, comparar coherencia con Oasis. |
-| 3 · Objetos, iconografía y ejercicios | Cofres, brújulas, pergaminos, estrellas, sellos, candados, piezas del Arca y recursos de dinámicas. Inventariar, priorizar y sustituir por familias coherentes. | Transparencia, escala/lectura, licencias y estados funcionales. |
-| 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
+| 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; Allan revisó la PWA de etapas 1–3A y autorizó continuar; parpadeo vectorial pendiente. |
+| 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Integrados en rama de revisión, con los 25 puntos recalibrados contando el Oasis. [Registro de fondos y coordenadas](docs/design/mapas-vectoriales.md). | Importación y geometría aislada verificadas; Allan revisó la PWA de etapas 1–3A y autorizó continuar; comprobar hitboxes en distintos dispositivos. |
+| 3 · Objetos, iconografía y ejercicios | 3A: seis iconos de aventura, 18 tarjetas de objetos y canasta compartida integrados en rama de revisión. 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna migradas, con anclas revisadas. [Registro de escenas y tarjetas](docs/design/escenas-tarjetas-vectoriales.md). 3B2: 34 recursos de Arca, montaje y diferencias migrados; seis conjuntos de zonas recalibrados, dimensiones y soluciones preservadas. [Registro de montaje y diferencias](docs/design/montaje-diferencias-vectoriales.md). 3C: metas, cinco símbolos de sellos, reloj, estrellas y elementos de dinámicas migrados; [registro](docs/design/dinamicas-vectoriales.md). [Registro de objetos](docs/design/objetos-vectoriales.md). | Transparencia, escala/lectura, licencias y estados funcionales. |
+| 4 · Interfaz y pantallas | Familia compartida rediseñada: 18 SVG, tema, barras y tarjetas de estados, medallones, ventanas, trivias, cuaderno, puntuación, Carta Sellada, diálogos, navegación y auxiliares. Guías adaptados en los cinco niveles, sin ocupar zonas táctiles. [Registro de etapa 4](docs/design/interfaz-vectorial.md). | Beta integrada para revisión de Allan; conservar tamaños y semántica, comprobar pantallas en dispositivos. |
 | 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
 
-Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
+Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. **Geografía orgánica:** priorizar la asimetría natural sobre la repetición decorativa. Las mesetas tienen alturas, tamaños y siluetas diferentes; los acantilados presentan salientes y estratos irregulares. Los senderos combinan tramos diagonales, curvas de radios y longitudes variables y descansos diferentes, sin ondulaciones uniformes ni terrazas concéntricas. Los ríos alternan pozas, estrechamientos y orillas disparejas. Conservar el estilo vectorial de detalle intermedio (no fotorealismo) y una ruta única y continua, con los puntos legibles. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
 
 ## 3. Sistema de color
 
-La fuente de valores exactos es [`assets/ui/palette.json`](assets/ui/palette.json). Los botones usan degradado de arriba a abajo, relieve y texto separado del dibujo.
+La fuente de valores exactos es [`assets/ui/palette.json`](assets/ui/palette.json). Los botones de etapa 4 usan dos planos de color (superior e inferior), relieve corto y texto separado del dibujo; los valores de la paleta se conservan.
 
 | Botón | Superior | Inferior | Borde/sombra | Texto | Contraste mínimo de extremos* |
 |---|---|---|---|---|---:|
@@ -97,11 +97,11 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 | `cards/` | SVG normal, selected, correct, wrong, help |
 | `icons/` | Navegación y feedback SVG |
 | `markers/` | Medallones de punto disponible, completado y bloqueado; original editable |
-| `rewards/` | Cofre, estrella, pergamino, libro, candado y brújula; PNG originales transparentes 512 × 512; alternativas SVG para estrella y cofre |
+| `rewards/` | Cofre, estrella, pergamino, libro, candado y brújula; PNG transparentes 512 × 512 de apariencia vectorial; alternativas SVG históricas para estrella y cofre |
 | `fonts/` | Fuentes locales |
 | `licenses/` | Licencias y procedencia de recursos externos |
 
-- Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección provisional combina medallones vectoriales y objetos de Grab3D. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
+- Usar los recursos actuales de la muestra, no los medallones o recompensas de la primera propuesta descartada. La selección combina medallones vectoriales y los seis objetos de aventura regenerados con la estética aprobada; las fuentes Grab3D anteriores quedan registradas como antecedente histórico. Revisar [fuentes y licencias](assets/ui/licenses/rewards-SOURCES.txt).
 - Marcadores: disponible, completado y bloqueado deben distinguirse por icono/forma/etiqueta. El estado «en curso» emplea el medallón disponible con resplandor suave y etiqueta explícita. Los números de nivel/punto son datos de UI, no dibujarlos dentro de una copia de la imagen.
 - Botones: normal, presionado, foco y deshabilitado. Añadir respuesta visual al toque, mantener texto legible y evitar activar un control deshabilitado.
 - Tarjetas de respuesta: normal, seleccionada, correcta, incorrecta y ayuda. Usar mensajes alentadores; el error no debe avergonzar ni detener permanentemente el avance.
@@ -120,7 +120,7 @@ Mantener frases cortas, mayúsculas/minúsculas naturales y soportar las tildes,
 ## 7. Experiencia de juego y accesibilidad
 
 - Mantener la terminología del GDD: «nivel», «punto» y «ejercicio». Una expedición de cinco niveles; cada nivel contiene puntos y cada punto, ejercicios; completar un nivel entrega un Sello de Valor. Los cinco sellos abren la Carta Sellada.
-- Consignas claras en español, audio opcional, sin cronómetro, ayudas tras equivocarse, reintento y repetición de puntos completados. Resolver con ayuda cuenta para avanzar según el GDD.
+- Consignas claras en español, audio opcional, reloj por punto o modo «Jugar sin tiempo», ayudas tras equivocarse, reintento y repetición de puntos completados. Resolver con ayuda cuenta para avanzar según el GDD.
 - Acierto: mostrar estado claro y una acción «Continuar». Error: orientar para volver a intentar; no penalizar ni usar mensajes negativos. Evitar doble avance por pulsaciones repetidas.
 - No exigir distinguir verde/rojo para saber si se acertó; mostrar símbolos/texto. Mantener foco visible, usar nombres accesibles y probar ratón y toque.
 - No cambiar reglas, número de puntos, número de ejercicios o contenido bíblico desde este documento. Si hay decisiones abiertas o diferencias con el GDD, consultar antes de implementar.
@@ -154,7 +154,7 @@ Las seis auxiliares quedan aprobadas. Pantallas adicionales de carga u otras sit
 
 **Cuatro niveles restantes y flujo principal.** Se aprueban las ilustraciones de El Valle de las Aguas, La Cumbre de Piedra, El Oasis Escondido y El Santuario, ubicadas en `assets/mapa/mapa-{valle-aguas,cumbre-piedra,oasis-escondido,santuario}.webp`. Son WebP de 756 × 1344 generados para este proyecto tomando como referencia El Campamento Base. Los medallones se superponen como controles; el fondo conserva proporción. Se aprueba la referencia de punto/nivel completado, cuaderno, búsqueda y cofre. El rompecabezas y el texto final siguen sujetos a definición de contenido; el HTML simula progreso y no implementa Godot.
 
-**Recompensas, progreso y desenlace.** Aprobación visual de los once estados en [recompensas.html](docs/design/prototypes/recompensas.html): punto normal/final, pista guardada automática, siguiente nivel desbloqueado, cuaderno (0/2/5 pistas y tesoro revelado), búsqueda desbloqueada, mapa en fragmentos, localización, cofre, mensaje, resumen de los cinco temas. Mantener la recompensa ligada al aprendizaje, sin monedas ni puntuación adicional. La pista se entrega una sola vez; el mensaje puede consultarse de nuevo desde el cuaderno. Las pruebas del prototipo verificaron bloqueo, colocación incorrecta y corrección, regreso al mapa editable, localización incorrecta y correcta, apertura y consulta posterior. El progreso es simulado; persiste únicamente el ajuste de sonido. No se da por implementada la persistencia ni la voz de producción de Godot. El contenido definitivo del mensaje y la mecánica exacta de búsqueda requieren definición del equipo.
+**Recompensas, progreso y desenlace.** Aprobación visual de los once estados en [recompensas.html](docs/design/prototypes/recompensas.html): punto normal/final, pista guardada automática, siguiente nivel desbloqueado, cuaderno (0/2/5 pistas y tesoro revelado), búsqueda desbloqueada, mapa en fragmentos, localización, cofre, mensaje, resumen de los cinco temas. Mantener la recompensa ligada al aprendizaje. La decisión posterior de tiempo, puntuación, estrellas y rangos del 24-12-2026 sustituye la especificación anterior sin puntaje; consultar el GDD. No cambiar el cálculo desde la UI. La pista se entrega una sola vez; el mensaje puede consultarse de nuevo desde el cuaderno. Las pruebas del prototipo verificaron bloqueo, colocación incorrecta y corrección, regreso al mapa editable, localización incorrecta y correcta, apertura y consulta posterior. El progreso es simulado; persiste únicamente el ajuste de sonido. No se da por implementada la persistencia ni la voz de producción de Godot. El contenido definitivo del mensaje y la mecánica exacta de búsqueda requieren definición del equipo.
 
 **Selector de dificultad, sellos y Carta Sellada (pendiente de aprobación visual).** Reutilizan los componentes aprobados y prevalecen sobre las menciones a pistas, fragmentos y cofre de los párrafos anteriores. Pantalla «Opciones»: dos botones iguales con el rango de edad; el elegido en verde con check y el otro neutro. Sello de Valor: lacre rojo ondulado con disco crema y el símbolo del nivel; por ganar, disco neutro con símbolo tenue. Carta: cinco frases con un espacio redondo punteado (símbolo tenue en Fácil, «?» en Reto) y bandeja de sellos; elegido en azul, error coral con «!», ayuda dorada con contorno azul punteado, acierto verde con sello y check.
 
@@ -204,3 +204,17 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.10 (2026-12-22):** pantallas auxiliares integradas en Godot. El selector de dificultad pasa de la portada a «Opciones» por decisión de Allan, y la cabecera del ejercicio ofrece «Pausa».
 
 - **0.11 (2026-12-23):** ventana de diálogo de Sofía y Mateo implementada en Godot, pendiente de aprobación visual.
+
+- **0.12 (2026-12-24):** nueva dirección vectorial y adaptación de exploradores; seis fondos migrados en rama de revisión, anclas verificadas en prueba aislada y compatibilidad con tiempo y puntuación de main.
+
+- **0.13 (2026-12-24):** revisión solicitada por Allan: topografía más orgánica y asimétrica en la Cumbre, el Valle y el mapa general; ajustar anclas sin cambiar las reglas del juego.
+
+- **0.14 (2026-12-24):** etapa 3A: 25 PNG vectoriales de apariencia 2D, incluida la canasta, con alfa y geometría validadas. Las escenas y diferencias se migrarán con sus zonas interactivas.
+
+- **0.15 (2026-12-24):** Allan revisó la PWA de etapas 1–3A y autorizó continuar. Etapa 3B1: 26 tarjetas/escenas migradas y dos conjuntos de zonas de linterna recalibrados; mantener diferencias y montaje originales hasta validación específica.
+
+- **0.16 (2026-12-24):** etapa 3B2: 34 recursos vectoriales, regiones de seis variantes reajustadas y diferencias importadas sin pérdida; geometría de montaje conservada. Pendiente validación interactiva en PWA.
+
+- **0.17 (2026-12-24):** etapa 3C: diez SVG originales, siete controles adaptados; estados y geometría funcional conservados. La revisión se publica por el pipeline de ramas `beta/**` sin sustituir la oficial. Siguiente: interfaz gráfica.
+
+- **0.18 (2026-12-24):** etapa 4: tema vectorial de planos y relieves, 18 SVG y ajustes de pantallas; los guías aparecen en los niveles sin interceptar toques. Mantiene rutas, fuentes, estados, dimensiones funcionales y código de progreso. Pendiente revisión visual y etapa 5.

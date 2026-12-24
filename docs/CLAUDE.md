@@ -29,7 +29,7 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 ## Gráficos y uso en Godot
 
 - Los recursos de `assets/ui/`, `assets/arca/` y `assets/branding/` están aprobados para producción.
-- **`assets/mapa/`:** seis mapas WebP. Oasis Escondido es el piloto aprobado de la nueva estética vectorial de detalle intermedio; los otros cinco se migrarán por separado. Consulta las etapas de `DESIGN.md` antes de cambiar recursos. Mantén escenas desacopladas de imágenes.
+- **`assets/mapa/`:** seis mapas WebP. los seis fondos están migrados a la estética vectorial de detalle intermedio en la rama de revisión. Oasis Escondido es el piloto aprobado; la aprobación visual individual del resto está pendiente. Ver `docs/design/mapas-vectoriales.md`. Consulta las etapas de `DESIGN.md` antes de cambiar recursos. Mantén escenas desacopladas de imágenes.
 - **Personajes:** conservar `assets/branding/` y la portada original. Usar `assets/personajes/{mateo,sofia}/base.webp` en diálogos; sus rigs mantienen respiración y gestos, y requieren nuevos parches vectoriales para el parpadeo.
 - Muestra siempre los fondos conservando su proporción y calcula las áreas táctiles sobre el rectángulo visible de la imagen tras escalarla.
 

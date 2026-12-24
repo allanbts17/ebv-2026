@@ -53,3 +53,9 @@ func _draw() -> void:
 		box.set_border_width_all(int(EDGE_WIDTH))
 		box.set_corner_radius_all(int(segment_size.y / 2.0))
 		draw_style_box(box, rect)
+		if is_filled:
+			var start := rect.position + Vector2(6.0, 4.0)
+			var end := Vector2(rect.end.x - 6.0, start.y)
+			if end.x > start.x:
+				draw_line(start, end, Color.WHITE.lerp(filled_fill, 0.72), 2.0, true)
+

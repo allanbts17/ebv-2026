@@ -68,7 +68,10 @@ func get_steps() -> StepProgress:
 static func _configure_action(button: Button, icon: Texture2D, description: String) -> void:
 	button.icon = icon
 	button.tooltip_text = description
+	button.accessibility_name = description
+	button.focus_mode = Control.FOCUS_ALL if icon != null else Control.FOCUS_NONE
 	# Conserva el espacio para que el título siga centrado aunque falte un botón.
 	button.modulate.a = 1.0 if icon != null else 0.0
 	button.disabled = icon == null
 	button.mouse_filter = Control.MOUSE_FILTER_STOP if icon != null else Control.MOUSE_FILTER_IGNORE
+

@@ -61,6 +61,16 @@ func _check_level_layout(view: LevelView, context: String) -> void:
 	_check(comfortable, "%s: los medallones son cómodos de tocar" % context)
 	_check(_none_overlap(view.get_markers()), "%s: los medallones no se tocan" % context)
 	_check(_art_keeps_ratio(board), "%s: la ilustración conserva su proporción" % context)
+	var guide_count := 0
+	var guides_clear := true
+	for area: Rect2 in board.get_guide_rects():
+		if not area.has_area():
+			continue
+		guide_count += 1
+		guides_clear = guides_clear and Rect2(Vector2.ZERO, board.size).encloses(area)
+		for marker: PointMarker in view.get_markers():
+			guides_clear = guides_clear and not area.intersects(marker.get_rect())
+	_check(board.show_guides and guide_count > 0 and guides_clear, "%s: los guías quedan fuera de los controles táctiles" % context)
 	_check_header_and_footer(view, context)
 
 
@@ -284,3 +294,4 @@ func _session_exercise() -> TriviaExerciseData:
 
 func _header_back() -> Control:
 	return _game.get_screen().find_child("LeftButton", true, false) as Control
+

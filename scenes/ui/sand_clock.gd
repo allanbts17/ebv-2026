@@ -1,12 +1,13 @@
 class_name SandClock
 extends PanelContainer
 ## Reloj de arena con los segundos que quedan, para la cabecera del ejercicio. La arena baja con el
-## tiempo; al final cambia de color y late suavemente. Solo muestra lo que le dicen. Dibujo
-## provisional por código, hasta el estilo visual nuevo.
+## tiempo; al final cambia de color y late suavemente. Marco vectorial y arena dinámica.
 
 const GLASS_SIZE := Vector2(24, 34)
 const NUMBER_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const SAND_COLOR := Color("e8a72b")
+const FRAME: Texture2D = preload("res://assets/ui/dynamics/hourglass-frame.svg")
+const SAND_SHADOW := Color("cc8e35")
 ## Latidos por segundo y cuánto se aclara el fondo.
 const PULSE_SPEED := 1.0
 const PULSE_AMOUNT := 0.45
@@ -95,8 +96,7 @@ func _draw_glass() -> void:
 		var lower_half := (w / 2.0 - 4.0) * (lower_y - middle) / bulb
 		_glass.draw_colored_polygon(PackedVector2Array([Vector2(w / 2.0 - lower_half, lower_y),
 				Vector2(w / 2.0 + lower_half, lower_y), Vector2(w - 4.0, bottom), Vector2(4.0, bottom)]), SAND_COLOR)
-	var ink := UiPalette.INK
-	_glass.draw_polyline(PackedVector2Array([Vector2(4, top), Vector2(w / 2.0, middle), Vector2(4, bottom)]), ink, 2.0, true)
-	_glass.draw_polyline(PackedVector2Array([Vector2(w - 4, top), Vector2(w / 2.0, middle), Vector2(w - 4, bottom)]), ink, 2.0, true)
-	for y: float in [top - 1.0, bottom + 1.0]:
-		_glass.draw_line(Vector2(1, y), Vector2(w - 1, y), ink, 4.0)
+	if _ratio > 0.02 and _ratio < 0.98:
+		_glass.draw_line(Vector2(w / 2.0, middle), Vector2(w / 2.0, bottom - 2.0), SAND_SHADOW, 1.0, true)
+	_glass.draw_texture_rect(FRAME, Rect2(Vector2.ZERO, GLASS_SIZE), false)
+

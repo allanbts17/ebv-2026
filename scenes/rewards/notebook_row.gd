@@ -102,4 +102,8 @@ static func _make_style(fill: Color) -> StyleBoxFlat:
 	style.border_color = Color("d8bb8a")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(18)
+	style.shadow_color = Color("b7956044")
+	style.shadow_size = 1
+	style.shadow_offset = Vector2(0, 3)
 	return style
+

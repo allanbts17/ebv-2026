@@ -6,7 +6,7 @@ extends ArcadeExerciseView
 const BASKET_SIZE := Vector2(210, 158)
 const BASKET_BOTTOM_GAP := 8.0
 ## Boca de la canasta, en fracciones de su dibujo.
-const MOUTH := Rect2(0.08, 0.36, 0.84, 0.16)
+const MOUTH := Rect2(0.10, 0.46, 0.80, 0.16)
 const FOLLOW_SPEED := 14.0
 
 var _target_x: float = 0.0

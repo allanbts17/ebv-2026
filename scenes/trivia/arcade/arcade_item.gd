@@ -113,6 +113,9 @@ func _draw_bubble() -> void:
 		fill = Color("fffbe6")
 		rim = TouchFx.GOLD
 		draw_circle(center, radius + 9.0, Color(1.0, 0.83, 0.3, 0.45))
-	draw_circle(center, radius, fill)
-	draw_arc(center, radius - 3.0, 0.0, TAU, 48, rim, 6.0, true)
-	draw_arc(center, radius - 15.0, PI * 1.08, PI * 1.38, 12, Color(1, 1, 1, 0.95), 8.0, true)
+	draw_circle(center, radius, fill, true, -1.0, true)
+	draw_arc(center, radius - 9.0, 0.18, PI * 0.82, 24, Color(rim, 0.18), 10.0, true)
+	draw_arc(center, radius - 3.0, 0.0, TAU, 48, rim, 5.0, true)
+	draw_arc(center, radius - 15.0, PI * 1.08, PI * 1.38, 12, Color(1, 1, 1, 0.95), 7.0, true)
+	draw_circle(center + Vector2(-0.53, -0.42) * radius, 4.0, Color(1, 1, 1, 0.95), true, -1.0, true)
+

@@ -4,7 +4,8 @@ extends Button
 ## agua sobre la piedra, que no gira.
 
 const TURN_SECONDS := 0.16
-const STONE := Color("ecd2a0")
+const STONE := Color("ebd09b")
+const STONE_LIGHT := Color("f9e6bc")
 const STONE_EDGE := Color("b98f55")
 const BANK := Color("9b6f3d")
 const DRY := Color("cba873")
@@ -45,11 +46,18 @@ func _draw() -> void:
 	var box := TriviaPalette.make_box(STONE, STONE_EDGE)
 	box.set_corner_radius_all(14)
 	draw_style_box(box, Rect2(Vector2.ZERO, size).grow(-2.0))
+	var inset := maxf(5.0, size.x * 0.09)
+	draw_line(Vector2(inset, 6), Vector2(size.x - inset, 6), STONE_LIGHT, 3.0, true)
+	draw_line(Vector2(inset, size.y - 6), Vector2(size.x - inset, size.y - 6), STONE_EDGE.darkened(0.08), 2.0, true)
 	var center := size / 2.0
 	if tile == WaterPathBoard.Tile.ROCK:
-		draw_circle(center + Vector2(-10, 8), size.x * 0.24, ROCK.darkened(0.12))
-		draw_circle(center + Vector2(12, 2), size.x * 0.22, ROCK)
-		draw_circle(center + Vector2(6, -6), size.x * 0.09, ROCK.lightened(0.25))
+		var s := size.x
+		var rock := PackedVector2Array([center + Vector2(-0.30, 0.15) * s, center + Vector2(-0.22, -0.12) * s, center + Vector2(-0.02, -0.25) * s, center + Vector2(0.25, -0.17) * s, center + Vector2(0.32, 0.13) * s, center + Vector2(0.15, 0.25) * s, center + Vector2(-0.20, 0.24) * s])
+		draw_colored_polygon(rock, ROCK)
+		draw_colored_polygon(PackedVector2Array([rock[1], rock[2], rock[3], center + Vector2(0.08, -0.02) * s]), ROCK.lightened(0.30))
+		draw_colored_polygon(PackedVector2Array([rock[3], rock[4], rock[5], center + Vector2(0.08, -0.02) * s]), ROCK.darkened(0.16))
+		rock.append(rock[0])
+		draw_polyline(rock, ROCK.darkened(0.35), 2.0, true)
 		return
 	draw_set_transform(center, _angle)
 	_draw_channel(BANK, size.x * 0.4)
@@ -68,3 +76,4 @@ func _draw_channel(color: Color, width: float) -> void:
 	draw_line(Vector2(0, -reach), Vector2(0, reach), color, width)
 	if tile == WaterPathBoard.Tile.TEE:
 		draw_line(Vector2.ZERO, Vector2(reach, 0), color, width)
+

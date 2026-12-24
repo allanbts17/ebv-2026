@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 100" preserveAspectRatio="none"><!-- Cabecera de los prototipos (.header): degradado crema con borde inferior. --><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#FFF8E7"/><stop offset="1" stop-color="#F5DCA8"/></linearGradient></defs><rect width="8" height="97" fill="url(#g)"/><rect y="97" width="8" height="3" fill="#D8BB8A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 100" preserveAspectRatio="none">
+<rect width="8" height="100" fill="#FFF5DE"/>
+<rect y="83" width="8" height="14" fill="#F9E7C1"/>
+<rect y="94" width="8" height="2" fill="#FFF9EA"/>
+<rect y="97" width="8" height="3" fill="#B99155"/>
+</svg>

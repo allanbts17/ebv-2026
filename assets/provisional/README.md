@@ -7,7 +7,7 @@ referencia mientras llega el arte definitivo; no son recursos aprobados y deben 
 
 | Archivo | Uso provisional |
 |---|---|
-| `canasta-prueba.svg` | Canasta de «Cuenta y reparte» y «Atrapa en la canasta». |
+| `canasta-prueba.svg` | Arte histórico, reemplazado por `assets/trivias/objetos/canasta.png` en ambos minijuegos (etapa 3A). Se conserva para referencia. |
 | `semaforo_verde.svg`, `semaforo_rojo.svg` | Sin uso desde el banco de 75 ejercicios. |
 
 Los ocho archivos provisionales de Nivel 5 ya fueron sustituidos por sus PNG definitivos en `assets/trivias/` y retirados de esta carpeta.

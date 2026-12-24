@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="80" height="80"><!-- Símbolo del Sello de Valor: dos tablas (La Cumbre de Piedra). Del prototipo recompensas.html. --><path d="M4 31V11Q4 4 12 4t8 7v20ZM23 31V11q0-7 7-7t7 7v20Z" fill="#D9C4A0" stroke="#79552B" stroke-width="1.7"/><path d="M9 14h7m-7 5h7m-7 5h7m11-10h6m-6 5h6m-6 5h6" stroke="#79552B" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<g stroke="#8e6741" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M10 64V24Q10 10 23 10T36 24V64Z" fill="#e6d0a6"/>
+ <path d="M42 64V24Q42 10 55 10T68 24V64Z" fill="#e6d0a6"/>
+ <path d="M30 13Q36 16 36 24V64H30ZM62 13Q68 16 68 24V64H62Z" fill="#ba9869" stroke="none"/>
+ <path d="M16 27h13m-13 9h11m-11 9h13m-13 9h9M48 23h13m-13 7h11m-11 7h13m-13 7h11m-11 7h13m-13 7h9" stroke="#ab8758" stroke-width="2.5"/>
+ <path d="M15 23V19Q17 15 23 15M47 20Q49 15 55 15" stroke="#fff2d1" stroke-width="2" fill="none"/>
+</g></svg>

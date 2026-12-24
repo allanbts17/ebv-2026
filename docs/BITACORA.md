@@ -388,6 +388,45 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
 - **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
 
+## 2026-12-24 · Migración visual vectorial — etapa 1
+
+- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
+- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
+- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
+- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+
+## 2026-12-24 · Migración visual vectorial — etapa 2: mapas
+
+- **Resultado.** Rediseñados los cinco fondos restantes siguiendo el Oasis aprobado; los seis mapas mantienen WebP 756 × 1344 y las rutas originales de recursos. Se reajustaron las 25 coordenadas de punto, incluida la separación de los marcadores del Oasis; el mapa general conserva las alturas originales de sus cinco zonas. Sin modificar el contenido de los ejercicios o el flujo.
+- **Continuidad.** Se incorporan los cambios de la etapa 1 sobre el main actualizado (tiempo, puntuación, estrellas y rangos). La portada y sus recursos de branding siguen intactos.
+- **Verificación.** Godot 4.8 headless: importación de seis texturas y prueba aislada de geometría con `ImageBoard` e `ImageFitting` reales del repositorio, cinco controles con huella 164 × 175 por nivel, en tableros 720 × 1000, 720 × 920 y 1200 × 1000. Sin solapes ni anclas fuera del tablero en esas configuraciones. Los tres solapes iniciales se corrigieron. No equivale a una prueba de los botones reales ni a una regresión completa.
+- **Pendiente.** Allan debe revisar visualmente cada nuevo mapa en la pantalla real; comprobar los marcadores e interacciones definitivos con el juego completo. Continuar etapa 3 con objetos, iconografía y recursos de ejercicios. No publicar ni fusionar automáticamente.
+
+## 2026-12-24 · Ajuste visual de la etapa 2: topografía orgánica
+
+- **Solicitud de Allan.** Evitar mesetas simétricas, alturas uniformes y senderos con ondulaciones perfectas. Mantener la estética vectorial aprobada, con una geografía más natural.
+- **Resultado.** Se reemplazaron las ilustraciones del Valle de las Aguas, la Cumbre de Piedra y el mapa general. Terreno y cauce asimétricos, curvas y mesetas variadas. Se corrigió una discontinuidad del sendero del Valle y se recalibraron diez anclas; se conservan los demás fondos y las alturas del mapa general. No cambia la lógica de juego.
+- **Verificación.** Importación headless de los seis WebP (756 × 1344) y prueba aislada de 25 anclas con ImageBoard/controles de prueba en tres tamaños de tablero: 0 errores después de separar los puntos 4 y 5 de la Cumbre. La suite completa del commit anterior pasó; la nueva revisión requiere repetirla y aprobación visual del usuario.
+
+## 2026-12-24 · Etapa 3A: objetos e iconos
+
+- **Aprobación:** Allan aceptó la revisión orgánica de los mapas. La suite Godot QA de esa revisión terminó correctamente.
+- **Resultado:** 25 PNG: 6 iconos de aventura, 18 tarjetas de objetos (17 activas y una de reserva) y 1 canasta compartida por dos juegos. Se mantienen 24 rutas e importaciones; canasta definitiva PNG 4:3, ancla de fichas y boca de captura ajustadas. Las 18 tarjetas fuente ocupan un 94 % menos; no se ha medido el peso web.
+- **Verificación:** importación aislada y carga de 25 texturas, alfa en esquinas, dimensiones, geometría de boca y BasketTokens: 0 errores. Pendiente CI de esta revisión y prueba de escenas completas.
+- **Siguiente:** revisión de Allan, etapa 3B de escenas, retratos, diferencias y las piezas del Arca, sin cambiar respuestas o regiones inadvertidamente. Ver docs/design/objetos-vectoriales.md. No fusionar a main ni publicar automáticamente.
+
+## 2026-12-24 · Etapa 3B1: retratos, lugares y escenas
+
+- **Aprobación:** Allan indicó que revisó la PWA de las tres primeras etapas y autorizó seguir. No se modifica `main` ni Firebase.
+- **Resultado:** 18 tarjetas (7 retratos y 11 lugares/días) y 8 escenas (4 rompecabezas y 4 linternas) de apariencia vectorial moderada. Conservan rutas, proporción, contenido y ajustes de importación. Se ajustan rectángulos de objetivos del Arca iluminada y Sinaí; se conservan los demás.
+- **Verificación:** importación y carga aislada de las 26 texturas en Godot 4.8 con sus ajustes reales: 0 errores. Siguiente: revisión visual, diferencias y montaje con validación específica. Ver `docs/design/escenas-tarjetas-vectoriales.md`.
+
+## 2026-12-24 · Etapa 3B2: montaje, Arca y diferencias vectoriales
+
+- **Resultado:** 34 ilustraciones (20 montaje, 5 Arca, 9 diferencias) en rama de vista previa, seis recursos de diferencias recalibrados, nueve importaciones sin pérdida.
+- **Verificación local:** 34 texturas importadas correctamente en Godot 4.8; seis variantes con 3/5 zonas y cero píxeles fuera de sus zonas, incluso después de importar; superposiciones de montaje revisadas visualmente.
+- **Pendiente:** prueba de interacción completa en PWA y etapa 3C. [Registro](design/montaje-diferencias-vectoriales.md).
+
 ## 2026-12-24 · Publicación desde GitHub
 
 - **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
@@ -409,3 +448,15 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Lipsync.** `VoiceLipSync` (`scripts/dialogue/voice_lip_sync.gd`) admite dos modos: `CARTOON_VISEMES` (activo por defecto, leyendo `assets/audio/dialogues/lipsync.json` sincronizado con `get_playback_position()`) y `VOLUME` (pico en tiempo real del bus `Voice`). `tools/generar_lipsync.py` genera los timelines de visemas en español para los 27 audios `.ogg` usando `ffmpeg` (15 KB totales). `DialogueLab` incluye selector `Lipsync: Caricatura / Volumen` para compararlos en vivo.
 - **Verificación.** Allan revisó y aprobó las expresiones y el lipsync en `dialogue_lab.tscn`. Pasan las 3 suites de diálogo (`dialogue_flow_test`, `dialogue_script_test`, `dialogue_test`: 254 checks exitosos en Godot 4.8).
 - **Pendiente.** Comprobar reproducción y sincronización de lipsync en exportación Web/PWA y celular real.
+
+## 2026-12-24 · Etapa 3C: metas, sellos y dinámicas
+
+- **Resultado:** diez SVG originales (dos metas, cinco símbolos de valor, dos estados de estrella y marco de reloj), siete controles visuales ajustados. Los símbolos y metas conservan sus rutas, tamaños y significado; se conservan los estados, animaciones, reglas, datos, zonas táctiles y geometría del tablero.
+- **Verificación:** GitHub QA de etapa 3B2 terminó correctamente (`51642902189`). Godot 4.8: importación aislada de las diez texturas, dimensiones/alfa correctas; prueba de los controles reales con reloj, estrellas, sellos, losetas, manantial, candado y burbuja (0 fallos). Inspección de las diez imágenes rasterizadas por el motor. Pendiente regresión completa de esta revisión y revisión de las dinámicas en pantalla real.
+- **Publicación:** se incorporan los cambios de infraestructura de `main` (`3029a60`) al conjunto visual de 3B2. Allan solicitó una rama beta con pipeline, sin exportación manual. No publicar en `release/…` ni modificar la versión oficial. Siguiente: etapa 4, interfaz. [Registro](design/dinamicas-vectoriales.md).
+
+## 2026-12-24 · Etapa 4: interfaz vectorial
+
+- **Resultado:** 18 SVG originales (5 botones, 5 tarjetas, 3 medallones activos y 5 recursos del tema), tema nueve segmentos actualizado y ajustes de entrada, navegación, mapa, diálogos, trivia, recompensas, cuaderno y carta. Sofía y Mateo aparecen en los niveles únicamente si su rectángulo no invade los controles. Se conservan paleta, fuentes, textos, anclas, reglas, persistencia y recursos de branding.
+- **Verificación:** la regresión 3C terminó correctamente (`51649203513`). Godot 4.8: segundo ciclo de importación limpio; 18 texturas cargadas y examinadas, dimensiones de botones, tarjetas y medallas verificadas. Proyecto aislado: 5 mapas en 4 tamaños (40 posiciones de guías sin solape) y controles reales de cabecera, pie, feedback y recompensa; 0 fallos. Se amplía la prueba de flujo existente con comprobación de guías frente a medallones reales. Primera importación aislada mostró avisos de carga del tema antes de importar sus dependencias; al reiniciar importación ya no aparecen.
+- **Publicación:** nueva rama `beta/vectorial-etapa-4` mediante el pipeline de GitHub. Pendiente regresión completa de esta revisión y revisión visual por Allan en dispositivos. No publicar la oficial; etapa 5 para animaciones y pulido.

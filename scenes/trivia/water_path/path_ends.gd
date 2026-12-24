@@ -26,10 +26,14 @@ func _init() -> void:
 
 
 func _draw() -> void:
-	draw_circle(spring + Vector2(0, -6), 42.0, Color("a3937c"))
-	draw_circle(spring + Vector2(0, -6), 32.0, PathTile.WATER)
-	draw_circle(spring + Vector2(-9, -15), 8.0, PathTile.WATER_LIGHT)
-	draw_line(spring, spring + Vector2(0, 44), PathTile.WATER, 30.0)
+	var pool := spring + Vector2(0, -6)
+	draw_circle(pool + Vector2(0, 4), 42.0, Color("99744c"), true, -1.0, true)
+	draw_circle(pool, 42.0, Color("c5a578"), true, -1.0, true)
+	draw_arc(pool, 39.0, PI, TAU, 24, Color("ead2a1"), 4.0, true)
+	draw_circle(pool, 32.0, PathTile.WATER, true, -1.0, true)
+	draw_arc(pool + Vector2(-5, -2), 20.0, PI * 1.12, PI * 1.65, 16, PathTile.WATER_LIGHT, 4.0, true)
+	draw_line(spring, spring + Vector2(0, 44), PathTile.WATER, 30.0, true)
+	draw_line(spring + Vector2(-4, 6), spring + Vector2(-4, 44), PathTile.WATER_LIGHT, 3.0, true)
 	draw_line(goal + Vector2(0, -44), goal + Vector2(0, -6), PathTile.DRY.lerp(PathTile.WATER, bloom), 26.0)
 	draw_circle(goal + Vector2(0, 2), 24.0, SOIL.lerp(PathTile.WATER, bloom))
 	var base := goal + Vector2(74.0 * goal_side, 34.0)
@@ -46,3 +50,4 @@ func _draw() -> void:
 		draw_circle(base + leaf, 20.0 * bloom, Color("4f9a45"))
 	for flower: Vector2 in [Vector2(-24, -62), Vector2(4, -76), Vector2(26, -56), Vector2(-4, -50)]:
 		draw_circle(base + flower, 6.0 * bloom, Color("ffd3df"))
+
