@@ -40,7 +40,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 
 - **Dificultad:** identificadores y textos en `Difficulty`; `ExpeditionProgress.difficulty` dice qué ejercicios cuenta. El avance se guarda separado por dificultad. `senior_points` debe tener tantos puntos como `points`. El selector va en «Opciones», nunca en la portada.
 - **Contenido:** los 150 ejercicios están en `data/expedicion/` (ver su README). `tests/content/` los prueba; `tests/game/` usa `data/expedicion_prueba/`.
-- **Formatos:** se registran en `TriviaViewFactory`. «Pareo» y «Elige todas las que encajan» llevan solo texto. `hint` puede quedar vacío.
+- **Formatos:** se registran en `TriviaExerciseData.VIEW_SCENES`; sin registro, el ejercicio no es válido. «Pareo» y «Elige todas las que encajan» llevan solo texto. `hint` puede quedar vacío.
 - **Carta Sellada:** textos en `data/carta/carta_sellada.tres`, reglas en `scripts/letter/`, pantallas en `scenes/letter/`.
 - **Pausa y avisos:** `GameFlow` abre la pausa encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.

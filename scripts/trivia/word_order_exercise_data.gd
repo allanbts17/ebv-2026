@@ -28,5 +28,8 @@ func is_letter_correct(slot_index: int, letter: String) -> bool:
 
 func is_valid() -> bool:
 	var has_valid_length := word.length() >= MIN_LETTERS and word.length() <= MAX_LETTERS
-	var has_no_spaces := not word.contains(" ")
-	return super() and has_valid_length and has_no_spaces
+	# Alfabeto español precompuesto: una letra por ficha, sin cifras ni signos.
+	for letter in word:
+		if not "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜabcdefghijklmnñopqrstuvwxyzáéíóúü".contains(letter):
+			return false
+	return super() and has_valid_length

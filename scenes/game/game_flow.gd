@@ -43,6 +43,7 @@ const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 @export var progress_path_format: String = ProgressStore.GAME_PATH_FORMAT
 @export var settings_path: String = GameSettings.GAME_PATH
 
+var _expedition_valid: bool = false
 var _progress: ExpeditionProgress
 var _store: ProgressStore
 var _settings: GameSettings
@@ -60,14 +61,21 @@ var _point_index: int = -1
 
 
 func _ready() -> void:
-	if expedition == null or not expedition.is_valid():
-		push_error("La expedición de GameFlow no es válida.")
+	_expedition_valid = expedition != null and expedition.is_valid()
+	if not _expedition_valid:
+		push_warning("La expedición de GameFlow no es válida.")
 	_dialog.closed.connect(_tap_shield.block_for)
 	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	_settings = GameSettings.load_from(settings_path)
 	_settings.apply()
 	_load_progress()
 	show_title()
+	if not _expedition_valid:
+		_show_content_error()
+
+
+func _show_content_error() -> void:
+	_dialog.open("Expedición no disponible", "No se pudieron cargar los ejercicios. Avisa a un adulto. Tu avance se conserva.", "Entendido")
 
 
 func show_title() -> void:
@@ -82,6 +90,9 @@ func show_title() -> void:
 
 ## «Cómo jugar».
 func show_help() -> void:
+	if not _expedition_valid:
+		_show_content_error()
+		return
 	var screen := _open_reward(HELP_SCENE, Screen.HELP) as HelpScreen
 	screen.show_steps(expedition.map_background)
 	screen.back_requested.connect(show_title)
@@ -110,6 +121,9 @@ func show_labs() -> void:
 
 
 func show_map() -> void:
+	if not _expedition_valid:
+		_show_content_error()
+		return
 	var map := MAP_SCENE.instantiate() as WorldMap
 	_replace_screen(map, Screen.MAP)
 	map.set_sound_enabled(_settings.sound_enabled)
@@ -124,6 +138,9 @@ func show_map() -> void:
 
 ## Abre la vista de un nivel desbloqueado.
 func show_level(level_index: int) -> void:
+	if not _expedition_valid:
+		_show_content_error()
+		return
 	_level_index = level_index
 	var view := LEVEL_SCENE.instantiate() as LevelView
 	_replace_screen(view, Screen.LEVEL)
@@ -140,6 +157,9 @@ func show_level(level_index: int) -> void:
 
 ## Juega un punto desbloqueado del nivel abierto.
 func open_point(point_index: int) -> void:
+	if not _expedition_valid:
+		_show_content_error()
+		return
 	_point_index = point_index
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
@@ -421,7 +441,7 @@ func _toggle_debug(screen: OptionsScreen) -> void:
 	_settings.apply()
 	_settings.save()
 	_load_progress()
-	if _settings.debug_enabled and not _progress.get_seen_dialogues().is_empty():
+	if _settings.debug_enabled and _progress != null and not _progress.get_seen_dialogues().is_empty():
 		_progress.clear_seen_dialogues()
 		_store.save(_progress)
 	screen.set_debug_enabled(_settings.debug_enabled)
@@ -443,6 +463,8 @@ func _open_lab(scene_path: String) -> void:
 
 
 func _load_progress() -> void:
+	if not _expedition_valid:
+		return
 	var path_format := progress_path_format
 	# Fuera del modo debug se descarta lo que no sigue el orden; en él se juega en cualquier orden.
 	var levels_to_check: Array[LevelData] = expedition.levels
