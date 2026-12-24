@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
-[ext_resource type="Resource" path="res://data/dialogos/emma.tres" id="3"]
-[ext_resource type="Resource" path="res://data/dialogos/lucca.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogos/sofia.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/mateo.tres" id="4"]
 
 [sub_resource type="Resource" id="linea_01"]
 script = ExtResource("2")
@@ -15,7 +15,7 @@ text = "¡Escucha ese sonido! Llegamos al Valle de las Aguas. Aquí el paisaje e
 script = ExtResource("2")
 speaker = ExtResource("4")
 expression = &"risa"
-text = "¡Cuidado con no mojarte las botas como yo! En este valle nos esperan pistas sobre un tesoro enorme: el [b]Perdón[/b]. ¿Vamos a buscarlas?"
+text = "¡Cuidado, no te mojes las botas como yo! En este valle nos esperan pistas sobre un tesoro enorme: el [b]Perdón[/b]. ¿Vamos a buscarlas?"
 
 [resource]
 script = ExtResource("1")

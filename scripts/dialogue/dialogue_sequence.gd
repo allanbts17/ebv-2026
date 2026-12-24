@@ -3,7 +3,7 @@ extends Resource
 ## Una escena de diálogo completa. Su `id` es el del guion (`docs/GUION_DIALOGOS.md`) y es también
 ## el que se guarda como visto en el avance: no cambiarlo tras publicar.
 
-## Escena, número de línea desde 1, personaje y extensión: «intro_juego_01_emma.ogg».
+## Escena, número de línea desde 1, personaje y extensión: «intro_juego_01_sofia.ogg».
 const VOICE_PATH := "res://assets/audio/dialogues/%s_%02d_%s.%s"
 const VOICE_EXTENSIONS: Array[String] = ["ogg", "mp3", "wav"]
 

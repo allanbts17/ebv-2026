@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
-[ext_resource type="Resource" path="res://data/dialogos/emma.tres" id="3"]
-[ext_resource type="Resource" path="res://data/dialogos/lucca.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogos/sofia.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/mateo.tres" id="4"]
 
 [sub_resource type="Resource" id="linea_01"]
 script = ExtResource("2")
@@ -15,7 +15,7 @@ text = "¡Listo, llegamos al Campamento Base! Aquí empieza la aventura… ¡esp
 script = ExtResource("2")
 speaker = ExtResource("3")
 expression = &"risa"
-text = "Tranquilo, Lucca. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la [b]Reverencia[/b]. ¡Ayúdanos a resolver los cinco puntos!"
+text = "Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la [b]Reverencia[/b]. ¡Ayúdanos a resolver los cinco puntos!"
 
 [resource]
 script = ExtResource("1")

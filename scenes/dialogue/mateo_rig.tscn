@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-base.webp" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-parpadeo.webp" id="3_blink"]
 
-[node name="LuccaRig" type="Control"]
+[node name="MateoRig" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2

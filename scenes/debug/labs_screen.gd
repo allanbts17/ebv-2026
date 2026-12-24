@@ -13,7 +13,7 @@ const LABS: Array[Dictionary] = [
 	},
 	{
 		"title": "Diálogos", "path": "res://scenes/lab/dialogue_lab.tscn",
-		"text": "Las 12 escenas de Emma y Lucca, todas las veces que quieras.",
+		"text": "Las 12 escenas de Sofía y Mateo, todas las veces que quieras.",
 	},
 ]
 

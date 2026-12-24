@@ -17,7 +17,7 @@ extends Resource
 @export var letter: SealedLetterData
 
 @export_group("Diálogos")
-## Escenas de Emma y Lucca. Opcional: sin ellas el recorrido es el mismo.
+## Escenas de Sofía y Mateo. Opcional: sin ellas el recorrido es el mismo.
 @export var dialogues: DialogueCatalog
 
 

@@ -1,4 +1,4 @@
-# Plan de implementación · Sistema de diálogos y voz (Emma y Lucca)
+# Plan de implementación · Sistema de diálogos y voz (Sofía y Mateo)
 
 > **Estado:** Planificado el 2026-12-23 · **Aprobado por Allan** (Opción 3: sistema propio ligero en GDScript + `Resource`, inspirado en la configurabilidad visual de Dialogic, sin addons externos).
 > **Guion asociado:** [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md) (aprobado por Allan el 2026-12-23).
@@ -7,7 +7,7 @@
 > **Implementado el 2026-12-23** (pasos 1 a 6). Diferencias con este plan:
 > - **Voces y expresiones por nombre de archivo:** basta con dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README; `voice_audio` y `portraits` siguen sirviendo para asignarlas a mano.
 > - **`rig_scene` en lugar de `blink_portrait`:** los archivos `*-parpadeo.webp` solo contienen los ojos; la figura base usa la animación de la portada.
-> - **`StageSide` en lugar de `Side`**, que es un tipo de Godot. Lucca va a la izquierda y Emma a la derecha, como en la portada.
+> - **`StageSide` en lugar de `Side`**, que es un tipo de Godot. Mateo va a la izquierda y Sofía a la derecha, como en la portada.
 > - **Presentación de nivel:** no aparece si el nivel ya está completado (avances anteriores a los diálogos).
 > - **Modo debug:** al activarlo se pueden ver de nuevo todos.
 
@@ -15,7 +15,7 @@
 
 ## 1. Objetivo y alcance
 
-Construir un **sistema de diálogos reutilizable, visualmente configurable y liviano** que permita a los dos guías de la portada (**Emma** y **Lucca**) conversar entre sí y con el jugador en los momentos clave de la expedición:
+Construir un **sistema de diálogos reutilizable, visualmente configurable y liviano** que permita a los dos guías de la portada (**Sofía** y **Mateo**) conversar entre sí y con el jugador en los momentos clave de la expedición:
 
 - Inicio del juego (`intro_juego`).
 - Inicio y cierre de cada uno de los 5 niveles (`n1_inicio`…`n5_fin`).
@@ -31,10 +31,10 @@ Cada línea de diálogo debe mostrar **retrato del personaje**, **nombre**, **te
 Seguir el patrón POO/SOLID del proyecto: el `Resource` guarda los datos, la escena maneja la presentación e interacción, y `GameFlow` decide cuándo disparar cada secuencia mediante señales tipadas.
 
 ### 2.1 `DialogueCharacter` (`Resource`)
-Representa a un personaje hablante (Emma, Lucca u otros futuros).
-- `@export var id: StringName` (`&"emma"`, `&"lucca"`).
-- `@export var display_name: String` (`"Emma"`, `"Lucca"`).
-- `@export var default_side: Side` (`LEFT` / `RIGHT`) para que Emma y Lucca conversen en lados opuestos de forma consistente.
+Representa a un personaje hablante (Sofía, Mateo u otros futuros).
+- `@export var id: StringName` (`&"sofia"`, `&"mateo"`).
+- `@export var display_name: String` (`"Sofía"`, `"Mateo"`).
+- `@export var default_side: Side` (`LEFT` / `RIGHT`) para que Sofía y Mateo conversen en lados opuestos de forma consistente.
 - `@export var name_plate_color: Color` y `@export var name_text_color: Color` (respetando los ratios de contraste de `DESIGN.md`: blanco sobre fondos oscuros, chocolate `#594332` sobre dorado/crema).
 - `@export var default_portrait: Texture2D` (inicialmente `res://assets/branding/exploradora-nina-base.webp` y `explorador-nino-base.webp`).
 - `@export var blink_portrait: Texture2D` (opcional: reutiliza `*-parpadeo.webp` para dar vida al retrato).
@@ -132,11 +132,11 @@ Se monta en `scenes/game/game.tscn` como capa superpuesta (encima de `%ScreenHos
 
 - **Bus `Voice` compartido:** El mismo bus `Voice` usado por `DialogueOverlay` servirá después cuando se reemplace el TTS provisional de `PromptNarrator` por audios pre-generados de las 150 consignas y la Carta Sellada.
 - **Convención de archivos de audio (cuando se generen):**
-  - Diálogos: `res://assets/audio/dialogues/<sequence_id>_<nn>_<speaker>.ogg` (p. ej. `intro_juego_01_emma.ogg`, `intro_juego_02_lucca.ogg`).
+  - Diálogos: `res://assets/audio/dialogues/<sequence_id>_<nn>_<speaker>.ogg` (p. ej. `intro_juego_01_sofia.ogg`, `intro_juego_02_mateo.ogg`).
   - Consignas: `res://assets/audio/narration/<exercise_id>.ogg`.
 - **Voces ya creadas en ElevenLabs** (clave en `.env`, ignorada en `.gitignore`):
-  - **Emma:** `IGmG6mZrUhcmIvTWKzOt`
-  - **Lucca:** `FEfe5XY3TEf192kvoMQ2`
+  - **Sofía:** `IGmG6mZrUhcmIvTWKzOt`
+  - **Mateo:** `FEfe5XY3TEf192kvoMQ2`
 - **Orden estricto (según `docs/PENDIENTES.md`):** primero revisar y aprobar el texto de `docs/GUION_DIALOGOS.md` y el contenido de los 150 ejercicios; **después** generar los `.ogg` en lote para no desperdiciar créditos ni regrabar.
 
 ---
@@ -145,10 +145,10 @@ Se monta en `scenes/game/game.tscn` como capa superpuesta (encima de `%ScreenHos
 
 Ejecutar en este orden y registrar cada hito en `docs/BITACORA.md`:
 
-- [x] **Paso 1 · Recursos y bus de audio:** Crear `DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` en `scripts/dialogue/`, el estilo base `data/dialogos/estilo_dialogo_default.tres`, los perfiles `emma.tres` y `lucca.tres` (usando los retratos de `assets/branding/`), y añadir el bus `Voice` en `default_bus_layout.tres`.
+- [x] **Paso 1 · Recursos y bus de audio:** Crear `DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` en `scripts/dialogue/`, el estilo base `data/dialogos/estilo_dialogo_default.tres`, los perfiles `sofia.tres` y `mateo.tres` (usando los retratos de `assets/branding/`), y añadir el bus `Voice` en `default_bus_layout.tres`.
 - [x] **Paso 2 · Escena `DialogueOverlay`:** Construir `scenes/dialogue/dialogue_overlay.tscn` y `dialogue_overlay.gd` aplicando `DialogueStyle`, `ebv_theme.tres`, retratos izquierda/derecha, máquina de escribir, anti-doble toque, botón «Repetir audio», botón «Saltar» y soporte de `AudioStreamPlayer` en bus `Voice`.
 - [ ] *(Hecho; Allan eligió la disposición «Los dos» y falta su prueba en el juego)* **Paso 3 · Laboratorio visual (`scenes/lab/dialogue_lab.tscn`):** Escena de prueba aislada con 1 o 2 diálogos de muestra para que **Allan revise y apruebe** diseño de ventana, tipografía, tamaño del retrato, contraste y ritmo en vertical (`720×1280`) y ventana ancha.
 - [x] **Paso 4 · Recursos del guion:** Cargar las 12 secuencias de `docs/GUION_DIALOGOS.md` en `data/dialogos/*.tres` (con texto aprobado por Allan; `voice_audio` vacío hasta la fase de grabación).
 - [x] **Paso 5 · Integración con `GameFlow` y `ExpeditionProgress`:** Conectar `DialogueOverlay` en `game.tscn`, guardar `seen_dialogues` en `ProgressStore` y disparar `intro_juego`, `n1_inicio`…`n5_fin` y `final_juego` sin romper `game_flow_test`, `sealed_letter_test`, `difficulty_test` ni `auxiliary_test`.
 - [x] **Paso 6 · Pruebas automatizadas (`tests/game/dialogue_test.gd`):** Verificar secuencia completa, toque para completar máquina de escribir, avance, anti-doble toque, saltar, cambio de retrato/expresión, respeto de `GameSettings.voice_enabled`, persistencia de `seen_dialogues` y layout vertical/ancho.
-- [ ] **Paso 7 · Generación e integración de audios (cuando Allan apruebe el guion final):** Script Python en `tools/` que genere los `.ogg` con Emma y Lucca (ElevenLabs `eleven_flash_v2_5`), los enlace en los `.tres` y verifique reproducción offline en Web/PWA.
+- [ ] *(Audios generados y conectados por su nombre; falta comprobarlos sin conexión en Web/PWA)* **Paso 7 · Generación e integración de audios (cuando Allan apruebe el guion final):** Script Python en `tools/` que genere los `.ogg` con Sofía y Mateo (ElevenLabs `eleven_flash_v2_5`), los enlace en los `.tres` y verifique reproducción offline en Web/PWA.

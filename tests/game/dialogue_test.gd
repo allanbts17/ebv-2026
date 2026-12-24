@@ -1,5 +1,5 @@
 extends GameFlowTestBase
-## Las escenas de Emma y Lucca dentro del juego: cuándo aparece cada una, que solo salga una vez por
+## Las escenas de Sofía y Mateo dentro del juego: cuándo aparece cada una, que solo salga una vez por
 ## dificultad, que se guarde al terminarla o saltarla y que no estorbe al resto del recorrido.
 ## Ejecutar: godot --path . res://tests/game/dialogue_test.tscn
 

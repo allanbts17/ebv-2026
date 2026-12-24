@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/branding/exploradora-nina-base.webp" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/branding/exploradora-nina-parpadeo.webp" id="3_blink"]
 
-[node name="EmmaRig" type="Control"]
+[node name="SofiaRig" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2

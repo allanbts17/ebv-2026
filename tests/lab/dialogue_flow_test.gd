@@ -24,8 +24,8 @@ func _walk_typing_and_advance() -> void:
 	await _wait(0.35)
 	var partial := _overlay.get_text_label().visible_characters
 	_check(partial > 0 and partial < _overlay.get_text_label().get_total_character_count(), "se escribe poco a poco")
-	_check(_overlay.get_speaker_name() == "Emma" and _overlay.get_speaker_portrait().is_active()
-		and not _overlay.get_listener_portrait().is_active() and _overlay.get_listener_portrait().visible, "habla Emma y Lucca escucha")
+	_check(_overlay.get_speaker_name() == "Sofía" and _overlay.get_speaker_portrait().is_active()
+		and not _overlay.get_listener_portrait().is_active() and _overlay.get_listener_portrait().visible, "habla Sofía y Mateo escucha")
 	await _check_line("mientras se escribe")
 	var height := _overlay.get_box().size.y
 	await _screenshot("dialogo_01_escribiendo")
@@ -33,7 +33,7 @@ func _walk_typing_and_advance() -> void:
 	_check(not _overlay.is_typing() and _overlay.get_line_index() == 0, "el primer toque completa el texto")
 	_check(is_equal_approx(_overlay.get_box().size.y, height) and height < 480.0, "la ventana mide lo mismo mientras se escribe y al completarse (%d)" % height)
 	await _tap()
-	_check(_overlay.get_line_index() == 1 and _overlay.get_speaker_name() == "Lucca", "el siguiente pasa a Lucca")
+	_check(_overlay.get_line_index() == 1 and _overlay.get_speaker_name() == "Mateo", "el siguiente pasa a Mateo")
 	_check(_overlay.get_next_button().text == DialogueOverlay.NEXT_TEXT, "el botón dice «Siguiente»")
 	await _tap()
 	await _ready_for_tap()
@@ -121,9 +121,9 @@ func _walk_voice() -> void:
 
 
 func _walk_expressions() -> void:
-	var emma := _scene(&"intro_juego").lines[0].speaker
-	_check(emma.get_portrait(&"no_dibujada") == emma.default_portrait, "sin dibujo de la expresión se usa la figura base")
-	var actor := emma.duplicate() as DialogueCharacter
+	var sofia := _scene(&"intro_juego").lines[0].speaker
+	_check(sofia.get_portrait(&"no_dibujada") == sofia.default_portrait, "sin dibujo de la expresión se usa la figura base")
+	var actor := sofia.duplicate() as DialogueCharacter
 	var drawing := GradientTexture2D.new()
 	drawing.width = 200
 	drawing.height = 200
@@ -153,11 +153,11 @@ func _walk_layouts() -> void:
 		_lab.set_portrait_layout(layout)
 		_lab.open_scene(_scene(&"n1_inicio"))
 		await _tap()
-		await _check_line("disposición %d, Lucca" % layout)
+		await _check_line("disposición %d, Mateo" % layout)
 		await _screenshot("dialogo_02_disposicion_%d_a" % layout)
 		await _tap()
 		await _tap()
-		await _check_line("disposición %d, Emma" % layout)
+		await _check_line("disposición %d, Sofía" % layout)
 		_check(_overlay.get_listener_portrait().visible == (layout == Layout.ABOVE_BOX) or layout == Layout.INSIDE_LEFT_RIGHT,
 			"disposición %d: muestra a quien corresponde" % layout)
 		await _screenshot("dialogo_02_disposicion_%d_b" % layout)

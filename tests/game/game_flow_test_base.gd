@@ -129,7 +129,7 @@ func _open_game() -> void:
 	await _frames()
 
 
-## Los mismos niveles sin las escenas de Emma y Lucca, que se prueban en `dialogue_test`.
+## Los mismos niveles sin las escenas de Sofía y Mateo, que se prueban en `dialogue_test`.
 func _without_dialogues(source: ExpeditionData) -> ExpeditionData:
 	var copy := source.duplicate() as ExpeditionData
 	copy.dialogues = null
