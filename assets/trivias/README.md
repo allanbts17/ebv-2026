@@ -4,7 +4,7 @@
 
 Banco visual de las trivias: «¿Quién o qué es?», «Encuentra en la escena», «Encuentra las diferencias» y «Arma la escena».
 
-> **Arte reutilizado intacto:** `assets/arca/` (`arca-ilustracion.webp`, `arca-base.webp`, `arca-tapa.webp`, `querubin-izquierdo.webp`, `querubin-derecho.webp`) cubre `N1-P3-E1` (Fácil y Difícil), `N1-P5-E3` y los querubines de `N2-P5-E3`. No se modifica.
+> **Arte reutilizado intacto (pendiente de etapa 3B2):** `assets/arca/` (`arca-ilustracion.webp`, `arca-base.webp`, `arca-tapa.webp`, `querubin-izquierdo.webp`, `querubin-derecho.webp`) cubre `N1-P3-E1` (Fácil y Difícil), `N1-P5-E3` y los querubines de `N2-P5-E3`. No se modifica.
 
 ## Estado actual (2026-12-22)
 
@@ -37,13 +37,15 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 > **Nota para cargar `.tres`:** al redactar `target_names`, `target_areas` y `hint` de `N1-P3-E2`, `N2-P1-E2` y `N4-P3-E1`, usar las diferencias reales listadas arriba (en `dif_sacerdote_arca_*` las ediciones se centraron en cortinas, faja y alfombra en lugar de pata/varal).
 
 ### `escenas/` (8 / 8 · 1152×864 · 4:3)
+
+Etapa 3B1 (24-12-2026): las ocho escenas se migraron a apariencia vectorial conservando propósito, rutas y resolución. Se recalibraron regiones de linterna de Arca y Sinaí; las de vara y maná se conservaron tras comprobación visual. [Registro](../../docs/design/escenas-tarjetas-vectoriales.md).
 | Archivo | Descripción | Uso |
 |---|---|---|
 | `escena_arca_iluminada.png` | Arca iluminada en el Lugar Santísimo (tapa dorada + resplandor central) | `N2-P5-E2` (F) |
 | `escena_arca_mal_acomodada.png` | Arca con vasija de maná, vara florecida y candelabro afuera | `N2-P5-E2` (D) |
 | `escena_salon_mandamientos.png` | Salón con niño devolviendo lápiz/cuaderno y niña recogiendo libros *(origen: `escena_salon_obediencia.jpg`)* | `N3-P4-E3` (F) |
 | `escena_monte_sinai.png` | Monte Sinaí con nube, fuego y barrera al pie | `N3-P4-E3` (D) |
-| `escena_doce_varas.png` | Interior del Tabernáculo con varas secas y 1 vara florecida *(muestra 10 secas + 1 florecida = 11; la consigna pide tocar la única florecida)* | `N4-P2-E2` (F) |
+| `escena_doce_varas.png` | Interior del Tabernáculo con varas secas y 1 vara florecida (once secas y una florecida; la consigna pide tocar la única florecida) | `N4-P2-E2` (F) |
 | `escena_vara_signos_vida.png` | Vara florecida al amanecer con brotes, flores y almendras *(origen: `escena_vara_amanecer.jpg`)* | `N4-P2-E2` (D) |
 | `escena_mana_promesas.png` | Desierto al amanecer con hojuelas brillantes *(origen: `escena_desierto_mana_brillante.jpg`)* | `N5-P1-E3` (F) |
 | `escena_campamento_mana.png` | Campamento al amanecer con sol, canasta y hojuelas *(origen: `escena_campamento_mana_manana.jpg`)* | `N5-P1-E3` (D) |
@@ -79,7 +81,7 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 
 ### `tarjetas/` (36 / 36 · 1:1)
 
-Etapa 3A (24-12-2026): las 18 tarjetas `objeto_*.png` se regeneraron con fondo transparente y se normalizaron a 512 × 512 (mismo tamaño operativo de importación). Las 17 activas mantienen sus rutas y respuestas; `objeto_panes_proposicion.png` es una reserva sin uso vigente. Retratos y lugares conservan los originales de 1024 × 1024. Canasta compartida nueva: `objetos/canasta.png`, 720 × 540. Ver [registro de recursos](../../docs/design/objetos-vectoriales.md).
+Etapa 3A (24-12-2026): las 18 tarjetas `objeto_*.png` se regeneraron con fondo transparente y se normalizaron a 512 × 512 (mismo tamaño operativo de importación). Las 17 activas mantienen sus rutas y respuestas; `objeto_panes_proposicion.png` es una reserva sin uso vigente. Etapa 3B1: retratos y lugares también migrados a 512 × 512 (mismo tamaño de importación); 12 activos y 6 de reserva. Los originales permanecen en Git. Canasta compartida nueva: `objetos/canasta.png`, 720 × 540. Ver [registro de recursos](../../docs/design/objetos-vectoriales.md).
 - **Retratos (7 / 7):** `retrato_aaron.png`, `retrato_explorador.png`, `retrato_jesus.png`, `retrato_moises.png`, `retrato_pastor.png`, `retrato_rey_terrenal.png`, `retrato_soldado.png`.
 - **Lugares y días (11 / 11):** `lugar_atrio.png`, `lugar_casa_comun.png`, `lugar_dia_cosecha.png`, `lugar_dia_expiacion.png`, `lugar_dia_trompetas.png`, `lugar_lugar_santisimo.png`, `lugar_lugar_santo.png`, `lugar_monte_carmelo.png`, `lugar_monte_olivos.png`, `lugar_monte_sinai.png`, `lugar_santuario.png`.
 - **Objetos (18 / 18):** `objeto_biblia.png`, `objeto_brujula.png`, `objeto_cinturon_lino.png`, `objeto_gafas_perdon.png`, `objeto_lampara_aceite.png`, `objeto_lupa.png`, `objeto_mana.png`, `objeto_mesa_comun.png`, `objeto_mitra.png`, `objeto_mochila.png`, `objeto_panes_proposicion.png`, `objeto_piedra_desierto.png`, `objeto_propiciatorio.png`, `objeto_rama_palmera.png`, `objeto_tortas_cebada.png`, `objeto_tunica_lino.png`, `objeto_vara_aaron.png`, `objeto_varal_arca.png`.

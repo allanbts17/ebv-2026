@@ -50,11 +50,13 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 Migración por etapas según `DESIGN.md`.
 
 - [x] Etapa 1: integrar las bases de diálogo vectoriales de Mateo y Sofía y el mapa piloto Oasis Escondido (756 × 1344); recalibrar sus cinco puntos.
-- [ ] Validar visualmente el rig y Oasis en el juego; crear parches vectoriales de parpadeo alineados y expresiones derivadas.
+- [ ] Crear parches vectoriales de parpadeo alineados y expresiones derivadas; verificar animaciones en el juego.
 - [x] Etapa 2: rediseñar e integrar en rama de revisión Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general; mantener 9:16 y ajustar los 25 puntos de nivel al sendero.
-- [ ] Revisar individualmente los nuevos mapas en las pantallas completas y aprobarlos. Comprobar hitboxes reales y aspecto en celular; ver `docs/design/mapas-vectoriales.md`.
-- [x] Etapa 3A: seis recompensas/iconos, 18 tarjetas de objetos y canasta compartida (25 PNG), integrados en rama de revisión; aprobación visual pendiente.
-- [ ] Etapa 3B: escenas, diferencias, retratos y piezas de montaje con controles precisos; no cambiar respuestas.
+- [ ] Comprobar hitboxes reales y aspecto en celular (Allan revisó la PWA inicial y autorizó continuar); ver `docs/design/mapas-vectoriales.md`.
+- [x] Etapa 3A: seis recompensas/iconos, 18 tarjetas de objetos y canasta compartida (25 PNG), integrados en rama de revisión; Allan revisó la PWA y autorizó continuar.
+- [x] Etapa 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna (26 PNG); recalibrar dos conjuntos de zonas y conservar respuestas. [Registro](design/escenas-tarjetas-vectoriales.md).
+- [ ] Revisar la PWA de etapa 3B1 y comprobar las búsquedas reales con linterna.
+- [ ] Etapa 3B2: tripletas de diferencias, piezas del Arca y montaje; preservar exactamente las regiones, soluciones y escalas.
 - [ ] Etapa 3C: metas de flujo, sellos e iconografía de dinámicas (incluye reloj y estrellas dibujados por código).
 - [x] Inventariar recursos gráficos y comprobar qué tarjetas usan los 83 archivos de ejercicios/variantes vigentes. Ver `docs/design/objetos-vectoriales.md`.
 - [x] Reemplazar la canasta provisional en «Cuenta y reparte» y «Atrapa en la canasta», con área de captura alineada al PNG nuevo; regresión y revisión visual completa pendientes.

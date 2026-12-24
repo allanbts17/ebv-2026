@@ -414,3 +414,9 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado:** 25 PNG: 6 iconos de aventura, 18 tarjetas de objetos (17 activas y una de reserva) y 1 canasta compartida por dos juegos. Se mantienen 24 rutas e importaciones; canasta definitiva PNG 4:3, ancla de fichas y boca de captura ajustadas. Las 18 tarjetas fuente ocupan un 94 % menos; no se ha medido el peso web.
 - **Verificación:** importación aislada y carga de 25 texturas, alfa en esquinas, dimensiones, geometría de boca y BasketTokens: 0 errores. Pendiente CI de esta revisión y prueba de escenas completas.
 - **Siguiente:** revisión de Allan, etapa 3B de escenas, retratos, diferencias y las piezas del Arca, sin cambiar respuestas o regiones inadvertidamente. Ver docs/design/objetos-vectoriales.md. No fusionar a main ni publicar automáticamente.
+
+## 2026-12-24 · Etapa 3B1: retratos, lugares y escenas
+
+- **Aprobación:** Allan indicó que revisó la PWA de las tres primeras etapas y autorizó seguir. No se modifica `main` ni Firebase.
+- **Resultado:** 18 tarjetas (7 retratos y 11 lugares/días) y 8 escenas (4 rompecabezas y 4 linternas) de apariencia vectorial moderada. Conservan rutas, proporción, contenido y ajustes de importación. Se ajustan rectángulos de objetivos del Arca iluminada y Sinaí; se conservan los demás.
+- **Verificación:** importación y carga aislada de las 26 texturas en Godot 4.8 con sus ajustes reales: 0 errores. Siguiente: revisión visual, diferencias y montaje con validación específica. Ver `docs/design/escenas-tarjetas-vectoriales.md`.
