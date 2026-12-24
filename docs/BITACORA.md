@@ -334,3 +334,17 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación.** La exportación (53,6 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas no se completaron al publicar; las 29 habían pasado al integrar los arreglos.
 - **Skill.** Por decisión de Allan, `/publicar` ya no ejecuta las pruebas del juego.
 - **Pendiente.** Probar en celulares reales, también la lectura del avance guardado con versiones anteriores. `DEBUG_OPTION` sigue en `true`.
+
+## 2026-12-24 · Nueve pruebas dinámicas en el laboratorio
+
+- **Resultado.** El laboratorio de trivias tiene la sección «Pruebas nuevas», con 17 ejemplos ficticios de los 9 formatos de `docs/PLAN_NUEVAS_PRUEBAS.md` y un interruptor «Modo con pistas». No se usan en los niveles ni cambian los 150 ejercicios.
+- **Arquitectura.** Cada formato es un recurso, una vista y una línea en `VIEW_SCENES`. Canasta y burbujas comparten `ArcadeExerciseView`; la linterna extiende «Encuentra en la escena». `TriviaRound.with_clues` pasa el modo a la vista, y `TriviaExerciseView.offers_help()` permite ofrecer ayuda sin dos errores. Memorama y agua tienen sus reglas aparte de la interfaz (`MemoryBoard`, `WaterPathBoard`).
+- **Decisiones que precisan el plan.** Canasta y burbujas esperan el primer toque, para poder leer antes la consigna. En la linterna, tocar en la oscuridad solo mueve la luz; el error es tocar algo iluminado que no es objetivo. En el memorama solo cuenta como error olvidar una pareja ya vista. En el agua no hay errores: la ayuda aparece tras 14 giros. Con pistas, sello, excavación, candado y agua señalan el paso tras 4 segundos sin avanzar.
+- **Recursos.** Se reutilizan tarjetas, escenas y la canasta provisional; lo demás se dibuja por código. Sin sonidos: el juego aún no tiene efectos.
+- **Verificación.** Godot 4.8 en Windows. Tres suites nuevas (`new_action`, `new_puzzle` y `new_mechanism_flow_test`) recorren los 9 formatos con toques y arrastres; capturas revisadas. En la regresión sin ventana pasaron 29 de 32: `who_is_flow_test` dependía del largo del catálogo y se corrigió; `choice_flow_test` y `what_would_you_do_flow_test` fallaron una vez al tocar justo después de un error y pasaron en 4 repeticiones cada una, igual que en `main`, sin causa confirmada. Sin probar en celular ni en la versión web.
+- **Pendiente.** Prueba de Allan en celular. Ver `docs/PENDIENTES.md`, sección 2.
+
+## 2026-12-24 · Rompecabezas: comprobar al final
+
+- **Resultado.** Por decisión de Allan, el rompecabezas acepta piezas equivocadas y se comprueba con «Listo» cuando el tablero está lleno. Las correctas quedan fijas y las demás se marcan para seguir cambiándolas. Colocar una pieza sobre otra las intercambia.
+- **Verificación.** Solo `new_puzzle_flow_test`, por indicación de Allan.

@@ -21,6 +21,14 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] «¿Qué harías tú?»: decidir si sus 12 ejercicios llevan dibujos; hoy son solo texto.
 - [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo» (Nivel 5) y «Ordena la palabra».
 
+### Pruebas dinámicas (9 formatos nuevos, solo en el laboratorio)
+
+- [ ] Prueba de Allan en celular: ritmo, tamaño y claridad de cada una; ajustar velocidades y tiempos.
+- [ ] Decidir «Con pistas / Sin pistas» frente a las dos dificultades actuales.
+- [ ] Elegir qué ejercicios reales reemplazan o complementan.
+- [ ] Antes de llevarlas a los niveles: detener canasta y burbujas al abrir la pausa, que hoy se abre encima sin parar el ejercicio, y añadirlas al GDD.
+- [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
+
 ## 3. Estética general
 
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
