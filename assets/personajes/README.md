@@ -1,10 +1,10 @@
 # Expresiones de Sofía y Mateo
 
-Deja aquí un dibujo por expresión, con el nombre exacto de la tabla y extensión `.webp` o `.png`, con fondo transparente. El juego los encuentra solo por el nombre. Mientras falte uno, se usa la figura animada de la portada.
+Deja aquí un dibujo por expresión, con el nombre exacto de la tabla y extensión `.webp` o `.png`, con fondo transparente. El juego los encuentra solo por el nombre. Mientras falte uno, se usa su figura base vectorial animada de diálogo. Estas bases adaptadas fueron aprobadas por Allan el 24-12-2026; los originales de portada no cambian.
 
-- **Cuerpo entero (recomendado):** mismo lienzo y encuadre que `assets/branding/exploradora-nina-base.webp` (Sofía) y `explorador-nino-base.webp` (Mateo), de unos 720 px de alto o el doble, para que no cambien de tamaño al cambiar de expresión. En pantalla se ven de la cabeza a la cadera.
+- **Cuerpo entero (recomendado):** mismo lienzo y encuadre que `assets/personajes/sofia/base.webp` (Sofía, 316 × 720) y `assets/personajes/mateo/base.webp` (Mateo, 356 × 720), de unos 720 px de alto o el doble, para que no cambien de tamaño al cambiar de expresión. En pantalla se ven de la cabeza a la cadera.
 - **Busto:** también sirve; se muestra entero, apoyado en la ventana. Conviene que todas las de un personaje sean del mismo tipo.
-- Un dibujo de expresión no parpadea ni respira; la figura base sí.
+- Un dibujo de expresión no parpadea ni respira; las bases de diálogo respiran y gesticulan con el rig. El parpadeo está pendiente de nuevos parches alineados con el arte vectorial; no reutilizar los de branding. Consultar `DESIGN.md`.
 
 | Archivo (sin extensión) | Líneas que lo usan |
 |---|---|

@@ -1,14 +1,14 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.10 · 22 de diciembre de 2026**
+**Versión 0.11 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
 ## 1. Alcance y decisiones
 
 - **Público:** niños de 6 a 12 años. Aventura bíblica de exploración arqueológica, alegre, cálida y accesible; ni demasiado infantil para los mayores ni intimidante para los pequeños.
-- **Dirección visual aprobada:** mezcla de ilustración de aventura (cuaderno arqueológico, pintura tipo gouache, arena y terracota) con UI de juego casual: botones redondeados, relieve, colores vivos y señales claras. La ilustración aporta ambiente; la interfaz debe priorizar claridad.
-- **Identidad:** dos niños exploradores como guías, no personajes adultos. Usar el material oficial aportado por Allan; no sustituirlo por personajes generados ni modificar sus rasgos sin aprobación.
+- **Dirección visual aprobada:** ilustración 2D de apariencia vectorial, caricaturesca y de detalle intermedio (formas claras, capas de color, sombras discretas, contornos definidos y profundidad por superposición). Se sustituye progresivamente la apariencia de acuarela/gouache. Evitar el minimalismo extremo, la textura pictórica, el render 3D brillante y el exceso de adornos. Mantener la aventura cálida, arena, terracota, verdes y turquesas, con una UI de juego casual legible.
+- **Identidad:** dos niños exploradores como guías, no personajes adultos. Usar el material oficial aportado por Allan; conservar sus rasgos, ropa, accesorios, colores distintivos, silueta y postura de referencia. Allan aprobó adaptar su acabado a la estética vectorial el 24 de diciembre de 2026; no autoriza cambiar su diseño ni los originales del logo y la portada.
 - **Plataformas:** Android y navegador/PWA; orientación vertical, con área de juego centrada en ventanas anchas.
 - **Proceso:** presentar una pantalla a la vez en el prototipo HTML, sin cambios en GitHub durante la revisión. La confirmación expresa de Allan o su solicitud de avanzar a la siguiente pantalla aprueban la pantalla actual; solo entonces guardar la referencia y actualizar este documento en GitHub. No implementar escenas o lógica de Godot sin solicitud explícita.
 
@@ -22,7 +22,8 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 | Logo original con los dos niños exploradores | Preferido y seleccionado para portada |
 | Composición de la pantalla de inicio | Aprobada al avanzar a la siguiente pantalla |
 | Alternativas de logo (madera/dorado, amarillo, naranja/amarillo, amarillo sobre azul) | Opciones de reserva, sin destino final aprobado |
-| Mapa general | Aprobado el 17 de diciembre de 2026 |
+| Nueva dirección vectorial y adaptación de Mateo y Sofía | Aprobada el 24 de diciembre de 2026 — [muestra de Oasis](docs/design/prototypes/oasis-vectorial-aprobado.webp) |
+| Mapa general | Composición aprobada el 17 de diciembre de 2026; arte vectorial pendiente |
 | El Campamento Base (vista de nivel) | Aprobado el 17 de diciembre de 2026 |
 | Diez formatos de trivia | Aprobados el 17 de diciembre de 2026 |
 | Cuatro vistas de nivel restantes, cuaderno, pistas y final | Aprobados visualmente el 17 de diciembre de 2026 |
@@ -30,10 +31,24 @@ Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define c�
 ## 2. Identidad, arte y logo
 
 - Logo de portada: `res://assets/branding/logo-exploradores.webp`, que incluye a los dos niños y el lema «Una promesa de amor para ti». Conservar proporción, no deformar ni recortar los personajes o el lema. Usar en fondo claro que favorezca su lectura.
-- Cuando se necesiten los guías fuera del logo, procurar disponer de los originales individuales con transparencia. El recorte CSS usado en propuestas alternativas es únicamente provisional, no un recurso final. No crear versiones nuevas del personaje sin revisión.
+- Fuera de la portada, usar las versiones adaptadas aprobadas `assets/personajes/mateo/base.webp` y `assets/personajes/sofia/base.webp` con transparencia; las expresiones futuras deben seguir este mismo acabado. Mantener los archivos de branding originales y su animación. No crear versiones nuevas del personaje sin revisión.
 - Los logos alternativos aportados se muestran en el prototipo, pero no forman todavía parte del conjunto aprobado del repositorio. Su uso en carga, cabeceras u otras pantallas requiere revisión.
-- Arte aprobado disponible: `assets/mapa/mapa-general.webp`, `assets/mapa/mapa-campamento-base.webp`, `assets/mapa/mapa-valle-aguas.webp`, `assets/mapa/mapa-cumbre-piedra.webp`, `assets/mapa/mapa-oasis-escondido.webp` y `assets/mapa/mapa-santuario.webp`; ilustración y piezas del Arca en `assets/arca/`. Usar estos archivos del repositorio, sin reemplazarlos por fondos de prueba. Mantener proporciones y la correspondencia de cada gráfico con su función.
-- Conservar los WebP originales del proyecto. No vectorizar artificialmente ilustraciones complejas. Usar SVG editable para componentes gráficos escalables y PNG/WebP para arte rasterizado. No ampliar un raster suponiendo que es vectorial.
+- Mapas integrados (el Oasis es el piloto del nuevo estilo; los otros conservan temporalmente el arte anterior): `assets/mapa/mapa-general.webp`, `assets/mapa/mapa-campamento-base.webp`, `assets/mapa/mapa-valle-aguas.webp`, `assets/mapa/mapa-cumbre-piedra.webp`, `assets/mapa/mapa-oasis-escondido.webp` y `assets/mapa/mapa-santuario.webp`; ilustración y piezas del Arca en `assets/arca/`. Usar estos archivos del repositorio, sin reemplazarlos por fondos de prueba. Mantener proporciones y la correspondencia de cada gráfico con su función.
+- Conservar los originales en el historial de Git y proteger los archivos de branding. El estilo vectorial describe el acabado gráfico; los mapas y personajes aprobados son ilustraciones rasterizadas, no archivos SVG editables. No vectorizar artificialmente ilustraciones complejas. Usar SVG editable para componentes gráficos escalables y PNG/WebP para arte rasterizado. No ampliar un raster suponiendo que es vectorial.
+
+### Migración visual por etapas (24 de diciembre de 2026)
+
+Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](docs/design/prototypes/oasis-vectorial-aprobado.webp). Las posiciones de guías en esa muestra son orientativas para la futura revisión de UI; no cambiar todavía el flujo ni introducir controles nuevos. Arte original del evento suministrado por Allan; adaptaciones mediante generación de imagen a partir de esos originales, revisadas por Allan. No son recursos de terceros descargados.
+
+| Etapa | Alcance | Validación |
+|---|---|---|
+| 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; revisión visual sobre pantalla real; parpadeo vectorial pendiente. |
+| 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Producir y aprobar cada fondo por separado, respetando rutas, landmarks y formato 9:16. | Alinear medallones con el sendero, comprobar hitboxes en móvil, comparar coherencia con Oasis. |
+| 3 · Objetos, iconografía y ejercicios | Cofres, brújulas, pergaminos, estrellas, sellos, candados, piezas del Arca y recursos de dinámicas. Inventariar, priorizar y sustituir por familias coherentes. | Transparencia, escala/lectura, licencias y estados funcionales. |
+| 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
+| 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
+
+Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
 
 ## 3. Sistema de color
 

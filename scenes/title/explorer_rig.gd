@@ -240,6 +240,9 @@ func _compute_weights(p: Vector2) -> Dictionary:
 
 
 func _build_blink_overlay() -> void:
+	# Los retratos adaptados pueden omitir el parche hasta que se alinee con el arte.
+	if blink_sheet == null:
+		return
 	var head_bone := _bones["Head"] as Bone2D
 	_blink_sprite = Sprite2D.new()
 	_blink_sprite.name = "BlinkOverlay"
@@ -314,7 +317,8 @@ func _build_animation() -> void:
 			[1.7, 0.022],
 			[3.4, 0.0],
 		])
-		_add_blink_track(anim, "Skeleton/Root/Hip/Chest/Head/BlinkOverlay", 2.75)
+		if _blink_sprite != null:
+			_add_blink_track(anim, "Skeleton/Root/Hip/Chest/Head/BlinkOverlay", 2.75)
 	else:
 		# Respiración suave del pecho (relativa a rest = (0, -125)).
 		_add_vec_track(anim, "Skeleton/Root/Hip/Chest:position", [
@@ -362,7 +366,8 @@ func _build_animation() -> void:
 			[1.75, Color(1.0, 0.99, 0.92, 0.0)],
 			[3.9, Color(1.0, 0.99, 0.92, 0.0)],
 		])
-		_add_blink_track(anim, "Skeleton/Root/Hip/Chest/Head/BlinkOverlay", 3.10)
+		if _blink_sprite != null:
+			_add_blink_track(anim, "Skeleton/Root/Hip/Chest/Head/BlinkOverlay", 3.10)
 
 	var lib := AnimationLibrary.new()
 	lib.add_animation(&"idle", anim)

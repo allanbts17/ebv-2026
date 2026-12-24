@@ -378,3 +378,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** Por decisión de Allan, la versión de referencia es la Reina-Valera 1960. En el juego y en la planificación: `N3-P5-E1` usa solo palabras de Juan 14:15 y su pista ya no da la respuesta; `N5-P3-E2` cita Juan 6:35 con el texto exacto; `N1-P5-E2` separa el lema de la cita de Salmos 46:10; `N2-P1-E3` parafrasea Éxodo 25:22 sin comillas; `N5-P1-E1` cita solo «trigo de los cielos» (Salmos 78:24); en `N3-P4-E2` el agua baja de la cumbre al campamento.
 - **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
 - **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).
+
+## 2026-12-24 · Migración visual vectorial — etapa 1
+
+- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
+- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
+- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
+- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
