@@ -21,15 +21,7 @@ firebase login:list
 - **Cambios sin commit o sin subir:** no impiden publicar, pero dilo: esa versión no se podría reconstruir desde GitHub. Sugiere `/commit`.
 - **`DEBUG_OPTION`:** en `true` es normal durante el desarrollo. No lo cambies por tu cuenta; muestra su estado en la confirmación. Si Allan dice que es la salida oficial, sigue antes el punto «Al compartir el juego» de `docs/PENDIENTES.md`.
 - **Sin sesión de Firebase:** pide a Allan que ejecute `firebase login` en su terminal. No manejes sus credenciales.
-- **Pruebas:** si el juego cambió y no se han pasado en esta conversación con el código actual, ejecútalas antes de exportar, en segundo plano (unos 3 minutos). Tres a la vez es el máximo de este proyecto:
-
-```bash
-export G="${GODOT:-$HOME/Downloads/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe}"
-one(){ n=$(basename "$1" .tscn); o=$(timeout 200 "$G" --path . "res://$1" 2>&1); echo "$n $(grep Resultado <<<"$o")"; grep -E 'FALLA|SCRIPT ERROR' <<<"$o" | head -5; }
-export -f one; ls tests/*/*.tscn | xargs -P3 -I{} bash -c 'one {}'
-```
-
-Una falla aislada puede ser un toque perdido entre ventanas: repite esa prueba sola tres veces. Si vuelve a fallar, detente y explícalo. Una línea sin «Resultado» también es una falla.
+- **Pruebas:** no ejecutes las pruebas del juego (`tests/`) al publicar; Allan no las quiere en este paso. Si no se han pasado con el código actual, dilo en una línea en la confirmación, sin ofrecer ejecutarlas.
 
 ## 2. Exportar y comprobar
 
