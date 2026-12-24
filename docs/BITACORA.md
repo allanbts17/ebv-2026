@@ -316,3 +316,14 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** El commit `e880097` está publicado en https://ebv-2027.web.app. Incluye los diálogos de Emma y Lucca, el modo debug con los laboratorios y la protección del avance (H03/H04).
 - **Verificación.** Pasan las 28 pruebas a la primera. La exportación (53,6 MB) carga sin errores en un navegador oculto con tamaño de celular, y los 15 archivos publicados coinciden con los locales.
 - **Pendiente.** Probar en celulares reales los diálogos y la lectura del avance guardado con la versión anterior. Faltan 27 voces y 12 expresiones. `DEBUG_OPTION` sigue en `true`: el modo debug está visible para todos.
+
+## 2026-12-23 · Integración de los arreglos de QA en `main`
+
+- **Ramas.** `qa/fix-trivia-validation` (M02–M04), `qa/fix-headless-ci` (M06), `qa/refactor-game-flow` (L02) y `qa/verify-all-fixes` (solo aportaba el informe).
+- **Cambio sobre M02.** La rama daba el toque al centro más cercano. En `N3-P4-E3` Difícil, la punta de las llamas pasaba a contar como «Nube espesa». Ahora gana la zona más pequeña y el centro más cercano solo desempata zonas iguales. Las pruebas de contenido y de validación siguen esta regla.
+- **Conflictos.** En `GameFlow`, `GameProfile` asume también los diálogos vistos y su limpieza al activar el modo debug; los laboratorios se conservan. En la bitácora se mantienen las entradas de ambos lados.
+- **Problema sin conflicto.** Con una expedición no válida, activar el modo debug habría fallado por no haber avance cargado. Corregido y con prueba.
+- **Verificación.** Godot 4.8 en Windows: pasan las 29 escenas con ventana real y también sin ventana con `tools/run_qa.py`. En el paquete exportado con el preset PWA, los 150 ejercicios son válidos y crean su vista.
+- **GitHub Actions.** `.github/workflows/qa.yml` ejecuta las pruebas en cada push a `main`, `qa/**` y `fix/**`, y en cada pull request. No publica el juego.
+- **Omitida.** `exp/portada-animada-shader`: es una función nueva.
+- **Pendiente.** Probar en celulares reales. La versión publicada no incluye estos cambios.
