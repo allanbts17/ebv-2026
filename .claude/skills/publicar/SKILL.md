@@ -72,4 +72,4 @@ Da la dirección, qué incluye y el resultado de la verificación. Recuerda lo q
 - **La dirección de prueba** guarda su propio avance, separado del de la oficial.
 - **Para volver atrás:** consola de Firebase → Hosting → historial de versiones → revertir.
 
-Si se publicó en la oficial, añade una entrada breve en `docs/BITACORA.md` (fecha, commit, resultado de la verificación y pendientes). Queda sin commit; dilo.
+No actualices `docs/BITACORA.md` al publicar; Allan no lo necesita. Hazlo solo si lo pide.
