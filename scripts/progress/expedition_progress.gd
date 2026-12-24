@@ -12,6 +12,7 @@ extends RefCounted
 ## - Con todos los sellos se puede abrir la Carta Sellada. Abrirla queda guardado: después su
 ##   mensaje se consulta sin volver a colocar los sellos.
 ## - Cada escena de diálogo aparece sola una vez.
+## - El mejor puntaje de cada punto y el intento a medias van en `scores`; no desbloquean nada.
 ## Cada dificultad tiene su propio avance: `difficulty` dice qué ejercicios cuenta.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
@@ -24,6 +25,7 @@ const KEY_COMPLETED := "completed"
 static var unlock_all: bool = false
 
 var difficulty: StringName = Difficulty.JUNIOR
+var scores := ScoreBook.new()
 
 ## Clave «nivel/punto» → { "done": int, "completed": bool }.
 var _points: Dictionary[String, Dictionary] = {}
@@ -203,7 +205,50 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 	return true
 
 
-## Los diálogos vistos no cuentan como avance.
+## Se acabó el tiempo: el punto vuelve a empezar desde su primer ejercicio. Un punto ya completado
+## no se pierde.
+func restart_point(level: LevelData, point_index: int, run: PointRun) -> void:
+	if is_point_completed(level, point_index):
+		return
+	var key := point_key(level, point_index)
+	_points.erase(key)
+	scores.set_run(key, run)
+
+
+# --- Puntaje ----------------------------------------------------------------------
+
+## El mejor puntaje del punto; 0 si no tiene, como los completados antes de que hubiera puntaje.
+func get_point_score(level: LevelData, point_index: int) -> int:
+	return scores.get_best(point_key(level, point_index)) if is_point_completed(level, point_index) else 0
+
+
+func get_point_stars(level: LevelData, point_index: int) -> int:
+	return ScoringRules.load_default().get_stars(get_point_score(level, point_index),
+			level.get_point_for(point_index, difficulty).get_exercise_count())
+
+
+func get_level_score(level: LevelData) -> int:
+	var total := 0
+	for point_index in level.get_point_count():
+		total += get_point_score(level, point_index)
+	return total
+
+
+func get_level_stars(level: LevelData) -> int:
+	var total := 0
+	for point_index in level.get_point_count():
+		total += get_point_stars(level, point_index)
+	return total
+
+
+func get_total_score(expedition: ExpeditionData) -> int:
+	var total := 0
+	for level in expedition.levels:
+		total += get_level_score(level)
+	return total
+
+
+## Los diálogos vistos y los puntajes no cuentan como avance.
 func is_empty() -> bool:
 	return _points.is_empty() and _delivered_seals.is_empty() and not _letter_opened
 
@@ -216,8 +261,9 @@ func to_dict() -> Dictionary:
 
 ## Descarta las entradas mal formadas en lugar de fallar: un archivo dañado no debe impedir jugar.
 static func from_dict(source: Dictionary, delivered_seals: Array = [], letter_opened: bool = false,
-		seen_dialogues: Array = []) -> ExpeditionProgress:
+		seen_dialogues: Array = [], saved_scores: Variant = null) -> ExpeditionProgress:
 	var progress := ExpeditionProgress.new()
+	progress.scores = ScoreBook.from_dict(saved_scores)
 	progress._letter_opened = letter_opened
 	for level_id: Variant in delivered_seals:
 		if level_id is String:
@@ -256,6 +302,7 @@ func replace_with(other: ExpeditionProgress) -> void:
 	_delivered_seals = other._delivered_seals.duplicate()
 	_letter_opened = other._letter_opened
 	_seen_dialogues = other._seen_dialogues.duplicate()
+	scores = other.scores.copy()
 
 
 ## Solo conserva la cadena válida de puntos desbloqueados. Una entrada incoherente se vuelve
@@ -263,6 +310,8 @@ func replace_with(other: ExpeditionProgress) -> void:
 func sanitize_for_levels(levels: Array[LevelData]) -> void:
 	var valid_points: Dictionary[String, Dictionary] = {}
 	var valid_seals: Dictionary[String, bool] = {}
+	var completed: Array[String] = []
+	var pending: Array[String] = []
 	var unlocked := true
 	for level in levels:
 		if level == null or not unlocked:
@@ -271,15 +320,19 @@ func sanitize_for_levels(levels: Array[LevelData]) -> void:
 		for index in level.get_point_count():
 			var entry := _entry(level, index)
 			if entry.is_empty():
+				pending.append(point_key(level, index))
 				unlocked = false
 				break
 			valid_points[point_key(level, index)] = entry
 			if not bool(entry[KEY_COMPLETED]):
+				pending.append(point_key(level, index))
 				unlocked = false
 				break
+			completed.append(point_key(level, index))
 		if unlocked and _delivered_seals.has(String(level.id)):
 			valid_seals[String(level.id)] = true
 	_points = valid_points
+	scores.keep_only(completed, pending)
 	_delivered_seals = valid_seals
 	_letter_opened = _letter_opened and unlocked and not levels.is_empty()
 
