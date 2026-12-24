@@ -327,3 +327,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **GitHub Actions.** `.github/workflows/qa.yml` ejecuta las pruebas en cada push a `main`, `qa/**` y `fix/**`, y en cada pull request. No publica el juego.
 - **Omitida.** `exp/portada-animada-shader`: es una función nueva.
 - **Pendiente.** Probar en celulares reales. La versión publicada no incluye estos cambios.
+
+## 2026-12-23 · Publicación con los arreglos de QA
+
+- **Resultado.** El commit `d6d18ad` está publicado en https://ebv-2027.web.app. Incluye los arreglos M02–M04 y L02.
+- **Verificación.** La exportación (53,6 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas no se completaron al publicar; las 29 habían pasado al integrar los arreglos.
+- **Skill.** Por decisión de Allan, `/publicar` ya no ejecuta las pruebas del juego.
+- **Pendiente.** Probar en celulares reales, también la lectura del avance guardado con versiones anteriores. `DEBUG_OPTION` sigue en `true`.
