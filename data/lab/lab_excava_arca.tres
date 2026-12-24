@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExcavationExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/excavation_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_brujula.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lupa.png" id="t2"]
+
+[resource]
+script = ExtResource("1_data")
+item_names = PackedStringArray("Brújula", "Vara de Aarón", "Lupa")
+item_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2")])
+correct_index = 1
+prompt = "[Prueba] Desentierra lo que se guardó dentro del Arca."
+hint = "Floreció en una sola noche."
+explanation = "La vara de Aarón floreció y se guardó en el Arca."

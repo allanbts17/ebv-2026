@@ -1,0 +1,150 @@
+extends NewTriviaFlowTest
+## Recorre las pruebas nuevas de mecanismo: candado, excavación y flujo de agua.
+## Ejecutar: godot --path . res://tests/lab/new_mechanism_flow_test.tscn (capturas «nueva_»).
+
+
+func _run() -> void:
+	_check_water_rules()
+	await _frames()
+	await _walk_lock()
+	await _walk_excavation()
+	await _walk_water()
+	_run_finished = true
+
+
+func _check_water_rules() -> void:
+	_check(WaterPathBoard.turn_openings(WaterPathBoard.LEFT, 1) == WaterPathBoard.TOP, "agua: girar lleva la izquierda hacia arriba")
+	for sample in _lab.new_samples:
+		if not sample is WaterPathExerciseData:
+			continue
+		var board := WaterPathBoard.new(sample)
+		var guard := 60
+		while not board.is_solved() and guard > 0:
+			board.rotate_tile(board.next_wrong_cell())
+			guard -= 1
+		_check(board.is_solved(), "agua: seguir la ayuda resuelve «%s»" % sample.resource_path.get_file())
+	var blocked := (_lab.new_samples[_new_index("agua_corta")] as WaterPathExerciseData).duplicate() as WaterPathExerciseData
+	var tiles := blocked.tiles.duplicate()
+	tiles[3] = WaterPathBoard.Tile.ROCK
+	tiles[5] = WaterPathBoard.Tile.ROCK
+	blocked.tiles = tiles
+	_check(not blocked.is_valid(), "agua: rechaza un tablero sin camino")
+
+
+# --- Candado -------------------------------------------------------------------
+
+func _walk_lock() -> void:
+	await _open_new("candado_salmo")
+	var view := _view() as CombinationLockExerciseView
+	await _screenshot("nueva_29_candado")
+	_check(_primary().disabled, "«Listo» espera a que se gire una rueda")
+	_check(range(4).all(func(index: int) -> bool: return not view._is_wheel_right(index)), "ninguna rueda empieza resuelta")
+	await _turn_to_solution(0)
+	await _press_primary()
+	_check(_is_wrong() and view.get_wheels()[0].state == LockWheel.State.CORRECT and view.get_wheels()[1].state == LockWheel.State.WRONG,
+			"comprobar fija la rueda correcta y marca las demás")
+	_check(_primary().disabled, "no se comprueba dos veces lo mismo")
+	await _wait(0.4)
+	await _screenshot("nueva_30_candado_error")
+	var fixed := view.get_wheels()[0].selected
+	await _click(view.get_wheels()[0].get_down_button())
+	_check(view.get_wheels()[0].selected == fixed, "la rueda correcta no se mueve")
+	var window := view.get_wheels()[1]._window
+	var before := view.get_wheels()[1].selected
+	await _drag([_at(window, window.size * Vector2(0.5, 0.7)), _at(window, window.size * Vector2(0.5, 0.7) - Vector2(0, 60))])
+	_check(view.get_wheels()[1].selected == posmod(before + 1, 4), "deslizar gira la rueda")
+	if view._is_wheel_right(1):
+		await _click(view.get_wheels()[1].get_down_button())
+	await _press_primary()
+	await _press_help()
+	_check(HintOutline.is_marked(view.get_wheels()[1]), "la ayuda señala la siguiente rueda")
+	await _screenshot("nueva_31_candado_ayuda")
+	for index in range(1, 4):
+		await _turn_to_solution(index)
+	await _press_primary()
+	await _wait(0.7)
+	await _screenshot("nueva_32_candado_abierto")
+	await _check_solved("candado")
+	await _open_new("candado_santuario")
+	await _screenshot("nueva_33_candado_tres")
+
+
+func _turn_to_solution(index: int) -> void:
+	var view := _view() as CombinationLockExerciseView
+	var guard := 6
+	while not view._is_wheel_right(index) and guard > 0:
+		await _click(view.get_wheels()[index].get_down_button())
+		guard -= 1
+
+
+# --- Excavación ----------------------------------------------------------------
+
+func _walk_excavation() -> void:
+	await _open_new("excava_arca")
+	var view := _view() as ExcavationExerciseView
+	await _screenshot("nueva_34_excavacion")
+	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
+	_check(not _round().is_solved() and not view.get_mounds()[1].is_excavated(), "tocar un montículo cubierto no responde")
+	await _dig(0)
+	_check(view.get_mounds()[0].is_excavated() and not _is_wrong() and not _round().is_solved(), "frotar desentierra sin responder")
+	await _dig(2, 0.55)
+	await _screenshot("nueva_35_excavacion_medias")
+	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
+	_check(_is_wrong(), "elegir el equivocado es un error")
+	await _screenshot("nueva_36_excavacion_error")
+	await _wait_round_guard()
+	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
+	await _press_help()
+	_check(HintOutline.is_marked(view.get_mounds()[1]), "la ayuda señala el montículo correcto")
+	await _wait_round_guard()
+	await _dig(1)
+	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
+	await _wait(0.4)
+	await _screenshot("nueva_37_excavacion_final")
+	await _check_solved("excavación")
+	await _open_new("excava_luz")
+	await _screenshot("nueva_38_excavacion_cuatro")
+
+
+func _dig(index: int, part: float = 1.0) -> void:
+	var mound := (_view() as ExcavationExerciseView).get_mounds()[index]
+	var points: Array[Vector2] = []
+	for row in 5:
+		var y := mound.size.y * part * (0.1 + row * 0.17)
+		points.append(_at(mound, Vector2(12.0 if row % 2 == 0 else mound.size.x - 12.0, y)))
+		points.append(_at(mound, Vector2(mound.size.x - 12.0 if row % 2 == 0 else 12.0, y)))
+	await _drag(points, 4)
+	await _wait(0.4)
+
+
+# --- Agua ----------------------------------------------------------------------
+
+func _walk_water() -> void:
+	await _open_new("agua_perdon")
+	var view := _view() as WaterPathExerciseView
+	var board := view.get_board()
+	await _screenshot("nueva_39_agua")
+	_check(board.get_wet_cells() == [0], "el agua empieza en la primera loseta")
+	await _click(view._tiles[6])
+	_check(view._turn_count == 0, "la roca no gira")
+	for i in WaterPathExerciseView.TURNS_BEFORE_HELP:
+		await _click(view._tiles[12])
+	_check(not _help().disabled and not _is_wrong(), "tras muchos giros ofrece ayuda, sin marcar errores")
+	await _press_help()
+	_check(HintOutline.is_marked(view._tiles[board.next_wrong_cell()]), "la ayuda señala una loseta del camino")
+	var guard := 40
+	while not board.is_solved() and guard > 0:
+		await _click(view._tiles[board.next_wrong_cell()])
+		if guard == 36:
+			await _wait(0.3)
+			await _screenshot("nueva_40_agua_a_medias")
+		guard -= 1
+	await _wait(0.9)
+	await _screenshot("nueva_41_agua_final")
+	await _check_solved("agua")
+	await _open_new("agua_corta")
+	await _screenshot("nueva_42_agua_corta")
+	await _resize_window(WIDE_SIZE)
+	await _screenshot("nueva_43_agua_ancha")
+	_check_round_fits("agua ancha")
+	await _resize_window(PORTRAIT_SIZE)

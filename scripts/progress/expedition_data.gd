@@ -16,6 +16,10 @@ extends Resource
 ## La Carta Sellada que se abre con los sellos de todos los niveles.
 @export var letter: SealedLetterData
 
+@export_group("Diálogos")
+## Escenas de Emma y Lucca. Opcional: sin ellas el recorrido es el mismo.
+@export var dialogues: DialogueCatalog
+
 
 func get_level_count() -> int:
 	return levels.size()
@@ -29,6 +33,8 @@ func is_valid() -> bool:
 	if levels.is_empty() or map_background == null or map_heights.size() != levels.size():
 		return false
 	if letter == null or not letter.is_valid(levels.size()):
+		return false
+	if dialogues != null and not dialogues.is_valid():
 		return false
 	var ids := {}
 	for level in levels:

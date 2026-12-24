@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogos/emma.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/lucca.tres" id="4"]
+
+[sub_resource type="Resource" id="linea_01"]
+script = ExtResource("2")
+speaker = ExtResource("3")
+expression = &"alegre"
+text = "¡Qué fresquito se siente aquí! Bienvenidos al Oasis Escondido."
+
+[sub_resource type="Resource" id="linea_02"]
+script = ExtResource("2")
+speaker = ExtResource("4")
+expression = &"carino"
+text = "¡Toma agua y descansa un segundo! ¿Sabes? Aquí vamos a descubrir que los mejores líderes son los que ayudan a los demás: ¡vamos por el sello del [b]Servicio[/b]!"
+
+[resource]
+script = ExtResource("1")
+id = &"n4_inicio"
+closing_text = "¡Vamos!"
+lines = Array[ExtResource("2")]([SubResource("linea_01"), SubResource("linea_02")])

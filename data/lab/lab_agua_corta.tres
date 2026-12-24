@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WaterPathExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/water_path_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+columns = 3
+rows = 3
+tiles = PackedInt32Array(2, 2, 1, 1, 0, 1, 2, 2, 1)
+rotations = PackedInt32Array(3, 0, 0, 1, 0, 0, 1, 0, 0)
+start_column = 1
+goal_column = 1
+prompt = "[Prueba] Lleva el agua hasta el árbol seco."
+hint = "Sigue el canal desde el manantial."
+explanation = "El agua llegó y el árbol volvió a florecer."

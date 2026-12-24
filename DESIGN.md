@@ -147,6 +147,8 @@ Las seis auxiliares quedan aprobadas. Pantallas adicionales de carga u otras sit
 
 **Pantallas auxiliares en Godot (pendiente de aprobación visual lo que difiere del prototipo).** Por decisión de Allan, la dificultad no va en la portada: se elige en «Opciones», junto con los sonidos y la lectura en voz alta. La portada lleva «Cómo jugar» y «Opciones», azules y en una fila, bajo «¡A explorar!». En el punto, la cabecera cambia «Volver» por «Pausa»; desde ella se abren «Ajustes de audio» (sin dificultad) y la confirmación de salida. «Cómo jugar» termina en la Carta Sellada en lugar del cofre.
 
+**Diálogos de Emma y Lucca (disposición con los dos personajes elegida por Allan; ventana, letra y ritmo pendientes de su prueba).** Ventana crema de hasta 660 px, borde dorado y sombra, sobre un velo marrón al 45 %. Lucca a la izquierda y Emma a la derecha, como en la portada, visibles de la cabeza a la cadera; quien escucha se atenúa y se encoge un poco. Cápsula con el nombre: azul para Lucca y coral para Emma, texto blanco. Texto Baloo 2 de 30 px que se va escribiendo, con cinco líneas reservadas para que la ventana no cambie de alto. Botón dorado «Siguiente» («¡Vamos!» o «Continuar» al final), neutro «Repetir» solo si hay voz y «Saltar» arriba a la derecha. Todo se ajusta en `data/dialogos/estilo_dialogo_default.tres`; hay dos disposiciones alternativas en `scenes/lab/dialogue_lab.tscn`.
+
 **Referencias vivas**
 - [Muestra visual de componentes](https://ebv-2026-muestra-visual.celestialsloth32.chatgpt.site/): identidad y recursos.
 - [Prototipo de pantallas](https://ebv-2026-pantallas.celestialsloth32.chatgpt.site/): revisión de composición; muestra las nuevas pantallas a medida que se diseñan. Los HTML archivados en `docs/design/prototypes/` conservan las referencias aprobadas.
@@ -185,3 +187,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.9 (2026-12-17):** actualización documental para alinear `docs/CLAUDE.md` con la identidad y todos los diseños aprobados; confirma los cinco fondos en el repositorio y el orden de integración progresiva. No modifica decisiones visuales, contenido ni lógica de Godot.
 
 - **0.10 (2026-12-22):** pantallas auxiliares integradas en Godot. El selector de dificultad pasa de la portada a «Opciones» por decisión de Allan, y la cabecera del ejercicio ofrece «Pausa».
+
+- **0.11 (2026-12-23):** ventana de diálogo de Emma y Lucca implementada en Godot, pendiente de aprobación visual.

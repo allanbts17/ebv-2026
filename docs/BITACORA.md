@@ -235,6 +235,38 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación visual y técnica.** Las 3 tripletas de `diferencias/` miden exactamente `1152×864` (4:3) y se comprobaron con mapas de diferencias: todas preservan la escena original con exactamente 3 cambios en Fácil y 5 en Difícil. Se documentaron las diferencias reales en `assets/trivias/README.md` (en `dif_sacerdote_arca_*` los cambios están en faja, cortinas, flecos de alfombra y cola del turbante). También se revisaron visualmente `pieza_vasija_barro`, `pieza_resplandor_divino`, `pieza_flores_almendro`, las 3 bases nuevas, `escena_arca_mal_acomodada`, `escena_salon_mandamientos`, `retrato_aaron` y `objeto_gafas_perdon`.
 - **Pendiente.** Solo **8 ilustraciones**, todas de Nivel 5: 4 piezas de `arma/` (`pieza_hojuelas_mana`, `pieza_vasija_mana_llena`, `pieza_tablas_juntas`, `pieza_vara_florecida`) y 4 objetos de `tarjetas/` (`objeto_tortas_cebada`, `objeto_biblia`, `objeto_mochila`, `objeto_lampara_aceite`). Efectos de sonido, animaciones de celebración, carga de los 150 ejercicios reales y pruebas Web/Android.
 
+## 2026-12-23 · Modo debug en «Opciones»
+
+- **Resultado.** «Opciones» ofrece «Modo debug»: abre todos los niveles y puntos, y «Saltar» (o la tecla N en PC) pasa al siguiente ejercicio. Publicado en https://ebv-2027.web.app para revisar en celulares.
+- **Flag.** `GameSettings.DEBUG_OPTION`, ahora en `true`. En `false` desaparece la opción y se apaga el modo donde haya quedado activado. **Ponerlo en `false` y volver a publicar antes de compartir el juego.**
+- **Arquitectura.** El ajuste activa `ExpeditionProgress.unlock_all`; el avance va en archivos `debug_…`, sin tocar el normal. Mientras el flag esté activo, el panel ocupa el lugar de la nota «Siempre puedes leer» y la brújula es algo menor.
+- **Verificación.** `tests/game/debug_mode_test.tscn` recorre los 150 ejercicios; pasan las otras cuatro pruebas del juego. Comprobado con toque emulado en la PWA.
+
+## 2026-12-23 · PWA publicada en Firebase Hosting
+
+- **Resultado.** El juego está en https://ebv-2027.web.app (proyecto `ebv-2027`, plan sin cambiar). Pasos para actualizarlo en `docs/Exportacion_Web.md`.
+- **Decisión.** Allan eligió el identificador, porque `ebv-2026` estaba ocupado. Los archivos se sirven con `no-cache` para que los dispositivos detecten las versiones nuevas.
+- **Verificación.** Los archivos servidos son idénticos a los exportados y la primera descarga ronda los 30 MB. Chrome con móvil emulado abre la dirección, la considera instalable y vuelve a abrirla sin red.
+- **Pendiente.** Instalar y probar en Android e iPhone reales. Decidir el plan de Firebase antes del evento, por el límite diario de descarga.
+
+## 2026-12-23 · Exportación Web y PWA
+
+- **Resultado.** `tools/exportar_web.ps1` genera `build/web/` (página) y `build/pwa/` (instalable y sin conexión), de unos 53 MB sin comprimir. Guía en `docs/Exportacion_Web.md`. Plantillas oficiales de Godot 4.8 instaladas en la PC original.
+- **Error corregido.** En el juego exportado las respuestas llegaban vacías: 140 de los 150 ejercicios eran inválidos. Los datos declaraban `@export var x: PackedStringArray = []`; ahora usan `PackedStringArray()`. El editor y las pruebas no lo muestran, así que el script de exportación se detiene si reaparece y borra `.godot/exported`, que conserva conversiones antiguas.
+- **Sin conexión.** La página de carga propia guarda el motor y los datos desde la primera visita y permite abrir la dirección de la carpeta (`/`) sin internet.
+- **Nombre e icono.** El proyecto pasa a llamarse «El Cofre de los Tesoros», como el logo. La carpeta de datos en Windows sigue siendo `EBV2026`, para conservar el avance y las capturas. Icono nuevo con el Arca y pantalla de carga con el logo; se retiró el icono de Godot.
+- **Verificación.** Chrome en Windows con toque emulado (412×915) y ventana ancha (1280×720): ambas versiones cargan sin errores del juego y Chrome considera instalable la PWA. Con el servidor apagado tras la primera visita se abrió, se resolvió `N1-P1-E1` y, al cerrar y reabrir, continuó en el ejercicio 2. Pasan las 23 pruebas; `word_order_flow_test` perdió un toque en la primera ejecución, con otra ventana de Godot abriéndose a la vez, y pasó en las tres repeticiones.
+- **Pendiente.** Aprobación visual del icono y la pantalla de carga. Probar en Android e iPhone reales: instalación, toque, lectura en voz alta y botón «atrás». Los demás formatos no se han jugado en navegador.
+
+## 2026-12-23 · Cierre del banco visual: últimas 8 ilustraciones de Nivel 5 (73 / 73)
+
+- **Resultado.** Se generaron, convirtieron a PNG, importaron a `512 px` (WebP 0.85) y conectaron en `data/expedicion/nivel_5/` las últimas **8 ilustraciones** pendientes de Nivel 5:
+  - `arma/` (4 piezas 1:1 con fondo blanco extraído a transparencia real y recortes `AtlasTexture` en `n5_p5_e3_facil.tres` y `n5_p5_e3_dificil.tres`): `pieza_hojuelas_mana.png` (`78.3 %` trans.), `pieza_vasija_mana_llena.png` (`74.1 %`), `pieza_tablas_juntas.png` (`39.9 %`, números romanos `I–IV` / `V–X` exactos) y `pieza_vara_florecida.png` (`81.8 %`).
+  - `tarjetas/` (4 objetos 1:1 sobre fondo crema `#FFF8E7`, conectados en `n5_p1_e1_dificil.tres` y `n5_p3_e1_dificil.tres`): `objeto_tortas_cebada.png`, `objeto_biblia.png`, `objeto_mochila.png` y `objeto_lampara_aceite.png`.
+- **Limpieza.** Sin referencias restantes, se retiraron los 8 archivos provisionales equivalentes (y sus `.import`) de `assets/provisional/` (quedan solo `canasta-prueba.svg`, `semaforo_verde.svg` y `semaforo_rojo.svg`). Se actualizaron `assets/provisional/README.md`, `assets/trivias/README.md` y `docs/CLAUDE.md`.
+- **Verificación.** Conteo final en `assets/trivias/`: **73 / 73 PNG** (`diferencias/`: 9, `escenas/`: 8, `arma/`: 20, `tarjetas/`: 36). En Godot 4.8, `tests/content/contenido_nivel_5_test.tscn` pasó completo (código de salida `0`, `0` errores de script) y se revisaron visualmente las capturas `contenido_n5_p1_e1_dificil`, `contenido_n5_p3_e1_dificil`, `contenido_n5_p5_e3_facil_resuelto` y `contenido_n5_p5_e3_dificil_resuelto`.
+- **Pendiente.** Efectos de sonido, animaciones de celebración y pruebas Web/Android (paso 7).
+
 ## 2026-12-22 · Expedición real: 150 ejercicios cargados
 
 - **Resultado.** `data/expedicion/` (con README) reúne los cinco niveles con sus 150 ejercicios, un archivo por ejercicio con el código del guion. `game.tscn` abre esta expedición. La de prueba se conserva para las pruebas de `tests/game/`.
@@ -246,3 +278,79 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/content/` es nueva: juega con clics los 30 ejercicios de cada nivel y comprueba en vertical y en ancho que la plantilla y los textos caben y que cada objetivo responde en su lugar. Pasan los cinco niveles, las cuatro pruebas del juego, `theme_test` y las trece del laboratorio, de tres en tres. En una ejecución falló un «Pareo» de Nivel 5 y no se repitió en las siguientes; coincide con los clics perdidos entre ventanas ya anotados, sin causa confirmada.
 - **Pruebas en paralelo.** `point_flow_test` falló al ejecutarse junto a otras porque todas las del laboratorio borraban el mismo archivo de avance. Ahora cada una usa el suyo. Además, las esperas entre toques usan tiempo real (`FlowTestBase._wait`): con un fotograma atascado, un temporizador de 170 ms duraba 16 ms y el juego descartaba el toque siguiente como doble. Eso explica los clics perdidos de «Cuenta y reparte»; el juego no tenía el defecto.
 - **Pendiente.** Arte definitivo de las 8 imágenes y del semáforo. Dibujos de situaciones y acciones en «¿Qué harías tú?», hoy solo con texto. Exportación Web/PWA y prueba táctil en Android.
+
+## 2026-12-23 · Correcciones de QA: H03 y H04
+
+- **Rama:** `fix/qa-progress-integrity`, basada en `main` en `e84e36868143565b7f4501faac1697ae3b447181` (arte final de Nivel 5). Sin cambios directos a `main` ni a `qa/audit`.
+- **H03 (High):** al cargar, se valida el avance contra los niveles y ejercicios reales de cada dificultad. Una entrada imposible (por ejemplo, `done=999`, cantidad negativa/fraccionaria o un punto completado con contador parcial) no deja al niño atrapado. Se conservan los puntos previos válidos; se reinicia el punto afectado y se descartan los avances posteriores que dependían de él, los sellos no ganados y la apertura de carta sin requisitos. No se modifica el archivo al leerlo: se guarda el estado saneado en el siguiente guardado exitoso.
+- **H04 (High):** los ejercicios, la entrega de sellos y la apertura de la Carta Sellada se confirman en memoria y en pantalla solo después de guardar correctamente. Se escribe y comprueba un archivo temporal en el mismo directorio antes de reemplazar el anterior, sin borrarlo previamente. Al fallar aparece «No se pudo guardar», con posibilidad de reintentar sin perder la respuesta acertada. Tampoco se avanza al confirmar la salida de un punto si no se pudo guardar. El laboratorio aplica la misma regla.
+- **Regresión:** nueva escena `tests/game/progress_integrity_test.tscn` con 52 comprobaciones: corrupción semántica en ambas dificultades, conservación de progreso válido, escritura/renombrado fallidos, reintento, salida, sellos y carta. Se ejecutaron también las 23 escenas existentes (contenido, juego, laboratorio y tema): 24 suites, 2.936 comprobaciones exitosas y 0 fallos de aserción o de script.
+- **Entorno:** Godot 4.8 en Linux headless. Se omitieron únicamente las capturas gráficas en una copia de trabajo temporal para poder ejecutar las pruebas; ese cambio no forma parte de la rama. El resultado no acredita revisión visual, persistencia del navegador ni Android/Windows real, ni durabilidad ante corte eléctrico. Pendiente repetir en los destinos de exportación.
+- **Integración en `main` (2026-12-23):** conflicto en `GameFlow._load_progress()` con el modo debug, que juega en cualquier orden: su avance, en archivo aparte, no se sanea al cargar (comprobación nueva en `debug_mode_test`). Las 25 escenas de prueba pasan en Windows con ventana real. Pendiente comprobar el guardado en el navegador y en Android.
+
+## 2026-12-23 · Cierre de correcciones pendientes de la auditoría QA
+
+- **Base:** main `8fd0d4c` (posterior a la corrida 03); H03, H04 y L03 ya estaban integrados y fueron revalidados.
+- **Ramas:** `qa/fix-trivia-validation` (M02–M04); `qa/fix-headless-ci` (M06); `qa/refactor-game-flow` (L02, basada en la primera por GameFlow). `qa/verify-all-fixes` integra las propuestas únicamente para comprobarlas. Sin cambios directos a main.
+- **Evidencia:** 26/26 suites, 2.983 comprobaciones correctas, cero fallos o errores de script en Godot 4.8 headless. Exportación PCK del preset Web: 150 ejercicios válidos y sus 150 vistas instanciadas desde el paquete. Se mantienen pendientes pruebas físicas, voz y guardado en dispositivos y navegador.
+- **Informe:** [QA_CORRECCIONES_2026-12-23.md](QA_CORRECCIONES_2026-12-23.md), con estado de los 13 hallazgos, commits, comprobaciones y enlaces a GitHub Actions.
+
+## 2026-12-23 · Sistema de diálogos de Emma y Lucca
+
+- **Resultado.** Las 12 escenas del guion (27 líneas) aparecen en el juego: presentación al entrar al mapa, inicio y cierre de cada nivel, y despedida tras la Carta Sellada. Cada una sale una vez por dificultad y queda vista al terminarla o saltarla. Laboratorio en `scenes/lab/dialogue_lab.tscn`, con tres disposiciones de los retratos.
+- **Arquitectura.** Datos en `scripts/dialogue/` y `data/dialogos/`; ventana en `scenes/dialogue/`. `ExpeditionData.dialogues` es opcional: sin catálogo, el recorrido no cambia. `GameFlow` decide cuándo aparece cada escena. El avance pasa a la versión 5 (`seen_dialogues`) y lee los archivos anteriores. Bus de audio `Voice`, dentro de `Master`.
+- **Recursos por nombre.** Las voces y expresiones se conectan solas al dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README. Comprobado también en un paquete exportado, con archivos de muestra.
+- **Decisiones.** Lucca ya no menciona la lupa, porque en el dibujo la lleva Emma. Las expresiones del guion se agrupan en 12 dibujos. Silenciar los sonidos también calla las voces. Si no se puede guardar que una escena se vio, no se interrumpe al niño.
+- **Verificación.** Godot 4.8 (Windows, ventana real). Pruebas nuevas: `dialogue_flow_test`, `dialogue_script_test` (cada línea en vertical, alargado y ancho) y `dialogue_test`. Pasan las 28 escenas de prueba. `point_flow_test` falló una vez («pasado el instante, el ejercicio responde») al ejecutarse junto a otras y mientras se copiaba el proyecto; pasó sola en cuatro repeticiones, sin causa confirmada.
+- **Pendiente.** Aprobación visual y del guion, 12 expresiones y 27 voces (Allan). Probar las voces en navegador, Android e iPhone cuando existan. La versión publicada en Firebase no incluye este cambio.
+
+## 2026-12-23 · Laboratorios dentro del juego
+
+- **Resultado.** Con «Modo debug» activado, «Opciones» muestra «Laboratorios», que abre el de trivias y el de diálogos y permite volver. No cambian el avance del juego.
+- **Exportación.** Los presets Web y PWA ya incluyen los laboratorios (unos 300 KB) para probarlos en dispositivos. Sin ellos o con `DEBUG_OPTION` en `false`, el botón no aparece. Hay que volver a excluirlos en la versión final (`docs/PENDIENTES.md`, sección 8).
+- **Decisiones de Allan.** Guion de diálogos aprobado y disposición con los dos personajes.
+- **Verificación.** De las 28 pruebas, 27 pasan a la primera. `pairing_flow_test` falló una vez al ejecutarse junto a otras (se perdió un toque y arrastró 9 comprobaciones) y pasó en 11 repeticiones: 2 sola y 9 de tres en tres. Sospecha sin confirmar: otra ventana de prueba que se abre entre pulsar y soltar quita el foco.
+
+## 2026-12-23 · Publicación con diálogos y modo debug
+
+- **Resultado.** El commit `e880097` está publicado en https://ebv-2027.web.app. Incluye los diálogos de Emma y Lucca, el modo debug con los laboratorios y la protección del avance (H03/H04).
+- **Verificación.** Pasan las 28 pruebas a la primera. La exportación (53,6 MB) carga sin errores en un navegador oculto con tamaño de celular, y los 15 archivos publicados coinciden con los locales.
+- **Pendiente.** Probar en celulares reales los diálogos y la lectura del avance guardado con la versión anterior. Faltan 27 voces y 12 expresiones. `DEBUG_OPTION` sigue en `true`: el modo debug está visible para todos.
+
+## 2026-12-23 · Integración de los arreglos de QA en `main`
+
+- **Ramas.** `qa/fix-trivia-validation` (M02–M04), `qa/fix-headless-ci` (M06), `qa/refactor-game-flow` (L02) y `qa/verify-all-fixes` (solo aportaba el informe).
+- **Cambio sobre M02.** La rama daba el toque al centro más cercano. En `N3-P4-E3` Difícil, la punta de las llamas pasaba a contar como «Nube espesa». Ahora gana la zona más pequeña y el centro más cercano solo desempata zonas iguales. Las pruebas de contenido y de validación siguen esta regla.
+- **Conflictos.** En `GameFlow`, `GameProfile` asume también los diálogos vistos y su limpieza al activar el modo debug; los laboratorios se conservan. En la bitácora se mantienen las entradas de ambos lados.
+- **Problema sin conflicto.** Con una expedición no válida, activar el modo debug habría fallado por no haber avance cargado. Corregido y con prueba.
+- **Verificación.** Godot 4.8 en Windows: pasan las 29 escenas con ventana real y también sin ventana con `tools/run_qa.py`. En el paquete exportado con el preset PWA, los 150 ejercicios son válidos y crean su vista.
+- **GitHub Actions.** `.github/workflows/qa.yml` ejecuta las pruebas en cada push a `main`, `qa/**` y `fix/**`, y en cada pull request. No publica el juego.
+- **Omitida.** `exp/portada-animada-shader`: es una función nueva.
+- **Pendiente.** Probar en celulares reales. La versión publicada no incluye estos cambios.
+
+## 2026-12-23 · Publicación con los arreglos de QA
+
+- **Resultado.** El commit `d6d18ad` está publicado en https://ebv-2027.web.app. Incluye los arreglos M02–M04 y L02.
+- **Verificación.** La exportación (53,6 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas no se completaron al publicar; las 29 habían pasado al integrar los arreglos.
+- **Skill.** Por decisión de Allan, `/publicar` ya no ejecuta las pruebas del juego.
+- **Pendiente.** Probar en celulares reales, también la lectura del avance guardado con versiones anteriores. `DEBUG_OPTION` sigue en `true`.
+
+## 2026-12-24 · Nueve pruebas dinámicas en el laboratorio
+
+- **Resultado.** El laboratorio de trivias tiene la sección «Pruebas nuevas», con 17 ejemplos ficticios de los 9 formatos de `docs/PLAN_NUEVAS_PRUEBAS.md` y un interruptor «Modo con pistas». No se usan en los niveles ni cambian los 150 ejercicios.
+- **Arquitectura.** Cada formato es un recurso, una vista y una línea en `VIEW_SCENES`. Canasta y burbujas comparten `ArcadeExerciseView`; la linterna extiende «Encuentra en la escena». `TriviaRound.with_clues` pasa el modo a la vista, y `TriviaExerciseView.offers_help()` permite ofrecer ayuda sin dos errores. Memorama y agua tienen sus reglas aparte de la interfaz (`MemoryBoard`, `WaterPathBoard`).
+- **Decisiones que precisan el plan.** Canasta y burbujas esperan el primer toque, para poder leer antes la consigna. En la linterna, tocar en la oscuridad solo mueve la luz; el error es tocar algo iluminado que no es objetivo. En el memorama solo cuenta como error olvidar una pareja ya vista. En el agua no hay errores: la ayuda aparece tras 14 giros. Con pistas, sello, excavación, candado y agua señalan el paso tras 4 segundos sin avanzar.
+- **Recursos.** Se reutilizan tarjetas, escenas y la canasta provisional; lo demás se dibuja por código. Sin sonidos: el juego aún no tiene efectos.
+- **Verificación.** Godot 4.8 en Windows. Tres suites nuevas (`new_action`, `new_puzzle` y `new_mechanism_flow_test`) recorren los 9 formatos con toques y arrastres; capturas revisadas. En la regresión sin ventana pasaron 29 de 32: `who_is_flow_test` dependía del largo del catálogo y se corrigió; `choice_flow_test` y `what_would_you_do_flow_test` fallaron una vez al tocar justo después de un error y pasaron en 4 repeticiones cada una, igual que en `main`, sin causa confirmada. Sin probar en celular ni en la versión web.
+- **Pendiente.** Prueba de Allan en celular. Ver `docs/PENDIENTES.md`, sección 2.
+
+## 2026-12-24 · Rompecabezas: comprobar al final
+
+- **Resultado.** Por decisión de Allan, el rompecabezas acepta piezas equivocadas y se comprueba con «Listo» cuando el tablero está lleno. Las correctas quedan fijas y las demás se marcan para seguir cambiándolas. Colocar una pieza sobre otra las intercambia.
+- **Verificación.** Solo `new_puzzle_flow_test`, por indicación de Allan.
+
+## 2026-12-24 · Publicación con las pruebas dinámicas
+
+- **Resultado.** https://ebv-2027.web.app sirve la versión del commit `b2dc75d`: añade las 9 pruebas dinámicas en los laboratorios del modo debug. Los niveles no cambian.
+- **Verificación.** La exportación (53,7 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas del juego no se han pasado completas con este código.
+- **Pendiente.** Probar las pruebas dinámicas en celulares reales. `DEBUG_OPTION` sigue en `true`.

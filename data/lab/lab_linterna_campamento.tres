@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LanternSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/lantern_search_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_campamento_mana.png" id="t0"]
+
+[resource]
+script = ExtResource("1_data")
+scene_image = ExtResource("t0")
+target_names = PackedStringArray("Hojuelas", "Canasta", "Sol naciente")
+target_areas = Array[Rect2]([Rect2(0.05, 0.71, 0.51, 0.25), Rect2(0.64, 0.58, 0.25, 0.34), Rect2(0.6, 0.19, 0.18, 0.15)])
+light_radius = 0.17
+darkness_opacity = 0.93
+prompt = "[Prueba] Está oscuro. Encuentra las hojuelas, la canasta y el sol."
+hint = "Busca en el suelo, junto a la tienda y en el cielo."
+explanation = "Cada mañana Dios enviaba el maná y el pueblo lo recogía."

@@ -80,7 +80,7 @@ func set_touch_areas(own: Rect2, all_areas: Array[Rect2]) -> void:
 
 
 func _has_point(point: Vector2) -> bool:
-	return Rect2(Vector2.ZERO, size).has_point(point) and ImageFitting.owns_point(point + position, _own_area, _all_areas)
+	return Rect2(Vector2.ZERO, size).has_point(point) and ImageFitting.owns_search_point(point + position, _own_area, _all_areas)
 
 
 func _draw() -> void:

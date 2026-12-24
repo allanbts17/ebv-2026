@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/expedicion/nivel_5_santuario.tres" id="7"]
 [ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="8"]
 [ext_resource type="Resource" path="res://data/carta/carta_sellada.tres" id="9"]
+[ext_resource type="Resource" path="res://data/dialogos/catalogo.tres" id="10"]
 
 [resource]
 script = ExtResource("1")
@@ -16,3 +17,4 @@ levels = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResourc
 map_background = ExtResource("8")
 map_heights = PackedFloat32Array(0.86, 0.7, 0.51, 0.315, 0.13)
 letter = ExtResource("9")
+dialogues = ExtResource("10")

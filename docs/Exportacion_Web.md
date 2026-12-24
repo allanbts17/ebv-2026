@@ -1,0 +1,48 @@
+# Exportación Web y PWA
+
+| Versión | Carpeta | Para qué |
+|---|---|---|
+| **Web** | `build/web/` | Página normal. Necesita conexión cada vez que se abre. |
+| **PWA** | `build/pwa/` | Se abre igual en el navegador y además se puede instalar y jugar sin conexión. |
+
+## Generarlas
+
+Una sola vez por PC: instalar las plantillas de Godot 4.8 (editor → *Editor → Administrar plantillas de exportación*).
+
+```powershell
+./tools/exportar_web.ps1                      # las dos
+./tools/exportar_web.ps1 -Preset PWA -Servir  # solo PWA y la abre en http://localhost:8060
+```
+
+Si Godot está en otra carpeta: `-Godot "C:\ruta\Godot_console.exe"`. `-Servir` necesita Python. También se puede exportar desde el editor (*Proyecto → Exportar*), pero el script limpia la caché de conversión y revisa un error que solo se nota en el juego exportado.
+
+`build/` no se guarda en git. No abras `index.html` con doble clic: el navegador lo bloquea; usa `-Servir` o publícalo.
+
+## Publicar
+
+La PWA está en **https://ebv-2027.web.app** (Firebase Hosting, proyecto `ebv-2027`, nombre visible «ebv-2026»; el identificador `ebv-2026` ya estaba ocupado). La configuración está en `firebase.json` y `.firebaserc`. Con Claude Code, `/publicar` exporta, comprueba, pide confirmación, sube y verifica; también ofrece una dirección de prueba temporal para el celular. A mano:
+
+```powershell
+./tools/exportar_web.ps1 -Preset PWA
+firebase deploy --only hosting
+```
+
+Cada dispositivo nuevo descarga unos 30 MB. El plan gratuito limita la descarga diaria (unos 360 MB según lo conocido; confirmar en la página de precios de Firebase), es decir, unos 12 dispositivos nuevos al día. Revisa el consumo en la consola y decide el plan de pago por uso antes del evento.
+
+En otro alojamiento: sube todo el contenido de la carpeta, con **HTTPS** y compresión para `.wasm`.
+
+## Instalar y usar sin conexión
+
+1. Abrir la dirección con internet y esperar a que aparezca la portada. Ya queda guardado.
+2. Android (Chrome): menú → *Instalar aplicación*. iPhone/iPad (Safari): *Compartir → Agregar a inicio*, y abrirla una vez desde el icono con internet.
+
+El avance se guarda en cada dispositivo y navegador; borrar los datos del sitio lo elimina.
+
+**Al publicar una versión nueva**, cada dispositivo debe abrir el juego con internet, cerrarlo por completo y **volver a abrirlo con internet**. La primera apertura todavía muestra la versión anterior; la segunda descarga la nueva. No publiques cambios justo antes de una actividad sin conexión.
+
+## Piezas
+
+- `export_presets.cfg`: perfiles «Web» y «PWA», sin hilos. Excluyen pruebas, laboratorio y expedición de prueba.
+- `web/pagina-juego.html`: pantalla de carga. En la PWA guarda el motor y los datos desde la primera visita (Godot lo hace en la segunda).
+- `web/sin-conexion.html`: aviso si se abre sin conexión antes de completar la descarga.
+- `web/icono-*.png`, `assets/branding/icono.png`, `assets/branding/pantalla-carga.png`: iconos con el Arca y logo de portada.

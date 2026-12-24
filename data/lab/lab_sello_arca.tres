@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_tablas_juntas.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_panes_proposicion.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lampara_aceite.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_tunica_lino.png" id="t5"]
+
+[resource]
+script = ExtResource("1_data")
+left_label = "Dentro del Arca"
+right_label = "Fuera del Arca"
+cards = PackedStringArray("Tablas de la Ley", "Panes de la proposición", "Maná", "Lámpara de aceite", "Vara de Aarón", "Túnica de lino")
+card_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5")])
+card_sides = PackedInt32Array(0, 1, 0, 1, 0, 1)
+prompt = "[Prueba] ¿Qué se guardó dentro del Arca?"
+hint = "Dentro del Arca hubo tres cosas."
+explanation = "Las tablas, el maná y la vara de Aarón se guardaron en el Arca (Hebreos 9:4)."

@@ -129,6 +129,13 @@ func _open_game() -> void:
 	await _frames()
 
 
+## Los mismos niveles sin las escenas de Emma y Lucca, que se prueban en `dialogue_test`.
+func _without_dialogues(source: ExpeditionData) -> ExpeditionData:
+	var copy := source.duplicate() as ExpeditionData
+	copy.dialogues = null
+	return copy
+
+
 ## Simula cerrar y volver a abrir el juego con los mismos archivos.
 func _reopen_game() -> void:
 	remove_child(_game)

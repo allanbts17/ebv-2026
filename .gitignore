@@ -1,3 +1,19 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exportaciones (tools/exportar_web.ps1)
+/build/*
+!/build/.gdignore
+
+# Firebase Hosting
+/.firebase/
+firebase-debug.log
+
+# Variables de entorno locales (API keys)
+.env
+.env.local
+
+# Documentos de referencia locales
+/.sources/
+

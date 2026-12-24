@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_moises.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_aaron.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_pastor.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_explorador.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_tablas_juntas.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_vara_aaron.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mochila.png" id="t6"]
+
+[resource]
+script = ExtResource("1_data")
+first_texts = PackedStringArray("Moisés", "Aarón", "Pastor", "Explorador")
+second_texts = PackedStringArray("Tablas", "Vara", "Ovejas", "Mochila")
+first_images = Array[Texture2D]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2"), ExtResource("t3")])
+second_images = Array[Texture2D]([ExtResource("t4"), ExtResource("t5"), null, ExtResource("t6")])
+prompt = "[Prueba] Une a cada personaje con lo suyo."
+hint = "Piensa qué llevaba cada uno."
+explanation = "Moisés recibió las tablas, la vara de Aarón floreció, el pastor cuida ovejas y el explorador lleva su mochila."

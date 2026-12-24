@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+wheels = Array[PackedStringArray]([PackedStringArray("Atrio", "Lugar Santo", "Lugar Santísimo"), PackedStringArray("Atrio", "Lugar Santo", "Lugar Santísimo"), PackedStringArray("Atrio", "Lugar Santo", "Lugar Santísimo")])
+solution_indices = PackedInt32Array(0, 1, 2)
+prompt = "[Prueba] Ordena el recorrido: de la entrada hacia adentro."
+hint = "Se entra por el patio descubierto."
+explanation = "Primero el Atrio, después el Lugar Santo y al final el Lugar Santísimo."

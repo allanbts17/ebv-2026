@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_panes_proposicion.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/provisional/objeto_tortas_cebada.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_tortas_cebada.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="4"]
 
 [resource]

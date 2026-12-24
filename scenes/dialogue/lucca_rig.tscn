@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/explorer_rig.gd" id="1_rig"]
+[ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-base.webp" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/branding/explorador-nino-parpadeo.webp" id="3_blink"]
+
+[node name="LuccaRig" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_rig")
+rig_kind = 0
+base_texture = ExtResource("2_base")
+blink_sheet = ExtResource("3_blink")
+blink_patch_rect = Rect2(114, 106, 110, 56)

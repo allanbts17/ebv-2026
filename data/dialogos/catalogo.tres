@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogueCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogos/estilo_dialogo_default.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/intro_juego.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogos/n1_inicio.tres" id="5"]
+[ext_resource type="Resource" path="res://data/dialogos/n1_fin.tres" id="6"]
+[ext_resource type="Resource" path="res://data/dialogos/n2_inicio.tres" id="7"]
+[ext_resource type="Resource" path="res://data/dialogos/n2_fin.tres" id="8"]
+[ext_resource type="Resource" path="res://data/dialogos/n3_inicio.tres" id="9"]
+[ext_resource type="Resource" path="res://data/dialogos/n3_fin.tres" id="10"]
+[ext_resource type="Resource" path="res://data/dialogos/n4_inicio.tres" id="11"]
+[ext_resource type="Resource" path="res://data/dialogos/n4_fin.tres" id="12"]
+[ext_resource type="Resource" path="res://data/dialogos/n5_inicio.tres" id="13"]
+[ext_resource type="Resource" path="res://data/dialogos/n5_fin.tres" id="14"]
+[ext_resource type="Resource" path="res://data/dialogos/final_juego.tres" id="15"]
+
+[resource]
+script = ExtResource("1")
+default_style = ExtResource("3")
+sequences = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15")])

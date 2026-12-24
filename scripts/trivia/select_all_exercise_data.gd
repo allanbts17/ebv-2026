@@ -6,9 +6,9 @@ extends TriviaExerciseData
 const MIN_OPTIONS := 3
 const MAX_OPTIONS := 6
 
-@export var options: PackedStringArray = []
+@export var options: PackedStringArray = PackedStringArray()
 ## Posiciones de `options` que encajan. Debe haber al menos una que encaje y una que no.
-@export var correct_indices: PackedInt32Array = []
+@export var correct_indices: PackedInt32Array = PackedInt32Array()
 ## Muestra cuántas hay que elegir («Elegidas: 1 de 3»). Si es falso, solo cuenta las elegidas.
 @export var announce_count: bool = true
 
@@ -50,7 +50,7 @@ func count_extra(selected: Array[int]) -> int:
 func is_valid() -> bool:
 	var has_valid_option_count := options.size() >= MIN_OPTIONS and options.size() <= MAX_OPTIONS
 	var has_valid_solution := correct_indices.size() >= 1 and correct_indices.size() < options.size()
-	return super() and has_valid_option_count and has_valid_solution and _has_valid_indices()
+	return super() and has_valid_option_count and has_valid_solution and has_nonblank_texts(options) and _has_valid_indices()
 
 
 func _has_valid_indices() -> bool:

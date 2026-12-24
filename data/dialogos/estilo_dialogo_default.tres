@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DialogueStyle" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_style.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-600.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/lilita-one-400.ttf" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="ventana"]
+bg_color = Color(1, 0.99215686, 0.95686275, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.7176, 0.4824, 0.1373, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+shadow_color = Color(0.4745, 0.3333, 0.1686, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="nombre"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(0.09019608, 0.42352942, 0.5686275, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.99215686, 0.95686275, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[resource]
+script = ExtResource("1")
+panel_style = SubResource("ventana")
+name_plate_style = SubResource("nombre")
+content_padding = Vector2i(30, 34)
+text_font = ExtResource("2")
+text_bold_font = ExtResource("3")
+name_font = ExtResource("4")

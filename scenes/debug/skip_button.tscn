@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/debug/skip_button.gd" id="1_skip"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_n"]
+keycode = 78
+
+[sub_resource type="Shortcut" id="Shortcut_n"]
+events = [SubResource("InputEventKey_n")]
+
+[node name="SkipButton" type="Button"]
+offset_left = 96.0
+offset_top = 44.0
+offset_right = 196.0
+offset_bottom = 100.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+shortcut = SubResource("Shortcut_n")
+shortcut_feedback = false
+shortcut_in_tooltip = false
+text = "Saltar"
+script = ExtResource("1_skip")

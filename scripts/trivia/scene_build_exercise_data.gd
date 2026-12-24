@@ -12,14 +12,14 @@ const MAX_PIECES := 5
 const UNIT_RECT := Rect2(0.0, 0.0, 1.0, 1.0)
 
 @export var base_image: Texture2D
-@export var piece_names: PackedStringArray = []
+@export var piece_names: PackedStringArray = PackedStringArray()
 @export var piece_images: Array[Texture2D] = []
 ## Clase de cada pieza, en el mismo orden que `piece_names`.
-@export var piece_kinds: PackedStringArray = []
+@export var piece_kinds: PackedStringArray = PackedStringArray()
 ## Un lugar por cada pieza que va en la escena; el orden es libre.
 @export var slot_areas: Array[Rect2] = []
 ## Clase que acepta cada lugar, en el mismo orden que `slot_areas`.
-@export var slot_kinds: PackedStringArray = []
+@export var slot_kinds: PackedStringArray = PackedStringArray()
 
 
 func get_format_name() -> String:

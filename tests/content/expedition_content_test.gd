@@ -122,30 +122,35 @@ func _has_broken_word(label: Label) -> bool:
 	return false
 
 
-## El centro real de cada objetivo le pertenece: ninguna zona agrandada de otro lo tapa.
+## Cada objetivo tiene un lugar propio y solo él responde ahí: ninguna zona agrandada de otro lo tapa.
 func _check_targets(context: String) -> void:
 	var view := _exercise_view() as SceneSearchExerciseView
 	var layer := view.find_child("Targets", true, false) as Control
 	var shown := view.get_shown_image_rect()
 	var data := view._data
 	for target_index in data.get_target_count():
-		var center := ImageFitting.to_shown(data.target_areas[target_index], shown).get_center()
-		if _covers_center(data, target_index):
-			continue
+		var spot := _own_spot(data, target_index, shown)
 		var owner_index := -1
 		for child in layer.get_children():
 			var target := child as SceneTarget
-			if target != null and target.visible and target.target_index >= 0 and target._has_point(center - target.position):
+			if target != null and target.visible and target.target_index >= 0 and target._has_point(spot - target.position):
 				owner_index = target.target_index
 		_check(owner_index == target_index, "%s: «%s» se toca en su lugar" % [context, data.target_names[target_index]])
 
 
-## Un objetivo grande puede rodear a otro más pequeño, como la nube al fuego.
-func _covers_center(data: SceneSearchExerciseData, target_index: int) -> bool:
-	for other in range(target_index + 1, data.get_target_count()):
-		if data.target_areas[other].has_point(data.target_areas[target_index].get_center()):
-			return true
-	return false
+## El centro del objetivo o, si lo ocupa otro más pequeño (el fuego dentro de la nube), el primer
+## lugar de su zona fuera de los demás.
+func _own_spot(data: SceneSearchExerciseData, target_index: int, shown: Rect2) -> Vector2:
+	var area := ImageFitting.to_shown(data.target_areas[target_index], shown)
+	var smaller: Array[Rect2] = []
+	for other in data.target_areas:
+		if other.get_area() < data.target_areas[target_index].get_area():
+			smaller.append(ImageFitting.to_shown(other, shown))
+	for fraction: Vector2 in [Vector2(0.5, 0.5), Vector2(0.12, 0.4), Vector2(0.88, 0.4), Vector2(0.5, 0.12), Vector2(0.5, 0.88)]:
+		var spot := area.position + area.size * fraction
+		if not smaller.any(func(other: Rect2) -> bool: return other.has_point(spot)):
+			return spot
+	return area.get_center()
 
 
 # --- Solución por formato -----------------------------------------------------------
@@ -192,12 +197,8 @@ func _solve_ordering(exercise: TriviaExerciseData) -> void:
 func _solve_search(data: SceneSearchExerciseData) -> void:
 	var view := _exercise_view() as SceneSearchExerciseView
 	var image := view.find_child("SceneImage", true, false) as Control
-	# De la última a la primera: las de encima antes que la grande que las rodea.
-	for target_index in range(data.get_target_count() - 1, -1, -1):
-		var area := ImageFitting.to_shown(data.target_areas[target_index], view.get_shown_image_rect())
-		var spot := area.get_center()
-		if _covers_center(data, target_index):
-			spot = area.position + area.size * Vector2(0.12, 0.4)
+	for target_index in data.get_target_count():
+		var spot := _own_spot(data, target_index, view.get_shown_image_rect())
 		await _wait_ready()
 		await _click_at(image.get_global_transform() * spot)
 

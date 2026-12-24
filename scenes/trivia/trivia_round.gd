@@ -24,6 +24,8 @@ const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
 ## Si está activo, lee la consigna automáticamente al empezar el ejercicio.
 var auto_narrate: bool = false
+## «Modo con pistas» de los formatos que lo ofrecen. Asignar antes de `start()`.
+var with_clues: bool = false
 
 var _data: TriviaExerciseData
 var _view: TriviaExerciseView
@@ -73,31 +75,55 @@ func show_pause_action() -> void:
 
 ## Con la lectura en voz alta desactivada no se ofrece escuchar la consigna.
 func refresh_voice() -> void:
-	_audio_button.visible = PromptNarrator.is_enabled
+	_audio_button.visible = _view != null and PromptNarrator.is_enabled
 
 
 func start(data: TriviaExerciseData) -> void:
 	_data = data
-	_header.set_texts(_caption, data.get_format_name())
+	_header.set_texts(_caption, data.get_format_name() if data != null else "Ejercicio")
 	var number := _exercise_index + 1
 	_header.set_progress("Ejercicio %d de %d" % [number, _exercise_total], number, _exercise_total)
+	var view := TriviaViewFactory.create_view(data)
+	_replace_view(view)
+	if view == null:
+		PromptNarrator.stop()
+		_generation += 1
+		_is_solved = false
+		_has_completed = false
+		_show_prompt("Este ejercicio no está disponible.")
+		_feedback.show_neutral("Vuelve al punto o avisa a un adulto. Tu avance se conserva.")
+		_audio_button.hide()
+		_primary_button.disabled = true
+		_help_button.disabled = true
+		push_warning("Ejercicio inválido o sin vista registrada.")
+		return
+	refresh_voice()
 	_show_prompt(data.prompt)
-	_replace_view(TriviaViewFactory.create_view(data))
 	restart()
 	if auto_narrate:
 		PromptNarrator.speak(_prompt_label.text)
 
 
 func restart() -> void:
+	if _view == null:
+		return
 	_generation += 1
 	_attempts.reset()
 	_used_help = false
 	_is_solved = false
 	_has_completed = false
+	_view.with_clues = with_clues
 	_view.show_exercise(_data)
 	_view.set_interactive(true)
 	_feedback.show_intro(_view.get_intro_message())
 	_refresh_actions()
+
+
+## La respuesta sigue acertada; permite volver a intentar «Continuar» si no se guardó.
+func allow_completion_retry() -> void:
+	if _is_solved:
+		_has_completed = false
+		_refresh_actions()
 
 
 func get_title() -> String:
@@ -127,6 +153,8 @@ func _replace_view(new_view: TriviaExerciseView) -> void:
 		_exercise_holder.remove_child(_view)
 		_view.queue_free()
 	_view = new_view
+	if _view == null:
+		return
 	_exercise_holder.add_child(_view)
 	_view.answered.connect(_on_answered)
 	_view.interacted.connect(_on_interacted)
@@ -165,7 +193,7 @@ func _on_interacted() -> void:
 
 
 func _on_help_pressed() -> void:
-	if _is_solved or not _attempts.is_help_available() or not is_accepting_input():
+	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
 	_used_help = true
 	_feedback.show_help(_view.get_help_message())
@@ -174,7 +202,7 @@ func _on_help_pressed() -> void:
 
 
 func _on_primary_pressed() -> void:
-	if not is_accepting_input() or _has_completed:
+	if _view == null or not is_accepting_input() or _has_completed:
 		return
 	if _is_solved:
 		_has_completed = true
@@ -185,6 +213,8 @@ func _on_primary_pressed() -> void:
 
 
 func _on_audio_pressed() -> void:
+	if _view == null:
+		return
 	PromptNarrator.speak(_prompt_label.text)
 
 
@@ -197,4 +227,8 @@ func _refresh_actions() -> void:
 	_primary_button.text = "Listo" if is_confirming else "Continuar"
 	var can_press := _is_solved or (is_confirming and _view.is_ready_to_confirm())
 	_primary_button.disabled = _has_completed or not can_press
-	_help_button.disabled = _is_solved or not _attempts.is_help_available()
+	_help_button.disabled = _is_solved or not _is_help_available()
+
+
+func _is_help_available() -> bool:
+	return _attempts.is_help_available() or _view.offers_help()

@@ -12,6 +12,10 @@ signal answered(is_correct: bool)
 ## El niño cambió el ejercicio sin responder (eligió, colocó o quitó algo).
 signal interacted
 
+## «Modo con pistas»: la vista ofrece apoyos visuales o de ritmo. Se asigna antes de
+## `show_exercise()`; los formatos sin apoyos lo ignoran.
+var with_clues: bool = false
+
 
 ## Construye el ejercicio desde cero. También se usa al reiniciar la ronda.
 func show_exercise(_data: TriviaExerciseData) -> void:
@@ -45,6 +49,12 @@ func get_help_message() -> String:
 ## Texto del panel antes de responder: cómo se juega este formato.
 func get_intro_message() -> String:
 	return "Elige la mejor respuesta."
+
+
+## Habilita «Ver ayuda» aunque no haya dos errores, para formatos donde el niño puede atascarse sin
+## equivocarse (por ejemplo, girar losetas sin encontrar el camino).
+func offers_help() -> bool:
+	return false
 
 
 ## Verdadero en los formatos de varios toques, que se comprueban con «Listo».

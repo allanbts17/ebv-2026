@@ -32,7 +32,8 @@ func _run() -> void:
 func _check_scrollable_catalog() -> void:
 	var scroll := _lab.find_child("CatalogScroll", true, false) as ScrollContainer
 	_check(_sample_list().size.y > scroll.size.y, "el catálogo tiene más ejemplos de los que caben en pantalla")
-	scroll.scroll_vertical = int(_sample_list().size.y)
+	# Hasta el final del catálogo: encima de esta lista hay otras secciones.
+	scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 	await _frames()
 	var last_button := _sample_list().get_child(_sample_list().get_child_count() - 1) as Control
 	_check(scroll.get_global_rect().encloses(last_button.get_global_rect()), "al desplazar se ve el último ejemplo")
