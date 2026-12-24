@@ -407,3 +407,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Solicitud de Allan.** Evitar mesetas simétricas, alturas uniformes y senderos con ondulaciones perfectas. Mantener la estética vectorial aprobada, con una geografía más natural.
 - **Resultado.** Se reemplazaron las ilustraciones del Valle de las Aguas, la Cumbre de Piedra y el mapa general. Terreno y cauce asimétricos, curvas y mesetas variadas. Se corrigió una discontinuidad del sendero del Valle y se recalibraron diez anclas; se conservan los demás fondos y las alturas del mapa general. No cambia la lógica de juego.
 - **Verificación.** Importación headless de los seis WebP (756 × 1344) y prueba aislada de 25 anclas con ImageBoard/controles de prueba en tres tamaños de tablero: 0 errores después de separar los puntos 4 y 5 de la Cumbre. La suite completa del commit anterior pasó; la nueva revisión requiere repetirla y aprobación visual del usuario.
+
+## 2026-12-24 · Etapa 3A: objetos e iconos
+
+- **Aprobación:** Allan aceptó la revisión orgánica de los mapas. La suite Godot QA de esa revisión terminó correctamente.
+- **Resultado:** 25 PNG: 6 iconos de aventura, 18 tarjetas de objetos (17 activas y una de reserva) y 1 canasta compartida por dos juegos. Se mantienen 24 rutas e importaciones; canasta definitiva PNG 4:3, ancla de fichas y boca de captura ajustadas. Las 18 tarjetas fuente ocupan un 94 % menos; no se ha medido el peso web.
+- **Verificación:** importación aislada y carga de 25 texturas, alfa en esquinas, dimensiones, geometría de boca y BasketTokens: 0 errores. Pendiente CI de esta revisión y prueba de escenas completas.
+- **Siguiente:** revisión de Allan, etapa 3B de escenas, retratos, diferencias y las piezas del Arca, sin cambiar respuestas o regiones inadvertidamente. Ver docs/design/objetos-vectoriales.md. No fusionar a main ni publicar automáticamente.
