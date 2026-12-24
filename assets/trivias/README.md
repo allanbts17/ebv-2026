@@ -4,9 +4,9 @@
 
 Banco visual de las trivias: «¿Quién o qué es?», «Encuentra en la escena», «Encuentra las diferencias» y «Arma la escena».
 
-> **Arte reutilizado intacto (pendiente de etapa 3B2):** `assets/arca/` (`arca-ilustracion.webp`, `arca-base.webp`, `arca-tapa.webp`, `querubin-izquierdo.webp`, `querubin-derecho.webp`) cubre `N1-P3-E1` (Fácil y Difícil), `N1-P5-E3` y los querubines de `N2-P5-E3`. No se modifica.
+> **Etapa 3B2:** los cinco WebP compartidos de `assets/arca/` se adaptaron al estilo vectorial, conservando sus dimensiones y anclajes de montaje y linterna.
 
-## Estado actual (2026-12-22)
+## Estado actual (2026-12-24)
 
 - **Generadas e integradas:** **73 / 73 (100 % completado)** ilustraciones en PNG, normalizadas y verificadas (`diferencias/`: 9/9, `escenas/`: 8/8, `arma/`: 20/20, `tarjetas/`: 36/36).
 - **Pendientes de generar:** **0** — banco visual completo para los 75 ejercicios de `data/expedicion/`.
@@ -22,19 +22,15 @@ Las 3 tripletas comparten dimensiones exactas (`1152×864`), requisito de `SpotD
 |---|---|---|
 | `dif_angel_original.png` | `N1-P3-E2` | Base (ángel tocando trompeta) |
 | `dif_angel_facil_3.png` | `N1-P3-E2` (F) | **3:** (1) borde del cuello de la túnica, (2) franjas de mangas/puños, (3) anillos de la trompeta |
-| `dif_angel_dificil_5.png` | `N1-P3-E2` (D) | **5:** (1) borde del cuello, (2) franjas de mangas/puños, (3) anillos de la trompeta, (4) listón detrás de la espalda, (5) espiral del viento a la izquierda *(la de la derecha también faltaba y se restauró)* |
+| `dif_angel_dificil_5.png` | `N1-P3-E2` (D) | **5:** (1) borde del cuello, (2) franjas de mangas/puños, (3) anillos de la trompeta, (4) listón detrás de la espalda, (5) espiral del viento a la izquierda |
 | `dif_sacerdote_arca_original.png` | `N2-P1-E2` | Base (sacerdote junto al Arca) |
-| `dif_sacerdote_arca_facil_3.png` | `N2-P1-E2` (F) | **3:** (1) faja del sacerdote, (2) borla/amarre de la cortina derecha, (3) flecos del borde inferior izquierdo de la alfombra *(los flecos traseros también cambiaban y se restauraron)* |
+| `dif_sacerdote_arca_facil_3.png` | `N2-P1-E2` (F) | **3:** (1) faja del sacerdote, (2) borla/amarre de la cortina derecha, (3) flecos del borde inferior izquierdo de la alfombra |
 | `dif_sacerdote_arca_dificil_5.png` | `N2-P1-E2` (D) | **5:** (1) cola del turbante/mitra, (2) faja del sacerdote, (3) borla cortina derecha, (4) borla cortina izquierda, (5) flecos de la alfombra |
 | `dif_vara_original.png` | `N4-P3-E1` | Base (vara florecida de Aarón) |
-| `dif_vara_facil_3.png` | `N4-P3-E1` (F) | **3:** (1) brote/hoja superior junto a la flor, (2) hojas del ramillete superior central, (3) almendra y hojita inferior izquierda |
+| `dif_vara_facil_3.png` | `N4-P3-E1` (F) | **3:** (1) capullo superior, (2) hojas del ramillete superior central, (3) almendra izquierda |
 | `dif_vara_dificil_5.png` | `N4-P3-E1` (D) | **5:** (1) capullo superior de la flor, (2) capullo inferior de la flor, (3) nudo del tronco central, (4) hoja del ramillete superior, (5) almendra izquierda |
 
-> **Retoque (2026-12-22):** en `dif_angel_dificil_5`, `dif_sacerdote_arca_facil_3` y `dif_sacerdote_arca_dificil_5` se copiaron del original los cambios que sobraban, para que haya exactamente 3 y 5. Las versiones anteriores están en git (`9b9af8d`).
->
-> **Importación:** WebP con pérdida (calidad 0,85), hasta 512 px en `tarjetas/` y piezas; unos 6,4 MB en total frente a unos 150 MB de originales.
->
-> **Nota para cargar `.tres`:** al redactar `target_names`, `target_areas` y `hint` de `N1-P3-E2`, `N2-P1-E2` y `N4-P3-E1`, usar las diferencias reales listadas arriba (en `dif_sacerdote_arca_*` las ediciones se centraron en cortinas, faja y alfombra en lugar de pata/varal).
+> **Etapa 3B2 (2026-12-24):** las tres tripletas parten de una base vectorial común; las seis variantes modifican únicamente las regiones previstas. Importación sin pérdida para los nueve PNG; seis recursos `.tres` recalibrados. [Registro](../../docs/design/montaje-diferencias-vectoriales.md).
 
 ### `escenas/` (8 / 8 · 1152×864 · 4:3)
 
@@ -51,6 +47,8 @@ Etapa 3B1 (24-12-2026): las ocho escenas se migraron a apariencia vectorial cons
 | `escena_campamento_mana.png` | Campamento al amanecer con sol, canasta y hojuelas *(origen: `escena_campamento_mana_manana.jpg`)* | `N5-P1-E3` (D) |
 
 ### `arma/` (20 / 20)
+Etapa 3B2: cuatro bases y 16 piezas regeneradas; se conservan sus rutas, escalas y anclas. Las tablas conjuntas tienen numeración I–IV / V–X.
+
 **Bases (4 / 4 · 1152×864 · 4:3):**
 | Archivo | Uso |
 |---|---|
@@ -59,13 +57,13 @@ Etapa 3B1 (24-12-2026): las ocho escenas se migraron a apariencia vectorial cons
 | `base_vara_seca.png` | `N4-P5-E3` (F/D) |
 | `base_arca_interior_parcial.png` | `N5-P5-E3` (F) |
 
-**Piezas sueltas (16 / 16 · 1024×1024 · alfa transparente verificado):**
+**Piezas sueltas (16 / 16 · 512×512 · alfa transparente verificado, geometría operativa conservada):**
 | Archivo | Uso | Nota |
 |---|---|---|
-| `pieza_candelabro.png` | Distractor `N1-P5-E3` (D) y `N5-P5-E3` (D) | Fondo blanco removido |
-| `pieza_borde_dorado.png` | `N2-P5-E3` (F/D) | Fondo blanco removido |
+| `pieza_candelabro.png` | Distractor `N1-P5-E3` (D) y `N5-P5-E3` (D) | Alfa transparente |
+| `pieza_borde_dorado.png` | `N2-P5-E3` (F/D) | Alfa transparente |
 | `pieza_resplandor_divino.png` | `N2-P5-E3` (D) | Origen: `pieza_resplandor.png` |
-| `pieza_vasija_barro.png` | Distractor `N2-P5-E3` (D) | Fondo blanco removido |
+| `pieza_vasija_barro.png` | Distractor `N2-P5-E3` (D) | Alfa transparente |
 | `pieza_tabla_1.png` | `N3-P5-E3` (F/D) | Transparente de origen |
 | `pieza_tabla_2.png` | `N3-P5-E3` (F/D) | Transparente de origen |
 | `pieza_figura_barro.png` | Distractor `N3-P5-E3` (D) | Origen: `pieza_estatuilla_barro.png` |
@@ -74,10 +72,10 @@ Etapa 3B1 (24-12-2026): las ocho escenas se migraron a apariencia vectorial cons
 | `pieza_almendras.png` | `N4-P5-E3` (F/D) | Transparente de origen |
 | `pieza_corona_oro.png` | Distractor `N4-P5-E3` (D) | Origen: `pieza_corona_rey.png` |
 | `pieza_vasija_base.png` | `N5-P5-E3` (F) | Origen: `pieza_vasija_mana_vacia.png` |
-| `pieza_hojuelas_mana.png` | `N5-P5-E3` (F) | Fondo blanco removido (`78.3 %` transparente) |
-| `pieza_vasija_mana_llena.png` | `N5-P5-E3` (F/D) | Fondo blanco removido (`74.1 %` transparente) |
-| `pieza_tablas_juntas.png` | `N5-P5-E3` (D) | Fondo blanco removido (`39.9 %` transparente; `I–IV` / `V–X`) |
-| `pieza_vara_florecida.png` | `N5-P5-E3` (D) | Fondo blanco removido (`81.8 %` transparente) |
+| `pieza_hojuelas_mana.png` | `N5-P5-E3` (F) | Alfa transparente; geometría conservada |
+| `pieza_vasija_mana_llena.png` | `N5-P5-E3` (F/D) | Alfa transparente; geometría conservada |
+| `pieza_tablas_juntas.png` | `N5-P5-E3` (D) | Alfa transparente; geometría conservada |
+| `pieza_vara_florecida.png` | `N5-P5-E3` (D) | Alfa transparente; geometría conservada |
 
 ### `tarjetas/` (36 / 36 · 1:1)
 

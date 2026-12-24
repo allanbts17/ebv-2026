@@ -56,7 +56,8 @@ Migración por etapas según `DESIGN.md`.
 - [x] Etapa 3A: seis recompensas/iconos, 18 tarjetas de objetos y canasta compartida (25 PNG), integrados en rama de revisión; Allan revisó la PWA y autorizó continuar.
 - [x] Etapa 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna (26 PNG); recalibrar dos conjuntos de zonas y conservar respuestas. [Registro](design/escenas-tarjetas-vectoriales.md).
 - [ ] Revisar la PWA de etapa 3B1 y comprobar las búsquedas reales con linterna.
-- [ ] Etapa 3B2: tripletas de diferencias, piezas del Arca y montaje; preservar exactamente las regiones, soluciones y escalas.
+- [x] Etapa 3B2: 34 recursos de diferencias, Arca y montaje; preservar cantidad de objetivos y escalas, recalibrar seis conjuntos de zonas. [Registro](design/montaje-diferencias-vectoriales.md).
+- [ ] Revisar en PWA el montaje y las zonas de diferencias de la etapa 3B2.
 - [ ] Etapa 3C: metas de flujo, sellos e iconografía de dinámicas (incluye reloj y estrellas dibujados por código).
 - [x] Inventariar recursos gráficos y comprobar qué tarjetas usan los 83 archivos de ejercicios/variantes vigentes. Ver `docs/design/objetos-vectoriales.md`.
 - [x] Reemplazar la canasta provisional en «Cuenta y reparte» y «Atrapa en la canasta», con área de captura alineada al PNG nuevo; regresión y revisión visual completa pendientes.

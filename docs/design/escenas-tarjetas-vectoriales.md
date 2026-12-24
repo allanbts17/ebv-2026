@@ -30,6 +30,6 @@ Tarjetas: 512×512, escala de importación anterior, 12 en uso entre 83 archivos
 
 Coordenadas contrastadas visualmente contra las imágenes cortadas definitivas. Se mantienen textos, objetivos, soluciones, radio de luz y dificultad. Godot 4.8 headless: importadas y cargadas 26 texturas con los mismos ajustes .import y dimensiones, 0 errores; la prueba aislada no sustituye la interacción real.
 
-## Siguiente lote (3B2)
+## Continuación
 
-Las nueve imágenes de diferencias y las veinte piezas/bases de montaje, incluidos recursos de Arca compartidos, conservan el arte anterior. En diferencias, usar una base común y modificaciones estrictamente localizadas, comprobar cantidad y región de cada cambio; no generar variantes completas independientes. En montaje, validar la silueta, tamaño, orientación, anclas, piezas y aciertos. Después, etapa 3C (metas y sellos), etapa 4 (interfaz) y etapa 5 (pulido).
+La [etapa 3B2](montaje-diferencias-vectoriales.md) ya migra las nueve imágenes de diferencias, las veinte piezas/bases de montaje y los cinco recursos compartidos del Arca. Siguiente lote: etapa 3C (metas y sellos), etapa 4 (interfaz), etapa 5 (pulido).

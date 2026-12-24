@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.15 · 24 de diciembre de 2026**
+**Versión 0.16 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -44,7 +44,7 @@ Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](do
 |---|---|---|
 | 1 · Personajes y mapa piloto | Nuevas bases transparentes para diálogo; Oasis Escondido con cinco puntos recalibrados. Conservar portada y branding originales. | Importación y rig en Godot; Allan revisó la PWA de etapas 1–3A y autorizó continuar; parpadeo vectorial pendiente. |
 | 2 · Resto de mapas | Campamento, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general. Integrados en rama de revisión, con los 25 puntos recalibrados contando el Oasis. [Registro de fondos y coordenadas](docs/design/mapas-vectoriales.md). | Importación y geometría aislada verificadas; Allan revisó la PWA de etapas 1–3A y autorizó continuar; comprobar hitboxes en distintos dispositivos. |
-| 3 · Objetos, iconografía y ejercicios | 3A: seis iconos de aventura, 18 tarjetas de objetos y canasta compartida integrados en rama de revisión. 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna migradas, con anclas revisadas. [Registro de escenas y tarjetas](docs/design/escenas-tarjetas-vectoriales.md). 3B2: piezas del Arca, montaje y diferencias pendientes; preservar zonas de interacción y soluciones. 3C: metas, sellos y recursos restantes de dinámicas. [Registro de objetos](docs/design/objetos-vectoriales.md). | Transparencia, escala/lectura, licencias y estados funcionales. |
+| 3 · Objetos, iconografía y ejercicios | 3A: seis iconos de aventura, 18 tarjetas de objetos y canasta compartida integrados en rama de revisión. 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna migradas, con anclas revisadas. [Registro de escenas y tarjetas](docs/design/escenas-tarjetas-vectoriales.md). 3B2: 34 recursos de Arca, montaje y diferencias migrados; seis conjuntos de zonas recalibrados, dimensiones y soluciones preservadas. [Registro de montaje y diferencias](docs/design/montaje-diferencias-vectoriales.md). 3C: metas, sellos y recursos restantes de dinámicas. [Registro de objetos](docs/design/objetos-vectoriales.md). | Transparencia, escala/lectura, licencias y estados funcionales. |
 | 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
 | 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
 
@@ -212,3 +212,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.14 (2026-12-24):** etapa 3A: 25 PNG vectoriales de apariencia 2D, incluida la canasta, con alfa y geometría validadas. Las escenas y diferencias se migrarán con sus zonas interactivas.
 
 - **0.15 (2026-12-24):** Allan revisó la PWA de etapas 1–3A y autorizó continuar. Etapa 3B1: 26 tarjetas/escenas migradas y dos conjuntos de zonas de linterna recalibrados; mantener diferencias y montaje originales hasta validación específica.
+
+- **0.16 (2026-12-24):** etapa 3B2: 34 recursos vectoriales, regiones de seis variantes reajustadas y diferencias importadas sin pérdida; geometría de montaje conservada. Pendiente validación interactiva en PWA.

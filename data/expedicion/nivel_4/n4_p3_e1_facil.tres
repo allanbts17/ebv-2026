@@ -8,8 +8,8 @@
 script = ExtResource("1")
 original_image = ExtResource("2")
 scene_image = ExtResource("3")
-target_names = PackedStringArray("Brote junto a la flor", "Hojas de arriba", "Almendra y hoja de abajo")
-target_areas = Array[Rect2]([Rect2(0.765, 0.12, 0.145, 0.17), Rect2(0.28, 0.19, 0.2, 0.31), Rect2(0.19, 0.59, 0.21, 0.33)])
+target_names = PackedStringArray("Capullo de arriba", "Hojas de arriba", "Almendra izquierda")
+target_areas = Array[Rect2]([Rect2(0.7699653, 0.0856481, 0.0668403, 0.1273148), Rect2(0.2170139, 0.0925926, 0.3993056, 0.431713), Rect2(0.2170139, 0.7534722, 0.1319444, 0.193287)])
 prompt = "Observa con cuidado y toca las diferencias en la ilustración de la vara florecida de Aarón."
 hint = "Compara los brotes junto a la flor, el tallo central, las hojas y las almendras."
 explanation = "¡Gran ojo de explorador! Así como viste cada detalle, Dios ve y valora cada gesto de servicio."
