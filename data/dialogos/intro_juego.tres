@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogos/emma.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/lucca.tres" id="4"]
+
+[sub_resource type="Resource" id="linea_01"]
+script = ExtResource("2")
+speaker = ExtResource("3")
+expression = &"alegre"
+text = "¡Hola! Qué alegría que llegaste. Yo soy Emma, y ya tengo listo el mapa de nuestra expedición."
+
+[sub_resource type="Resource" id="linea_02"]
+script = ExtResource("2")
+speaker = ExtResource("4")
+expression = &"alegre"
+text = "¡Y yo soy Lucca! Traje mi sombrero, mi mochila… y muchas ganas de descubrir el gran secreto de [b]El Cofre de los Tesoros[/b]."
+
+[sub_resource type="Resource" id="linea_03"]
+script = ExtResource("2")
+speaker = ExtResource("3")
+expression = &"curiosidad"
+text = "Juntos vamos a recorrer cinco lugares increíbles para ganar los cinco Sellos de Valor y abrir la Carta Sellada. ¿Te unes a nuestro equipo? ¡Vamos!"
+
+[resource]
+script = ExtResource("1")
+id = &"intro_juego"
+closing_text = "¡Vamos!"
+lines = Array[ExtResource("2")]([SubResource("linea_01"), SubResource("linea_02"), SubResource("linea_03")])

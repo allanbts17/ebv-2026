@@ -1,9 +1,9 @@
 # Guion de diálogos — Emma y Lucca (EBV 2026)
 
-> **Estado:** Borrador v1 (en revisión; aún sin generar audios).
+> **Estado:** Aprobado por Allan el 2026-12-23 (aún sin generar audios).
 > **Personajes:**
-> - **Emma** *(niña exploradora — curiosa, entusiasta, lleva el mapa y el cuaderno)* · Voz ElevenLabs: `Emma` (`IGmG6mZrUhcmIvTWKzOt`)
-> - **Lucca** *(niño explorador — aventurero, juguetón, gracioso, lleva la lupa y la mochila)* · Voz ElevenLabs: `Lucca` (`FEfe5XY3TEf192kvoMQ2`)
+> - **Emma** *(niña exploradora — curiosa, entusiasta, lleva la lupa, el mapa y el cuaderno)* · Voz ElevenLabs: `Emma` (`IGmG6mZrUhcmIvTWKzOt`)
+> - **Lucca** *(niño explorador — aventurero, juguetón, gracioso, lleva el sombrero y la mochila)* · Voz ElevenLabs: `Lucca` (`FEfe5XY3TEf192kvoMQ2`)
 >
 > Cada bloque tiene un **ID de escena** pensado para enlazarse directamente con el sistema de diálogos en Godot y con los archivos de audio futuros. Las expresiones entre paréntesis son sugerencias para los retratos.
 
@@ -13,7 +13,7 @@
 *Momento: Al empezar la expedición por primera vez (o tras pulsar «Jugar» desde la portada).*
 
 1. **Emma** *(alegre)*: «¡Hola! Qué alegría que llegaste. Yo soy Emma, y ya tengo listo el mapa de nuestra expedición.»
-2. **Lucca** *(entusiasmado)*: «¡Y yo soy Lucca! Traje mi lupa, mi mochila… y muchas ganas de descubrir el gran secreto de *El Cofre de los Tesoros*.»
+2. **Lucca** *(entusiasmado)*: «¡Y yo soy Lucca! Traje mi sombrero, mi mochila… y muchas ganas de descubrir el gran secreto de *El Cofre de los Tesoros*.»
 3. **Emma** *(curiosa)*: «Juntos vamos a recorrer cinco lugares increíbles para ganar los cinco Sellos de Valor y abrir la Carta Sellada. ¿Te unes a nuestro equipo? ¡Vamos!»
 
 ---

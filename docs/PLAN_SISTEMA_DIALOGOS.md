@@ -1,8 +1,15 @@
 # Plan de implementación · Sistema de diálogos y voz (Emma y Lucca)
 
 > **Estado:** Planificado el 2026-12-23 · **Aprobado por Allan** (Opción 3: sistema propio ligero en GDScript + `Resource`, inspirado en la configurabilidad visual de Dialogic, sin addons externos).
-> **Guion asociado:** [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md) (borrador en revisión; **no generar audios definitivos hasta aprobar guion y contenido**).
+> **Guion asociado:** [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md) (aprobado por Allan el 2026-12-23).
 > **Restricciones del proyecto:** Godot 4.8, GDScript tipado, 2D Compatibility, exportación Web y PWA, retrato `720×1280` centrado en ventana ancha, identidad visual de [`DESIGN.md`](../DESIGN.md) y `assets/theme/ebv_theme.tres`.
+
+> **Implementado el 2026-12-23** (pasos 1 a 6). Diferencias con este plan:
+> - **Voces y expresiones por nombre de archivo:** basta con dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README; `voice_audio` y `portraits` siguen sirviendo para asignarlas a mano.
+> - **`rig_scene` en lugar de `blink_portrait`:** los archivos `*-parpadeo.webp` solo contienen los ojos; la figura base usa la animación de la portada.
+> - **`StageSide` en lugar de `Side`**, que es un tipo de Godot. Lucca va a la izquierda y Emma a la derecha, como en la portada.
+> - **Presentación de nivel:** no aparece si el nivel ya está completado (avances anteriores a los diálogos).
+> - **Modo debug:** al activarlo se pueden ver de nuevo todos.
 
 ---
 
@@ -138,10 +145,10 @@ Se monta en `scenes/game/game.tscn` como capa superpuesta (encima de `%ScreenHos
 
 Ejecutar en este orden y registrar cada hito en `docs/BITACORA.md`:
 
-- [ ] **Paso 1 · Recursos y bus de audio:** Crear `DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` en `scripts/dialogue/`, el estilo base `data/dialogos/estilo_dialogo_default.tres`, los perfiles `emma.tres` y `lucca.tres` (usando los retratos de `assets/branding/`), y añadir el bus `Voice` en `default_bus_layout.tres`.
-- [ ] **Paso 2 · Escena `DialogueOverlay`:** Construir `scenes/dialogue/dialogue_overlay.tscn` y `dialogue_overlay.gd` aplicando `DialogueStyle`, `ebv_theme.tres`, retratos izquierda/derecha, máquina de escribir, anti-doble toque, botón «Repetir audio», botón «Saltar» y soporte de `AudioStreamPlayer` en bus `Voice`.
-- [ ] **Paso 3 · Laboratorio visual (`scenes/lab/dialogue_lab.tscn`):** Escena de prueba aislada con 1 o 2 diálogos de muestra para que **Allan revise y apruebe** diseño de ventana, tipografía, tamaño del retrato, contraste y ritmo en vertical (`720×1280`) y ventana ancha.
-- [ ] **Paso 4 · Recursos del guion:** Cargar las 12 secuencias de `docs/GUION_DIALOGOS.md` en `data/dialogos/*.tres` (con texto aprobado por Allan; `voice_audio` vacío hasta la fase de grabación).
-- [ ] **Paso 5 · Integración con `GameFlow` y `ExpeditionProgress`:** Conectar `DialogueOverlay` en `game.tscn`, guardar `seen_dialogues` en `ProgressStore` y disparar `intro_juego`, `n1_inicio`…`n5_fin` y `final_juego` sin romper `game_flow_test`, `sealed_letter_test`, `difficulty_test` ni `auxiliary_test`.
-- [ ] **Paso 6 · Pruebas automatizadas (`tests/game/dialogue_test.gd`):** Verificar secuencia completa, toque para completar máquina de escribir, avance, anti-doble toque, saltar, cambio de retrato/expresión, respeto de `GameSettings.voice_enabled`, persistencia de `seen_dialogues` y layout vertical/ancho.
+- [x] **Paso 1 · Recursos y bus de audio:** Crear `DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` en `scripts/dialogue/`, el estilo base `data/dialogos/estilo_dialogo_default.tres`, los perfiles `emma.tres` y `lucca.tres` (usando los retratos de `assets/branding/`), y añadir el bus `Voice` en `default_bus_layout.tres`.
+- [x] **Paso 2 · Escena `DialogueOverlay`:** Construir `scenes/dialogue/dialogue_overlay.tscn` y `dialogue_overlay.gd` aplicando `DialogueStyle`, `ebv_theme.tres`, retratos izquierda/derecha, máquina de escribir, anti-doble toque, botón «Repetir audio», botón «Saltar» y soporte de `AudioStreamPlayer` en bus `Voice`.
+- [ ] *(Hecho; Allan eligió la disposición «Los dos» y falta su prueba en el juego)* **Paso 3 · Laboratorio visual (`scenes/lab/dialogue_lab.tscn`):** Escena de prueba aislada con 1 o 2 diálogos de muestra para que **Allan revise y apruebe** diseño de ventana, tipografía, tamaño del retrato, contraste y ritmo en vertical (`720×1280`) y ventana ancha.
+- [x] **Paso 4 · Recursos del guion:** Cargar las 12 secuencias de `docs/GUION_DIALOGOS.md` en `data/dialogos/*.tres` (con texto aprobado por Allan; `voice_audio` vacío hasta la fase de grabación).
+- [x] **Paso 5 · Integración con `GameFlow` y `ExpeditionProgress`:** Conectar `DialogueOverlay` en `game.tscn`, guardar `seen_dialogues` en `ProgressStore` y disparar `intro_juego`, `n1_inicio`…`n5_fin` y `final_juego` sin romper `game_flow_test`, `sealed_letter_test`, `difficulty_test` ni `auxiliary_test`.
+- [x] **Paso 6 · Pruebas automatizadas (`tests/game/dialogue_test.gd`):** Verificar secuencia completa, toque para completar máquina de escribir, avance, anti-doble toque, saltar, cambio de retrato/expresión, respeto de `GameSettings.voice_enabled`, persistencia de `seen_dialogues` y layout vertical/ancho.
 - [ ] **Paso 7 · Generación e integración de audios (cuando Allan apruebe el guion final):** Script Python en `tools/` que genere los `.ogg` con Emma y Lucca (ElevenLabs `eleven_flash_v2_5`), los enlace en los `.tres` y verifique reproducción offline en Web/PWA.

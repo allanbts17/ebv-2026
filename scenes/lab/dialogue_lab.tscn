@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/lab/dialogue_lab.gd" id="1_lab"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/dialogue_overlay.tscn" id="3_overlay"]
+
+[node name="DialogueLab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lab")
+
+[node name="Letterbox" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.149, 0.247, 0.231, 1)
+
+[node name="Column" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_right = 360.0
+
+[node name="Map" type="TextureRect" parent="Column"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_map")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margins" type="MarginContainer" parent="Column"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="PanelContainer" parent="Column/Margins"]
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="Column/Margins/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Column/Margins/Panel/Layout"]
+layout_mode = 2
+theme_type_variation = &"ScreenTitle"
+text = "Laboratorio de diálogos"
+horizontal_alignment = 1
+
+[node name="LayoutRow" type="HBoxContainer" parent="Column/Margins/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Column/Margins/Panel/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SceneList" type="VBoxContainer" parent="Column/Margins/Panel/Layout/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ExitButton" type="Button" parent="Column/Margins/Panel/Layout"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GoldButton"
+text = "Volver al juego"
+
+[node name="DialogueOverlay" parent="Column" instance=ExtResource("3_overlay")]
+unique_name_in_owner = true
+layout_mode = 1

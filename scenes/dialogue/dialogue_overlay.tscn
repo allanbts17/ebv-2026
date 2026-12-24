@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dialogue/dialogue_overlay.gd" id="1_overlay"]
+[ext_resource type="Script" path="res://scenes/dialogue/dialogue_portrait.gd" id="2_portrait"]
+[ext_resource type="Resource" path="res://data/dialogos/estilo_dialogo_default.tres" id="3_style"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
+
+[node name="DialogueOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_overlay")
+default_style = ExtResource("3_style")
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1882, 0.149, 0.0863, 0.45)
+
+[node name="LeftPortrait" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_portrait")
+
+[node name="RightPortrait" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2_portrait")
+
+[node name="Box" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -300.0
+offset_right = 330.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="Padding" type="MarginContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="Box/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Row" type="HBoxContainer" parent="Box/Padding/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="InsidePortrait" type="Control" parent="Box/Padding/Layout/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("2_portrait")
+
+[node name="TextLabel" type="RichTextLabel" parent="Box/Padding/Layout/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="Actions" type="HBoxContainer" parent="Box/Padding/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="ListenButton" type="Button" parent="Box/Padding/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"NeutralButton"
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 26
+text = "Repetir"
+icon = ExtResource("4_audio")
+
+[node name="Spacer" type="Control" parent="Box/Padding/Layout/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextButton" type="Button" parent="Box/Padding/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GoldButton"
+text = "Siguiente"
+
+[node name="NamePlate" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="NamePlate"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 96)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 120.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"NeutralButton"
+theme_override_font_sizes/font_size = 26
+text = "Saltar"
+
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Voice"
