@@ -2,21 +2,21 @@
 
 Este archivo y `docs/BITACORA.md` son la versión vigente. El `CLAUDE.md` de la raíz solo lo importa para que Claude Code lo cargue al iniciar.
 
-Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco niveles (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada nivel contiene 5 puntos y cada punto combina 3 ejercicios de trivia, con **dos dificultades por rango de edad** (Fácil 5–9 años y Difícil 10–14 años). Completar un nivel entrega un **Sello de Valor** para el cuaderno. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final (no se abre un cofre físico al final). En la interfaz usa «nivel», «punto» y «ejercicio».
+Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco niveles (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada nivel contiene 5 puntos y cada punto combina 3 ejercicios de trivia. Hay un solo banco de 75 ejercicios y **dos modos por rango de edad** (Fácil, con pistas, 5–9 años; Reto, sin pistas, 10–14 años). Completar un nivel entrega un **Sello de Valor** para el cuaderno. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final (no se abre un cofre físico al final). En la interfaz usa «nivel», «punto» y «ejercicio».
 
 ## Dónde trabajar y qué leer
 
-Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 150 ejercicios (Fácil y Difícil) y los textos de la Carta Sellada. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
+Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 75 ejercicios y los textos de la Carta Sellada. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
 
 Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `project.godot`. En la PC original es `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`. En una sesión remota usa siempre las rutas relativas del checkout y no presupongas acceso a OneDrive.
 
 | Recurso | Ruta | Uso |
 |---|---|---|
 | Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Reglas oficiales del juego: formatos, dificultades, zonas y desenlace. |
-| Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Guion de los 150 ejercicios y textos de la Carta Sellada. |
+| Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Guion de los 75 ejercicios y textos de la Carta Sellada. |
 | Informe de continuidad | `docs/Informe de continuidad EBV 2026.md` | Resumen del proyecto para retomar sesiones. |
 | Pendientes | `docs/PENDIENTES.md` | Lo que falta, en orden de trabajo. |
-| Guion de diálogos | `docs/GUION_DIALOGOS.md` | Textos de Emma y Lucca. |
+| Guion de diálogos | `docs/GUION_DIALOGOS.md` | Textos de Sofía y Mateo. |
 | Plan del sistema de diálogos | `docs/PLAN_SISTEMA_DIALOGOS.md` | Especificación original del sistema, ya implementado. |
 | Bitácora | `docs/BITACORA.md` | Hitos, decisiones y pruebas. |
 | Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, pruebas y recursos. |
@@ -38,10 +38,10 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 
 ## Reglas técnicas vigentes
 
-- **Dificultad:** identificadores y textos en `Difficulty`; `ExpeditionProgress.difficulty` dice qué ejercicios cuenta. El avance se guarda separado por dificultad. `senior_points` debe tener tantos puntos como `points`. El selector va en «Opciones», nunca en la portada.
-- **Contenido:** los 150 ejercicios están en `data/expedicion/` (ver su README). `tests/content/` los prueba; `tests/game/` usa `data/expedicion_prueba/`.
+- **Modos Fácil y Reto:** identificadores y textos en `Difficulty`; `Difficulty.shows_guides()` decide los apoyos (lectura automática, pista escrita, señales, símbolos de la carta). El avance se guarda separado por modo. `senior_points` repite los ejercicios de `points`, salvo los 8 con variante `_facil`/`_reto` (rompecabezas y diferencias), y debe tener tantos puntos como `points`. El selector va en «Opciones», nunca en la portada.
+- **Contenido:** los 75 ejercicios están en `data/expedicion/` (ver su README). `tests/content/` los prueba; `tests/game/` usa `data/expedicion_prueba/`.
 - **Formatos:** se registran en `TriviaExerciseData.VIEW_SCENES`; sin registro, el ejercicio no es válido. «Pareo» y «Elige todas las que encajan» llevan solo texto. `hint` puede quedar vacío.
-- **Pruebas dinámicas:** 9 formatos nuevos, solo en el laboratorio (`TriviaLab.new_samples`, plan en `docs/PLAN_NUEVAS_PRUEBAS.md`). No usarlos en los niveles sin aprobación de Allan. Los apoyos del «modo con pistas» dependen de `TriviaExerciseView.with_clues`, no de los datos.
+- **Pruebas dinámicas:** los 9 formatos nuevos aparecen una vez en cada nivel. Sus apoyos dependen de `TriviaExerciseView.with_clues` (activo en Fácil), no de los datos. La pausa detiene el ejercicio con `process_mode`. Ejemplos en el laboratorio (`TriviaLab.new_samples`) y diseño en `docs/PLAN_NUEVAS_PRUEBAS.md`.
 - **Carta Sellada:** textos en `data/carta/carta_sellada.tres`, reglas en `scripts/letter/`, pantallas en `scenes/letter/`.
 - **Pausa y avisos:** `GameFlow` abre la pausa encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.

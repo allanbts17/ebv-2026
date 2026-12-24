@@ -4,24 +4,27 @@
 Los niños son arqueólogos en una expedición de época bíblica inspirada en la EBV 2026 (*El Cofre de los Tesoros: Una promesa de amor para ti*). El mapa muestra cinco niveles que recorren distintos paisajes hasta culminar en **El Santuario**. Cada nivel explora un elemento relacionado con el Arca del Pacto y, al completarlo, entrega un **Sello de Valor** para el cuaderno de campo. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final.
 
 ## Recorrido del jugador
-Explorar el mapa → elegir dificultad (5–9 o 10–14 años) → entrar a un nivel → completar los 5 puntos (3 ejercicios por punto) → obtener un Sello de Valor → reunir los cinco sellos → desbloquear la **Carta Sellada** y descubrir el mensaje final.
+Explorar el mapa → elegir modo (Fácil, 5–9 años, o Reto, 10–14 años) → entrar a un nivel → completar los 5 puntos (3 ejercicios por punto) → obtener un Sello de Valor → reunir los cinco sellos → desbloquear la **Carta Sellada** y descubrir el mensaje final.
 
 ## Reglas comunes
-- **Estructura definitiva:** 5 niveles × 5 puntos por nivel × 3 ejercicios por punto = **15 ejercicios por nivel** en cada dificultad (**75 Fácil + 75 Difícil = 150 ejercicios en total**). La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el avance correspondiente.
-- **Dos niveles de dificultad por edad:**
-  - **Fácil (5–9 años — Pequeños Exploradores):** lectura mínima, apoyo visual en los formatos gráficos, 2 opciones en selección, 3 diferencias, palabras de 3–5 letras, 3 viñetas en historias, 1 canasta en conteo y audio automático sugerido.
-  - **Difícil (10–14 años — Grandes Arqueólogos):** mayor comprensión bíblica y aplicación cotidiana, 3 opciones con distractores cercanos, 5 diferencias sutiles, palabras de 6–8 letras (`MAX_LETTERS := 8`), 4 viñetas en historias, 2 canastas o repartos compuestos y audio bajo demanda.
+- **Estructura definitiva:** 5 niveles × 5 puntos por nivel × 3 ejercicios por punto = **15 ejercicios por nivel** y **75 en total**, los mismos para todos los jugadores. La interfaz muestra «Nivel», «Punto» y «Ejercicio», con el avance correspondiente.
+- **Dos modos por edad.** Comparten ejercicios, respuestas y explicaciones; cambia el apoyo:
+  - **Fácil (5–9 años, con pistas):** lectura automática de la consigna, pista escrita al fallar, señales y ritmo más lento en los formatos dinámicos, rompecabezas de 2×2, 3 diferencias y símbolo guía en la Carta Sellada.
+  - **Reto (10–14 años, sin pistas):** lectura con el botón de audio, mensaje de ánimo en lugar de la pista, rompecabezas de 3×3, 5 diferencias y `?` en la Carta Sellada.
+  - «Ver ayuda» está disponible en los dos modos.
 - **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
-- **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; **la pista (`hint`) es opcional** y solo se muestra si ayuda a razonar sin hacer el ejercicio demasiado fácil o evidente (si el campo está vacío, se muestra solo un mensaje breve de ánimo). Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
-- **Progreso por dificultad:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. El avance se guarda **de forma separada para cada dificultad** (`progreso_junior.json` y `progreso_senior.json`). Al completar todos los puntos del nivel, el **Sello de Valor** pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
+- **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; la pista escrita (`hint`) solo se muestra en Fácil; en Reto aparece qué revisar o un mensaje breve de ánimo. Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.
+- **Progreso por modo:** Un punto se completa al resolver todos sus ejercicios, incluso con ayuda. El avance se guarda **de forma separada para cada modo** (`progreso_junior.json` y `progreso_senior.json`). Al completar todos los puntos del nivel, el **Sello de Valor** pasa al cuaderno y se desbloquea el nivel siguiente. Los puntos completados se pueden repetir.
 - **Accesibilidad:** Botones grandes, consigna breve, audio opcional, interacción de dos toques para seleccionar y colocar, y sin límite de tiempo.
 
 ## Datos para preparar una ronda
-Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 150 ejercicios y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.
+Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de trivia, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 75 ejercicios y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.
 
 ---
 
-## Los doce formatos de trivia
+## Los formatos de trivia
+
+Los niveles usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por nivel, y 8 de los clásicos. «Encuentra en la escena», «Escoge la mejor opción», «Pareo» y «Elige todas las que encajan» siguen disponibles en el juego, pero el contenido actual no los usa. Donde un formato clásico menciona cantidades distintas para cada dificultad, manda la planificación.
 
 ### Explorar y elegir
 
@@ -77,6 +80,35 @@ Nivel, punto, orden del ejercicio, dificultad (`junior` / `senior`), tipo de tri
 - **Cómo se juega:** Se muestran dos versiones de una misma ilustración (arriba/abajo en retrato o lado a lado en ancho). El niño toca los detalles distintos en la ilustración modificada hasta completar el contador (3 diferencias grandes en Fácil; 5 sutiles en Difícil).
 - **Regla de acierto:** Completa al marcar todas las diferencias. Volver a tocar una ya hallada conserva el progreso. Reutiliza la lógica de objetivos y contador de «Encuentra en la escena».
 
+### Pruebas dinámicas
+
+#### 13. Atrapa en la canasta
+Mover la canasta para atrapar lo que encaja con la consigna. Un error resta 1 acierto (mínimo 0); lo que cae al suelo no penaliza. Termina al llegar a la meta. Empieza con el primer toque y se detiene en la pausa.
+
+#### 14. Revienta burbujas
+Tocar solo las burbujas que encajan mientras suben. Mismas reglas que la canasta.
+
+#### 15. Inspector con sello
+Clasificar una pila de tarjetas en dos grupos, deslizando cada una o tocando su sello. Una tarjeta mal clasificada vuelve al centro.
+
+#### 16. Linterna mágica
+Mover la luz por una escena a oscuras y mantenerla sobre cada objetivo, o tocarlo cuando ya se ve. Tocar en la oscuridad no es un error.
+
+#### 17. Excavación de arena
+Frotar los montículos para desenterrar los objetos y tocar el que pide la consigna. Frotar nunca es un error.
+
+#### 18. Memorama
+Voltear cartas de dos en dos hasta unir las 3 o 4 parejas. Solo cuenta como error olvidar una pareja ya vista.
+
+#### 19. Candado antiguo
+Girar tres ruedas hasta la combinación correcta y pulsar «Listo». Las correctas quedan fijas. Si las ruedas forman una frase, se lee encima del candado.
+
+#### 20. Flujo de agua
+Girar losetas hasta que el agua llegue a la meta. No hay errores; tras varios giros se ofrece ayuda.
+
+#### 21. Rompecabezas
+Colocar todas las piezas, que se pueden intercambiar, y pulsar «Listo». Las correctas quedan fijas.
+
 ---
 
 ## Diseño visual del mapa y las cinco zonas
@@ -114,5 +146,5 @@ Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno
 
 - **Estados de las estacas:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
 - **Recompensa por nivel:** Completar los 5 puntos de un nivel entrega su **Sello de Valor** (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que se guarda en el cuaderno de campo.
-- **Desbloqueo de la Carta Sellada:** Al reunir los 5 Sellos de Valor, desde el cuaderno o al terminar **El Santuario** se abre la **Carta Sellada**. En lugar de abrir un cofre físico, la carta presenta 5 frases sobre el carácter de Jesús con espacios sellados. El niño coloca cada Sello de Valor en su frase correspondiente (con contornos guía de los símbolos en Fácil; solo por lectura en Difícil).
+- **Desbloqueo de la Carta Sellada:** Al reunir los 5 Sellos de Valor, desde el cuaderno o al terminar **El Santuario** se abre la **Carta Sellada**. En lugar de abrir un cofre físico, la carta presenta 5 frases sobre el carácter de Jesús con espacios sellados. El niño coloca cada Sello de Valor en su frase correspondiente (con contornos guía de los símbolos en Fácil; solo por lectura en Reto).
 - **Revelación del mensaje final:** Al encajar el quinto sello, la carta se despliega y revela el mensaje final —«Una promesa de amor para ti»—, mostrando que el mayor tesoro es Jesús mismo, su amor por el niño y el hogar eterno que le prepara en el cielo. Una vez desbloqueada, la carta puede volver a leerse o escucharse desde el cuaderno y el mapa.

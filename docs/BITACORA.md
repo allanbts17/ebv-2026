@@ -354,3 +354,27 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** https://ebv-2027.web.app sirve la versión del commit `b2dc75d`: añade las 9 pruebas dinámicas en los laboratorios del modo debug. Los niveles no cambian.
 - **Verificación.** La exportación (53,7 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas del juego no se han pasado completas con este código.
 - **Pendiente.** Probar las pruebas dinámicas en celulares reales. `DEBUG_OPTION` sigue en `true`.
+
+## 2026-12-24 · Un solo banco de 75 ejercicios y modos Fácil y Reto
+
+- **Resultado.** Los niveles siguen la nueva `docs/Planificacion_Trivias_EBV_2026.md`: 75 ejercicios compartidos por los dos modos, con los 9 formatos dinámicos una vez en cada nivel. Reemplazan a los 150 anteriores, que quedan en el historial de git. Solo 5 rompecabezas (2×2 o 3×3) y 3 «Encuentra las diferencias» (3 o 5) tienen variante `_facil`/`_reto`. La Carta Sellada usa las mismas frases y el mismo mensaje en ambos modos.
+- **Modos.** «Difícil» se muestra como «Reto»; los identificadores y archivos de avance no cambian. `Difficulty.shows_guides()` activa en Fácil la lectura automática, la pista escrita, las señales de los formatos dinámicos y los símbolos de la carta. El avance guardado se conserva: un punto ya completado sigue así aunque sus ejercicios sean otros.
+- **Formatos.** «Candado antiguo» admite una frase con un espacio por rueda (`sentence`) que se completa al girar; en ruedas bajas muestra solo la palabra elegida. «Flujo de agua» admite nombre y dibujo de la meta (`goal_name`, `goal_image`). El memorama de 4 parejas de texto usa dos columnas. La pausa detiene el ejercicio con `process_mode`.
+- **Arreglo.** Tras un error, la vista podía tardar en aceptar toques si el equipo iba lento: esperaba un temporizador del árbol mientras el bloqueo usaba el reloj real. Ahora ambos usan el mismo reloj. Explica las fallas esporádicas de `choice_flow_test`; pasó 5 de 5 veces después del cambio.
+- **Recursos.** Tres metas nuevas en SVG (`assets/trivias/metas/`). El resto del arte ya existía. `semaforo_*.svg` de `assets/provisional/` queda sin uso.
+- **Verificación.** Godot 4.8 en Windows. En la regresión sin ventana pasaron 31 de 32 suites, con los 75 ejercicios resueltos mediante toques y arrastres en ambos modos; `sealed_letter_test` esperaba una frase antigua, se corrigió y pasa. Capturas de los niveles revisadas por muestreo. Sin probar en celular ni en la versión web.
+- **Pendiente.** Sin publicar. Dudas del guion y arte opcional en `docs/PENDIENTES.md`, secciones 1 y 4.
+
+## 2026-12-24 · Sofía y Mateo, y voces de los diálogos
+
+- **Resultado.** Por decisión de Allan, Emma pasa a llamarse **Sofía** y Lucca, **Mateo**, también en identificadores, archivos y carpetas (`sofia`, `mateo`). Las entradas anteriores de esta bitácora conservan los nombres antiguos. En ElevenLabs las voces siguen llamándose `Emma` (Sofía) y `Lucca` (Mateo).
+- **Guion.** En `n2_inicio`, Mateo dice ahora «¡Cuidado, no te mojes las botas como yo!»; antes decía lo contrario de lo que quería.
+- **Voces.** `tools/generar_voces.py` genera las líneas que falten a partir de los `.tres`, con `eleven_flash_v2_5` y volumen igualado. Allan aprobó las voces con la muestra de `intro_juego`; después se generaron las demás. Son 27 archivos `.ogg`, 1,6 MB en total, sin bucle.
+- **Verificación.** Los 27 nombres y textos coinciden con la tabla de `assets/audio/dialogues/README.md`. Pasan las 3 suites de diálogos con los audios importados. Sin probar en la versión web.
+- **Pendiente.** Que Allan escuche las 24 líneas nuevas. Confirmar la licencia del plan gratuito de ElevenLabs para el juego publicado.
+
+## 2026-12-24 · Correcciones del guion con la Reina-Valera 1960
+
+- **Resultado.** Por decisión de Allan, la versión de referencia es la Reina-Valera 1960. En el juego y en la planificación: `N3-P5-E1` usa solo palabras de Juan 14:15 y su pista ya no da la respuesta; `N5-P3-E2` cita Juan 6:35 con el texto exacto; `N1-P5-E2` separa el lema de la cita de Salmos 46:10; `N2-P1-E3` parafrasea Éxodo 25:22 sin comillas; `N5-P1-E1` cita solo «trigo de los cielos» (Salmos 78:24); en `N3-P4-E2` el agua baja de la cumbre al campamento.
+- **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
+- **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).

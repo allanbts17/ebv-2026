@@ -4,11 +4,12 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 
 **Orden.** El contenido va antes que las narraciones, para no grabar textos que luego cambien. La estética va antes que los mapas, para dibujarlos con el estilo ya decidido. La prueba en celulares se hace al final, con un primer vistazo cuanto antes para detectar fallas graves.
 
-## 1. Revisión del contenido (150 ejercicios)
+## 1. Revisión del contenido (75 ejercicios)
 
 - [ ] Coherencia: la consigna, las opciones, la respuesta, la pista y la explicación dicen lo mismo y no se contradicen.
 - [ ] Una sola respuesta defendible, sin opciones ambiguas ni obvias.
-- [ ] Dificultad adecuada: vocabulario, longitud y razonamiento para Fácil (5–9) y Difícil (10–14), con diferencia real entre ambas.
+- [ ] Dificultad adecuada: los mismos textos y tres opciones deben servir a los dos rangos (5–9 y 10–14).
+- [x] Dudas del guion resueltas con Allan (2026-12-24): `N1-P5-E2`, `N2-P1-E3`, `N3-P4-E2`, `N3-P5-E1`, `N5-P1-E1` y `N5-P3-E2`.
 - [ ] Citas y datos bíblicos comprobados con el texto; mensaje acorde con el valor del nivel.
 - [ ] Ortografía, tono y repeticiones entre puntos. La pista ayuda sin regalar la respuesta.
 - [ ] Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivias_EBV_2026.md`.
@@ -21,12 +22,11 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] «¿Qué harías tú?»: decidir si sus 12 ejercicios llevan dibujos; hoy son solo texto.
 - [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo» (Nivel 5) y «Ordena la palabra».
 
-### Pruebas dinámicas (9 formatos nuevos, solo en el laboratorio)
+### Pruebas dinámicas (9 formatos nuevos, ya en los niveles)
 
 - [ ] Prueba de Allan en celular: ritmo, tamaño y claridad de cada una; ajustar velocidades y tiempos.
-- [ ] Decidir «Con pistas / Sin pistas» frente a las dos dificultades actuales.
-- [ ] Elegir qué ejercicios reales reemplazan o complementan.
-- [ ] Antes de llevarlas a los niveles: detener canasta y burbujas al abrir la pausa, que hoy se abre encima sin parar el ejercicio, y añadirlas al GDD.
+- [x] «Con pistas / Sin pistas»: son los modos Fácil y Reto, sobre un solo banco de 75 ejercicios (2026-12-24).
+- [x] Llevarlas a los niveles, detenerlas en la pausa y añadirlas al GDD.
 - [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
 
 ## 3. Estética general
@@ -42,7 +42,8 @@ Los actuales son temporales, aunque estén integrados.
 
 - [ ] Rehacer o pulir los 6 mapas de `assets/mapa/` (hoy 756 × 1344), con más resolución y un estilo común. Si cambia la composición, ajustar las posiciones de los medallones.
 - [ ] Inventariar los demás recursos y decidir cuáles se conservan, se pulen o se rehacen.
-- [ ] Reemplazar los dibujos de `assets/provisional/`: semáforo verde y rojo (`N3-P3-E3` Fácil) y canasta de «Cuenta y reparte».
+- [ ] Reemplazar la canasta provisional de «Cuenta y reparte» y «Atrapa en la canasta» (`assets/provisional/`).
+- [ ] Opcional: viñetas dibujadas para las 5 «Ordena la historia» (19 en total), hoy solo texto, y metas de «Flujo de agua» con el estilo de las acuarelas (hoy SVG).
 - [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
 
 ## 5. Adaptación a pantallas
@@ -57,20 +58,21 @@ Los actuales son temporales, aunque estén integrados.
 
 Hoy `PromptNarrator` es provisional: usa la primera voz en español del sistema y lee solo la consigna y el mensaje de la carta. La calidad varía según el dispositivo y puede no haber voz.
 
-### 6.1 Sistema de diálogos de Emma y Lucca
+### 6.1 Sistema de diálogos de Sofía y Mateo
 Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIALOGOS.md) y borrador de textos en [`docs/GUION_DIALOGOS.md`](GUION_DIALOGOS.md).
 
-- [x] Guion de Emma y Lucca aprobado por Allan (2026-12-23).
+- [x] Guion de Sofía y Mateo aprobado por Allan (2026-12-23).
 - [ ] Definir si se añaden eventos extra (`docs/GUION_DIALOGOS.md`, sección 8).
 - [x] Implementar el sistema propio de diálogos (`DialogueCharacter`, `DialogueStyle`, `DialogueLine`, `DialogueSequence` + `DialogueOverlay` configurable con retrato, texto y audio en bus `Voice`).
 - [x] Disposición de los retratos: «Los dos», elegida por Allan (2026-12-23).
 - [ ] Prueba de Allan en el juego: ventana, letra y ritmo.
-- [ ] Dibujos de expresiones de Emma y Lucca, a cargo de Allan: 12, con los nombres de `assets/personajes/README.md`. Se conectan solos.
+- [ ] Dibujos de expresiones de Sofía y Mateo, a cargo de Allan: 12, con los nombres de `assets/personajes/README.md`. Se conectan solos.
 - [x] Integrar las 12 escenas en `GameFlow` con persistencia de diálogos vistos (`seen_dialogues`) y cubrirlo con `tests/game/dialogue_test.gd`.
 
 ### 6.2 Narraciones y producción de audio
-- [ ] Voces de los diálogos, a cargo de Allan: 27, con los nombres de `assets/audio/dialogues/README.md`. Se conectan solas.
-- [ ] Confirmar voces definitivas (ya hay voces creadas de **Emma** y **Lucca** en ElevenLabs; esperar a cerrar contenido y guion antes de generar en lote).
+- [x] Voces de los diálogos: las 27, generadas con `tools/generar_voces.py` (2026-12-24).
+- [x] Voces definitivas aprobadas por Allan (2026-12-24): en ElevenLabs, `Emma` para **Sofía** y `Lucca` para **Mateo**.
+- [ ] Confirmar que la licencia del plan de ElevenLabs permite publicar las voces y si pide atribución.
 - [ ] Narrar también opciones, pistas, explicaciones e instrucciones, sobre todo en Fácil.
 - [ ] Mejorar ritmo, pausas y pronunciación de nombres bíblicos y citas.
 - [ ] Indicar que se está leyendo y permitir repetir o detener.

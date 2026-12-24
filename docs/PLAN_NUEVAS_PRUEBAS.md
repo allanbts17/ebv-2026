@@ -54,7 +54,7 @@
 
 - **Cómo se juega:**
   - Se muestra una ilustración (ej. el interior del Santuario o un campamento) cubierta por una capa oscura o penumbra.
-  - Al tocar y arrastrar el dedo, se mueve un **círculo de luz** (la lámpara o lupa de Emma) que revela lo que hay debajo.
+  - Al tocar y arrastrar el dedo, se mueve un **círculo de luz** (la lámpara o lupa de Sofía) que revela lo que hay debajo.
   - Cuando el niño ilumina uno de los objetos escondidos de la consigna, lo toca para marcarlo (o lo mantiene iluminado 0,6 s para descubrirlo automáticamente).
 - **Acierto y error:**
   - Igual que *Encuentra en la escena*: contador de hallazgos («Encontrados: 1 de 3»). Al encontrar el último, se ilumina toda la escena completa como recompensa visual.
@@ -191,4 +191,4 @@ Para ver resultados divertidos rápido y validar en el celular antes de hacer ca
 
 ## Decisiones pendientes antes de empezar a programar
 - [x] ~~Elegir las 2 o 3 primeras pruebas~~: las 9 están en el laboratorio desde el 2026-12-24, sección «Pruebas nuevas». Falta probarlas y pulirlas; de la excavación solo está la variante A.
-- [ ] Confirmar si la **dificultad** pasará a ser un selector de **«Con pistas / Sin pistas»** (unificando el banco en 75 ejercicios más variados) antes o después de probar los primeros prototipos.
+- [x] ~~Confirmar si la **dificultad** pasa a ser «Con pistas / Sin pistas»~~: sí, como modos Fácil y Reto sobre un banco de 75 ejercicios, integrado en los niveles el 2026-12-24.
