@@ -401,3 +401,9 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Continuidad.** Se incorporan los cambios de la etapa 1 sobre el main actualizado (tiempo, puntuación, estrellas y rangos). La portada y sus recursos de branding siguen intactos.
 - **Verificación.** Godot 4.8 headless: importación de seis texturas y prueba aislada de geometría con `ImageBoard` e `ImageFitting` reales del repositorio, cinco controles con huella 164 × 175 por nivel, en tableros 720 × 1000, 720 × 920 y 1200 × 1000. Sin solapes ni anclas fuera del tablero en esas configuraciones. Los tres solapes iniciales se corrigieron. No equivale a una prueba de los botones reales ni a una regresión completa.
 - **Pendiente.** Allan debe revisar visualmente cada nuevo mapa en la pantalla real; comprobar los marcadores e interacciones definitivos con el juego completo. Continuar etapa 3 con objetos, iconografía y recursos de ejercicios. No publicar ni fusionar automáticamente.
+
+## 2026-12-24 · Ajuste visual de la etapa 2: topografía orgánica
+
+- **Solicitud de Allan.** Evitar mesetas simétricas, alturas uniformes y senderos con ondulaciones perfectas. Mantener la estética vectorial aprobada, con una geografía más natural.
+- **Resultado.** Se reemplazaron las ilustraciones del Valle de las Aguas, la Cumbre de Piedra y el mapa general. Terreno y cauce asimétricos, curvas y mesetas variadas. Se corrigió una discontinuidad del sendero del Valle y se recalibraron diez anclas; se conservan los demás fondos y las alturas del mapa general. No cambia la lógica de juego.
+- **Verificación.** Importación headless de los seis WebP (756 × 1344) y prueba aislada de 25 anclas con ImageBoard/controles de prueba en tres tamaños de tablero: 0 errores después de separar los puntos 4 y 5 de la Cumbre. La suite completa del commit anterior pasó; la nueva revisión requiere repetirla y aprobación visual del usuario.

@@ -1,6 +1,6 @@
 # EBV 2026 · Guía de diseño visual
 
-**Versión 0.12 · 24 de diciembre de 2026**
+**Versión 0.13 · 24 de diciembre de 2026**
 
 Documento vivo de identidad e interfaz de **El Cofre de los Tesoros**. Define cómo debe verse y sentirse el juego; no sustituye las reglas del GDD ni las instrucciones técnicas de Godot.
 
@@ -48,7 +48,7 @@ Referencia canónica: [pantalla Oasis Escondido con los dos guías adaptados](do
 | 4 · Interfaz y pantallas | Cabeceras, tarjetas, botones, diálogos, trivias, cuaderno, Carta Sellada, navegación y auxiliares. Actualizar prototipos, una pantalla a la vez. | Revisar con Allan, luego integrar y probar responsive/accesibilidad. |
 | 5 · Pulido | Expresiones y parpadeos adaptados, animaciones, transiciones y optimización. | Regresión completa Godot, web y celulares; no publicar hasta revisión. |
 
-Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
+Reglas de arte: formas redondeadas y siluetas distinguibles, 2–3 tonos por superficie, luz consistente, vegetación y rocas con pocos detalles intencionales; caminos claros, objetos de juego visibles, fondos sin textos ni medallones incrustados. **Geografía orgánica:** priorizar la asimetría natural sobre la repetición decorativa. Las mesetas tienen alturas, tamaños y siluetas diferentes; los acantilados presentan salientes y estratos irregulares. Los senderos combinan tramos diagonales, curvas de radios y longitudes variables y descansos diferentes, sin ondulaciones uniformes ni terrazas concéntricas. Los ríos alternan pozas, estrechamientos y orillas disparejas. Conservar el estilo vectorial de detalle intermedio (no fotorealismo) y una ruta única y continua, con los puntos legibles. Mantener paleta y fuentes actuales durante la transición. Mantener 756 × 1344 como lienzo operativo de mapas hasta aprobar una subida de resolución. Los personajes conservan los lienzos de los rigs (Mateo 356 × 720; Sofía 316 × 720), alfa y apoyo inferior. No reutilizar los parches de ojos del acabado anterior sobre las bases adaptadas: el rig conserva respiración y gestos, y su parpadeo queda pendiente hasta disponer de parches alineados. La portada conserva su parpadeo original.
 
 ## 3. Sistema de color
 
@@ -206,3 +206,5 @@ No confundir la aprobación visual provisional con la integración de Godot. Al 
 - **0.11 (2026-12-23):** ventana de diálogo de Sofía y Mateo implementada en Godot, pendiente de aprobación visual.
 
 - **0.12 (2026-12-24):** nueva dirección vectorial y adaptación de exploradores; seis fondos migrados en rama de revisión, anclas verificadas en prueba aislada y compatibilidad con tiempo y puntuación de main.
+
+- **0.13 (2026-12-24):** revisión solicitada por Allan: topografía más orgánica y asimétrica en la Cumbre, el Valle y el mapa general; ajustar anclas sin cambiar las reglas del juego.

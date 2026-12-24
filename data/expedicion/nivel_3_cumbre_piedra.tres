@@ -55,6 +55,6 @@ theme = "Amor y respeto"
 points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_facil"), SubResource("Punto_5")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_reto"), SubResource("Punto_5")])
 background = ExtResource("20")
-point_positions = PackedVector2Array(0.47, 0.89, 0.29, 0.69, 0.67, 0.51, 0.29, 0.29, 0.62, 0.17)
+point_positions = PackedVector2Array(0.44, 0.9, 0.78, 0.67, 0.18, 0.52, 0.76, 0.38, 0.52, 0.18)
 seal_name = "Amor y Respeto"
 seal_icon = ExtResource("21")
