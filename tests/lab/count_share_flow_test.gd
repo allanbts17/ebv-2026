@@ -56,7 +56,7 @@ func _walk_missing_then_extra() -> void:
 	_check(_feedback_state() == TriviaFeedback.State.WRONG and _button("RetryButton") == null, "comprueba con «Listo», sin botón de reintento")
 	_check(_feedback().get_message().contains("En «Mochila» faltan fichas."), "la pista dice que faltan fichas")
 	_check(not _feedback().get_message().contains("2"), "la pista no dice cuántas faltan")
-	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista del ejercicio")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista del reto")
 	_check(_baskets()[0].state == B.WRONG and _status_of(_baskets()[0]) == "faltan fichas", "la canasta se marca para revisar")
 	_check(_help().disabled, "no ofrece ayuda tras un solo error")
 	_check(_view().get_counts() == [2], "tras el error las fichas siguen en la canasta")
@@ -121,7 +121,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _walk_two_baskets() -> void:
@@ -153,7 +153,7 @@ func _walk_two_baskets() -> void:
 	_check_round_fits("«Cuenta y reparte» ancho")
 	await _screenshot("cuenta_07_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
-	await _click(_back())
+	await _leave()
 
 
 func _check_data_and_state() -> void:

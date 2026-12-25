@@ -49,6 +49,9 @@
 [ext_resource type="Resource" path="res://data/lab/lab_agua_perdon.tres" id="n15_agua_perdon"]
 [ext_resource type="Resource" path="res://data/lab/lab_burbujas_confianza.tres" id="n16_burbujas_confianza"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/info_dialog.tscn" id="50_dialog"]
+[ext_resource type="Script" path="res://scripts/ui/tap_shield.gd" id="51_shield"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
 bg_color = Color(0.976, 0.898, 0.745, 1)
 
@@ -114,7 +117,7 @@ theme_override_constants/separation = 16
 
 [node name="Intro" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
 layout_mode = 2
-text = "Juega un punto o un ejercicio de prueba. El contenido es ficticio."
+text = "Cada reto se juega como en el juego: reloj, pausa, pistas y puntos. Tu avance no cambia."
 autowrap_mode = 3
 
 [node name="StatusLabel" type="Label" parent="Column/Catalog/CatalogBody/Layout"]
@@ -134,22 +137,45 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14
 
-[node name="NewTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
-layout_mode = 2
-theme_type_variation = &"PromptLabel"
-text = "Pruebas nuevas"
-
-[node name="CluesRow" type="HBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+[node name="EasyRow" type="HBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="CluesLabel" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList/CluesRow"]
+[node name="Label" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList/EasyRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 26
-text = "Modo con pistas: brillos, más calma y señales si te detienes. Solo cambia las pruebas nuevas."
+text = "Modo Fácil: lectura automática, pistas y más tiempo. En «No» se juega el modo Normal."
 autowrap_mode = 3
+
+[node name="TimerRow" type="HBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList/TimerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "Con reloj"
+autowrap_mode = 3
+
+[node name="FormatsTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Retos del juego, por mecánica"
+
+[node name="FormatList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="NewTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Práctica: pruebas dinámicas"
 
 [node name="NewSampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 unique_name_in_owner = true
@@ -161,7 +187,7 @@ theme_override_constants/separation = 14
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PromptLabel"
-text = "Punto jugable"
+text = "Práctica: zonas desafío completas"
 
 [node name="PointList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 unique_name_in_owner = true
@@ -179,7 +205,7 @@ text = "Borrar avance de prueba"
 [node name="SamplesTitle" type="Label" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 layout_mode = 2
 theme_type_variation = &"PromptLabel"
-text = "Ejercicios sueltos"
+text = "Práctica: los 12 formatos"
 
 [node name="SampleList" type="VBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
 unique_name_in_owner = true
@@ -196,3 +222,28 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="OverlayHost" type="Control" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoDialog" parent="Column" instance=ExtResource("50_dialog")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="LabTapShield" type="Control" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("51_shield")

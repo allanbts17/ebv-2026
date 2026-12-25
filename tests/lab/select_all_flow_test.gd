@@ -56,7 +56,7 @@ func _walk_missing_then_extra() -> void:
 	await _press_primary()
 	_check(_feedback_state() == TriviaFeedback.State.WRONG and _button("RetryButton") == null, "comprueba con «Listo», sin botón de reintento")
 	_check(_feedback().get_message().contains("Falta 1 por elegir"), "la pista dice cuántas faltan")
-	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista del ejercicio")
+	_check(_feedback().get_message().contains(_sample().hint), "muestra la pista del reto")
 	_check(_choice_cards()[0].state == S.SELECTED and _choice_cards()[2].state == S.SELECTED,
 			"el error no señala qué tarjetas están bien")
 	_check(_help().disabled, "no ofrece ayuda tras un solo error")
@@ -124,7 +124,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _check_error_panel_fits() -> void:
@@ -136,7 +136,7 @@ func _check_error_panel_fits() -> void:
 	await _frames(4)
 	_check_round_fits("seis tarjetas y el panel de error")
 	await _screenshot("elige_06_vertical_error")
-	await _click(_back())
+	await _leave()
 
 
 func _check_uncounted_sample() -> void:
@@ -152,7 +152,7 @@ func _check_uncounted_sample() -> void:
 	_check_round_fits("«Elige todas» ancho")
 	await _screenshot("elige_07_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
-	await _click(_back())
+	await _leave()
 
 
 func _check_data() -> void:

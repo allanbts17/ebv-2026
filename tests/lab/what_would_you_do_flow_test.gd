@@ -28,7 +28,7 @@ func _run() -> void:
 		await _frames(6)
 		_check_layout("ejemplo %d en ancho" % sample_index)
 		await _screenshot("que_harias_08_ancho_%d" % sample_index)
-		await _click(_back())
+		await _leave()
 	get_window().size = PORTRAIT_SIZE
 	_run_finished = true
 
@@ -121,7 +121,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _walk_three_actions() -> void:
@@ -165,6 +165,7 @@ func _check_longest_texts() -> void:
 
 func _check_long_exercise(data: WhatWouldYouDoExerciseData, context: String, capture: String) -> void:
 	_sample_shown = data
+	await _dismiss_result()
 	_lab.open_sample(data)
 	await _frames(6)
 	_check_layout(context)
@@ -176,7 +177,7 @@ func _check_long_exercise(data: WhatWouldYouDoExerciseData, context: String, cap
 	_check(_round().is_solved(), "%s: se resuelve" % context)
 	_check_layout("%s, con acierto" % context)
 	await _screenshot(capture)
-	await _click(_back())
+	await _leave()
 
 
 # --- Ayudantes ---------------------------------------------------------------

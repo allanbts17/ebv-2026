@@ -174,7 +174,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 ## Piezas que no son intercambiables y diseño con el panel de error abierto.
@@ -189,7 +189,7 @@ func _walk_distinct_pieces_and_layout() -> void:
 	_check_layout()
 	_check_round_fits("escena, bandeja y panel de error")
 	await _screenshot("arma_07_vertical_error")
-	await _click(_back())
+	await _leave()
 
 
 ## Piezas aprobadas del Arca (datos de prueba): tapa y un querubín a cada lado.
@@ -211,7 +211,7 @@ func _walk_arca_sample() -> void:
 	await _press_primary()
 	_check(_round().is_solved(), "arma el Arca con cada querubín en su lado")
 	await _screenshot("arma_09_arca")
-	await _click(_back())
+	await _leave()
 
 
 ## Una pieza que no va en la escena: ponerla es un error, la ayuda no la señala y al acertar se
@@ -230,7 +230,7 @@ func _walk_distractor_sample() -> void:
 	_check(not _ready_button().disabled, "«Listo» no espera al distractor")
 	await _press_primary()
 	_check(_round().is_solved() and _tiles()[0].state == TS.FILLED, "se resuelve con el distractor en la bandeja")
-	await _click(_back())
+	await _leave()
 
 
 func _check_touch_areas() -> void:

@@ -1,6 +1,6 @@
 extends GameFlowTestBase
-## «Modo debug» en «Opciones» (`GameSettings.DEBUG_OPTION`): abre cualquier punto, permite saltar
-## ejercicios y no toca el avance normal. Usa la expedición real.
+## «Modo debug» en «Opciones» (`GameSettings.DEBUG_OPTION`): abre cualquier zona desafío, permite saltar
+## retos y no toca el avance normal. Usa la expedición real.
 
 const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
 
@@ -36,10 +36,10 @@ func _run() -> void:
 	var view := _game.get_screen() as LevelView
 	_check(view != null and view.get_level().number == 5, "el nivel 5 se abre sin completar los anteriores")
 	await _click(view.get_marker(4))
-	_check(_session() != null and _session().get_point_index() == 4, "su último punto se abre directamente")
+	_check(_session() != null and _session().get_point_index() == 4, "su última zona desafío se abre directamente")
 	await _screenshot("debug_saltar")
 	await _click(_skip_button())
-	_check(_session().get_exercise_index() == 1, "«Saltar» pasa al siguiente ejercicio")
+	_check(_session().get_exercise_index() == 1, "«Saltar» pasa al siguiente reto")
 	_check(_store().load_progress().is_empty(), "el avance normal no cambia")
 	_game.call("_load_progress")
 	_check(_game.get_progress().get_completed_exercises(REAL_EXPEDITION.get_level(4), 4) == 1,
@@ -60,7 +60,7 @@ func _run() -> void:
 					seen[_session_exercise().resource_path] = true
 					_skip_button().pressed.emit()
 					await _frames(1)
-		_check(seen.size() == 75, "%s: se recorren los 75 ejercicios (%d)" % [difficulty, seen.size()])
+		_check(seen.size() == 75, "%s: se recorren los 75 retos (%d)" % [difficulty, seen.size()])
 
 	await _toggle_debug(false)
 	_game.show_map()
@@ -81,7 +81,7 @@ func _walk_arcade_pause() -> void:
 	_game.open_point(3)
 	await _wait_shield()
 	var view := _round()._view as CatchExerciseView
-	_check(view != null, "el punto 4 del nivel 1 empieza con la canasta")
+	_check(view != null, "la zona desafío 4 del nivel 1 empieza con la canasta")
 	await _click(view._field)
 	await _wait(0.6)
 	_check(view.is_running() and view.get_items().size() > 0, "la canasta está en marcha")
@@ -115,12 +115,15 @@ func _walk_labs() -> void:
 	await _screenshot("debug_laboratorios")
 	await _click(labs.get_lab_buttons()[0])
 	var trivia_lab := _game.get_screen() as TriviaLab
-	_check(trivia_lab != null, "abre el de trivias")
+	_check(trivia_lab != null, "abre el de retos")
 	await _screenshot("debug_laboratorio_trivias")
 	trivia_lab.open_sample(trivia_lab.samples[0])
 	await _frames()
 	await _click(trivia_lab.find_child("RoundHost", true, false).find_child("LeftButton", true, false) as Control)
-	_check(_game.get_screen() == trivia_lab, "volver de un ejemplo deja en su catálogo")
+	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(trivia_lab.get_dialog().get_choice_buttons()[2])
+	await _wait(TapShield.DEFAULT_SECONDS)
+	_check(_game.get_screen() == trivia_lab and trivia_lab.get_session() == null, "volver de un ejemplo deja en su catálogo")
 	await _click(trivia_lab.find_child("CatalogHeader", true, false).find_child("LeftButton", true, false) as Control)
 	_check(_game.get_screen() is LabsScreen, "desde el catálogo se vuelve a los laboratorios")
 	await _click((_game.get_screen() as LabsScreen).get_lab_buttons()[1])

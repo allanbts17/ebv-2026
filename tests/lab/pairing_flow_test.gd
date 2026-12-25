@@ -45,7 +45,7 @@ func _walk_correct_pair() -> void:
 	_check(_is_pair(2, 2, S.JOINED) and _left(2).pair_number == 3, "una pareja correcta queda unida")
 	_check(_left(2).disabled and _right(2).disabled, "las tarjetas unidas ya no se pueden tocar")
 	_check(_progress() == "Parejas unidas: 1 de 3", "el contador avanza")
-	_check(not _round().is_solved() and _primary().disabled, "una pareja correcta no termina el ejercicio")
+	_check(not _round().is_solved() and _primary().disabled, "una pareja correcta no termina el reto")
 	await _click(_right(2))
 	await _click(_left(0))
 	_check(_is_pair(2, 2, S.JOINED) and _left(0).state == S.SELECTED, "tocar una unida no la separa")
@@ -109,7 +109,7 @@ func _walk_restart_and_continue() -> void:
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible(), "vuelve al catálogo")
-	_check(_label_text("StatusLabel").contains("sin ayuda"), "registra que el reinicio borró la ayuda")
+	_check(_label_text("StatusLabel").contains("con ayuda"), "reiniciar no borra la ayuda usada, como en el juego")
 
 
 ## Cuatro parejas con el panel de error abierto deben caber en la pantalla vertical.
@@ -124,7 +124,7 @@ func _walk_layout() -> void:
 	await _frames(6)
 	_check_round_fits("Pareo ancho")
 	await _screenshot("pareo_06_ventana_ancha")
-	await _click(_back())
+	await _leave()
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 

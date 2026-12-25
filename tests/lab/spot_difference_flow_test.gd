@@ -117,7 +117,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1 and _is_catalog_visible(), "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _walk_five() -> void:
@@ -132,7 +132,7 @@ func _walk_five() -> void:
 		await _click(_target(index))
 	_check(_round().is_solved() and _progress() == "5 de 5 diferencias", "se resuelve con las cinco")
 	await _screenshot("diferencias_06_cinco")
-	await _click(_back())
+	await _leave()
 
 
 func _walk_wide() -> void:
@@ -153,7 +153,7 @@ func _walk_wide() -> void:
 	await _frames(6)
 	_check(not _view().is_side_by_side(), "al volver a vertical quedan una sobre otra")
 	_check_layout("de vuelta en vertical")
-	await _click(_back())
+	await _leave()
 
 
 # --- Ayudantes ---------------------------------------------------------------

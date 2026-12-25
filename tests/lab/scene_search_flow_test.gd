@@ -68,7 +68,7 @@ func _walk_find_and_repeat() -> void:
 	_check(_target(0).state == S.FOUND, "tocar un objetivo lo marca como encontrado")
 	_check(_tag(_target(0)).visible and _label_in(_target(0)) == "Hallazgo: lámpara", "el objetivo encontrado muestra su nombre")
 	_check(_progress() == "1 de 2 encontrados", "el contador avanza")
-	_check(not _round().is_solved() and _feedback_state() == TriviaFeedback.State.NEUTRAL, "un objetivo encontrado no termina el ejercicio")
+	_check(not _round().is_solved() and _feedback_state() == TriviaFeedback.State.NEUTRAL, "un objetivo encontrado no termina el reto")
 	await _click(_target(0))
 	_check(_progress() == "1 de 2 encontrados" and _help().disabled, "volver a tocar uno encontrado conserva el progreso")
 	await _screenshot("encuentra_02_uno_encontrado")
@@ -136,7 +136,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 ## Objetivos muy pequeños en una imagen vertical: zonas cómodas y diseño con el panel de error.
@@ -158,7 +158,7 @@ func _walk_small_targets_layout() -> void:
 	var mark_center := _miss_mark().get_global_rect().get_center()
 	_check(mark_center.distance_to(_image_point(Vector2(0.85, 0.08))) < 1.0, "la marca de error sigue el cambio de tamaño de la imagen")
 	await _screenshot("encuentra_06_vertical_error")
-	await _click(_back())
+	await _leave()
 
 
 ## Ilustración aprobada del Arca con los dos querubines como objetivos (datos de prueba).
@@ -174,7 +174,7 @@ func _walk_arca_sample() -> void:
 	await _click(_target(1))
 	_check(_round().is_solved() and _label_in(_target(1)) == "Hallazgo: Querubín derecho", "encuentra los dos querubines")
 	await _screenshot("encuentra_08_arca")
-	await _click(_back())
+	await _leave()
 
 
 func _check_data_and_helpers() -> void:

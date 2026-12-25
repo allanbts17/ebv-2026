@@ -15,15 +15,29 @@ func _progress_path() -> String:
 	return "user://%s_progreso.json" % (get_script() as Script).resource_path.get_file().get_basename()
 
 
+func _settings_path() -> String:
+	return "user://%s_ajustes.json" % (get_script() as Script).resource_path.get_file().get_basename()
+
+
+## Sin reloj, para que una comprobación larga no agote la arena; `lab_game_test` lo prueba.
 func _setup() -> void:
 	ProgressStore.new(_progress_path()).clear()
+	var settings := GameSettings.new(_settings_path())
+	settings.timer_enabled = false
+	settings.save()
+	_add_lab()
+
+
+func _add_lab() -> void:
 	_lab = LAB_SCENE.instantiate() as TriviaLab
 	_lab.progress_path = _progress_path()
+	_lab.settings_path = _settings_path()
 	add_child(_lab)
 
 
 ## Abre un ejemplo del catálogo y cuenta los avances de su ronda.
 func _open_sample(sample_index: int) -> void:
+	await _dismiss_result()
 	await _wait(TriviaLab.TAP_GUARD_SECONDS)
 	var button := _sample_list().get_child(sample_index) as Control
 	(_lab.find_child("CatalogScroll", true, false) as ScrollContainer).ensure_control_visible(button)
@@ -36,12 +50,39 @@ func _open_sample(sample_index: int) -> void:
 ## Tras un error o un cambio de la acción principal, la ronda ignora los toques un instante; el
 ## clic espera ese instante, como haría un niño que lee el panel. `_double_click` no espera.
 func _click(target: Control) -> void:
+	await _wait_shields()
 	if _round() != null and _round().is_ancestor_of(target):
 		await _wait_round_guard()
 	await _click_at(target.get_global_rect().get_center())
 
 
+## Tras abrir un reto o cerrar un aviso los toques se ignoran un instante.
+func _wait_shields() -> void:
+	for shield: TapShield in _lab.find_children("*", "TapShield", true, false):
+		while shield.is_blocking():
+			await get_tree().process_frame
+
+
+func _choose(choice_index: int) -> void:
+	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(_lab.get_dialog().get_choice_buttons()[choice_index])
+
+
+## Cierra el resultado del reto anterior, si sigue en pantalla: la última acción vuelve al catálogo.
+func _dismiss_result() -> void:
+	if _lab.get_dialog().is_open():
+		await _choose(_lab.get_dialog().get_choice_buttons().size() - 1)
+
+
+## Sale del reto por la pausa, como en el juego.
+func _leave() -> void:
+	await _click(_back())
+	await _choose(2)
+	await _wait_shields()
+
+
 func _wait_round_guard() -> void:
+	await _wait_shields()
 	while not _round().is_accepting_input():
 		await get_tree().process_frame
 	# La vista se reactiva al terminar la espera de la ronda, en el mismo instante.
@@ -57,7 +98,7 @@ func _press_help() -> void:
 	await _click(_help())
 
 
-## Comprueba que el ejercicio y su plantilla caben en la ventana: la cabecera no sale por arriba
+## Comprueba que el reto y su plantilla caben en la ventana: la cabecera no sale por arriba
 ## ni el pie por abajo.
 func _check_round_fits(context: String) -> void:
 	var viewport_height := get_viewport().get_visible_rect().size.y
@@ -89,7 +130,7 @@ func _help() -> Button:
 	return _button("HelpButton")
 
 
-## «Volver» de la cabecera de la ronda.
+## «Pausa» de la cabecera de la ronda.
 func _back() -> Button:
 	return _round().find_child("LeftButton", true, false) as Button
 
