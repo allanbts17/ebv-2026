@@ -514,3 +514,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **«Flujo de agua».** `WaterStream` dibuja el agua sobre las losetas con un shader (`water_flow.gdshader`) y gotas de partículas: avanza loseta por loseta, se seca donde se corta y la meta cobra vida cuando le llega. No usa imágenes. El acierto se sigue decidiendo al instante en `WaterPathBoard`.
 - **Verificación.** Godot 4.8 en Windows. Regresión sin ventana: 34 de 35 suites; falló `new_mechanism_flow_test` por falta de espera en una comprobación nueva. Corregida la prueba, esa suite pasa en ventana y tres veces sin ventana (61 comprobaciones). Capturas revisadas. Sin probar en web ni celular.
 - **Pendiente.** Arte opcional del manantial, el pozo de llegada y el árbol. Comprobar en celular la fluidez del agua.
+
+## 2026-12-24 · Árbol ilustrado en «Flujo de agua»
+
+- **Resultado.** El árbol ya no queda detrás de las losetas al florecer. La meta (árbol o dibujo) pasa de `PathEnds` a `PathGoal`, la última capa del tablero; no recibe toques, así que no estorba al girar losetas. Mide 120 × 130 y se separó 6 px más del pozo.
+- **Arte.** Cinco SVG originales (`assets/trivias/metas/arbol_*.svg`) sustituyen los círculos y las líneas: tronco con ramas, tres copas de hojas y una flor. Al llegar el agua, el tronco recupera el color, las copas brotan escalonadas y al final se abren las flores, en 1,2 s (antes 0,7 s).
+- **Verificación.** Godot 4.8 en Windows: pasan `new_mechanism_flow_test` y las cinco `contenido_nivel_*_test`. La de la zona 1 falló una vez con tres ventanas a la vez, desde un paso de «Busca en la oscuridad», y pasó entera al repetirla sola (331 comprobaciones); no se investigó la causa. Capturas revisadas en vertical y ventana ancha. Sin probar en web ni celular.
+- **Pendiente.** Visto bueno de Allan al árbol.

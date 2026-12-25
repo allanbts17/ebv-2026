@@ -44,7 +44,7 @@ Van primero y en este orden. Se marca cada casilla al terminarla y probarla.
 - [ ] Prueba de Allan en celular: ritmo, tamaño y claridad de cada una; ajustar velocidades y tiempos.
 - [x] «Con pistas / Sin pistas»: son los modos Fácil y Normal, sobre un solo banco de 75 retos (2026-12-24).
 - [x] Llevarlas a las zonas, detenerlas en la pausa y añadirlas al GDD.
-- [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales. En «Flujo de agua», para el agente de arte: borde del manantial, pozo de llegada y árbol seco/florecido (`PathEnds`). El agua ya es un shader y no necesita imágenes.
+- [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas y manantial se dibujan por código o son provisionales. En «Flujo de agua», para el agente de arte: borde del manantial y pozo de llegada (`PathEnds`). El árbol ya tiene ilustraciones SVG (`PathGoal`), pendientes del visto bueno de Allan, y el agua es un shader.
 
 ### Tiempo y puntuación (2026-12-24)
 

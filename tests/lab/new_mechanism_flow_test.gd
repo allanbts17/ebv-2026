@@ -180,11 +180,17 @@ func _walk_water() -> void:
 			await _wait(0.3)
 			await _screenshot("nueva_40_agua_a_medias")
 		guard -= 1
-	_check(not view._stream.is_settled() and is_zero_approx(view._ends.bloom), "el agua avanza hasta la meta, no aparece de golpe")
+	_check(not view._stream.is_settled() and is_zero_approx(view._goal.bloom), "el agua avanza hasta la meta, no aparece de golpe")
 	await _wait(0.12)
 	await _screenshot("nueva_40b_agua_avanza")
-	await _wait(1.6)
-	_check(view._stream.is_settled() and view._ends.bloom > 0.95, "al llegar el agua, la meta cobra vida")
+	_check(view._goal.get_index() > view._tile_layer.get_index() and view._goal.get_index() > view._stream.get_index(), "la meta va por delante de las losetas y del agua")
+	var frames := 600
+	while view._goal.bloom < 0.5 and frames > 0:
+		await get_tree().process_frame
+		frames -= 1
+	await _screenshot("nueva_40c_agua_florece")
+	await _wait(PathGoal.BLOOM_SECONDS)
+	_check(view._stream.is_settled() and view._goal.bloom > 0.95, "al llegar el agua, la meta cobra vida")
 	await _screenshot("nueva_41_agua_final")
 	await _check_solved("agua")
 	await _open_new("agua_corta")

@@ -7,6 +7,8 @@ const TURNS_BEFORE_HELP := 14
 const TOP_SPACE := 74.0
 const BOTTOM_SPACE := 86.0
 const MAX_TILE := 150.0
+## Del centro del pozo a la base de la meta.
+const GOAL_OFFSET := Vector2(80, 34)
 
 var _data: WaterPathExerciseData
 var _board: WaterPathBoard
@@ -21,6 +23,7 @@ var _bloom_tween: Tween
 @onready var _ends: PathEnds = %Ends
 @onready var _tile_layer: Control = %Tiles
 @onready var _stream: WaterStream = %Stream
+@onready var _goal: PathGoal = %Goal
 
 
 func _ready() -> void:
@@ -48,10 +51,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_hinted_cell = -1
 	if _bloom_tween != null:
 		_bloom_tween.kill()
-	_ends.bloom = 0.0
-	_ends.goal_image = _data.goal_image
-	# En la última columna el dibujo va a la izquierda para no salirse del área.
-	_ends.goal_side = -1.0 if _data.goal_column == _data.columns - 1 else 1.0
+	_goal.bloom = 0.0
+	_goal.image = _data.goal_image
 	_restart_clue_wait()
 	_stream.show_board(_board)
 	_layout()
@@ -104,7 +105,7 @@ func _on_tile_pressed(cell: int) -> void:
 
 func _on_goal_reached() -> void:
 	_bloom_tween = create_tween()
-	_bloom_tween.tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_bloom_tween.tween_property(_goal, "bloom", 1.0, PathGoal.BLOOM_SECONDS)
 
 
 func _mark_cell(marked: int) -> void:
@@ -129,4 +130,7 @@ func _layout() -> void:
 	_ends.goal = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
 	_ends.tile_side = side
 	_ends.queue_redraw()
+	# En la última columna la meta va a la izquierda para no salirse del área.
+	var goal_side := -1.0 if _data.goal_column == _data.columns - 1 else 1.0
+	_goal.base = _ends.goal + GOAL_OFFSET * Vector2(goal_side, 1.0)
 	_stream.place(origin, side, _ends.spring + Vector2(0, -6), _ends.goal)

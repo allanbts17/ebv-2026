@@ -11,6 +11,7 @@ Banco visual de los retos: «¿Quién o qué es?», «Encuentra en la escena», 
 - **Generadas e integradas:** **73 / 73 (100 % completado)** ilustraciones en PNG, normalizadas y verificadas (`diferencias/`: 9/9, `escenas/`: 8/8, `arma/`: 20/20, `tarjetas/`: 36/36).
 - **Pendientes de generar:** **0** — banco visual completo para los 75 retos de `data/expedicion/`.
 - **`metas/`:** dos SVG hechos para «Flujo de agua» (`meta_lavacro` y `meta_campamento`), pendientes del visto bueno de Allan.
+- **`metas/arbol_*.svg`:** piezas del árbol de «Flujo de agua» (tronco seco, tres copas de hojas y flor), arte original del proyecto pendiente del visto bueno de Allan. `PathGoal` las coloca y las hace brotar. Se importan con mipmaps.
 
 ## Inventario integrado (65)
 

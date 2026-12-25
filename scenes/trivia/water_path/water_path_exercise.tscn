@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/trivia/water_path/water_path_exercise.gd" id="1_view"]
 [ext_resource type="Script" path="res://scenes/trivia/water_path/path_ends.gd" id="2_ends"]
 [ext_resource type="Script" path="res://scenes/trivia/water_path/water_stream.gd" id="3_stream"]
+[ext_resource type="Script" path="res://scenes/trivia/water_path/path_goal.gd" id="4_goal"]
 
 [node name="WaterPathExercise" type="VBoxContainer"]
 size_flags_horizontal = 3
@@ -47,3 +48,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_stream")
+
+[node name="Goal" type="Control" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_goal")
