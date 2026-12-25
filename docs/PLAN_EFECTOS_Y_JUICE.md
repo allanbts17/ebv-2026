@@ -27,7 +27,8 @@ Claude Code puede implementar **todo el sistema en Godot** (código, escenas, sh
 - **Entradas:** crecen y se funden, sin deslizarse: dentro de un contenedor la posición la decide él.
 - **Transición:** velo crema que se desvanece sobre la pantalla nueva, ya puesta. El cambio sigue siendo inmediato.
 - **Música y voz:** la voz del sistema no avisa cuando termina; `AudioManager` consulta si alguien habla.
-- **Interruptores de música y de efectos:** se añaden cuando existan los archivos. Hoy no cambiarían nada; el de «Sonidos del juego» ya los silencia todos.
+- **Interruptores:** «Sonidos» silencia todo el audio y «Música» solo la música; comparten fila en «Opciones» y en «Ajustes de audio». No hay uno solo para los efectos.
+- **Volumen:** el bus de efectos va a −6 dB, porque los archivos suenan unos 4 dB más fuerte que las voces.
 
 ---
 

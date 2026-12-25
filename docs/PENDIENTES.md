@@ -121,15 +121,17 @@ Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIA
 
 ## 7. Música y efectos de sonido
 
-El juego no tiene música ni efectos. El código ya los pide por nombre (`AudioManager`): basta con poner los `.ogg` de la sección 7 de `docs/PLAN_EFECTOS_Y_JUICE.md` en `assets/audio/sfx/` y `assets/audio/music/`.
+Los 35 efectos y las 3 pistas de música están en `assets/audio/` (origen y licencia en su `LICENSES.txt`) y suenan por nombre con `AudioManager`.
 
-- [ ] Elegir la música de fondo: portada y mapa, zonas y Carta Sellada; con licencia que permita publicarla.
-- [x] Reproducción en bucle y cambio suave entre pantallas (código listo; falta oírlo con archivos).
-- [x] Bajar la música mientras se narra; callarla al pasar a segundo plano (código listo; falta oírlo con archivos).
-- [ ] Archivos de los efectos: toque, acierto, error amable, pista, desafío y zona completados, sello y carta.
-- [ ] Controles separados en «Opciones» y pausa: música, efectos y narración, con volumen y silencio, guardados en `GameSettings`.
+- [ ] Visto bueno de Allan a la música de fondo: portada y mapa, zonas y Carta Sellada.
+- [x] Reproducción en bucle y cambio suave entre pantallas (2026-12-25).
+- [x] Bajar la música mientras se narra; callarla al pasar a segundo plano (2026-12-25).
+- [ ] Escuchar todo en celular: volumen de música y efectos frente a las voces, y que los bucles no salten.
+- [x] Efectos: toque, acierto, error amable, pista, desafío y zona completados, sello y carta.
+- [x] Interruptores en «Opciones» y pausa: sonidos (todo), música y lectura (2026-12-25).
+- [ ] Decidir si hace falta un volumen ajustable o apagar solo los efectos.
 - [ ] Iniciar el audio tras el primer toque, porque los navegadores lo bloquean antes.
-- [ ] Registrar autor, fuente y licencia de cada pista.
+- [x] Registrar autor, fuente y licencia de cada pista (`assets/audio/LICENSES.txt`).
 
 ## 8. Dispositivos y publicación
 

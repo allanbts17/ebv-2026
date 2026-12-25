@@ -76,6 +76,12 @@ func _walk_options() -> void:
 		"el interruptor silencia los sonidos")
 	await _click(options.get_header().find_child("RightButton", true, false) as Control)
 	_check(not _is_muted() and options.get_sound_switch().is_on, "el botón de la cabecera mueve el mismo interruptor")
+	var music_bus := AudioServer.get_bus_index(&"Music")
+	await _click(options.get_music_switch())
+	_check(AudioServer.is_bus_mute(music_bus) and not _is_muted() and not options.get_music_switch().is_on
+		and not GameSettings.load_from(_settings_path()).music_enabled, "la música se apaga sola, sin los demás sonidos")
+	await _click(options.get_music_switch())
+	_check(not AudioServer.is_bus_mute(music_bus) and options.get_music_switch().is_on, "la música vuelve")
 	await _click(options.get_voice_switch())
 	_check(not PromptNarrator.is_enabled and not options.get_voice_switch().is_on and not _is_muted(),
 		"la lectura se desactiva sin silenciar los sonidos")
@@ -139,6 +145,9 @@ func _walk_audio_from_pause() -> void:
 		"la pausa abre los ajustes de audio, sin dificultad")
 	_check_options_layout(audio, "ajustes de audio")
 	await _screenshot("auxiliar_06_ajustes_audio")
+	await _click(audio.get_music_switch())
+	_check(AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Music")), "la música se apaga desde la pausa")
+	await _click(audio.get_music_switch())
 	await _click(audio.get_voice_switch())
 	_check(PromptNarrator.is_enabled and audio.get_voice_switch().is_on, "se reactiva la lectura desde la pausa")
 	await _click(audio.get_sound_switch())
@@ -222,7 +231,7 @@ func _walk_wide() -> void:
 
 func _check_options_layout(screen: OptionsScreen, context: String) -> void:
 	_check_reward_layout(screen, context)
-	for button: Control in [screen.get_sound_switch(), screen.get_voice_switch()]:
+	for button: Control in [screen.get_sound_switch(), screen.get_music_switch(), screen.get_voice_switch()]:
 		_check_inside_screen(button, "%s: interruptor" % context)
 		_check(button.size.x >= MIN_TOUCH and button.size.y >= MIN_TOUCH, "%s: el interruptor es cómodo de tocar" % context)
 

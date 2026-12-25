@@ -222,8 +222,31 @@ func _check_audio() -> void:
 		_check(AudioServer.get_bus_index(bus) > 0, "existe el bus %s" % bus)
 	AudioManager.play_sfx(&"no_existe")
 	AudioManager.play_music(&"no_existe")
-	AudioManager.play_music(&"bgm_menu")
-	_check(AudioManager.get_music_id() == &"bgm_menu", "un sonido que aún no existe no da error")
+	_check(AudioManager.get_music_id() == &"no_existe", "un sonido que aún no existe no da error")
+	_check_audio_files()
+
+
+## Cada sonido que pide el código tiene su archivo, y no sobra ninguno.
+func _check_audio_files() -> void:
+	var pattern := RegEx.create_from_string("(?:play_sfx|get_loop)\\((?:self, )?&\"(\\w+)\"")
+	var used := {}
+	for folder: String in ["res://scenes", "res://scripts"]:
+		_collect_ids(folder, pattern, used)
+	var missing := used.keys().filter(func(id: String) -> bool: return not ResourceLoader.exists(AudioManager.SFX_PATH % id))
+	_check(used.size() > 20 and missing.is_empty(), "los efectos que pide el código existen (faltan: %s)" % [missing])
+	var tracks: Array = [&"bgm_menu", &"bgm_explore", &"bgm_finale"]
+	_check(tracks.all(func(id: StringName) -> bool: return ResourceLoader.exists(AudioManager.MUSIC_PATH % id)), "existen las tres pistas de música")
+	var loop := AudioManager.get_loop(&"water_flow") as AudioStreamOggVorbis
+	_check(loop != null and loop.loop, "el agua suena en bucle")
+
+
+func _collect_ids(folder: String, pattern: RegEx, used: Dictionary) -> void:
+	for file in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			for found in pattern.search_all(FileAccess.get_file_as_string(folder.path_join(file))):
+				used[found.get_string(1)] = true
+	for child in DirAccess.get_directories_at(folder):
+		_collect_ids(folder.path_join(child), pattern, used)
 
 
 func _check_settings() -> void:

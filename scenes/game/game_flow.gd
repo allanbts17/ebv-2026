@@ -121,6 +121,7 @@ func show_options() -> void:
 	var screen := _open_reward(OPTIONS_SCENE, Screen.OPTIONS) as OptionsScreen
 	screen.show_options(_profile.settings, true)
 	screen.difficulty_selected.connect(_on_difficulty_selected)
+	screen.music_toggled.connect(_toggle_music.bind(screen))
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
 	screen.timer_toggled.connect(_toggle_timer.bind(screen))
 	screen.reduce_motion_toggled.connect(_toggle_reduce_motion.bind(screen))
@@ -244,6 +245,7 @@ func show_level_unlocked(level_index: int) -> void:
 func show_notebook() -> void:
 	var screen := _open_reward(NOTEBOOK_SCENE, Screen.NOTEBOOK) as NotebookScreen
 	screen.show_notebook(expedition, _profile.progress)
+	AudioManager.play_sfx(&"page_turn")
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_map)
 	screen.primary_pressed.connect(_open_letter)
@@ -459,6 +461,11 @@ func _toggle_sound() -> void:
 	_profile.toggle_sound()
 	if _screen.has_method(&"set_sound_enabled"):
 		_screen.call(&"set_sound_enabled", _profile.settings.sound_enabled)
+
+
+func _toggle_music(screen: OptionsScreen) -> void:
+	_profile.toggle_music()
+	screen.set_music_enabled(_profile.settings.music_enabled)
 
 
 func _toggle_voice(screen: OptionsScreen) -> void:

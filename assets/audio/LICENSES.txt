@@ -1,0 +1,20 @@
+# Licencias y procedencia de audio · El Cofre de los Tesoros (EBV 2026)
+
+## Efectos de sonido (`assets/audio/sfx/*.ogg`) y música de fondo (`assets/audio/music/*.ogg`)
+
+- **Autor / Origen:** Síntesis acústica procedural original generada específicamente para este proyecto (marimba/kalimba, arpa Karplus-Strong, campanas armónicas, foley orgánico y bucles musicales originales) mediante Python y codificados a Ogg Vorbis con FFmpeg.
+- **Licencia:** Obra original del proyecto / CC0 1.0 Universal (sin restricciones de publicación, distribución web/PWA, Android ni uso en eventos de la EBV; no requiere atribución a terceros).
+- **Formato:** Ogg Vorbis 44.1 kHz (`-q:a 3`), mono para SFX y estéreo en bucle continuo para BGM.
+
+### Catálogo incluido
+
+**SFX (`assets/audio/sfx/`, 35 archivos):**
+- UI: `ui_tap.ogg`, `ui_locked.ogg`, `ui_open.ogg`, `ui_close.ogg`, `ui_switch.ogg`, `page_turn.ogg`
+- Retos generales: `answer_correct.ogg`, `answer_wrong.ogg`, `help_ready.ogg`, `help_used.ogg`, `clock_tick.ogg`
+- Mecánicas específicas: `bubble_pop.ogg`, `basket_catch.ogg`, `lock_click.ogg`, `lock_open.ogg`, `sand_brush.ogg`, `discovery_found.ogg`, `card_flip.ogg`, `pair_match.ogg`, `stamp_hit.ogg`, `piece_snap.ogg`, `tile_rotate.ogg`, `water_flow.ogg`, `plant_bloom.ogg`
+- Recompensas y clímax: `star_1.ogg`, `star_2.ogg`, `star_3.ogg`, `score_tick.ogg`, `new_record.ogg`, `point_complete.ogg`, `seal_stamp.ogg`, `zone_unlock.ogg`, `letter_unlock.ogg`, `letter_unfold.ogg`, `expedition_complete.ogg`
+
+**Música de fondo (`assets/audio/music/`, 3 pistas en bucle):**
+- `bgm_menu.ogg`: Portada y Mapa general (100 BPM, Do mayor, aventura cálida).
+- `bgm_explore.ogg`: Vistas de zona y Retos (92 BPM, Fa mayor, exploración ligera y suave para no competir con las voces).
+- `bgm_finale.ogg`: «¡Los cinco sellos!», Carta Sellada, Mensaje Final y Resumen de Expedición (88 BPM, Sol mayor, emotiva y celebratoria).

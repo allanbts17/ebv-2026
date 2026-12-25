@@ -5,6 +5,7 @@ extends RewardScreen
 ## avance del desafío que se está jugando. Solo avisa lo que se tocó; `GameFlow` guarda los ajustes.
 
 signal difficulty_selected(difficulty: StringName)
+signal music_toggled
 signal voice_toggled
 signal timer_toggled
 signal reduce_motion_toggled
@@ -15,6 +16,7 @@ const HERO_SIZE := Vector2(150, 150)
 
 var _difficulty_selector: DifficultySelector
 var _sound_switch: SettingSwitch
+var _music_switch: SettingSwitch
 var _voice_switch: SettingSwitch
 ## «Jugar sin tiempo»: encendido, no hay reloj.
 var _untimed_switch: SettingSwitch
@@ -39,8 +41,7 @@ func show_options(settings: GameSettings, with_difficulty: bool) -> void:
 		_difficulty_selector.show_selected(settings.difficulty)
 		_difficulty_selector.difficulty_selected.connect(difficulty_selected.emit)
 		_add_panel(RewardPanel.Look.PAPER, "Dificultad", "Cada una guarda su propio avance.").add_body(_difficulty_selector)
-	_sound_switch = _add_switch("Sonidos del juego", "Efectos y celebraciones.", settings.sound_enabled)
-	_sound_switch.pressed.connect(sound_toggled.emit)
+	_add_sound_row(settings)
 	_voice_switch = _add_switch("Lectura en voz alta", "Escucha las consignas cuando lo necesites.", settings.voice_enabled)
 	_voice_switch.pressed.connect(voice_toggled.emit)
 	if with_difficulty:
@@ -63,6 +64,10 @@ func set_sound_enabled(is_enabled: bool) -> void:
 	super(is_enabled)
 	if _sound_switch != null:
 		_sound_switch.is_on = is_enabled
+
+
+func set_music_enabled(is_enabled: bool) -> void:
+	_music_switch.is_on = is_enabled
 
 
 func set_voice_enabled(is_enabled: bool) -> void:
@@ -91,6 +96,10 @@ func get_sound_switch() -> SettingSwitch:
 	return _sound_switch
 
 
+func get_music_switch() -> SettingSwitch:
+	return _music_switch
+
+
 func get_voice_switch() -> SettingSwitch:
 	return _voice_switch
 
@@ -113,6 +122,20 @@ func get_debug_switch() -> SettingSwitch:
 ## «Laboratorios», solo con el modo debug activado.
 func _show_labs_action(is_debug: bool) -> void:
 	_secondary_button.visible = is_debug and LabsScreen.is_available()
+
+
+## «Sonidos» (todo el audio) y «Música» comparten fila para que la pantalla quepa sin desplazarse.
+func _add_sound_row(settings: GameSettings) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 16)
+	_content.add_child(row)
+	_sound_switch = _add_switch("Sonidos", "", settings.sound_enabled)
+	_sound_switch.pressed.connect(sound_toggled.emit)
+	_music_switch = _add_switch("Música", "", settings.music_enabled)
+	_music_switch.pressed.connect(music_toggled.emit)
+	for panel: Control in _content.get_children().slice(-2):
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.reparent(row, false)
 
 
 func _add_switch(title: String, text: String, is_on: bool) -> SettingSwitch:

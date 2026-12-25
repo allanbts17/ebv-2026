@@ -89,6 +89,7 @@ func _open_audio_settings() -> void:
 	_audio_settings.show_options(_profile.settings, false)
 	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	_audio_settings.sound_toggled.connect(_toggle_sound)
+	_audio_settings.music_toggled.connect(_toggle_music)
 	_audio_settings.voice_toggled.connect(_toggle_voice)
 	_audio_settings.back_requested.connect(_return_to_pause)
 	_audio_settings.primary_pressed.connect(_return_to_pause)
@@ -104,6 +105,11 @@ func _return_to_pause() -> void:
 func _toggle_sound() -> void:
 	_profile.toggle_sound()
 	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
+
+
+func _toggle_music() -> void:
+	_profile.toggle_music()
+	_audio_settings.set_music_enabled(_profile.settings.music_enabled)
 
 
 func _toggle_voice() -> void:

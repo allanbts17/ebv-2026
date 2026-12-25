@@ -23,6 +23,11 @@ func toggle_sound() -> void:
 	_apply_and_save()
 
 
+func toggle_music() -> void:
+	settings.music_enabled = not settings.music_enabled
+	_apply_and_save()
+
+
 func toggle_voice() -> void:
 	settings.voice_enabled = not settings.voice_enabled
 	_apply_and_save()
