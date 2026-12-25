@@ -2,7 +2,7 @@ class_name OptionsScreen
 extends RewardScreen
 ## «Opciones» desde la portada (dificultad y audio) y «Ajustes de audio» desde la pausa de un
 ## reto (auxiliares.html). En la pausa no se ofrece la dificultad: cambiarla cambiaría el
-## avance de la zona desafío que se está jugando. Solo avisa lo que se tocó; `GameFlow` guarda los ajustes.
+## avance del desafío que se está jugando. Solo avisa lo que se tocó; `GameFlow` guarda los ajustes.
 
 signal difficulty_selected(difficulty: StringName)
 signal voice_toggled

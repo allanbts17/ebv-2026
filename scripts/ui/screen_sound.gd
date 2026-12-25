@@ -1,6 +1,6 @@
 class_name ScreenSound
 extends RefCounted
-## Detalles comunes de la cabecera del mapa y de los niveles: el botón de sonido a la derecha y
+## Detalles comunes de la cabecera del mapa y de las zonas: el botón de sonido a la derecha y
 ## los segmentos de avance en verde, como en mapa.html y nivel-1.html.
 
 const SOUND_ON_ICON: Texture2D = preload("res://assets/ui/icons/audio.svg")

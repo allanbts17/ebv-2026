@@ -1,18 +1,18 @@
 class_name SealedLetterData
 extends Resource
 ## La Carta Sellada (GDD, «Los 5 Sellos de Valor y el Desenlace»): una frase sobre Jesús por
-## nivel, que se completa con el Sello de Valor de ese nivel, y el mensaje final que se revela.
+## zona, que se completa con el Sello de Valor de esa zona, y el mensaje final que se revela.
 ## Los dos modos comparten las frases y el mensaje.
 
 ## Marca el espacio del sello dentro de una frase.
 const BLANK := "___"
 
 @export var id: StringName = &""
-## Orden de los sellos en la bandeja, por índice de nivel. Debe nombrar cada nivel una vez.
+## Orden de los sellos en la bandeja, por índice de zona. Debe nombrar cada zona una vez.
 @export var tray_order: PackedInt32Array = PackedInt32Array()
 
 @export_group("Frases")
-## Una por nivel, en el orden de la expedición, con un solo espacio `___`.
+## Una por zona, en el orden de la expedición, con un solo espacio `___`.
 @export var phrases: PackedStringArray = PackedStringArray()
 
 @export_group("Mensaje final")

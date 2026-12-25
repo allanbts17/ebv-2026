@@ -1,6 +1,6 @@
 class_name ScoreBook
 extends RefCounted
-## Los puntajes de un modo: el mejor de cada zona desafío y los intentos a medias. Las claves son las de
+## Los puntajes de un modo: el mejor de cada desafío y los intentos a medias. Las claves son las de
 ## `ExpeditionProgress.point_key`. Forma parte del avance y se guarda con él.
 
 const MAX_COUNT := 1_000_000
@@ -9,7 +9,7 @@ var _best: Dictionary[String, int] = {}
 var _runs: Dictionary[String, Dictionary] = {}
 
 
-## 0 si la zona desafío no tiene puntaje.
+## 0 si el desafío no tiene puntaje.
 func get_best(key: String) -> int:
 	return _best.get(key, 0)
 
@@ -42,7 +42,7 @@ func copy() -> ScoreBook:
 	return other
 
 
-## Conserva los puntajes de las zonas desafío completadas y los intentos de las que siguen sin completar.
+## Conserva los puntajes de los desafíos completados y los intentos de los que siguen sin completar.
 func keep_only(completed: Array[String], pending: Array[String]) -> void:
 	for key: String in _best.keys():
 		if not completed.has(key):

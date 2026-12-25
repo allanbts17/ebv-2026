@@ -1,6 +1,6 @@
 class_name LabExercise
 extends LevelData
-## Un reto suelto del laboratorio, presentado como un nivel de una sola zona desafío para jugarlo con la
+## Un reto suelto del laboratorio, presentado como una zona de un solo desafío para jugarlo con la
 ## misma `PointSession` del juego.
 
 var caption: String

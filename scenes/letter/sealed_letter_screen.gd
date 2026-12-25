@@ -72,7 +72,7 @@ func get_letter() -> SealedLetter:
 	return _letter
 
 
-## La frase del nivel `index`.
+## La frase de la zona `index`.
 func get_phrase(index: int) -> LetterPhrase:
 	return _phrases[index]
 
@@ -81,7 +81,7 @@ func get_phrases() -> Array[LetterPhrase]:
 	return _phrases
 
 
-## El sello del nivel `seal` en la bandeja.
+## El sello de la zona `seal` en la bandeja.
 func get_token(seal: int) -> SealToken:
 	return _tokens[_tray_order.find(seal)]
 

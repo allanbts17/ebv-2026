@@ -1,7 +1,7 @@
 class_name NotebookRow
 extends Button
 ## Un Sello de Valor en el cuaderno (recompensas.html, `.journal-row`): el sello, su nombre y el
-## nivel, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
+## zona, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
 ## puede tocar.
 
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")

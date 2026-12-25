@@ -1,7 +1,7 @@
 class_name SealedLetter
 extends RefCounted
 ## Reglas para abrir la Carta Sellada, sin interfaz: el niño elige un sello y toca la frase que
-## completa. Cada sello y cada frase se nombran por el índice de su nivel, así que un sello encaja
+## completa. Cada sello y cada frase se nombran por el índice de su zona, así que un sello encaja
 ## en la frase de su mismo índice.
 ## - Si encaja, la frase queda resuelta y ya no cambia.
 ## - Si no, el sello vuelve a la bandeja. Tras dos errores se ofrece ayuda, que señala un sello y

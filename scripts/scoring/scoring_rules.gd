@@ -17,7 +17,7 @@ const DEFAULT_PATH := "res://data/puntuacion/reglas.tres"
 @export_range(0.0, 0.9) var full_bonus_ratio: float = 0.3
 
 @export_group("Estrellas")
-## Promedio de puntos por reto para 2 y 3 estrellas. Completar la zona desafío con puntaje da 1.
+## Promedio de puntos por reto para 2 y 3 estrellas. Completar el desafío con puntaje da 1.
 @export var two_stars_average: int = 70
 @export var three_stars_average: int = 100
 
@@ -114,7 +114,7 @@ func get_exercise_seconds(data: TriviaExerciseData, difficulty: StringName) -> i
 	return seconds.x if Difficulty.shows_guides(difficulty) else seconds.y
 
 
-## Tiempo de la zona desafío desde un reto, con el extra de las veces que ya se acabó la arena.
+## Tiempo del desafío desde un reto, con el extra de las veces que ya se acabó la arena.
 func get_point_seconds(point: PointData, difficulty: StringName, first_exercise: int = 0, retries: int = 0) -> float:
 	var seconds := 0
 	for index in range(first_exercise, point.get_exercise_count()):

@@ -1,7 +1,7 @@
 class_name InfoDialog
 extends Control
 ## Aviso modal sobre la pantalla (los <dialog> de los prototipos): ilustración opcional, título,
-## texto, un control opcional debajo del texto (el sello de un nivel) y un botón para cerrar, o
+## texto, un control opcional debajo del texto (el sello de una zona) y un botón para cerrar, o
 ## varias acciones (`open_choices`). Oscurece y bloquea lo que hay debajo. Durante un instante tras
 ## abrirse ignora los botones, para que el segundo toque de un doble toque no lo cierre sin leerlo.
 

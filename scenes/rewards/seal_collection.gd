@@ -1,7 +1,7 @@
 class_name SealCollection
 extends HBoxContainer
 ## Los sellos de la expedición en fila (recompensas.html, `.collection-grid`): el sello de cada
-## nivel con ✓ si ya está en el cuaderno, o tenue con «—» si falta.
+## zona con ✓ si ya está en el cuaderno, o tenue con «—» si falta.
 
 const CHECK_ICON: Texture2D = preload("res://assets/ui/icons/check.svg")
 const DASH_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")

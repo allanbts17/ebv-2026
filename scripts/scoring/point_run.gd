@@ -1,14 +1,14 @@
 class_name PointRun
 extends RefCounted
-## Un intento de completar una zona desafío: el tiempo que queda, las veces que se acabó, los puntos de los
+## Un intento de completar un desafío: el tiempo que queda, las veces que se acabó, los puntos de los
 ## retos resueltos y los errores del actual. No conoce pantallas. Se guarda al salir a mitad
-## de la zona desafío, así que ni salir ni «Reiniciar» devuelven tiempo ni borran errores.
+## del desafío, así que ni salir ni «Reiniciar» devuelven tiempo ni borran errores.
 
 ## Falso con «Jugar sin tiempo»: el reloj no corre y no hay premio por rapidez.
 var is_timed: bool = true
 var time_limit: float = 0.0
 var time_left: float = 0.0
-## Veces que se acabó la arena en esta zona desafío.
+## Veces que se acabó la arena en este desafío.
 var retries: int = 0
 var scores: Array[ExerciseScore] = []
 ## Del reto actual.
@@ -17,7 +17,7 @@ var used_help: bool = false
 var elapsed: float = 0.0
 
 
-## Empieza la zona desafío. `first_exercise` es mayor que 0 en una zona desafío a medias de antes de que hubiera
+## Empieza el desafío. `first_exercise` es mayor que 0 en un desafío a medias de antes de que hubiera
 ## puntaje: sus retos hechos valen el mínimo sin ayuda.
 static func begin(rules: ScoringRules, point: PointData, difficulty: StringName, first_exercise: int = 0,
 		retry_count: int = 0) -> PointRun:

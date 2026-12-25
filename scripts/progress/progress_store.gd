@@ -24,7 +24,7 @@ static func for_difficulty(file_difficulty: StringName, path_format: String = GA
 	return ProgressStore.new(path_format % file_difficulty, file_difficulty)
 
 
-## Sin archivo o con JSON ilegible empieza vacío; con los niveles se conserva solo
+## Sin archivo o con JSON ilegible empieza vacío; con las zonas se conserva solo
 ## la cadena válida de progreso y se descartan las entradas incoherentes.
 func load_progress(levels: Array[LevelData] = []) -> ExpeditionProgress:
 	var progress := _read_progress()

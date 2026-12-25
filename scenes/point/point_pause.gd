@@ -6,7 +6,7 @@ extends Node
 
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
 
-## Texto del botón que sale de la zona desafío y si antes se confirma.
+## Texto del botón que sale del desafío y si antes se confirma.
 var exit_text: String = PointDialogs.EXIT_TEXT
 var confirms_exit: bool = true
 
@@ -15,11 +15,11 @@ var _dialog: InfoDialog
 var _tap_shield: TapShield
 var _host: Control
 var _session: PointSession
-## «Ajustes de audio» sobre la zona desafío en pausa, o nulo.
+## «Ajustes de audio» sobre el desafío en pausa, o nulo.
 var _audio_settings: OptionsScreen
 
 
-## `host` recibe los ajustes de audio, encima de la zona desafío y debajo de `dialog`.
+## `host` recibe los ajustes de audio, encima del desafío y debajo de `dialog`.
 func setup(profile: GameProfile, dialog: InfoDialog, tap_shield: TapShield, host: Control) -> void:
 	_profile = profile
 	_dialog = dialog
@@ -62,7 +62,7 @@ func _resume() -> void:
 	_session.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-## Detiene la zona desafío como la pausa, hasta que el niño decide.
+## Detiene el desafío como la pausa, hasta que el niño decide.
 func _on_time_expired() -> void:
 	_session.process_mode = Node.PROCESS_MODE_DISABLED
 	PointDialogs.open_time_up(_dialog, _session.is_replay(), _retry, _leave, exit_text)
@@ -82,7 +82,7 @@ func _leave() -> void:
 	_session.leave()
 
 
-## Encima de la zona desafío, sin cerrarla: al volver sigue la misma pausa y el mismo reto.
+## Encima del desafío, sin cerrarlo: al volver sigue la misma pausa y el mismo reto.
 func _open_audio_settings() -> void:
 	_audio_settings = OPTIONS_SCENE.instantiate() as OptionsScreen
 	_host.add_child(_audio_settings)

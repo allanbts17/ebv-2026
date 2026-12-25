@@ -1,7 +1,7 @@
 @tool
 class_name SealBadge
 extends Control
-## Sello de Valor dibujado: lacre con el símbolo del nivel. También dibuja los estados en que aún
+## Sello de Valor dibujado: lacre con el símbolo de la zona. También dibuja los estados en que aún
 ## no se tiene y los espacios de la Carta Sellada. La forma distingue cada estado sin color.
 
 enum Look {
@@ -44,7 +44,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-## El sello de un nivel, ganado o por ganar.
+## El sello de una zona, ganada o por ganar.
 func show_seal(level: LevelData, is_earned: bool = true) -> void:
 	symbol = level.seal_icon
 	look = Look.EARNED if is_earned else Look.LOCKED

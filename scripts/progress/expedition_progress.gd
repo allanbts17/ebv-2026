@@ -1,18 +1,18 @@
 class_name ExpeditionProgress
 extends RefCounted
-## Avance del jugador, sin interfaz ni archivo. Por cada zona desafío guarda cuántos retos
-## completó en orden y si la zona desafío quedó completada (GDD, «Reglas comunes»):
+## Avance del jugador, sin interfaz ni archivo. Por cada desafío guarda cuántos retos
+## completó en orden y si el desafío quedó completado (GDD, «Reglas comunes»):
 ## - El avance se registra al completar cada reto, una sola vez y en orden.
-## - Una zona desafío se desbloquea al completar la anterior del mismo nivel.
-## - Una zona desafío en curso se reanuda desde el siguiente reto pendiente.
-## - Una zona desafío completada se puede repetir desde el primer reto sin perder su estado.
-## - Un nivel se completa con todas sus zonas desafío y desbloquea el siguiente de la expedición.
-## - Al completar un nivel su Sello de Valor queda en el cuaderno. Se entrega («¡Nivel
-##   completado!») una sola vez: repetir sus zonas desafío no lo vuelve a entregar.
+## - Un desafío se desbloquea al completar el anterior de la misma zona.
+## - Un desafío en curso se reanuda desde el siguiente reto pendiente.
+## - Un desafío completado se puede repetir desde el primer reto sin perder su estado.
+## - Una zona se completa con todos sus desafíos y desbloquea la siguiente de la expedición.
+## - Al completar una zona su Sello de Valor queda en el cuaderno. Se entrega («¡Zona
+##   completado!») una sola vez: repetir sus desafíos no lo vuelve a entregar.
 ## - Con todos los sellos se puede abrir la Carta Sellada. Abrirla queda guardado: después su
 ##   mensaje se consulta sin volver a colocar los sellos.
 ## - Cada escena de diálogo aparece sola una vez.
-## - El mejor puntaje de cada zona desafío y el intento a medias van en `scores`; no desbloquean nada.
+## - El mejor puntaje de cada desafío y el intento a medias van en `scores`; no desbloquean nada.
 ## Cada dificultad tiene su propio avance: `difficulty` dice qué retos cuenta.
 
 enum PointState { LOCKED, AVAILABLE, IN_PROGRESS, COMPLETED }
@@ -21,15 +21,15 @@ enum LevelState { LOCKED, AVAILABLE, COMPLETED }
 const KEY_DONE := "done"
 const KEY_COMPLETED := "completed"
 
-## Modo debug (`GameSettings.apply`): ningún nivel ni zona desafío se bloquea.
+## Modo debug (`GameSettings.apply`): ninguna zona ni desafío se bloquea.
 static var unlock_all: bool = false
 
 var difficulty: StringName = Difficulty.JUNIOR
 var scores := ScoreBook.new()
 
-## Clave «nivel/zona desafío» → { "done": int, "completed": bool }.
+## Clave «zona/desafío» → { "done": int, "completed": bool }.
 var _points: Dictionary[String, Dictionary] = {}
-## Identificadores de los niveles cuyo sello ya se entregó.
+## Identificadores de las zonas cuyo sello ya se entregó.
 var _delivered_seals: Dictionary[String, bool] = {}
 var _letter_opened: bool = false
 ## Identificadores de las escenas de diálogo ya vistas.
@@ -58,12 +58,12 @@ func is_point_completed(level: LevelData, point_index: int) -> bool:
 	return bool(_entry(level, point_index).get(KEY_COMPLETED, false))
 
 
-## Retos completados en orden en una zona desafío que aún no se completó.
+## Retos completados en orden en un desafío que aún no se completó.
 func get_completed_exercises(level: LevelData, point_index: int) -> int:
 	return int(_entry(level, point_index).get(KEY_DONE, 0))
 
 
-## Reto por el que empieza la zona desafío: el siguiente pendiente, o el primero al repetir.
+## Reto por el que empieza el desafío: el siguiente pendiente, o el primero al repetir.
 func get_start_exercise(level: LevelData, point_index: int) -> int:
 	if is_point_completed(level, point_index):
 		return 0
@@ -79,7 +79,7 @@ func count_completed_points(level: LevelData) -> int:
 	return count
 
 
-## Primera zona desafío sin completar, que es la que sigue en el recorrido; -1 si están todas.
+## Primer desafío sin completar, que es el que sigue en el recorrido; -1 si están todos.
 func get_next_point(level: LevelData) -> int:
 	for point_index in level.get_point_count():
 		if not is_point_completed(level, point_index):
@@ -91,7 +91,7 @@ func is_level_completed(level: LevelData) -> bool:
 	return get_next_point(level) == -1
 
 
-## Un nivel se desbloquea al completar el anterior de la expedición.
+## Una zona se desbloquea al completar la anterior de la expedición.
 func get_level_state(expedition: ExpeditionData, level_index: int) -> LevelState:
 	if is_level_completed(expedition.get_level(level_index)):
 		return LevelState.COMPLETED
@@ -114,7 +114,7 @@ func count_completed_levels(expedition: ExpeditionData) -> int:
 
 # --- Sellos ----------------------------------------------------------------------
 
-## El sello de un nivel está en el cuaderno desde que se completa el nivel.
+## El sello de una zona está en el cuaderno desde que se completa la zona.
 func has_seal(level: LevelData) -> bool:
 	return is_level_completed(level)
 
@@ -183,9 +183,9 @@ func clear_seen_dialogues() -> void:
 
 # --- Retos -------------------------------------------------------------------
 
-## Registra el reto completado. Solo avanza si es el siguiente pendiente de una zona desafío
+## Registra el reto completado. Solo avanza si es el siguiente pendiente de un desafío
 ## desbloqueado y sin completar; devuelve falso si no cambió nada (repetición, doble aviso o
-## zona desafío bloqueada). El último reto completa la zona desafío.
+## desafío bloqueado). El último reto completa el desafío.
 func record_exercise(level: LevelData, point_index: int, exercise_index: int) -> bool:
 	if point_index < 0 or point_index >= level.get_point_count():
 		return false
@@ -205,7 +205,7 @@ func record_exercise(level: LevelData, point_index: int, exercise_index: int) ->
 	return true
 
 
-## Se acabó el tiempo: la zona desafío vuelve a empezar desde su primer reto. Una zona desafío ya completada
+## Se acabó el tiempo: el desafío vuelve a empezar desde su primer reto. Un desafío ya completado
 ## no se pierde.
 func restart_point(level: LevelData, point_index: int, run: PointRun) -> void:
 	if is_point_completed(level, point_index):
@@ -217,7 +217,7 @@ func restart_point(level: LevelData, point_index: int, run: PointRun) -> void:
 
 # --- Puntaje ----------------------------------------------------------------------
 
-## El mejor puntaje de la zona desafío; 0 si no tiene, como las completadas antes de que hubiera puntaje.
+## El mejor puntaje del desafío; 0 si no tiene, como los completados antes de que hubiera puntaje.
 func get_point_score(level: LevelData, point_index: int) -> int:
 	return scores.get_best(point_key(level, point_index)) if is_point_completed(level, point_index) else 0
 
@@ -253,7 +253,7 @@ func is_empty() -> bool:
 	return _points.is_empty() and _delivered_seals.is_empty() and not _letter_opened
 
 
-## Avance de las zonas desafío, para guardar; los sellos entregados, la carta
+## Avance de los desafíos, para guardar; los sellos entregados, la carta
 ## y los diálogos vistos van aparte (`get_delivered_seals`, `is_letter_opened`, `get_seen_dialogues`).
 func to_dict() -> Dictionary:
 	return _points.duplicate(true)
@@ -305,7 +305,7 @@ func replace_with(other: ExpeditionProgress) -> void:
 	scores = other.scores.copy()
 
 
-## Solo conserva la cadena válida de zonas desafío desbloqueadas. Una entrada incoherente se vuelve
+## Solo conserva la cadena válida de desafíos desbloqueados. Una entrada incoherente se vuelve
 ## a jugar; no se inventan aciertos ni se destruye el avance válido que la precede.
 func sanitize_for_levels(levels: Array[LevelData]) -> void:
 	var valid_points: Dictionary[String, Dictionary] = {}
