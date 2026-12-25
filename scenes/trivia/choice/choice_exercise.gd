@@ -27,6 +27,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 		(_card_box as BoxContainer).vertical = not _uses_row()
 	for option_index in _data.options.size():
 		_add_card(option_index)
+	JuiceFx.stagger_in(_cards, 0.07)
 
 
 func set_interactive(enabled: bool) -> void:

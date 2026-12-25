@@ -521,3 +521,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Arte.** Cinco SVG originales (`assets/trivias/metas/arbol_*.svg`) sustituyen los círculos y las líneas: tronco con ramas, tres copas de hojas y una flor. Al llegar el agua, el tronco recupera el color, las copas brotan escalonadas y al final se abren las flores, en 1,2 s (antes 0,7 s).
 - **Verificación.** Godot 4.8 en Windows: pasan `new_mechanism_flow_test` y las cinco `contenido_nivel_*_test`. La de la zona 1 falló una vez con tres ventanas a la vez, desde un paso de «Busca en la oscuridad», y pasó entera al repetirla sola (331 comprobaciones); no se investigó la causa. Capturas revisadas en vertical y ventana ancha. Sin probar en web ni celular.
 - **Pendiente.** Visto bueno de Allan al árbol.
+
+## 2026-12-25 · Efectos y animaciones, etapa 1: base, portada y recompensas
+
+- **Resultado.** `JuiceFx` reúne los efectos de toque, entrada, sacudida, partículas y brillo, y `AudioManager` conecta sonidos y música por nombre. Los botones se hunden al tocarlos, las pantallas cambian con un velo breve, las tarjetas de selección aparecen en cadena, celebran el acierto y se sacuden al fallar. En «¡Desafío completado!» salen las estrellas una por una y cuenta el puntaje; en «¡Zona completada!» el sello cae y se estampa, después del diálogo si lo hay.
+- **Decisiones.** «Menos movimiento», aprobado por Allan, está en «Opciones». Para que todo quepa sin desplazarse, esa pantalla ya no lleva el rótulo «Juega a tu manera». Los ajustes al plan están en su sección 0.1.
+- **Verificación.** `tests/ui/juice_fx_test.tscn` y capturas a mitad de las animaciones.
+- **Pendiente.** No hay archivos de sonido todavía: las llamadas ya están puestas.

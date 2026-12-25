@@ -26,6 +26,7 @@ const CLOSE_GUARD_MSEC := 350
 var _opened_at_msec: int = 0
 var _choice_buttons: Array[FooterAction] = []
 
+@onready var _card: Control = find_child("Card")
 @onready var _image: TextureRect = %Image
 @onready var _title_label: Label = %TitleLabel
 @onready var _text_label: Label = %TextLabel
@@ -37,6 +38,7 @@ var _choice_buttons: Array[FooterAction] = []
 func _ready() -> void:
 	visible = false
 	_close_button.pressed.connect(_on_close_pressed)
+	JuiceFx.attach_button_feel(_close_button)
 
 
 ## `extra` pasa a ser del aviso y se libera al volver a abrirlo.
@@ -65,6 +67,9 @@ func _show_content(title: String, text: String, image: Texture2D, extra: Control
 	_image.visible = image != null
 	_opened_at_msec = Time.get_ticks_msec()
 	visible = true
+	JuiceFx.fade_in(self, 0.0, 0.16)
+	JuiceFx.pop_in(_card, 0.0, 0.26, 0.9)
+	AudioManager.play_sfx(&"ui_open")
 
 
 ## Cierra sin avisar, al cambiar de pantalla.
@@ -128,5 +133,6 @@ func _close() -> bool:
 	if not visible or Time.get_ticks_msec() - _opened_at_msec < CLOSE_GUARD_MSEC:
 		return false
 	visible = false
+	AudioManager.play_sfx(&"ui_close")
 	closed.emit()
 	return true

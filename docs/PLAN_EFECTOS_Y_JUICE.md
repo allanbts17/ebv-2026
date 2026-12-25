@@ -12,10 +12,22 @@ Claude Code puede implementar **todo el sistema en Godot** (código, escenas, sh
 
 | Responsable | Alcance exacto |
 |---|---|
-| **Claude Code** | Fases 1 a 6 completas: `JuiceFx`, texturas/partículas ligeras procedurales o SVG, shaders de brillo/onda, transiciones en `GameFlow`, animaciones en UI/Mapa/Zonas/Diálogos/Recompensas/Carta Sellada y en los 21 formatos de reto, buses de audio en `default_bus_layout.tres`, `AudioManager` autoload con carga automática por nombre y *fallback* silencioso, controles de audio y «Menos movimiento» en `GameSettings`/`OptionsScreen`, y pruebas automatizadas. |
-| **Antigravity** *(marcado como `[ANTIGRAVITY]`)* | 1) Producción/curación de los ~30 archivos SFX en `assets/audio/sfx/*.ogg` y registro de licencias.<br>2) Producción/curación de las 3 pistas BGM en bucle en `assets/audio/music/*.ogg` y registro de licencias.<br>3) Arte rasterizado vectorial: parches de parpadeo alineados y 12 expresiones de Sofía y Mateo en `assets/personajes/`.<br>4) Revisión visual final de ritmo y sensaciones en PWA/móvil. |
+| **Claude Code** | Fases 1 a 5 completas: `JuiceFx`, texturas/partículas ligeras procedurales o SVG, shaders de brillo/onda, transiciones en `GameFlow`, animaciones en UI/Mapa/Zonas/Diálogos/Recompensas/Carta Sellada y en los 21 formatos de reto, buses de audio en `default_bus_layout.tres`, `AudioManager` autoload con carga automática por nombre y *fallback* silencioso, controles de audio y «Menos movimiento» en `GameSettings`/`OptionsScreen`, y pruebas automatizadas. |
+| **Antigravity** *(marcado como `[ANTIGRAVITY]`)* | 1) Producción/curación de los 35 archivos SFX en `assets/audio/sfx/*.ogg` y registro de licencias.<br>2) Producción/curación de las 3 pistas BGM en bucle en `assets/audio/music/*.ogg` y registro de licencias.<br>3) Arte rasterizado vectorial: parches de parpadeo alineados y 12 expresiones de Sofía y Mateo en `assets/personajes/`.<br>4) Revisión visual final de ritmo y sensaciones en PWA/móvil. |
 
 > **Regla de desacople clave:** Claude Code debe dejar **todas las llamadas de SFX y música cableadas por ID** (p. ej. `AudioManager.play_sfx(&"ui_tap")`). Si el archivo `.ogg` todavía no existe en disco, `AudioManager` simplemente lo ignora sin error ni advertencia ruidosa. Así, en cuanto Antigravity deposite los `.ogg` con los nombres exactos de la Sección 7, todo sonará automáticamente sin tocar código.
+
+---
+
+## 0.1 Ajustes al ejecutarlo (2026-12-25, prevalecen sobre el resto)
+
+- **«Menos movimiento»** está aprobado por Allan y va en «Opciones».
+- **Brillo del botón dorado:** es una capa encima del botón, no un shader sobre él: su fondo es una textura de nueve partes y saldría deformado.
+- **Sacudidas:** vuelven al giro que tenía el control. Las tarjetas de «¿Quién o qué es?» están giradas a propósito.
+- **Entradas:** crecen y se funden, sin deslizarse: dentro de un contenedor la posición la decide él.
+- **Transición:** velo crema que se desvanece sobre la pantalla nueva, ya puesta. El cambio sigue siendo inmediato.
+- **Música y voz:** la voz del sistema no avisa cuando termina; `AudioManager` consulta si alguien habla.
+- **Interruptores de música y de efectos:** se añaden cuando existan los archivos. Hoy no cambiarían nada; el de «Sonidos del juego» ya los silencia todos.
 
 ---
 
@@ -242,8 +254,8 @@ Claude Code debe usar **exactamente estos IDs** en las llamadas a `AudioManager.
 ### 7.1 SFX (`assets/audio/sfx/<id>.ogg`)
 - **UI (6):** `ui_tap`, `ui_locked`, `ui_open`, `ui_close`, `ui_switch`, `page_turn`
 - **Retos generales (5):** `answer_correct`, `answer_wrong`, `help_ready`, `help_used`, `clock_tick`
-- **Mecánicas específicas (12):** `bubble_pop`, `basket_catch`, `lock_click`, `lock_open`, `sand_brush`, `discovery_found`, `card_flip`, `pair_match`, `stamp_hit`, `piece_snap`, `tile_rotate`, `water_flow`, `plant_bloom`
-- **Recompensas y clímax (9):** `star_1`, `star_2`, `star_3`, `score_tick`, `new_record`, `point_complete`, `seal_stamp`, `zone_unlock`, `letter_unlock`, `letter_unfold`, `expedition_complete`
+- **Mecánicas específicas (13):** `bubble_pop`, `basket_catch`, `lock_click`, `lock_open`, `sand_brush`, `discovery_found`, `card_flip`, `pair_match`, `stamp_hit`, `piece_snap`, `tile_rotate`, `water_flow`, `plant_bloom`
+- **Recompensas y clímax (11):** `star_1`, `star_2`, `star_3`, `score_tick`, `new_record`, `point_complete`, `seal_stamp`, `zone_unlock`, `letter_unlock`, `letter_unfold`, `expedition_complete`
 
 ### 7.2 Música de fondo (`assets/audio/music/<id>.ogg`, en bucle limpio)
 - `bgm_menu`: Portada y Mapa general (aventura cálida, alegre, acústica).

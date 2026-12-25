@@ -13,6 +13,7 @@ const KEY_SOUND := "sound_enabled"
 const KEY_VOICE := "voice_enabled"
 const KEY_DIFFICULTY := "difficulty"
 const KEY_TIMER := "timer_enabled"
+const KEY_REDUCE_MOTION := "reduce_motion"
 const KEY_DEBUG := "debug_enabled"
 
 var path: String
@@ -21,6 +22,8 @@ var voice_enabled: bool = true
 var difficulty: StringName = Difficulty.JUNIOR
 ## Reloj de arena de los desafíos. En «Opciones» se ofrece al revés: «Jugar sin tiempo».
 var timer_enabled: bool = true
+## «Menos movimiento»: sin partículas ni rebotes (`JuiceFx`).
+var reduce_motion: bool = false
 ## Todo desbloqueado y con botón «Saltar», para revisar los retos.
 var debug_enabled: bool = false
 
@@ -41,6 +44,8 @@ static func load_from(file_path: String = GAME_PATH) -> GameSettings:
 				settings.voice_enabled = parsed[KEY_VOICE]
 			if parsed.get(KEY_TIMER) is bool:
 				settings.timer_enabled = parsed[KEY_TIMER]
+			if parsed.get(KEY_REDUCE_MOTION) is bool:
+				settings.reduce_motion = parsed[KEY_REDUCE_MOTION]
 			if parsed.get(KEY_DEBUG) is bool:
 				settings.debug_enabled = parsed[KEY_DEBUG]
 			var saved_difficulty: Variant = parsed.get(KEY_DIFFICULTY)
@@ -56,7 +61,7 @@ func save() -> bool:
 		return false
 	file.store_string(JSON.stringify({
 		KEY_SOUND: sound_enabled, KEY_VOICE: voice_enabled, KEY_DIFFICULTY: String(difficulty),
-		KEY_TIMER: timer_enabled, KEY_DEBUG: debug_enabled,
+		KEY_TIMER: timer_enabled, KEY_REDUCE_MOTION: reduce_motion, KEY_DEBUG: debug_enabled,
 	}, "\t"))
 	file.close()
 	return true
@@ -65,6 +70,7 @@ func save() -> bool:
 func apply() -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), not sound_enabled)
 	PromptNarrator.is_enabled = voice_enabled
+	JuiceFx.reduce_motion = reduce_motion
 	ExpeditionProgress.unlock_all = DEBUG_OPTION and debug_enabled
 	if not voice_enabled:
 		PromptNarrator.stop()

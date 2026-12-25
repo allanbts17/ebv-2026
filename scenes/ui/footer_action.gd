@@ -80,6 +80,7 @@ func _init() -> void:
 	_row.add_child(_texts)
 	button_down.connect(_set_sunk.bind(true))
 	button_up.connect(_set_sunk.bind(false))
+	JuiceFx.attach_button_feel(self)
 	set_icon_texture(null)
 	set_look(look)
 

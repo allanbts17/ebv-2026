@@ -68,6 +68,8 @@ func get_message() -> String:
 
 
 func _show(new_state: State, title: String, message: String) -> void:
+	if new_state != state and is_inside_tree():
+		JuiceFx.pop_in(self, 0.0, 0.2, 0.96)
 	state = new_state
 	var look: Dictionary = LOOKS[new_state]
 	var box := StyleBoxFlat.new()

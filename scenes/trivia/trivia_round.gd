@@ -71,6 +71,8 @@ func _ready() -> void:
 	_help_button.pressed.connect(_on_help_pressed)
 	_primary_button.pressed.connect(_on_primary_pressed)
 	_audio_button.pressed.connect(_on_audio_pressed)
+	for button: Button in [_help_button, _primary_button]:
+		JuiceFx.attach_button_feel(button)
 	refresh_voice()
 
 
@@ -118,6 +120,7 @@ func start(data: TriviaExerciseData) -> void:
 	refresh_voice()
 	_show_prompt(data.prompt)
 	restart()
+	JuiceFx.fade_in(_exercise_holder)
 	if auto_narrate:
 		_is_narrating = PromptNarrator.speak(_prompt_label.text)
 		_narration_msec = Time.get_ticks_msec()
@@ -201,6 +204,7 @@ func _on_answered(is_correct: bool) -> void:
 		_is_solved = true
 		_view.set_interactive(false)
 		_feedback.show_success(_data.explanation)
+		_celebrate()
 		if _view.finishes_by_itself():
 			# Ligado a la ronda: la pausa también lo detiene.
 			_finish_tween = create_tween()
@@ -210,6 +214,8 @@ func _on_answered(is_correct: bool) -> void:
 		_attempts.register_failure()
 		mistake_made.emit()
 		_feedback.show_error(_data.hint if shows_hint else "", _view.get_error_detail())
+		AudioManager.play_sfx(&"answer_wrong")
+		JuiceFx.shake(_feedback, 0.012)
 		_resume_after_guard()
 	_refresh_actions()
 
@@ -237,6 +243,7 @@ func _on_help_pressed() -> void:
 	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
 	_used_help = true
+	AudioManager.play_sfx(&"help_used")
 	help_used.emit()
 	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
@@ -282,7 +289,25 @@ func _refresh_actions() -> void:
 	_primary_button.text = "Listo" if is_confirming else "Continuar"
 	var can_press := _is_solved or (is_confirming and _view.is_ready_to_confirm())
 	_primary_button.disabled = _has_completed or not can_press
-	_help_button.disabled = _is_solved or not _is_help_available()
+	_set_help_enabled(not _is_solved and _is_help_available())
+
+
+## La ayuda late desde que se habilita hasta que se usa.
+func _set_help_enabled(is_enabled: bool) -> void:
+	var was_enabled := not _help_button.disabled
+	_help_button.disabled = not is_enabled
+	if is_enabled and not was_enabled and not _used_help:
+		AudioManager.play_sfx(&"help_ready")
+		JuiceFx.pulse(_help_button)
+	elif was_enabled and (not is_enabled or _used_help):
+		JuiceFx.stop_pulse(_help_button)
+
+
+func _celebrate() -> void:
+	AudioManager.play_sfx(&"answer_correct")
+	JuiceFx.burst_over(_feedback, JuiceFx.GOLD, 18)
+	if not _view.finishes_by_itself():
+		JuiceFx.bounce(_primary_button, 0.08)
 
 
 func _is_help_available() -> bool:

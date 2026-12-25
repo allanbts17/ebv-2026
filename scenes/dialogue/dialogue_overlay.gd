@@ -107,6 +107,7 @@ func play(sequence: DialogueSequence) -> void:
 	_skip_button.visible = sequence.skippable
 	_show_cast()
 	visible = true
+	AudioManager.set_dialogue_open(true)
 	modulate.a = 0.0
 	_fade = create_tween()
 	_fade.tween_property(self, ^"modulate:a", 1.0, FADE_SECONDS)
@@ -119,6 +120,7 @@ func stop() -> void:
 	if _fade != null:
 		_fade.kill()
 	visible = false
+	AudioManager.set_dialogue_open(false)
 	_is_typing = false
 	set_process(false)
 	_voice_player.stop()

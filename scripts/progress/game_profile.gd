@@ -33,6 +33,11 @@ func toggle_timer() -> void:
 	_apply_and_save()
 
 
+func toggle_reduce_motion() -> void:
+	settings.reduce_motion = not settings.reduce_motion
+	_apply_and_save()
+
+
 ## Al activarlo se pueden ver otra vez todos los diálogos.
 func toggle_debug() -> void:
 	settings.debug_enabled = not settings.debug_enabled

@@ -34,6 +34,15 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_scree
 const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
 const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
 const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
+## Música de cada pantalla; las que no aparecen conservan la que suena.
+const MUSIC: Dictionary[Screen, StringName] = {
+	Screen.TITLE: &"bgm_menu", Screen.MAP: &"bgm_menu",
+	Screen.LEVEL: &"bgm_explore", Screen.POINT: &"bgm_explore",
+	Screen.SEALS_READY: &"bgm_finale", Screen.SEALED_LETTER: &"bgm_finale",
+	Screen.LETTER_MESSAGE: &"bgm_finale", Screen.SUMMARY: &"bgm_finale",
+}
+const VEIL_SECONDS := 0.22
+const VEIL_ALPHA := 0.85
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 
@@ -48,11 +57,13 @@ var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
 var _point_pause := PointPause.new()
+var _veil_tween: Tween
 var _level_index: int = -1
 var _point_index: int = -1
 
 @onready var _screen_host: Control = %ScreenHost
 @onready var _column: Panel = %Column
+@onready var _veil: ColorRect = %TransitionVeil
 @onready var _paper_style: StyleBox = _column.get_theme_stylebox(&"panel")
 @onready var _dialogue: DialogueOverlay = %DialogueOverlay
 @onready var _dialog: InfoDialog = %InfoDialog
@@ -108,6 +119,7 @@ func show_options() -> void:
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
 	screen.timer_toggled.connect(_toggle_timer.bind(screen))
+	screen.reduce_motion_toggled.connect(_toggle_reduce_motion.bind(screen))
 	screen.debug_toggled.connect(_toggle_debug.bind(screen))
 	screen.secondary_pressed.connect(show_labs)
 	screen.back_requested.connect(show_title)
@@ -185,6 +197,7 @@ func show_point_complete(result: PointResult = null) -> void:
 		next_step = PointCompleteScreen.NextStep.SEAL
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
 	screen.show_result(level, _point_index, _profile.progress, next_step, result)
+	screen.play_celebration()
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
 	if next_step == PointCompleteScreen.NextStep.SEAL:
@@ -207,6 +220,12 @@ func show_level_complete() -> void:
 	else:
 		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
 	_play_dialogue(DialogueCatalog.level_end_id(_current_level()))
+	# Con Sofía y Mateo en pantalla no se vería: el sello se estampa cuando terminan de hablar.
+	if _dialogue.is_open():
+		screen.hold_stamp()
+		_dialogue.dialogue_finished.connect(screen.play_stamp.unbind(2), CONNECT_ONE_SHOT)
+	else:
+		screen.play_stamp()
 
 
 ## «¡Nueva zona!»: anuncia la zona que se acaba de desbloquear.
@@ -327,6 +346,7 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 	_point_pause.close_audio_settings()
 	PromptNarrator.stop()
 	if _screen != null:
+		_play_veil()
 		_screen_host.remove_child(_screen)
 		_screen.queue_free()
 	_screen = screen
@@ -335,6 +355,18 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 	_column.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new() if kind in [Screen.MAP, Screen.LEVEL] else _paper_style)
 	%Letterbox.show_screen(screen)
 	_tap_shield.block_for()
+	if MUSIC.has(kind):
+		AudioManager.play_music(MUSIC[kind])
+
+
+## La pantalla nueva ya está puesta: el velo crema solo se desvanece sobre ella, sin retrasar nada.
+func _play_veil() -> void:
+	if _veil_tween != null:
+		_veil_tween.kill()
+	_veil.modulate.a = VEIL_ALPHA
+	_veil_tween = _veil.create_tween()
+	_veil_tween.tween_property(_veil, ^"modulate:a", 0.0,
+			JuiceFx.REDUCED_FADE_SECONDS if JuiceFx.reduce_motion else VEIL_SECONDS)
 
 
 func _on_level_requested(level_index: int) -> void:
@@ -400,6 +432,11 @@ func _toggle_voice(screen: OptionsScreen) -> void:
 func _toggle_timer(screen: OptionsScreen) -> void:
 	_profile.toggle_timer()
 	screen.set_timer_enabled(_profile.settings.timer_enabled)
+
+
+func _toggle_reduce_motion(screen: OptionsScreen) -> void:
+	_profile.toggle_reduce_motion()
+	screen.set_reduce_motion(_profile.settings.reduce_motion)
 
 
 ## El modo debug tiene su propio avance, para no mezclarlo con el del niño. Al activarlo se pueden ver

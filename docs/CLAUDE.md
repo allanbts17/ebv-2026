@@ -47,6 +47,8 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 - **Pausa y avisos:** `PointPause` abre la pausa encima del desafío, sin cerrarlo; lo comparten `GameFlow` y el laboratorio. El laboratorio juega con `PointSession`: no le des una ronda propia. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
 - **Tiempo y puntaje:** reglas en `data/puntuacion/reglas.tres` (`ScoringRules`), que debe tener el tiempo de cada formato nuevo; código en `scripts/scoring/`. `PointSession` lleva el intento (`PointRun`) y el avance guarda los puntajes (`ScoreBook`). `SandClock` y `StarRow` son dibujos provisionales. El puntaje nunca bloquea zonas, sellos ni carta.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.
+- **Efectos:** `JuiceFx` (`scripts/ui/`) reúne toques, entradas, sacudidas, partículas y brillos; respeta «Menos movimiento» y es decorativo. No animes a mano la escala de un control que ya lo usa. Plan en `docs/PLAN_EFECTOS_Y_JUICE.md`.
+- **Audio:** `AudioManager.play_sfx(&"id")` y `play_music(&"id")` buscan `assets/audio/sfx|music/<id>.ogg`; sin el archivo no suena nada ni da error.
 - **Exportar y publicar:** `tools/exportar_web.ps1` o `/publicar`. Ver [`docs/Exportacion_Web.md`](Exportacion_Web.md).
 - **Pruebas:** máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`.
 
