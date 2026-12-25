@@ -7,14 +7,25 @@ const SFX_PATH := "res://assets/audio/sfx/%s.ogg"
 const MUSIC_PATH := "res://assets/audio/music/%s.ogg"
 const SFX_PLAYERS := 8
 const SILENT_DB := -60.0
-const DUCK_DB := -10.0
-const DUCK_SECONDS := 0.25
-## Cada cuánto se comprueba si alguien habla: la voz del sistema no avisa cuando termina.
+const MUSIC_BASE_DB := -8.0
+const DUCK_DB := -22.0
+const DUCK_SECONDS := 0.28
+const DEFAULT_FADE_SECONDS := 1.2
+const INITIAL_FADE_SECONDS := 0.4
+## Cada cuánto se comprueba si habla la voz del sistema (`PromptNarrator` no avisa cuando termina).
 const VOICE_CHECK_SECONDS := 0.2
+
+## Secciones con nombre sobre una pista: permiten que la portada use el canto completo y el mapa /
+## zona 1 entren directo en el coro con bucle desde ese mismo punto sin duplicar el archivo.
+const MUSIC_CUES: Dictionary[StringName, Dictionary] = {
+	&"bgm_title": { "track": &"su_gran_tesoro_es_amor", "start": 0.0, "loop_offset": 0.0 },
+	&"bgm_map": { "track": &"su_gran_tesoro_es_amor", "start": 39.9, "loop_offset": 39.9 },
+}
 
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
-var _music_player := AudioStreamPlayer.new()
+var _music_players: Array[AudioStreamPlayer] = []
+var _active_music: int = 0
 var _music_id: StringName = &""
 var _music_tween: Tween
 var _duck_tween: Tween
@@ -32,27 +43,35 @@ func _ready() -> void:
 		player.bus = &"SFX"
 		add_child(player)
 		_sfx_players.append(player)
-	_music_player.bus = &"Music"
-	add_child(_music_player)
+	for index in 2:
+		var music_player := AudioStreamPlayer.new()
+		music_player.bus = &"Music"
+		add_child(music_player)
+		_music_players.append(music_player)
+	var bus := AudioServer.get_bus_index(&"Music")
+	if bus >= 0:
+		AudioServer.set_bus_volume_db(bus, MUSIC_BASE_DB)
 
 
 func _process(delta: float) -> void:
-	if not _music_player.playing:
+	if not is_music_playing() and not _is_ducking:
 		return
 	_voice_check_left -= delta
 	if _voice_check_left > 0.0:
 		return
 	_voice_check_left = VOICE_CHECK_SECONDS
-	_set_ducking(_is_dialogue_open or PromptNarrator.is_speaking())
+	_update_ducking()
 
 
 ## En segundo plano la música calla.
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
-			_music_player.stream_paused = true
+			for player in _music_players:
+				player.stream_paused = true
 		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED:
-			_music_player.stream_paused = false
+			for player in _music_players:
+				player.stream_paused = false
 
 
 ## Solo estos sonidos no musicales reciben una variación mínima de tono para no cansar al repetirse.
@@ -84,41 +103,73 @@ func get_loop(id: StringName) -> AudioStream:
 	return stream
 
 
-## Cambia de pista bajando la anterior. Pedir la que ya suena no la reinicia.
-func play_music(id: StringName, fade_seconds: float = 0.8) -> void:
+## Cambia de pista o sección con crossfade suave. Pedir la que ya suena no la reinicia.
+func play_music(id: StringName, fade_seconds: float = DEFAULT_FADE_SECONDS) -> void:
 	if id == _music_id:
 		return
 	_music_id = id
-	var stream := _load_stream(MUSIC_PATH % id)
-	if stream is AudioStreamOggVorbis:
-		(stream as AudioStreamOggVorbis).loop = true
+	var cue: Dictionary = MUSIC_CUES.get(id, {})
+	var track_id: StringName = cue.get("track", id)
+	var start_seconds: float = float(cue.get("start", 0.0))
+	var loop_offset: float = float(cue.get("loop_offset", 0.0))
+	var base_stream := _load_stream(MUSIC_PATH % track_id)
+	var stream: AudioStream = null
+	if base_stream != null:
+		stream = base_stream.duplicate() as AudioStream
+		if stream is AudioStreamOggVorbis:
+			var ogg := stream as AudioStreamOggVorbis
+			ogg.loop = true
+			ogg.loop_offset = loop_offset
 	if _music_tween != null:
 		_music_tween.kill()
-	if stream == null and not _music_player.playing:
+	var outgoing := _music_players[_active_music]
+	var had_music := outgoing.playing
+	if stream == null and not had_music:
 		return
-	_music_tween = create_tween()
-	if _music_player.playing:
-		_music_tween.tween_property(_music_player, ^"volume_db", SILENT_DB, fade_seconds / 2.0)
-	_music_tween.tween_callback(_swap_music.bind(stream))
+	_active_music = 1 - _active_music
+	var incoming := _music_players[_active_music]
+	incoming.stop()
+	var duration := fade_seconds if had_music else minf(fade_seconds, INITIAL_FADE_SECONDS)
+	_music_tween = create_tween().set_parallel(true)
+	if had_music:
+		_music_tween.tween_property(outgoing, ^"volume_db", SILENT_DB, duration) \
+				.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		_music_tween.tween_callback(outgoing.stop).set_delay(duration)
 	if stream != null:
-		_music_tween.tween_property(_music_player, ^"volume_db", 0.0, fade_seconds).from(SILENT_DB) \
+		incoming.stream = stream
+		incoming.volume_db = SILENT_DB
+		incoming.play(start_seconds)
+		_music_tween.tween_property(incoming, ^"volume_db", 0.0, duration).from(SILENT_DB) \
 				.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	_update_ducking()
 
 
 func get_music_id() -> StringName:
 	return _music_id
 
 
-## La música baja mientras el diálogo está en pantalla.
+func get_music_track_path(id: StringName) -> String:
+	var cue: Dictionary = MUSIC_CUES.get(id, {})
+	var track_id: StringName = cue.get("track", id)
+	return MUSIC_PATH % track_id
+
+
+func is_music_playing() -> bool:
+	return _music_players.any(func(player: AudioStreamPlayer) -> bool: return player.playing)
+
+
+func is_ducking() -> bool:
+	return _is_ducking
+
+
+## La música baja de inmediato mientras el diálogo está en pantalla.
 func set_dialogue_open(is_open: bool) -> void:
 	_is_dialogue_open = is_open
+	_update_ducking()
 
 
-func _swap_music(stream: AudioStream) -> void:
-	_music_player.stop()
-	_music_player.stream = stream
-	if stream != null:
-		_music_player.play()
+func _update_ducking() -> void:
+	_set_ducking(_is_dialogue_open or PromptNarrator.is_speaking())
 
 
 func _set_ducking(is_active: bool) -> void:
@@ -128,9 +179,12 @@ func _set_ducking(is_active: bool) -> void:
 	if _duck_tween != null:
 		_duck_tween.kill()
 	var bus := AudioServer.get_bus_index(&"Music")
+	if bus < 0:
+		return
+	var target_db := DUCK_DB if is_active else MUSIC_BASE_DB
 	_duck_tween = create_tween()
 	_duck_tween.tween_method(func(volume: float) -> void: AudioServer.set_bus_volume_db(bus, volume),
-			AudioServer.get_bus_volume_db(bus), DUCK_DB if is_active else 0.0, DUCK_SECONDS)
+			AudioServer.get_bus_volume_db(bus), target_db, DUCK_SECONDS)
 
 
 func _load_stream(path: String) -> AudioStream:

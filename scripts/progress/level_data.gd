@@ -10,6 +10,8 @@ extends Resource
 @export var title: String = ""
 ## Tema de la lección («Reverencia»), en la cabecera de la vista de la zona.
 @export var theme: String = ""
+## Pista o sección musical propia de esta zona (`AudioManager`). Vacío = usa la música general de exploración.
+@export var music_id: StringName = &""
 ## Los desafíos del recorrido.
 @export var points: Array[PointData] = []
 ## Los mismos desafíos para «Normal», que comparten los retos salvo los que cambian un parámetro

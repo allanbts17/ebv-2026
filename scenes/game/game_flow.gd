@@ -35,8 +35,9 @@ const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
 const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
 const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
 ## Música de cada pantalla; las que no aparecen conservan la que suena.
+## Las zonas (`LEVEL` y `POINT`) pueden definir su propia música en `LevelData.music_id`.
 const MUSIC: Dictionary[Screen, StringName] = {
-	Screen.TITLE: &"bgm_menu", Screen.MAP: &"bgm_menu",
+	Screen.TITLE: &"bgm_title", Screen.MAP: &"bgm_map",
 	Screen.LEVEL: &"bgm_explore", Screen.POINT: &"bgm_explore",
 	Screen.SEALS_READY: &"bgm_finale", Screen.SEALED_LETTER: &"bgm_finale",
 	Screen.LETTER_MESSAGE: &"bgm_finale", Screen.SUMMARY: &"bgm_finale",
@@ -395,8 +396,17 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 	_column.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new() if kind in [Screen.TITLE, Screen.MAP, Screen.LEVEL] else _paper_style)
 	%Letterbox.show_screen(screen)
 	_tap_shield.block_for()
-	if MUSIC.has(kind):
-		AudioManager.play_music(MUSIC[kind])
+	var music_id := _music_for(kind)
+	if not String(music_id).is_empty():
+		AudioManager.play_music(music_id)
+
+
+func _music_for(kind: Screen) -> StringName:
+	if kind in [Screen.LEVEL, Screen.POINT] and _expedition_valid and _level_index >= 0:
+		var level := _current_level()
+		if level != null and not String(level.music_id).is_empty():
+			return level.music_id
+	return MUSIC.get(kind, &"")
 
 
 ## La pantalla nueva ya está puesta: el velo crema solo se desvanece sobre ella, sin retrasar nada.

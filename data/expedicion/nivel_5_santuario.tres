@@ -52,6 +52,7 @@ id = &"santuario"
 number = 5
 title = "El Santuario"
 theme = "Confianza y gratitud"
+music_id = &"su_gran_tesoro_es_amor"
 points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_facil"), SubResource("Punto_5")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_reto"), SubResource("Punto_5")])
 background = ExtResource("20")

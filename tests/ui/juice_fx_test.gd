@@ -223,6 +223,14 @@ func _check_audio() -> void:
 	AudioManager.play_sfx(&"no_existe")
 	AudioManager.play_music(&"no_existe")
 	_check(AudioManager.get_music_id() == &"no_existe", "un sonido que aún no existe no da error")
+	AudioManager.play_music(&"bgm_title", 0.05)
+	_check(AudioManager.get_music_id() == &"bgm_title" and AudioManager.is_music_playing(), "la portada reproduce el canto completo")
+	AudioManager.play_music(&"bgm_map", 0.05)
+	_check(AudioManager.get_music_id() == &"bgm_map" and AudioManager.is_music_playing(), "el mapa hace transición al coro")
+	AudioManager.set_dialogue_open(true)
+	_check(AudioManager.is_ducking(), "abrir un diálogo baja la música de inmediato")
+	AudioManager.set_dialogue_open(false)
+	_check(not AudioManager.is_ducking(), "cerrar el diálogo restaura la música")
 	_check_audio_files()
 
 
@@ -234,8 +242,11 @@ func _check_audio_files() -> void:
 		_collect_ids(folder, pattern, used)
 	var missing := used.keys().filter(func(id: String) -> bool: return not ResourceLoader.exists(AudioManager.SFX_PATH % id))
 	_check(used.size() > 20 and missing.is_empty(), "los efectos que pide el código existen (faltan: %s)" % [missing])
-	var tracks: Array = [&"bgm_menu", &"bgm_explore", &"bgm_finale"]
-	_check(tracks.all(func(id: StringName) -> bool: return ResourceLoader.exists(AudioManager.MUSIC_PATH % id)), "existen las tres pistas de música")
+	var tracks: Array = [
+		&"bgm_title", &"bgm_map", &"santo", &"don_de_dios", &"diez_mandamientos",
+		&"identidad", &"su_gran_tesoro_es_amor", &"bgm_explore", &"bgm_finale",
+	]
+	_check(tracks.all(func(id: StringName) -> bool: return ResourceLoader.exists(AudioManager.get_music_track_path(id))), "existen todas las pistas de música")
 	var loop := AudioManager.get_loop(&"water_flow") as AudioStreamOggVorbis
 	_check(loop != null and loop.loop, "el agua suena en bucle")
 

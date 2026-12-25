@@ -53,6 +53,7 @@ id = &"campamento_base"
 number = 1
 title = "El Campamento Base"
 theme = "Reverencia"
+music_id = &"santo"
 points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_facil"), SubResource("Punto_4"), SubResource("Punto_5")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_reto"), SubResource("Punto_4"), SubResource("Punto_5")])
 background = ExtResource("21")
