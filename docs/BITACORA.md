@@ -2,6 +2,8 @@
 
 Una entrada por hito. Anota el resultado, la verificación, las decisiones que afecten al siguiente paso y el trabajo pendiente.
 
+> **Nombres.** Desde «Zonas, desafíos y retos» (última entrada del 2026-12-24), cada mapa es una **zona** y cada círculo, un **desafío**. Las entradas anteriores los llaman «nivel» y «punto» o «zona desafío».
+
 ## 2026-12-10 · GDD y gráficos de prototipo disponibles
 
 - **Resultado.** El GDD describe la expedición, diez tipos de trivia y el mapa de cinco zonas. Hay fondos del mapa y del nivel 1, una ilustración del Arca y cuatro piezas independientes.
@@ -490,3 +492,17 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Arquitectura.** `PointPause` (`scenes/point/point_pause.gd`) reúne la pausa, los ajustes de audio y el aviso de tiempo agotado, antes en `GameFlow`; lo usan el juego y el laboratorio. `LabExercise` presenta un reto suelto como un nivel de una zona desafío.
 - **Decisiones.** El modo y el reloj empiezan como en «Opciones», pero cambiarlos en el laboratorio no cambia el juego. Salir desde la pausa no pide confirmación. «Reiniciar» ya no borra la ayuda usada, igual que en el juego.
 - **Verificación.** Suite nueva `tests/lab/lab_game_test`; las del laboratorio salen por la pausa y juegan sin reloj, para que una prueba larga no agote la arena. Godot 4.8, headless en Windows: 35 de 35 suites, 3799 comprobaciones, junto con el renombrado de términos; tras los últimos cambios de texto se repitieron 11 suites. Capturas revisadas. Sin probar en web ni celular.
+
+## 2026-12-24 · Zonas, desafíos y retos, y ajustes de los retos pedidos por Allan
+
+- **Nombres.** Los cinco mapas son «zonas», los círculos «desafíos» y las actividades «retos», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. No cambian el código (`Level`, `Point`, `Exercise`, `Trivia`), los archivos ni el avance guardado. Con el rótulo más corto, su letra sube de 22 a 26.
+- **Desafío completado.** Solo el logro, las estrellas y el puntaje; «¡Continuar!» vuelve al mapa de la zona con el siguiente desafío disponible. Se eliminó `PointTrack`, que ya no se usaba.
+- **Marcas.** Las opciones cambian de color y muestran una insignia pequeña, sin textos dentro. Las búsquedas y las diferencias marcan con un óvalo (`OvalMark`). En «Cuenta y reparte» se conserva «faltan / sobran», porque informa.
+- **«¿Quién o qué es?».** Vista propia con tarjetas grandes en desorden (`CardScatter`), con un solape menor al 20 %.
+- **«Arma la escena».** Las piezas se arrastran: van al espacio más cercano (hasta 90 px) o regresan a la bandeja. Los espacios solo se señalan al pedir ayuda.
+- **«Inspector con sello».** Al acertar, la tarjeta siguiente aparece sin esperar la animación. El reto se cierra solo 1,6 s después de la última, para que se lea la explicación.
+- **«Busca en la oscuridad».** Nombre nuevo de «Linterna mágica»; los hallazgos se marcan solo con un círculo.
+- **«Excavación de arena».** Un solo terreno (`SandField`) con los objetos mezclados (`BuriedItem`), sin recuadros ni nombres. Los paisajes se recortan en círculo con `has_round_images`.
+- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3830 comprobaciones. Después se amplió 6 px el margen de la arena y se repitieron las tres suites afectadas. Capturas revisadas. Sin probar en web ni celular.
+- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, ya con «cinco desafíos», y su lip sync; los otros 25 clips no cambian. Son más lentas que las anteriores (10,5 s y 14,3 s; antes 9,6 s y 11,3 s). Pasan las 3 suites de diálogos, 254 comprobaciones.
+- **Pendiente.** Escuchar esas dos voces. Prueba de Allan en celular.

@@ -4,14 +4,29 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 
 **Orden.** El contenido va antes que las narraciones, para no grabar textos que luego cambien. La estética va antes que los mapas, para dibujarlos con el estilo ya decidido. La prueba en celulares se hace al final, con un primer vistazo cuanto antes para detectar fallas graves.
 
+## 0. Ajustes pedidos por Allan (2026-12-24)
+
+Van primero y en este orden. Se marca cada casilla al terminarla y probarla.
+
+- [x] **0.1 Nomenclatura.** Los 5 mapas grandes son **zonas**; los círculos de cada mapa son **desafíos** (5 por zona); cada actividad es un **reto** (3 por desafío). Cambiarla en la documentación y en todos los textos del juego. Reemplaza a «nivel / zona desafío / reto».
+- [x] **0.2 Desafío completado.** La ventana muestra solo que se completó, las estrellas y el puntaje, sin la lista de desafíos ni el siguiente. «¡Continuar!» vuelve al mapa de la zona, que muestra desbloqueado el siguiente desafío.
+- [x] **0.3 «¿Quién o qué es?».** Imágenes más grandes y en cierto desorden (una arriba, otra en medio, otra más abajo), con un solape leve que no tape ninguna.
+- [x] **0.4 Opciones sin texto extra.** Al comprobar, la opción solo se pone verde con el gancho o roja, sin «¡Esta es!», «bien», «revisa» ni otro texto que empuje el contenido. El mensaje de abajo se mantiene. Aplica a todos los formatos con opciones o casillas.
+- [x] **0.5 «Encuentra las diferencias» y búsquedas.** Marcar con un óvalo ajustado al objeto, sin gancho, sin signo de error y sin el mensaje «Aquí no».
+- [x] **0.6 «Arma la escena».** Quitar «revisa» de piezas y espacios. Arrastrar las piezas en vez de tocar dos veces: al soltarlas van al espacio más cercano y, si quedan lejos, regresan a la bandeja. Sin contornos ni números en los espacios.
+- [x] **0.7 «Inspector con sello».** Al acertar, la tarjeta siguiente aparece sin esperar la animación; al fallar se mantiene la penalización. Al terminar las tarjetas, el reto se cierra solo, sin «Continuar».
+- [x] **0.8 «Linterna mágica» pasa a llamarse «Busca en la oscuridad».** Cada hallazgo se marca solo con un círculo sencillo, sin cuadro, texto ni gancho.
+- [x] **0.9 «Excavación en la arena».** Un solo espacio grande cubierto de arena con los tres objetos mezclados, sin cuadros ni nombres; cada objeto conserva su área táctil.
+- [x] **0.10 Voces.** Regenerar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, y su lip sync, con «cinco desafíos». Falta escucharlas (6.2).
+
 ## 1. Revisión del contenido (75 retos)
 
 - [ ] Coherencia: la consigna, las opciones, la respuesta, la pista y la explicación dicen lo mismo y no se contradicen.
 - [ ] Una sola respuesta defendible, sin opciones ambiguas ni obvias.
 - [ ] Dificultad adecuada: los mismos textos y tres opciones deben servir a los dos rangos (5–9 y 10–14).
 - [x] Dudas del guion resueltas con Allan (2026-12-24): `N1-P5-E2`, `N2-P1-E3`, `N3-P4-E2`, `N3-P5-E1`, `N5-P1-E1` y `N5-P3-E2`.
-- [ ] Citas y datos bíblicos comprobados con el texto; mensaje acorde con el valor del nivel.
-- [ ] Ortografía, tono y repeticiones entre zonas desafío. La pista ayuda sin regalar la respuesta.
+- [ ] Citas y datos bíblicos comprobados con el texto; mensaje acorde con el valor de la zona.
+- [ ] Ortografía, tono y repeticiones entre desafíos. La pista ayuda sin regalar la respuesta.
 - [ ] Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivias_EBV_2026.md`.
 - [ ] Visto bueno del equipo de la EBV sobre el contenido bíblico.
 
@@ -20,18 +35,18 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] Reunir los ajustes concretos que ha visto Allan: reto o formato, qué pasa y qué se espera.
 - [ ] Jugar cada formato en ambas dificultades: claridad de la instrucción, tamaño táctil, error, pista, ayuda y cierre.
 - [ ] «¿Qué harías tú?»: decidir si sus 12 retos llevan dibujos; hoy son solo texto.
-- [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo» (Nivel 5) y «Ordena la palabra».
+- [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo» (Zona 5) y «Ordena la palabra».
 
-### Pruebas dinámicas (9 formatos nuevos, ya en los niveles)
+### Pruebas dinámicas (9 formatos nuevos, ya en las zonas)
 
 - [ ] Prueba de Allan en celular: ritmo, tamaño y claridad de cada una; ajustar velocidades y tiempos.
 - [x] «Con pistas / Sin pistas»: son los modos Fácil y Normal, sobre un solo banco de 75 retos (2026-12-24).
-- [x] Llevarlas a los niveles, detenerlas en la pausa y añadirlas al GDD.
+- [x] Llevarlas a las zonas, detenerlas en la pausa y añadirlas al GDD.
 - [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
 
 ### Tiempo y puntuación (2026-12-24)
 
-- [x] Reloj por punto, puntos, estrellas, rangos, «Mis puntos» y «Jugar sin tiempo».
+- [x] Reloj por desafío, puntos, estrellas, rangos, «Mis puntos» y «Jugar sin tiempo».
 - [x] Primer recorte de tiempos, a petición de Allan: cerca de 40 % menos en Fácil y 33 % menos en Normal (2026-12-24).
 - [ ] Confirmar los tiempos nuevos (`data/puntuacion/reglas.tres`) en celular y con niños de ambos rangos.
 - [ ] Acabado visual con el estilo nuevo: reloj de arena, estrellas, insignias de rango, animaciones y sonidos. Hoy el reloj y las estrellas se dibujan por código.
@@ -42,7 +57,7 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 - [ ] Probar la dirección en dos o tres pantallas completas de Godot y aprobar los cinco fondos nuevos.
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
-- [ ] Animaciones de celebración al acertar y al completar zona desafío, nivel y carta; transiciones entre pantallas.
+- [ ] Animaciones de celebración al acertar y al completar desafío, zona y carta; transiciones entre pantallas.
 - [x] Registrar la dirección vectorial de detalle intermedio y la adaptación aprobada de Mateo y Sofía en `DESIGN.md` (24-12-2026).
 - [x] Etapa 4: migrar familia de componentes, cabeceras, botones, tarjetas, medallones, retos, recompensas, cuaderno, Carta Sellada, diálogos y auxiliares; guías decorativos sin invadir marcadores. [Registro](design/interfaz-vectorial.md).
 - [ ] Revisar la beta de etapa 4 en pantallas reales, especialmente mapa, retos, diálogo, Carta Sellada, opciones y accesibilidad. No se da por aprobada sin revisión de Allan.
@@ -51,9 +66,9 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 
 Migración por etapas según `DESIGN.md`.
 
-- [x] Etapa 1: integrar las bases de diálogo vectoriales de Mateo y Sofía y el mapa piloto Oasis Escondido (756 × 1344); recalibrar sus cinco zonas desafío.
+- [x] Etapa 1: integrar las bases de diálogo vectoriales de Mateo y Sofía y el mapa piloto Oasis Escondido (756 × 1344); recalibrar sus cinco desafíos.
 - [ ] Crear parches vectoriales de parpadeo alineados y expresiones derivadas; verificar animaciones en el juego.
-- [x] Etapa 2: rediseñar e integrar en rama de revisión Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general; mantener 9:16 y ajustar las 25 zonas desafío de nivel al sendero.
+- [x] Etapa 2: rediseñar e integrar en rama de revisión Campamento Base, Valle de las Aguas, Cumbre de Piedra, Santuario y mapa general; mantener 9:16 y ajustar los 25 desafíos al sendero.
 - [ ] Comprobar hitboxes reales y aspecto en celular (Allan revisó la PWA inicial y autorizó continuar); ver `docs/design/mapas-vectoriales.md`.
 - [x] Etapa 3A: seis recompensas/iconos, 18 tarjetas de objetos y canasta compartida (25 PNG), integrados en rama de revisión; Allan revisó la PWA y autorizó continuar.
 - [x] Etapa 3B1: 18 tarjetas de retratos/lugares y 8 escenas de rompecabezas/linterna (26 PNG); recalibrar dos conjuntos de zonas y conservar respuestas. [Registro](design/escenas-tarjetas-vectoriales.md).
@@ -97,25 +112,25 @@ Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIA
 - [ ] Narrar también opciones, pistas, explicaciones e instrucciones, sobre todo en Fácil.
 - [ ] Mejorar ritmo, pausas y pronunciación de nombres bíblicos y citas.
 - [ ] Indicar que se está leyendo y permitir repetir o detener.
-- [x] Regenerar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, y su lip sync, con «cinco zonas desafío» (2026-12-24).
-- [ ] Escuchar esas dos voces nuevas y revisar su lip sync en pantalla.
+- [x] Regenerar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, y su lip sync, con «cinco zonas desafío» (2026-12-24). Superado por el cambio de nombres: ver 0.10.
+- [ ] Escuchar esas dos voces y revisar su lip sync en pantalla.
 - [ ] Si hay archivos de audio: comprobar que suenan sin conexión y medir cuánto pesan.
 
 ## 7. Música y efectos de sonido
 
 El juego no tiene archivos de audio.
 
-- [ ] Elegir la música de fondo: portada y mapa, niveles y Carta Sellada; con licencia que permita publicarla.
+- [ ] Elegir la música de fondo: portada y mapa, zonas y Carta Sellada; con licencia que permita publicarla.
 - [ ] Reproducción en bucle y cambio suave entre pantallas.
 - [ ] Bajar la música mientras se narra; callarla al pasar a segundo plano.
-- [ ] Efectos: toque, acierto, error amable, pista, zona desafío y nivel completados, sello y carta.
+- [ ] Efectos: toque, acierto, error amable, pista, desafío y zona completados, sello y carta.
 - [ ] Controles separados en «Opciones» y pausa: música, efectos y narración, con volumen y silencio, guardados en `GameSettings`.
 - [ ] Iniciar el audio tras el primer toque, porque los navegadores lo bloquean antes.
 - [ ] Registrar autor, fuente y licencia de cada pista.
 
 ## 8. Dispositivos y publicación
 
-- [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de una zona desafío y volver de pantalla en el resto.
+- [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, uso sin conexión y los 12 formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
 - [ ] Al compartir el juego: `GameSettings.DEBUG_OPTION` en `false` (también oculta «Laboratorios»), volver a excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA), exportar y publicar. Por ahora sigue en `true` por decisión de Allan.
