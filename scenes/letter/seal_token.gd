@@ -54,7 +54,7 @@ func _init() -> void:
 	_outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_outline.draw.connect(_draw_outline)
 	add_child(_outline)
-	JuiceFx.attach_button_feel(self)
+	JuiceFx.attach_button_feel(self, false)
 
 
 func setup(level: LevelData, seal_index: int) -> void:

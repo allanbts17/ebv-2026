@@ -17,6 +17,7 @@ func _setup() -> void:
 
 func _run() -> void:
 	await _check_touch()
+	await _check_disabled_touch()
 	await _check_overlapping_effects()
 	await _check_rest_rotation()
 	await _check_particles()
@@ -51,6 +52,43 @@ func _check_touch() -> void:
 		_check(presses[0] == 1, "un toque cerca del borde cuenta (%d)" % width)
 		_check(button.scale.is_equal_approx(Vector2.ONE), "el botón vuelve a su tamaño")
 		button.free()
+
+
+## Un botón deshabilitado no dispara `pressed`, pero responde con vaivén suave y vuelve a reposo.
+func _check_disabled_touch() -> void:
+	var button := _make_button(Vector2(300, 100))
+	button.disabled = true
+	var presses := [0]
+	button.pressed.connect(func() -> void: presses[0] += 1)
+	JuiceFx.attach_button_feel(button)
+	var center := button.get_global_rect().get_center()
+	_push_mouse_motion_at(center)
+	_push_mouse_button_at(center, true)
+	await _wait(0.03)
+	_check(presses[0] == 0, "un botón deshabilitado no dispara pressed")
+	_check(button.offset_transform_enabled, "un botón deshabilitado responde con vaivén visual")
+	# Un segundo toque seguido no deja el color ni el desplazamiento atascados.
+	_push_mouse_button_at(center, false)
+	_push_mouse_button_at(center, true)
+	_push_mouse_button_at(center, false)
+	await _wait(0.4)
+	_check(not button.offset_transform_enabled and button.offset_transform_position.is_equal_approx(Vector2.ZERO),
+		"el botón deshabilitado vuelve a su posición visual original")
+	_check(button.modulate.is_equal_approx(Color.WHITE), "el botón deshabilitado recupera su color")
+	JuiceFx.reduce_motion = true
+	await _click_at(center)
+	_check(not button.offset_transform_enabled, "con «Menos movimiento» el bloqueo no sacude el botón")
+	await _wait(0.25)
+	_check(button.modulate.is_equal_approx(Color.WHITE), "con «Menos movimiento» el rubor vuelve al color original")
+	JuiceFx.reduce_motion = false
+	button.free()
+
+	var quiet := _make_button(Vector2(200, 100))
+	quiet.disabled = true
+	JuiceFx.attach_button_feel(quiet, false)
+	await _click_at(quiet.get_global_rect().get_center())
+	_check(not quiet.offset_transform_enabled, "un botón sin aviso de bloqueo queda quieto al tocarlo")
+	quiet.free()
 
 
 func _check_overlapping_effects() -> void:

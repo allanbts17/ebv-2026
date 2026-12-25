@@ -20,6 +20,8 @@ const PRESS_SCALE := 0.94
 ## toca el borde y se perdería el toque.
 const MAX_PRESS_INSET := 5.0
 const RELEASE_SCALE := 1.03
+const LOCKED_SHIFT := 6.0
+const LOCKED_TINT := Color("ffdcd0")
 const REDUCED_FADE_SECONDS := 0.1
 const EFFECT_Z := 5
 const TICK_MSEC := 70
@@ -29,6 +31,8 @@ const META_ROTATION := &"juice_rotation"
 const META_REST_ROTATION := &"juice_rest_rotation"
 const META_FADE := &"juice_fade"
 const META_FLIGHT := &"juice_flight"
+const META_LOCKED := &"juice_locked"
+const META_REST_MODULATE := &"juice_rest_modulate"
 const META_CENTERED := &"juice_centered"
 const META_PRESSED := &"juice_pressed"
 
@@ -40,10 +44,55 @@ static var _textures: Dictionary[Shape, ImageTexture] = {}
 
 # --- Toque ----------------------------------------------------------------------
 
-## Hundimiento elástico y sonido de toque de un botón.
-static func attach_button_feel(button: BaseButton) -> void:
+## Hundimiento elástico y sonido de toque de un botón. Con `locked_feedback`, tocarlo mientras
+## está deshabilitado reproduce el sonido de bloqueo y un vaivén suave en lugar de no responder.
+static func attach_button_feel(button: BaseButton, locked_feedback: bool = true) -> void:
 	button.button_down.connect(_press.bind(button))
 	button.button_up.connect(_release.bind(button))
+	if locked_feedback:
+		button.gui_input.connect(_on_gui_input.bind(button))
+
+
+static func _on_gui_input(event: InputEvent, button: BaseButton) -> void:
+	if not button.disabled or not button.is_inside_tree():
+		return
+	var press := event as InputEventMouseButton
+	if press == null or not press.pressed or press.button_index != MOUSE_BUTTON_LEFT or press.is_echo():
+		return
+	if TapShield.is_any_blocking(button.get_tree()):
+		return
+	locked_tap(button)
+
+
+## Aviso de control bloqueado o deshabilitado: sonido `ui_locked`, vaivén horizontal breve y un
+## rubor coral suave que vuelve al color original. Con «Menos movimiento» solo suena y tiñe breve.
+static func locked_tap(control: Control) -> void:
+	AudioManager.play_sfx(&"ui_locked")
+	if not control.is_inside_tree():
+		return
+	var rest_modulate: Color = control.modulate
+	if _is_running(control, META_LOCKED):
+		rest_modulate = control.get_meta(META_REST_MODULATE)
+	_stop(control, META_LOCKED)
+	control.set_meta(META_REST_MODULATE, rest_modulate)
+	var tween := control.create_tween()
+	control.set_meta(META_LOCKED, tween)
+	var tinted := rest_modulate * LOCKED_TINT
+	if reduce_motion:
+		tween.tween_property(control, ^"modulate", tinted, 0.08)
+		tween.tween_property(control, ^"modulate", rest_modulate, REDUCED_FADE_SECONDS)
+		return
+	control.offset_transform_visual_only = true
+	control.offset_transform_enabled = true
+	tween.tween_property(control, ^"offset_transform_position:x", LOCKED_SHIFT, 0.045)
+	tween.parallel().tween_property(control, ^"modulate", tinted, 0.045)
+	for factor: float in [-1.0, 0.6, -0.35, 0.0]:
+		tween.tween_property(control, ^"offset_transform_position:x", LOCKED_SHIFT * factor, 0.045)
+	tween.parallel().tween_property(control, ^"modulate", rest_modulate, 0.06)
+	tween.tween_callback(func() -> void:
+		control.offset_transform_position = Vector2.ZERO
+		control.offset_transform_enabled = false
+		control.modulate = rest_modulate)
 
 
 static func _press(button: BaseButton) -> void:
