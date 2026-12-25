@@ -10,4 +10,4 @@ referencia mientras llega el arte definitivo; no son recursos aprobados y deben 
 | `canasta-prueba.svg` | Arte histórico, reemplazado por `assets/trivias/objetos/canasta.png` en ambos minijuegos (etapa 3A). Se conserva para referencia. |
 | `semaforo_verde.svg`, `semaforo_rojo.svg` | Sin uso desde el banco de 75 retos. |
 
-Los ocho archivos provisionales de Nivel 5 ya fueron sustituidos por sus PNG definitivos en `assets/trivias/` y retirados de esta carpeta.
+Los ocho archivos provisionales de Zona 5 ya fueron sustituidos por sus PNG definitivos en `assets/trivias/` y retirados de esta carpeta.

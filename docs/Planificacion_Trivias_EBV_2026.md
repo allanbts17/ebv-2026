@@ -1,10 +1,10 @@
 # EBV 2026 · El Cofre de los Tesoros — Planificación Unificada de Contenido
 
 > **Documento maestro de contenido (actualizado con los 9 formatos nuevos y dificultad unificada).**
-> - **Fuente bíblica y pedagógica:** `.sources/Manual_de_Maestro_El_Cofre_de_los_Tesoros_EBV.docx` (División Interamericana, 5 días = 5 niveles).
-> - **Estructura unificada:** 5 niveles × 5 zonas desafío × 3 retos = **75 retos únicos** (ya no se duplican retos por dificultad).
-> - **Variedad de juego:** **45 de los 75 retos (60 %)** usan los **9 formatos nuevos** (todos aparecen 1 vez en cada uno de los 5 niveles) y **30 retos (40 %)** conservan los mejores formatos clásicos con arte o reflexión.
-> - **Desenlace:** Al completar cada nivel se obtiene un **Sello de Valor**. Los 5 sellos desbloquean la **Carta Sellada** con el mensaje final de Jesús.
+> - **Fuente bíblica y pedagógica:** `.sources/Manual_de_Maestro_El_Cofre_de_los_Tesoros_EBV.docx` (División Interamericana, 5 días = 5 zonas).
+> - **Estructura unificada:** 5 zonas × 5 desafíos × 3 retos = **75 retos únicos** (ya no se duplican retos por dificultad).
+> - **Variedad de juego:** **45 de los 75 retos (60 %)** usan los **9 formatos nuevos** (todos aparecen 1 vez en cada una de las 5 zonas) y **30 retos (40 %)** conservan los mejores formatos clásicos con arte o reflexión.
+> - **Desenlace:** Al completar cada zona se obtiene un **Sello de Valor**. Los 5 sellos desbloquean la **Carta Sellada** con el mensaje final de Jesús.
 
 ---
 
@@ -28,39 +28,39 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 ### Reglas comunes de ronda
 - **Acierto:** Muestra la `explanation` y habilita «Continuar».
 - **Error:** Permite corregir sin *Game Over* definitivo. En **Atrapa en la canasta** y **Revienta burbujas**, equivocarse **resta 1 acierto** al contador (mínimo 0) para dar emoción y evitar toques al azar.
-- **Tiempo:** Cada zona desafío tiene un reloj que suma el tiempo de sus retos. Si se agota, se repite la zona desafío con más tiempo. Ver «Tiempo y puntuación» en el GDD.
+- **Tiempo:** Cada desafío tiene un reloj que suma el tiempo de sus retos. Si se agota, se repite el desafío con más tiempo. Ver «Tiempo y puntuación» en el GDD.
 
 ---
 
 ## 2. Catálogo de formatos usados (9 nuevos + 8 clásicos seleccionados)
 
-### Formatos nuevos (todos presentes en los 5 niveles)
+### Formatos nuevos (todos presentes en las 5 zonas)
 | Formato | Recurso Godot | Mecánica resumida |
 |---|---|---|
 | **Atrapa en la canasta** | `CatchExerciseData` | Mueve la canasta abajo para atrapar `good_items` y esquivar `bad_items` (`target_count` 4–5; error resta 1). |
 | **Revienta burbujas** | `BubbleExerciseData` | Toca solo las burbujas que cumplen la consigna al subir (`target_count` 4–5; error resta 1). |
 | **Inspector con sello** | `StampSortExerciseData` | Clasifica una pila de 5–6 tarjetas una a una estampando izquierda/derecha. |
-| **Linterna mágica** | `LanternSearchExerciseData` | Escena a oscuras; mueve la lámpara con el dedo para iluminar y tocar los objetivos. |
-| **Excavación de arena** | `ExcavationExerciseData` | Aparta la arena de 3 montículos con el dedo para revelar los objetos y tocar el correcto. |
+| **Busca en la oscuridad** | `LanternSearchExerciseData` | Escena a oscuras; mueve la lámpara con el dedo para iluminar y tocar los objetivos. |
+| **Excavación de arena** | `ExcavationExerciseData` | Aparta la arena de un solo terreno con el dedo para revelar los 3 objetos mezclados y tocar el correcto. |
 | **Memorama** | `MemoryExerciseData` | Voltea 6 u 8 cartas (3 o 4 parejas) para unir conceptos o ilustraciones relacionadas. |
 | **Candado antiguo** | `CombinationLockExerciseData` | Gira 3 ruedas de piedra/madera hasta alinear la combinación que abre el mecanismo. |
 | **Flujo de agua** | `WaterPathExerciseData` | Gira losetas de canales (4×4) para llevar el agua desde el inicio arriba hasta la meta abajo. |
 | **Rompecabezas** | `JigsawExerciseData` | Arma una ilustración recortada en código (2×2 en Fácil, 3×3 en Normal; sin marca de agua). |
 
 ### Formatos clásicos conservados
-- **Arma la escena** (`SceneBuildExerciseData`): reto final (`P5-E3`) de los 5 niveles.
-- **¿Qué harías tú?** (`WhatWouldYouDoExerciseData`): 1 dilema cotidiano por nivel.
-- **Ordena la historia** (`StoryOrderExerciseData`): 1 secuencia bíblica por nivel (3–4 viñetas).
-- **¿Quién o qué es?** (`WhoIsExerciseData`): 1 identificación con retrato/imagen por nivel.
-- **Encuentra las diferencias** (`SpotDifferenceExerciseData`): en Niveles 1, 2 y 4 (usando las 3 tripletas `1152×864` ya existentes).
-- **Cuenta y reparte** (`CountShareExerciseData`): en Nivel 3 (Tablas 4 y 6) y Nivel 5 (Maná 3 y 6).
+- **Arma la escena** (`SceneBuildExerciseData`): reto final (`P5-E3`) de las 5 zonas.
+- **¿Qué harías tú?** (`WhatWouldYouDoExerciseData`): 1 dilema cotidiano por zona.
+- **Ordena la historia** (`StoryOrderExerciseData`): 1 secuencia bíblica por zona (3–4 viñetas).
+- **¿Quién o qué es?** (`WhoIsExerciseData`): 1 identificación con retrato/imagen por zona.
+- **Encuentra las diferencias** (`SpotDifferenceExerciseData`): en Zonas 1, 2 y 4 (usando las 3 tripletas `1152×864` ya existentes).
+- **Cuenta y reparte** (`CountShareExerciseData`): en Zona 3 (Tablas 4 y 6) y Zona 5 (Maná 3 y 6).
 - **Completa la frase** (`FillBlankExerciseData`) y **Ordena la palabra** (`WordOrderExerciseData`): usados con moderación para versículos y palabras clave.
 
 ---
 
 ## 3. Las cinco zonas y correspondencia con el Manual EBV 2026
 
-| Nivel / Día | Zona del mapa | Elemento del Arca | Sello de Valor | Texto base | Símbolo |
+| Zona / Día | Zona del mapa | Elemento del Arca | Sello de Valor | Texto base | Símbolo |
 |---|---|---|---|---|---|
 | **1 · Día 1** | El Campamento Base | Los Querubines | **Reverencia** | Éxodo 25:18–22 | Dos alas |
 | **2 · Día 2** | El Valle de las Aguas | El Propiciatorio | **Perdón** | Éxodo 25:21–22; Heb. 4:16 | Tapa dorada |
@@ -70,10 +70,10 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## Nivel 1 · El Campamento Base (Día 1)
+## Zona 1 · El Campamento Base (Día 1)
 *Tema: Los Querubines | Valor: Reverencia | Texto base: Éxodo 25:18–22 | Sello 1: Reverencia (Dos alas)*
 
-### Zona Desafío 1 · El Santuario de Dios
+### Desafío 1 · El Santuario de Dios
 
 #### `N1-P1-E1` · ¿Quién o qué es?
 - `prompt`: Es la tienda sagrada que Dios pidió construir como imagen del cielo para habitar en medio de su pueblo. ¿Qué es?
@@ -96,11 +96,11 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Sigue el agua azul desde arriba y gira la siguiente loseta hasta conectar con la salida de abajo.
 - `explanation`: ¡Agua limpia en el lavacro! Lavarse manos y pies recordaba que nos acercamos a Dios con respeto y pureza.
 
-### Zona Desafío 2 · La preparación de Aarón
+### Desafío 2 · La preparación de Aarón
 
 #### `N1-P2-E1` · Excavación de arena
 - `prompt`: Aparta la arena para descubrir y tocar la prenda blanca que Aarón ponía en su cabeza para recordar pensamientos puros.
-- `solution`: 3 montículos con imagen (`tarjetas/`): La mitra (`objeto_mitra.png`) **[CORRECTA]** | La túnica de lino (`objeto_tunica_lino.png`) | El cinturón de lino (`objeto_cinturon_lino.png`).
+- `solution`: 3 objetos enterrados con imagen (`tarjetas/`): La mitra (`objeto_mitra.png`) **[CORRECTA]** | La túnica de lino (`objeto_tunica_lino.png`) | El cinturón de lino (`objeto_cinturon_lino.png`).
 - `hint`: Es el gorro blanco que cubría la cabeza del Sumo Sacerdote.
 - `explanation`: ¡Excelente hallazgo! La mitra recordaba a Aarón que sus pensamientos también pertenecían a Dios.
 
@@ -119,9 +119,9 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Antes de vestirse de blanco debía quitarse las joyas y lavarse con agua.
 - `explanation`: ¡Correcto! Para Dios lo más importante no es mostrar poder, sino tener un corazón humilde.
 
-### Zona Desafío 3 · Los Querubines sobre el Arca
+### Desafío 3 · Los Querubines sobre el Arca
 
-#### `N1-P3-E1` · Linterna mágica
+#### `N1-P3-E1` · Busca en la oscuridad
 - `prompt`: El Lugar Santísimo está en silencio y penumbra. Mueve la lámpara para alumbrar y tocar los 2 querubines de oro y el Propiciatorio.
 - `solution`: 3 objetivos sobre `assets/arca/arca-ilustracion.webp` (`light_radius = 0.18`): Querubín izquierdo, Querubín derecho y Propiciatorio (tapa dorada).
 - `hint`: Mueve la luz hacia la parte superior del cofre dorado para ver las alas extendidas.
@@ -139,7 +139,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Empieza ubicando las esquinas del cielo y las alas del ángel.
 - `explanation`: ¡Hermoso trabajo! Así como los ángeles adoran en el cielo, cada acto de reverencia entrena nuestro corazón para estar con Dios.
 
-### Zona Desafío 4 · Reverencia en acción
+### Desafío 4 · Reverencia en acción
 
 #### `N1-P4-E1` · Atrapa en la canasta
 - `prompt`: ¡Desafío «Mirar al Centro»! Atrapa 5 actitudes de reverencia y esquiva las distracciones.
@@ -163,7 +163,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Recuerda lo que hacen los querubines: mantienen su mirada en Dios sin distraerse.
 - `explanation`: ¡Gran decisión! Guardar silencio y orar con respeto es una forma hermosa de adorar al Señor.
 
-### Zona Desafío 5 · El tesoro de El Campamento Base
+### Desafío 5 · El tesoro de El Campamento Base
 
 #### `N1-P5-E1` · Inspector con sello
 - `prompt`: Clasifica cada tarjeta estampando si «Muestra reverencia» o «Distrae del culto».
@@ -183,7 +183,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Es el valor que nos enseñaron los querubines sobre el Arca.
 - `explanation`: ¡Exacto! Ese es nuestro lema. Y la Biblia nos invita: «Estad quietos, y conoced que yo soy Dios» (Salmos 46:10).
 
-#### `N1-P5-E3` · Arma la escena (Reto final del Nivel 1)
+#### `N1-P5-E3` · Arma la escena (Reto final de la Zona 1)
 - `prompt`: Arma el Arca del Pacto colocando la tapa dorada y los dos querubines enfrentados (deja fuera el objeto que no va sobre el Arca).
 - `solution`: Base `arca-base.webp` + 3 piezas válidas (`arca-tapa.webp`, `querubin-izquierdo.webp`, `querubin-derecho.webp`) + 1 distractor (`pieza_candelabro.png`).
 - `hint`: Sobre la caja solo van el Propiciatorio y los dos querubines mirando hacia el centro.
@@ -191,10 +191,10 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## Nivel 2 · El Valle de las Aguas (Día 2)
+## Zona 2 · El Valle de las Aguas (Día 2)
 *Tema: El Propiciatorio | Valor: Perdón | Texto base: Éxodo 25:21–22; Hebreos 4:16 | Sello 2: Perdón (Tapa dorada)*
 
-### Zona Desafío 1 · La tapa de oro del Arca
+### Desafío 1 · La tapa de oro del Arca
 
 #### `N2-P1-E1` · ¿Quién o qué es?
 - `prompt`: Soy la tapa de oro que cubría el Arca del Pacto, el lugar donde Dios hablaba con su pueblo y mostraba Su perdón. ¿Qué soy?
@@ -208,13 +208,13 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Fíjate bien en el vestuario del sacerdote, las cortinas y el borde de la alfombra.
 - `explanation`: ¡Gran vista de explorador! En el Día de la Expiación el sacerdote se acercaba con reverencia para rociar la sangre sobre el Propiciatorio.
 
-#### `N2-P1-E3` · Linterna mágica
+#### `N2-P1-E3` · Busca en la oscuridad
 - `prompt`: Mueve la luz dentro del Lugar Santísimo para alumbrar y tocar el Propiciatorio y el resplandor de Dios entre los querubines.
 - `solution`: 2 objetivos sobre `escena_arca_iluminada.png` (`light_radius = 0.18`): la tapa dorada (Propiciatorio) y la luz brillante en el centro.
 - `hint`: Apunta la luz justo a la tapa del Arca y al espacio entre las alas.
 - `explanation`: ¡Los descubriste! Dios prometió encontrarse con su pueblo y hablarle desde el Propiciatorio (Éxodo 25:22).
 
-### Zona Desafío 2 · El Día del Perdón
+### Desafío 2 · El Día del Perdón
 
 #### `N2-P2-E1` · Ordena la historia
 - `prompt`: Ordena lo que sucedía en el Día de la Expiación, el gran día del perdón.
@@ -238,11 +238,11 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Conecta el agua desde la entrada superior rodeando las piedras hasta llegar abajo.
 - `explanation`: ¡El agua limpia ya corre! Cuando pedimos y ofrecemos perdón, dejamos fluir la paz de Dios en nuestro corazón.
 
-### Zona Desafío 3 · Jesús, nuestro Intercesor
+### Desafío 3 · Jesús, nuestro Intercesor
 
 #### `N2-P3-E1` · Excavación de arena
 - `prompt`: En clase comparamos a Jesús con un objeto que protege nuestros ojos del brillo del sol para acercarnos a Dios sin miedo. ¡Desentiérralo!
-- `solution`: 3 montículos con imagen (`tarjetas/`): Las Gafas del Perdón (`objeto_gafas_perdon.png`) **[CORRECTA]** | La brújula (`objeto_brujula.png`) | La lupa (`objeto_lupa.png`).
+- `solution`: 3 objetos enterrados con imagen (`tarjetas/`): Las Gafas del Perdón (`objeto_gafas_perdon.png`) **[CORRECTA]** | La brújula (`objeto_brujula.png`) | La lupa (`objeto_lupa.png`).
 - `hint`: Es el accesorio que se coloca delante de los ojos para ver la luz sin dañarse.
 - `explanation`: ¡Muy bien! Así como las gafas protegen del sol, Jesús es nuestro Intercesor que nos presenta confiadamente ante el Padre.
 
@@ -262,7 +262,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: El perdón es un regalo que Jesús ya pagó en la cruz; Dios no borra Su Ley, la cubre con misericordia.
 - `explanation`: ¡Muy bien! El perdón no se compra ni se gana por ser perfectos: es un don de Dios por medio de Jesús.
 
-### Zona Desafío 4 · El Tribunal de Misericordia
+### Desafío 4 · El Tribunal de Misericordia
 
 #### `N2-P4-E1` · ¿Qué harías tú?
 - `prompt`: Sin querer dañaste el cuaderno de un compañero o tomaste algo sin permiso y ahora te sientes culpable. ¿Qué harías tú?
@@ -291,7 +291,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Piensa en el título de Jesús cuando aboga por nosotros y en lo que hizo en la cruz.
 - `explanation`: ¡Candado abierto! El perdón no dice «no pasó nada», sino «alguien ya pagó por ti», y ese alguien es Jesús.
 
-### Zona Desafío 5 · El tesoro de El Valle de las Aguas
+### Desafío 5 · El tesoro de El Valle de las Aguas
 
 #### `N2-P5-E1` · Ordena la palabra
 - `prompt`: Ordena las letras para formar el gran valor que descubrimos en el Propiciatorio.
@@ -305,7 +305,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Ubica primero la caja dorada del Arca en el centro.
 - `explanation`: ¡Armado! Recuerda que el candelabro iba en el Lugar Santo, mientras que las Tablas, la Vara y el Maná iban dentro del Arca.
 
-#### `N2-P5-E3` · Arma la escena (Reto final del Nivel 2)
+#### `N2-P5-E3` · Arma la escena (Reto final de la Zona 2)
 - `prompt`: Completa el Propiciatorio colocando el borde dorado, los dos querubines y el resplandor de Dios (deja fuera el objeto que no pertenece).
 - `solution`: Base `base_propiciatorio.png` + 4 piezas válidas (`pieza_borde_dorado.png`, `querubin-izquierdo.webp`, `querubin-derecho.webp`, `pieza_resplandor_divino.png`) + 1 distractor (`pieza_vasija_barro.png`).
 - `hint`: La luz de Dios brillaba justo en el centro, entre las alas de los querubines.
@@ -313,14 +313,14 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## Nivel 3 · La Cumbre de Piedra (Día 3)
+## Zona 3 · La Cumbre de Piedra (Día 3)
 *Tema: Las Tablas de la Ley | Valor: Amor y Respeto | Texto base: Éxodo 20:1–17; Juan 14:15 | Sello 3: Amor y Respeto (Dos tablas)*
 
-### Zona Desafío 1 · El Monte Sinaí
+### Desafío 1 · El Monte Sinaí
 
 #### `N3-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena para desenterrar el monte sagrado que se cubrió de nube, fuego y trompeta cuando Dios entregó su Ley.
-- `solution`: 3 montículos con imagen (`tarjetas/`): El Monte Sinaí (`lugar_monte_sinai.png`) **[CORRECTA]** | El Monte Carmelo (`lugar_monte_carmelo.png`) | El Monte de los Olivos (`lugar_monte_olivos.png`).
+- `solution`: 3 objetos enterrados con imagen (`tarjetas/`): El Monte Sinaí (`lugar_monte_sinai.png`) **[CORRECTA]** | El Monte Carmelo (`lugar_monte_carmelo.png`) | El Monte de los Olivos (`lugar_monte_olivos.png`).
 - `hint`: Su nombre aparece en Éxodo 19 cuando el pueblo acampó al pie de la montaña.
 - `explanation`: ¡Lo desenterraste! En el Monte Sinaí Dios mostró su majestad para que su pueblo respetara y amara Su Ley eterna.
 
@@ -330,13 +330,13 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Primero el pueblo debía prepararse; al final Moisés recibió las tablas de piedra.
 - `explanation`: ¡Muy bien! Dios escribió los Diez Mandamientos con su propio dedo porque su Ley de amor no cambia.
 
-#### `N3-P1-E3` · Linterna mágica
+#### `N3-P1-E3` · Busca en la oscuridad
 - `prompt`: Entre la nube oscura del Monte Sinaí, mueve la luz para alumbrar y tocar: la nube espesa, el fuego y la barrera al pie del monte.
 - `solution`: 3 objetivos sobre `escena_monte_sinai.png` (`light_radius = 0.18`): nube espesa en la cima, fuego/relámpago y barrera en la base.
 - `hint`: Explora desde la cumbre del monte hasta la base donde esperaba el pueblo.
 - `explanation`: ¡Excelente exploración! Todo el monte reveló la santidad y grandeza del Legislador del universo.
 
-### Zona Desafío 2 · Dos tablas, diez tesoros
+### Desafío 2 · Dos tablas, diez tesoros
 
 #### `N3-P2-E1` · Cuenta y reparte
 - `prompt`: Reparte los Diez Mandamientos en las dos tablas: coloca 4 en la Tabla 1 (amor a Dios) y 6 en la Tabla 2 (amor al prójimo).
@@ -358,7 +358,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Fue el líder que guió al pueblo de Israel desde Egipto hasta el Monte Sinaí.
 - `explanation`: ¡Exacto! Moisés recibió las Tablas para recordar que la palabra «Mandamiento» en hebreo significa «orden de alguien importante».
 
-### Zona Desafío 3 · Mandamientos en acción
+### Desafío 3 · Mandamientos en acción
 
 #### `N3-P3-E1` · Memorama
 - `prompt`: Voltea las cartas y une cada acción cotidiana con el mandamiento que enseña.
@@ -388,7 +388,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: El 9.º mandamiento nos invita a hablar la verdad con amor.
 - `explanation`: ¡Valiente elección! Decir la verdad con respeto honra a Dios y protege la amistad verdadera.
 
-### Zona Desafío 4 · Vivir la Ley con amor
+### Desafío 4 · Vivir la Ley con amor
 
 #### `N3-P4-E1` · Atrapa en la canasta
 - `prompt`: Atrapa 5 acciones que reflejan la Ley de amor de Dios y esquiva las actitudes que lastiman.
@@ -410,7 +410,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Fíjate en las mesas y los libros para unir las piezas del salón.
 - `explanation`: ¡Excelente! Cuando devolvemos lo que no es nuestro y ayudamos con alegría, cumplimos la Ley de amor.
 
-### Zona Desafío 5 · El tesoro de La Cumbre de Piedra
+### Desafío 5 · El tesoro de La Cumbre de Piedra
 
 #### `N3-P5-E1` · Candado antiguo
 - `prompt`: Alinea las 3 ruedas para abrir la frase de Jesús en Juan 14:15 y recordar por qué obedecemos.
@@ -427,7 +427,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Empieza con R y termina con O; va siempre junto al amor.
 - `explanation`: ¡Lo lograste! Los Diez Mandamientos nos enseñan a vivir en amor y respeto eternos.
 
-#### `N3-P5-E3` · Arma la escena (Reto final del Nivel 3)
+#### `N3-P5-E3` · Arma la escena (Reto final de la Zona 3)
 - `prompt`: Coloca las dos Tablas de la Ley en orden dentro del Arca abierta y deja fuera el objeto que no pertenece.
 - `solution`: Base `base_arca_abierta.png` + 2 piezas válidas (`pieza_tabla_1.png` I–IV izquierda, `pieza_tabla_2.png` V–X derecha) + 1 distractor (`pieza_figura_barro.png`).
 - `hint`: Dentro del cofre solo van las dos tablas de piedra con los Diez Mandamientos.
@@ -435,14 +435,14 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## Nivel 4 · El Oasis Escondido (Día 4)
+## Zona 4 · El Oasis Escondido (Día 4)
 *Tema: La Vara de Aarón | Valor: Servicio y Liderazgo | Texto base: Números 17:1–10 | Sello 4: Servicio (Rama florida)*
 
-### Zona Desafío 1 · Las doce varas
+### Desafío 1 · Las doce varas
 
 #### `N4-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena para descubrir y tocar el objeto seco que floreció con flores de almendro en una sola noche.
-- `solution`: 3 montículos con imagen (`tarjetas/`): La vara de Aarón (`objeto_vara_aaron.png`) **[CORRECTA]** | Un varal del Arca (`objeto_varal_arca.png`) | Una rama de palmera (`objeto_rama_palmera.png`).
+- `solution`: 3 objetos enterrados con imagen (`tarjetas/`): La vara de Aarón (`objeto_vara_aaron.png`) **[CORRECTA]** | Un varal del Arca (`objeto_varal_arca.png`) | Una rama de palmera (`objeto_rama_palmera.png`).
 - `hint`: Llevaba escrito el nombre del líder de la tribu de Leví.
 - `explanation`: ¡La desenterraste! Dios hizo florecer la vara de Aarón para confirmar su llamado al servicio fiel.
 
@@ -458,9 +458,9 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Empieza con las dudas del pueblo y termina con el lugar donde se guardó la vara.
 - `explanation`: ¡Muy bien! Dios respondió a las dudas no con gritos, sino con un hermoso milagro de vida.
 
-### Zona Desafío 2 · El milagro al amanecer
+### Desafío 2 · El milagro al amanecer
 
-#### `N4-P2-E1` · Linterna mágica
+#### `N4-P2-E1` · Busca en la oscuridad
 - `prompt`: Es de madrugada dentro del Tabernáculo. Mueve la lámpara entre las varas secas para encontrar y tocar la única vara elegida por Dios.
 - `solution`: 1 objetivo sobre `escena_doce_varas.png` (`light_radius = 0.16`): la vara con brotes y flores de almendro.
 - `hint`: Busca con la luz la única rama que tiene hojas verdes y flores rosadas.
@@ -483,7 +483,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Recuerda las plantas resistentes de la clase (saguaros, orquídeas, lotos) y los frutos de la vara.
 - `explanation`: ¡Excelente! El poder de Dios hace que incluso lo que parecía seco vuelva a vivir.
 
-### Zona Desafío 3 · Observa cada detalle
+### Desafío 3 · Observa cada detalle
 
 #### `N4-P3-E1` · Encuentra las diferencias
 - `prompt`: Observa con cuidado y toca las diferencias en la ilustración de la vara florecida de Aarón.
@@ -503,7 +503,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Haz girar las piezas para que el agua azul baje desde el pozo sin chocar con las rocas.
 - `explanation`: ¡El oasis floreció! Cada vez que ayudas a alguien con amor, llevas agua fresca a su vida.
 
-### Zona Desafío 4 · ¡Florece en tu llamado!
+### Desafío 4 · ¡Florece en tu llamado!
 
 #### `N4-P4-E1` · Atrapa en la canasta
 - `prompt`: ¡Lluvia de llamado! Atrapa 5 hojas y flores con formas de servir a Dios hoy y esquiva las actitudes egoístas.
@@ -528,7 +528,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Relaciona cada actividad diaria con el lugar donde sucede.
 - `explanation`: ¡Genial! En cualquier lugar donde estés puedes florecer sirviendo como la vara de Aarón.
 
-### Zona Desafío 5 · El tesoro de El Oasis Escondido
+### Desafío 5 · El tesoro de El Oasis Escondido
 
 #### `N4-P5-E1` · Inspector con sello
 - `prompt`: Sella cada tarjeta indicando si refleja «Servicio humilde» o «Buscar solo poder».
@@ -548,7 +548,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Empieza con S y termina con R.
 - `explanation`: ¡Exacto! Dios no busca a los más fuertes ni famosos, sino a los dispuestos a servir.
 
-#### `N4-P5-E3` · Arma la escena (Reto final del Nivel 4)
+#### `N4-P5-E3` · Arma la escena (Reto final de la Zona 4)
 - `prompt`: Haz florecer la vara seca de Aarón colocando las hojas verdes, las flores de almendro y las almendras (deja fuera el adorno que no pertenece).
 - `solution`: Base `base_vara_seca.png` + 3 piezas válidas (`pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`) + 1 distractor (`pieza_corona_oro.png`).
 - `hint`: Coloca solo los tres elementos naturales de Números 17:8 a lo largo del tallo seco.
@@ -556,14 +556,14 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## Nivel 5 · El Santuario (Día 5)
+## Zona 5 · El Santuario (Día 5)
 *Tema: El Maná | Valor: Confianza y Gratitud | Texto base: Éxodo 16:4–32; Juan 6:35 | Sello 5: Confianza (Canasta)*
 
-### Zona Desafío 1 · El Pan del Cielo
+### Desafío 1 · El Pan del Cielo
 
 #### `N5-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena del desierto para desenterrar el alimento blanco y dulce con sabor a miel que cayó del cielo durante 40 años.
-- `solution`: 3 montículos con imagen (`tarjetas/`): El Maná (`objeto_mana.png`) **[CORRECTA]** | Una piedra del desierto (`objeto_piedra_desierto.png`) | Tortas de cebada (`objeto_tortas_cebada.png`).
+- `solution`: 3 objetos enterrados con imagen (`tarjetas/`): El Maná (`objeto_mana.png`) **[CORRECTA]** | Una piedra del desierto (`objeto_piedra_desierto.png`) | Tortas de cebada (`objeto_tortas_cebada.png`).
 - `hint`: Parecían hojuelas blancas y redondas como escarcha sobre el suelo.
 - `explanation`: ¡Lo encontraste! El salmista lo llamó «trigo de los cielos» (Salmos 78:24).
 
@@ -575,13 +575,13 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Recoge el maná fresco y la gratitud; evita las actitudes que desconfían de Dios.
 - `explanation`: ¡Excelente cosecha! Cada mañana durante 40 años Dios recordó a su pueblo que nunca los dejaría sin alimento.
 
-#### `N5-P1-E3` · Linterna mágica
+#### `N5-P1-E3` · Busca en la oscuridad
 - `prompt`: Aún está amaneciendo en el desierto. Mueve la luz sobre el suelo para alumbrar y tocar las 2 hojuelas doradas de maná con promesas brillantes.
 - `solution`: 2 objetivos sobre `escena_mana_promesas.png` (`light_radius = 0.17`): las dos hojuelas doradas con destello.
 - `hint`: Recorre la parte baja de la escena iluminando entre las hojuelas blancas.
 - `explanation`: ¡Las hallaste! Había que salir temprano antes de que el sol derritiera el maná, buscando a Dios cada mañana.
 
-### Zona Desafío 2 · Las reglas del Maná
+### Desafío 2 · Las reglas del Maná
 
 #### `N5-P2-E1` · Cuenta y reparte
 - `prompt`: En «La Lluvia del Cielo», coloca 3 hojuelas en la canasta de un día normal (lunes a jueves) y 6 hojuelas (doble porción) en la canasta del viernes.
@@ -607,7 +607,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Empieza con Israel en el desierto y termina con la promesa del cielo nuevo.
 - `explanation`: ¡Maravilloso! Jesús siempre ha sido y será nuestro sustento eterno.
 
-### Zona Desafío 3 · Jesús, el Pan de Vida
+### Desafío 3 · Jesús, el Pan de Vida
 
 #### `N5-P3-E1` · ¿Quién o qué es?
 - `prompt`: Según Mateo 4:4, no solo vivimos de pan físico, sino de este libro sagrado donde escuchamos la voz de Dios cada día. ¿Qué soy?
@@ -632,7 +632,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Toca las enseñanzas de confianza diaria, gratitud y generosidad.
 - `explanation`: ¡Muy bien! Dios nos da lo necesario cada día para que vivamos agradecidos y compartamos con otros.
 
-### Zona Desafío 4 · Confianza y gratitud cada día
+### Desafío 4 · Confianza y gratitud cada día
 
 #### `N5-P4-E1` · ¿Qué harías tú?
 - `prompt`: En la escuela notas que un compañero no trajo merienda y tiene hambre, y tú tienes comida suficiente. ¿Qué harías tú?
@@ -652,7 +652,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Comienza por la entrada de agua arriba a la derecha y llévala hasta la salida inferior.
 - `explanation`: ¡Provisión completa! Confiar en Dios cada día es nuestro tesoro más grande.
 
-### Zona Desafío 5 · El tesoro de El Santuario
+### Desafío 5 · El tesoro de El Santuario
 
 #### `N5-P5-E1` · Completa la frase
 - `prompt`: Completa el lema final del Día 5: «Confiar en Dios es mi ___ más grande».
@@ -670,7 +670,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 - `hint`: Recuerda tu viaje desde El Campamento Base hasta El Santuario.
 - `explanation`: ¡Dominio total! Reuniste la sabiduría de los tesoros del Arca del Pacto.
 
-#### `N5-P5-E3` · Arma la escena (Reto final del Nivel 5 y cierre del Arca)
+#### `N5-P5-E3` · Arma la escena (Reto final de la Zona 5 y cierre del Arca)
 - `prompt`: Completa el interior del Arca del Pacto colocando los 3 tesoros sagrados (Tablas de la Ley, Vara florecida y Vasija de Maná) y deja fuera el distractor.
 - `solution`: Base `base_arca_abierta.png` + 3 piezas válidas (`pieza_tablas_juntas.png`, `pieza_vara_florecida.png`, `pieza_vasija_mana_llena.png`) + 1 distractor (`pieza_candelabro.png`).
 - `hint`: Dentro del cofre sagrado solo se guardaban las Tablas, la Vara de Aarón y la Vasija de Maná.

@@ -1,6 +1,6 @@
 # Ilustraciones de los retos (`assets/trivias/`)
 
-> Los usos y códigos de este inventario son los del banco anterior de 150 retos. El uso vigente está en `docs/Planificacion_Trivias_EBV_2026.md`; varias tarjetas ya no aparecen en los niveles.
+> Los usos y códigos de este inventario son los del banco anterior de 150 retos. El uso vigente está en `docs/Planificacion_Trivias_EBV_2026.md`; varias tarjetas ya no aparecen en las zonas.
 
 Banco visual de los retos: «¿Quién o qué es?», «Encuentra en la escena», «Encuentra las diferencias» y «Arma la escena».
 

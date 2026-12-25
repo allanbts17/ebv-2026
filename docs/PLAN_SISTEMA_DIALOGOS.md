@@ -8,7 +8,7 @@
 > - **Voces y expresiones por nombre de archivo:** basta con dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README; `voice_audio` y `portraits` siguen sirviendo para asignarlas a mano.
 > - **`rig_scene` en lugar de `blink_portrait`:** los archivos `*-parpadeo.webp` solo contienen los ojos; la figura base usa la animación de la portada.
 > - **`StageSide` en lugar de `Side`**, que es un tipo de Godot. Mateo va a la izquierda y Sofía a la derecha, como en la portada.
-> - **Presentación de nivel:** no aparece si el nivel ya está completado (avances anteriores a los diálogos).
+> - **Presentación de zona:** no aparece si la zona ya está completada (avances anteriores a los diálogos).
 > - **Modo debug:** al activarlo se pueden ver de nuevo todos.
 
 ---
@@ -18,7 +18,7 @@
 Construir un **sistema de diálogos reutilizable, visualmente configurable y liviano** que permita a los dos guías de la portada (**Sofía** y **Mateo**) conversar entre sí y con el jugador en los momentos clave de la expedición:
 
 - Inicio del juego (`intro_juego`).
-- Inicio y cierre de cada uno de los 5 niveles (`n1_inicio`…`n5_fin`).
+- Inicio y cierre de cada una de las 5 zonas (`n1_inicio`…`n5_fin`).
 - Final del juego tras revelar la Carta Sellada (`final_juego`).
 - Extensible a eventos futuros (`cuaderno_primera_vez`, `carta_desbloqueada`, celebraciones breves, etc.) sin reescribir código.
 
@@ -120,8 +120,8 @@ Se monta en `scenes/game/game.tscn` como capa superpuesta (encima de `%ScreenHos
 
 ### 4.2 Puntos de disparo en `GameFlow`
 1. **`intro_juego`:** la primera vez que se entra a `show_map()` desde la portada.
-2. **`n1_inicio` … `n5_inicio`:** la primera vez que se abre `show_level(level_index)` para ese nivel.
-3. **`n1_fin` … `n5_fin`:** en `show_level_complete()`, al entregar el Sello de Valor del nivel (o justo encima de la pantalla de nivel completado).
+2. **`n1_inicio` … `n5_inicio`:** la primera vez que se abre `show_level(level_index)` para esa zona.
+3. **`n1_fin` … `n5_fin`:** en `show_level_complete()`, al entregar el Sello de Valor de la zona (o justo encima de la pantalla de zona completada).
 4. **`final_juego`:** al concluir `show_letter_message()` / entrar a `SUMMARY` tras revelar la Carta Sellada.
 
 *(Si un diálogo todavía no está creado en el catálogo o ya fue visto, `GameFlow` continúa normalmente sin bloquear el flujo ni romper las pruebas existentes).*

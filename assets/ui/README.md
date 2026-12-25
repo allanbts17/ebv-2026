@@ -4,7 +4,7 @@ Referencia interactiva: https://ebv-2026-muestra-visual.celestialsloth32.chatgpt
 
 - `buttons/`: fondos SVG, sin texto incorporado. Gold (principal), blue (información/continuar), green (acierto), coral (error/acción), neutral (secundario o deshabilitado, según contexto).
 - `cards/`: normal, selected, correct, wrong, help. SVG separados de texto e iconos.
-- `markers/`: medallones de zona desafío disponible, completada y bloqueada; incluye el SVG fuente del medallón.
+- `markers/`: medallones de desafío disponible, completado y bloqueado; incluye el SVG fuente del medallón.
 - `rewards/`: seis objetos PNG transparentes de apariencia vectorial, 512 × 512, regenerados en etapa 3A; alternativas SVG históricas para estrella y cofre. No confundir PNG con recursos vectoriales.
 - `icons/`: controles y estados de interfaz, SVG.
 - `fonts/`: Lilita One, Baloo 2 (400, 600, 700), Luckiest Guy; `licenses/` contiene licencias y procedencia.
