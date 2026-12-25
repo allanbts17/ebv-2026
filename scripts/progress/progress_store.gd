@@ -51,14 +51,8 @@ func _read_progress() -> ExpeditionProgress:
 			parsed.get("scores"))
 
 
-## Escribe primero en el mismo directorio y reemplaza el archivo solo cuando termina la
-## escritura. Si falla, el último archivo confirmado sigue intacto; la copia temporal no
-## se carga nunca como progreso.
+## Si falla, el último archivo confirmado sigue intacto (`SafeFile`).
 func save(progress: ExpeditionProgress) -> bool:
-	var temp_path := path + ".tmp"
-	var file := FileAccess.open(temp_path, FileAccess.WRITE)
-	if file == null:
-		return _save_error(FileAccess.get_open_error())
 	var data := {
 		"version": FORMAT_VERSION,
 		"points": progress.to_dict(),
@@ -67,20 +61,10 @@ func save(progress: ExpeditionProgress) -> bool:
 		"seen_dialogues": Array(progress.get_seen_dialogues()),
 		"scores": progress.scores.to_dict(),
 	}
-	var serialized := JSON.stringify(data, "\t")
-	file.store_string(serialized)
-	file.flush()
-	var write_error := file.get_error()
-	file.close()
-	if write_error != OK or FileAccess.get_file_as_string(temp_path) != serialized:
-		DirAccess.remove_absolute(temp_path)
-		return _save_error(write_error if write_error != OK else ERR_FILE_CANT_WRITE)
-	# No borrar el destino antes de renombrar: así un fallo no pierde el guardado anterior.
-	var replace_error := DirAccess.rename_absolute(temp_path, path)
-	if replace_error != OK:
-		DirAccess.remove_absolute(temp_path)
-		return _save_error(replace_error)
-	return true
+	var error := SafeFile.write_text(path, JSON.stringify(data, "\t"))
+	if error != OK:
+		push_error("No se pudo guardar el avance en «%s» (error %d)." % [path, error])
+	return error == OK
 
 
 ## Confirma la operación en memoria únicamente después de guardarla en disco.
@@ -89,11 +73,6 @@ func commit(progress: ExpeditionProgress, candidate: ExpeditionProgress) -> bool
 		return false
 	progress.replace_with(candidate)
 	return true
-
-
-func _save_error(error: Error) -> bool:
-	push_error("No se pudo guardar el avance en «%s» (error %d)." % [path, error])
-	return false
 
 
 func clear() -> void:
