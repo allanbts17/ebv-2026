@@ -5,6 +5,7 @@ extends Node
 
 const SFX_PATH := "res://assets/audio/sfx/%s.ogg"
 const MUSIC_PATH := "res://assets/audio/music/%s.ogg"
+const TRIVIA_VOICE_PATH := "res://assets/audio/trivias/%s.ogg"
 const SFX_PLAYERS := 8
 const SILENT_DB := -60.0
 const MUSIC_BASE_DB := -8.0
@@ -26,6 +27,7 @@ var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
 var _music_players: Array[AudioStreamPlayer] = []
 var _active_music: int = 0
+var _voice_player: AudioStreamPlayer
 var _music_id: StringName = &""
 var _music_tween: Tween
 var _duck_tween: Tween
@@ -48,6 +50,10 @@ func _ready() -> void:
 		music_player.bus = &"Music"
 		add_child(music_player)
 		_music_players.append(music_player)
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.bus = &"Voice"
+	_voice_player.finished.connect(_update_ducking)
+	add_child(_voice_player)
 	var bus := AudioServer.get_bus_index(&"Music")
 	if bus >= 0:
 		AudioServer.set_bus_volume_db(bus, MUSIC_BASE_DB)
@@ -69,9 +75,13 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
 			for player in _music_players:
 				player.stream_paused = true
+			if _voice_player != null:
+				_voice_player.stream_paused = true
 		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED:
 			for player in _music_players:
 				player.stream_paused = false
+			if _voice_player != null:
+				_voice_player.stream_paused = false
 
 
 ## Solo estos sonidos no musicales reciben una variación mínima de tono para no cansar al repetirse.
@@ -160,6 +170,41 @@ func is_music_playing() -> bool:
 
 func is_ducking() -> bool:
 	return _is_ducking
+
+
+## Reproduce la narración grabada de una consigna (`assets/audio/trivias/<id>.ogg`).
+## Si el reto es una variante `_facil` o `_reto` que comparte consigna, busca también el id base.
+func play_trivia_voice(clip_id: String) -> bool:
+	var stream := _load_trivia_stream(clip_id)
+	if stream == null:
+		return false
+	_voice_player.stop()
+	_voice_player.stream = stream
+	_voice_player.play()
+	_update_ducking()
+	return true
+
+
+func stop_trivia_voice() -> void:
+	if _voice_player != null and _voice_player.playing:
+		_voice_player.stop()
+		_update_ducking()
+
+
+func is_trivia_voice_playing() -> bool:
+	return _voice_player != null and _voice_player.playing
+
+
+func _load_trivia_stream(clip_id: String) -> AudioStream:
+	if clip_id.is_empty():
+		return null
+	var stream := _load_stream(TRIVIA_VOICE_PATH % clip_id)
+	if stream != null:
+		return stream
+	for suffix in ["_facil", "_reto"]:
+		if clip_id.ends_with(suffix):
+			return _load_stream(TRIVIA_VOICE_PATH % clip_id.trim_suffix(suffix))
+	return null
 
 
 ## La música baja de inmediato mientras el diálogo está en pantalla.
