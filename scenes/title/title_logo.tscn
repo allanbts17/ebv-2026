@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/branding/logo-portada.webp" id="3_title"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/mateo_rig.tscn" id="4_boy"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/sofia_rig.tscn" id="6_girl"]
-[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="8_font"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/lilita-one-400.ttf" id="8_font"]
 
 [ext_resource type="Script" path="res://scenes/title/title_ribbon.gd" id="9_ribbon"]
 
@@ -50,9 +50,9 @@ script = ExtResource("9_ribbon")
 [node name="Tagline" type="Label" parent="RibbonArt"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.349, 0.263, 0.196, 1)
+theme_override_colors/font_color = Color(0.361, 0.2, 0.094, 1)
 theme_override_fonts/font = ExtResource("8_font")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Una promesa de amor para ti"
 horizontal_alignment = 1
 vertical_alignment = 1

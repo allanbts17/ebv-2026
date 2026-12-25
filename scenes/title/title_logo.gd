@@ -7,7 +7,7 @@ const REFERENCE_SIZE := Vector2(640.0, 860.0)
 const TITLE_FRACTION := Rect2(12.0 / 640.0, 8.0 / 860.0, 616.0 / 640.0, 365.0 / 860.0)
 const BOY_FRACTION := Rect2(72.0 / 640.0, 365.0 / 860.0, 220.0 / 640.0, 418.0 / 860.0)
 const GIRL_FRACTION := Rect2(344.0 / 640.0, 365.0 / 860.0, 220.0 / 640.0, 418.0 / 860.0)
-const RIBBON_FRACTION := Rect2(30.0 / 640.0, 777.0 / 860.0, 580.0 / 640.0, 79.0 / 860.0)
+const RIBBON_FRACTION := Rect2(18.0 / 640.0, 762.0 / 860.0, 604.0 / 640.0, 96.0 / 860.0)
 
 const BOY_SHADOW_CENTER := Vector2(182.0 / 640.0, 780.0 / 860.0)
 const BOY_SHADOW_RADIUS := Vector2(104.0 / 640.0, 13.0 / 860.0)
@@ -59,8 +59,9 @@ func _layout_layers() -> void:
 	_apply_rect(_boy, ImageFitting.fit(_boy.base_texture.get_size(), ImageFitting.to_shown(BOY_FRACTION, shown)))
 	_apply_rect(_girl, ImageFitting.fit(_girl.base_texture.get_size(), ImageFitting.to_shown(GIRL_FRACTION, shown)))
 	var tag := _ribbon_art.get_node("Tagline") as Label
-	tag.add_theme_font_size_override(&"font_size", maxi(18, roundi(30.0 * shown.size.x / REFERENCE_SIZE.x)))
+	tag.add_theme_font_size_override(&"font_size", maxi(18, roundi(34.0 * shown.size.x / REFERENCE_SIZE.x)))
 	_apply_rect(_ribbon_art, ImageFitting.to_shown(RIBBON_FRACTION, shown))
+	_ribbon_art.queue_redraw()
 	queue_redraw()
 
 
