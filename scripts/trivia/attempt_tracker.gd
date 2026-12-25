@@ -1,6 +1,6 @@
 class_name AttemptTracker
 extends RefCounted
-## Cuenta los intentos fallidos de un ejercicio y decide cuándo se ofrece «Ver ayuda».
+## Cuenta los intentos fallidos de un reto y decide cuándo se ofrece «Ver ayuda».
 
 const FAILURES_BEFORE_HELP := 2
 

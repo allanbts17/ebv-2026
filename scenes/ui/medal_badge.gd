@@ -1,6 +1,6 @@
 class_name MedalBadge
 extends Control
-## Medallón de nivel o de punto (DESIGN.md §5). Disponible: azul con el número; en curso: el
+## Medallón de nivel o de zona desafío (DESIGN.md §5). Disponible: azul con el número; en curso: el
 ## mismo con un resplandor suave; completado: verde con check; bloqueado: neutro con candado.
 ## El número es un Label, no parte del dibujo, y la forma de cada estado lo distingue sin color.
 

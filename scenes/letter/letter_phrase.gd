@@ -1,7 +1,7 @@
 class_name LetterPhrase
 extends Button
 ## Una frase de la Carta Sellada con su espacio. Por resolver muestra la línea en blanco y el
-## espacio del sello (con el símbolo tenue en Fácil, «?» en Reto); resuelta se ilumina en
+## espacio del sello (con el símbolo tenue en Fácil, «?» en Normal); resuelta se ilumina en
 ## verde, dice el valor y lleva su sello con ✓. Toda la frase se puede tocar.
 
 enum Mark { NONE, READY, WRONG, HINT, SOLVED }

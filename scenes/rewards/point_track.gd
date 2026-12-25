@@ -1,6 +1,6 @@
 class_name PointTrack
 extends HBoxContainer
-## Los puntos de un nivel en fila (recompensas.html, `.point-progress`): los completados en verde
+## Las zonas desafío de un nivel en fila (recompensas.html, `.point-progress`): las completadas en verde
 ## con ✓, el siguiente en azul claro con su número y los demás en papel con su número.
 
 enum Mark { DONE, NEXT, PENDING }
@@ -21,7 +21,7 @@ func _init() -> void:
 	add_theme_constant_override(&"separation", 9)
 
 
-## `next_point` es el primer punto sin completar, o -1 si están todos.
+## `next_point` es la primera zona desafío sin completar, o -1 si están todas.
 func show_points(level: LevelData, progress: ExpeditionProgress) -> void:
 	for child in get_children():
 		remove_child(child)

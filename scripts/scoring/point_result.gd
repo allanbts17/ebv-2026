@@ -1,6 +1,6 @@
 class_name PointResult
 extends RefCounted
-## El puntaje de un punto recién terminado, para «¡Punto completado!».
+## El puntaje de una zona desafío recién terminado, para «¡Zona desafío completada!».
 
 var score: int = 0
 var previous_best: int = 0

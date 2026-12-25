@@ -1,6 +1,6 @@
 class_name SandClock
 extends PanelContainer
-## Reloj de arena con los segundos que quedan, para la cabecera del ejercicio. La arena baja con el
+## Reloj de arena con los segundos que quedan, para la cabecera del reto. La arena baja con el
 ## tiempo; al final cambia de color y late suavemente. Marco vectorial y arena dinámica.
 
 const GLASS_SIZE := Vector2(24, 34)

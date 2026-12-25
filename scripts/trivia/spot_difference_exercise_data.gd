@@ -4,7 +4,7 @@ extends SceneSearchExerciseData
 ## modificada, donde se toca, y cada objetivo es una diferencia medida sobre ella. `target_names`
 ## describe cada diferencia para quien prepara el contenido; no se muestra en el juego.
 
-## Tres diferencias grandes en Fácil o cinco sutiles en Difícil.
+## Tres diferencias grandes en Fácil o cinco sutiles en Normal.
 const DIFFERENCE_COUNTS: Array[int] = [3, 5]
 
 ## La ilustración sin cambios, del mismo tamaño que `scene_image`.

@@ -83,7 +83,7 @@ func set_centered(is_centered: bool) -> void:
 	_text_label.horizontal_alignment = alignment
 
 
-## Añade un control debajo de la fila (avance de puntos, colección).
+## Añade un control debajo de la fila (avance de zonas desafío, colección).
 func add_body(control: Control, after_texts: bool = true) -> void:
 	_layout.add_child(control)
 	if not after_texts:

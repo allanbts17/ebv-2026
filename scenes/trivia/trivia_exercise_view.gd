@@ -1,6 +1,6 @@
 class_name TriviaExerciseView
 extends Control
-## Base de las escenas de ejercicio. Cada formato representa sus datos, maneja su interacción
+## Base de las escenas de reto. Cada formato representa sus datos, maneja su interacción
 ## y avisa el resultado con `answered`. Las reglas de ayuda y el avance viven en TriviaRound.
 ##
 ## Tras un error la vista sigue activa: muestra sus marcas («No es esta», «revisa») y las quita
@@ -9,7 +9,7 @@ extends Control
 ## (`needs_confirmation`), si ya se puede pulsar (`is_ready_to_confirm`) y comprueba en `confirm`.
 
 signal answered(is_correct: bool)
-## El niño cambió el ejercicio sin responder (eligió, colocó o quitó algo).
+## El niño cambió el reto sin responder (eligió, colocó o quitó algo).
 signal interacted
 
 ## «Modo con pistas»: la vista ofrece apoyos visuales o de ritmo. Se asigna antes de
@@ -17,7 +17,7 @@ signal interacted
 var with_clues: bool = false
 
 
-## Construye el ejercicio desde cero. También se usa al reiniciar la ronda.
+## Construye el reto desde cero. También se usa al reiniciar la ronda.
 func show_exercise(_data: TriviaExerciseData) -> void:
 	push_error("%s debe implementar show_exercise()." % name)
 

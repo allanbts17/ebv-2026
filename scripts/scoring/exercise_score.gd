@@ -1,6 +1,6 @@
 class_name ExerciseScore
 extends RefCounted
-## Lo que valió un ejercicio resuelto: cómo se resolvió, sus puntos y su premio por tiempo.
+## Lo que valió un reto resuelto: cómo se resolvió, sus puntos y su premio por tiempo.
 
 var points: int = 0
 var bonus: int = 0

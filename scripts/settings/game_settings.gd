@@ -19,9 +19,9 @@ var path: String
 var sound_enabled: bool = true
 var voice_enabled: bool = true
 var difficulty: StringName = Difficulty.JUNIOR
-## Reloj de arena de los puntos. En «Opciones» se ofrece al revés: «Jugar sin tiempo».
+## Reloj de arena de las zonas desafío. En «Opciones» se ofrece al revés: «Jugar sin tiempo».
 var timer_enabled: bool = true
-## Todo desbloqueado y con botón «Saltar», para revisar los ejercicios.
+## Todo desbloqueado y con botón «Saltar», para revisar los retos.
 var debug_enabled: bool = false
 
 

@@ -1,7 +1,7 @@
 @tool
 class_name StepProgress
 extends Control
-## Segmentos de avance de las cabeceras («Ejercicio 2 de 3», «2 de 5 puntos»). Es solo un
+## Segmentos de avance de las cabeceras («Reto 2 de 3», «2 de 5 zonas desafío»). Es solo un
 ## refuerzo visual: el texto que lo acompaña dice el avance con palabras.
 
 @export_range(0, 10) var total: int = 3:

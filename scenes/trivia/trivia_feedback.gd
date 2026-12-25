@@ -1,6 +1,6 @@
 class_name TriviaFeedback
 extends PanelContainer
-## Panel de respuesta común a todos los formatos, siempre visible bajo el ejercicio: orienta antes
+## Panel de respuesta común a todos los formatos, siempre visible bajo el reto: orienta antes
 ## de responder, muestra la pista tras un error, explica la ayuda y celebra el acierto. Cada
 ## estado tiene título, símbolo y color propios; el texto basta para entenderlo.
 
@@ -16,7 +16,7 @@ const LOOKS := {
 	State.CORRECT: {"fill": UiPalette.CARDS.correct.fill, "border": UiPalette.CARDS.correct.edge,
 			"text": UiPalette.CARDS.correct.text, "badge": StateBadge.Kind.CORRECT},
 }
-## Ánimo que reemplaza a la pista cuando el ejercicio no la lleva.
+## Ánimo que reemplaza a la pista cuando el reto no la lleva.
 const ENCOURAGEMENT := "¡Casi! Piénsalo con calma."
 const PANEL_RADIUS := 26
 const PANEL_MARGIN := 18.0
@@ -33,7 +33,7 @@ func show_intro(message: String) -> void:
 	_show(State.NEUTRAL, "¡Observa con atención!", message)
 
 
-## Tras un cambio en el ejercicio, cuando el niño sigue armando su respuesta.
+## Tras un cambio en el reto, cuando el niño sigue armando su respuesta.
 func show_neutral(message: String) -> void:
 	_show(State.NEUTRAL, "¡Sigue explorando!", message)
 

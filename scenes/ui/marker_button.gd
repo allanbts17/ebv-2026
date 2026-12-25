@@ -1,6 +1,6 @@
 class_name MarkerButton
 extends Button
-## Base de los botones que se superponen a una ilustración (niveles del mapa y puntos de un
+## Base de los botones que se superponen a una ilustración (niveles del mapa y zonas desafío de un
 ## nivel): sin fondo propio, con el contenido como hijos y un hundimiento breve al pulsar. Las
 ## subclases arman el contenido en `_content` con un medallón y un rótulo.
 

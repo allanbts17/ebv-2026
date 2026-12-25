@@ -1,7 +1,7 @@
 class_name PointData
 extends Resource
-## Un punto del recorrido: la serie ordenada de ejercicios que el niño juega seguidos. Los
-## ejercicios pueden ser de formatos distintos y repetirse entre puntos.
+## Una zona desafío del recorrido: la serie ordenada de retos que el niño juega seguidos. Los
+## retos pueden ser de formatos distintos y repetirse entre zonas desafío.
 
 @export var exercises: Array[TriviaExerciseData] = []
 

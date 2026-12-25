@@ -1,7 +1,7 @@
 class_name GameProfile
 extends RefCounted
 ## Preferencias y avance de la partida en curso. No conoce pantallas ni diálogos.
-## Mantiene la misma identidad de ExpeditionProgress mientras se guardan ejercicios/sellos/carta.
+## Mantiene la misma identidad de ExpeditionProgress mientras se guardan retos/sellos/carta.
 
 var settings: GameSettings
 var progress: ExpeditionProgress
