@@ -1,7 +1,7 @@
 class_name LevelData
 extends Resource
-## Un nivel de la expedición con sus puntos en el orden del recorrido y, si se muestra en el
-## juego, su escenario: la ilustración ampliada y dónde va el medallón de cada punto.
+## Un nivel de la expedición con sus zonas desafío en el orden del recorrido y, si se muestra en el
+## juego, su escenario: la ilustración ampliada y dónde va el medallón de cada zona desafío.
 
 ## Identifica el nivel en el archivo de progreso. No cambiarlo después de publicar el juego.
 @export var id: StringName = &""
@@ -10,16 +10,16 @@ extends Resource
 @export var title: String = ""
 ## Tema de la lección («Reverencia»), en la cabecera de la vista del nivel.
 @export var theme: String = ""
-## Los puntos del recorrido.
+## Las zonas desafío del recorrido.
 @export var points: Array[PointData] = []
-## Los mismos puntos para «Reto», que comparten los ejercicios salvo los que cambian un parámetro
+## Las mismas zonas desafío para «Normal», que comparten los retos salvo los que cambian un parámetro
 ## (piezas del rompecabezas, número de diferencias). Vacío = usa `points`.
 @export var senior_points: Array[PointData] = []
 
 @export_group("Escenario")
 ## Ilustración ampliada del nivel. Se muestra completa, sin deformarla.
 @export var background: Texture2D
-## Centro del medallón de cada punto, en fracciones de la ilustración visible (de 0 a 1), en el
+## Centro del medallón de cada zona desafío, en fracciones de la ilustración visible (de 0 a 1), en el
 ## orden de `points`.
 @export var point_positions: PackedVector2Array = PackedVector2Array()
 
@@ -42,9 +42,9 @@ func get_point_for(point_index: int, difficulty: StringName) -> PointData:
 	return get_points_for(difficulty)[point_index]
 
 
-## «Nivel 1 · Punto 2», con `point_index` desde 0.
+## «Nivel 1 · Zona Desafío 2», con `point_index` desde 0.
 func get_point_caption(point_index: int) -> String:
-	return "Nivel %d · Punto %d" % [number, point_index + 1]
+	return "Nivel %d · Zona Desafío %d" % [number, point_index + 1]
 
 
 ## «NIVEL 1 · REVERENCIA», o solo «NIVEL 1» sin tema.

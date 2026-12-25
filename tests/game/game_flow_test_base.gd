@@ -5,7 +5,7 @@ extends FlowTestBase
 ## comprobaciones de composición.
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
-## Datos ficticios y cortos: los ejercicios reales se prueban en `tests/content/`.
+## Datos ficticios y cortos: los retos reales se prueban en `tests/content/`.
 const TEST_EXPEDITION: ExpeditionData = preload("res://data/expedicion_prueba/expedicion_prueba.tres")
 const Look := MedalBadge.Look
 ## Un marcador debe ser cómodo de tocar (DESIGN.md §6, holgado en unidades lógicas).
@@ -154,7 +154,7 @@ func _reopen_game() -> void:
 
 
 ## Espera lo que esperaría un niño: que pase el instante tras cambiar de pantalla o de
-## ejercicio y que la ronda acepte toques.
+## reto y que la ronda acepte toques.
 func _click(target: Control) -> void:
 	await _wait_shield()
 	await super(target)
@@ -194,7 +194,7 @@ func _leave_point() -> void:
 	await _choose(1)
 
 
-## Resuelve el ejercicio actual por su entrada normal y pulsa «Continuar».
+## Resuelve el reto actual por su entrada normal y pulsa «Continuar».
 func _solve_and_continue() -> void:
 	await _solve()
 	await _click(_find(&"PrimaryButton") as Control)

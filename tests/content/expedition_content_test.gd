@@ -1,10 +1,10 @@
 class_name ExpeditionContentTest
 extends FlowTestBase
-## Juega con clics los 15 ejercicios de un nivel de la expedición real, en Fácil y en Reto, en una
-## sesión de punto como la del juego. En cada uno comprueba, en vertical y en ancho, que la
+## Juega con clics los 15 retos de un nivel de la expedición real, en Fácil y en Normal, en una
+## sesión de zona desafío como la del juego. En cada uno comprueba, en vertical y en ancho, que la
 ## plantilla cabe, que ningún texto se corta y que cada zona táctil responde en su lugar.
 ## Ejecutar: godot --path . res://tests/content/contenido_nivel_1_test.tscn (y 2 a 5; hasta tres a
-## la vez). Guarda una captura por ejercicio con el prefijo «contenido_».
+## la vez). Guarda una captura por reto con el prefijo «contenido_».
 
 const EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
 const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tscn")
@@ -30,7 +30,7 @@ func _run() -> void:
 		for point_index in level.get_point_count():
 			await _play_point(level, point_index, progress)
 		_check(progress.is_level_completed(level), "%s: el nivel queda completado" % difficulty)
-	_check(_finished_points == POINTS_PER_LEVEL * Difficulty.ALL.size(), "se terminan los diez puntos")
+	_check(_finished_points == POINTS_PER_LEVEL * Difficulty.ALL.size(), "se terminan las diez zonas desafío")
 	_run_finished = true
 
 
@@ -49,11 +49,11 @@ func _check_structure() -> void:
 			for exercise in point.exercises:
 				_check(not exercise.explanation.is_empty() and not exercise.prompt.contains("[") and not exercise.prompt.contains("___"),
 						"%s: consigna limpia y con explicación" % _file_id(exercise))
-		_check(complete, "%s: cinco puntos de tres ejercicios" % difficulty)
+		_check(complete, "%s: cinco zonas desafío de tres retos" % difficulty)
 	_check_shared_bank(level)
 
 
-## Los dos modos juegan los mismos ejercicios; solo cambian las piezas y las diferencias.
+## Los dos modos juegan los mismos retos; solo cambian las piezas y las diferencias.
 func _check_shared_bank(level: LevelData) -> void:
 	var formats := PackedStringArray()
 	for point_index in level.get_point_count():
@@ -66,12 +66,12 @@ func _check_shared_bank(level: LevelData) -> void:
 					and easy.explanation == hard.explanation and not easy.hint.is_empty(), "%s: los dos modos comparten formato y textos" % id)
 			if easy is JigsawExerciseData:
 				_check((easy as JigsawExerciseData).get_piece_count() == 4 and (hard as JigsawExerciseData).get_piece_count() == 9,
-						"%s: 4 piezas en Fácil y 9 en Reto" % id)
+						"%s: 4 piezas en Fácil y 9 en Normal" % id)
 			elif easy is SpotDifferenceExerciseData:
 				_check((easy as SpotDifferenceExerciseData).get_target_count() == 3 and (hard as SpotDifferenceExerciseData).get_target_count() == 5,
-						"%s: 3 diferencias en Fácil y 5 en Reto" % id)
+						"%s: 3 diferencias en Fácil y 5 en Normal" % id)
 			else:
-				_check(easy == hard, "%s: es el mismo ejercicio en los dos modos" % id)
+				_check(easy == hard, "%s: es el mismo reto en los dos modos" % id)
 	for format in DYNAMIC_FORMATS:
 		_check(formats.count(format) == 1, "«%s» aparece una vez en el nivel" % format)
 
@@ -379,7 +379,7 @@ func _click(target: Control) -> void:
 	await super(target)
 
 
-## Espera lo que esperaría un niño: el instante tras cambiar de ejercicio.
+## Espera lo que esperaría un niño: el instante tras cambiar de reto.
 func _wait_ready() -> void:
 	var shield := _session.find_child("TapShield", true, false) as TapShield
 	while shield.is_blocking() or not _session.get_round().is_accepting_input():

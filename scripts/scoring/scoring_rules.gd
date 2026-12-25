@@ -5,19 +5,19 @@ extends Resource
 
 const DEFAULT_PATH := "res://data/puntuacion/reglas.tres"
 
-@export_group("Puntos por ejercicio")
+@export_group("Puntos por reto")
 @export var points_no_mistakes: int = 100
 @export var points_one_mistake: int = 70
 @export var points_more_mistakes: int = 50
 @export var points_with_help: int = 30
 ## Premio máximo por rapidez, solo jugando con tiempo, sin errores y sin ayuda.
 @export var max_time_bonus: int = 50
-## Usando como mucho esta parte del tiempo del ejercicio se gana el premio completo; desde ahí baja
+## Usando como mucho esta parte del tiempo del reto se gana el premio completo; desde ahí baja
 ## hasta 0 al agotarlo.
 @export_range(0.0, 0.9) var full_bonus_ratio: float = 0.3
 
 @export_group("Estrellas")
-## Promedio de puntos por ejercicio para 2 y 3 estrellas. Completar el punto con puntaje da 1.
+## Promedio de puntos por reto para 2 y 3 estrellas. Completar la zona desafío con puntaje da 1.
 @export var two_stars_average: int = 70
 @export var three_stars_average: int = 100
 
@@ -28,7 +28,7 @@ const DEFAULT_PATH := "res://data/puntuacion/reglas.tres"
 
 @export_group("Tiempo")
 ## Segundos de cada formato, por el archivo de sus datos (`TriviaExerciseData.VIEW_SCENES`).
-## x = Fácil, y = Reto.
+## x = Fácil, y = Normal.
 @export var format_seconds: Dictionary[String, Vector2i] = {}
 ## Para un formato que no esté en la lista.
 @export var default_seconds: Vector2i = Vector2i(90, 50)
@@ -114,7 +114,7 @@ func get_exercise_seconds(data: TriviaExerciseData, difficulty: StringName) -> i
 	return seconds.x if Difficulty.shows_guides(difficulty) else seconds.y
 
 
-## Tiempo del punto desde un ejercicio, con el extra de las veces que ya se acabó la arena.
+## Tiempo de la zona desafío desde un reto, con el extra de las veces que ya se acabó la arena.
 func get_point_seconds(point: PointData, difficulty: StringName, first_exercise: int = 0, retries: int = 0) -> float:
 	var seconds := 0
 	for index in range(first_exercise, point.get_exercise_count()):

@@ -20,7 +20,7 @@ func show_score(expedition: ExpeditionData, progress: ExpeditionProgress) -> voi
 	star.custom_minimum_size = Vector2(130, 130)
 	star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_add_hero(star, "%d puntos" % total, "Repite un punto para mejorar tu puntaje.")
+	_add_hero(star, "%d puntos" % total, "Repite una zona desafío para mejorar tu puntaje.")
 
 	_rank_panel = _add_panel(RewardPanel.Look.BLUE, rules.get_rank_name(total), _describe_next_rank(rules, total))
 	_rank_panel.add_body(_make_rank_bar(rules, total))

@@ -1,14 +1,14 @@
 class_name Difficulty
 extends RefCounted
-## Los dos modos por rango de edad (GDD, «Reglas comunes»). Juegan los mismos ejercicios y cambia el
-## apoyo: «Fácil» lleva pistas y lectura automática; «Reto» no. El identificador se guarda en
+## Los dos modos por rango de edad (GDD, «Reglas comunes»). Juegan los mismos retos y cambia el
+## apoyo: «Fácil» lleva pistas y lectura automática; «Normal» no. El identificador se guarda en
 ## los ajustes y da nombre al archivo de avance: no cambiarlo después de publicar el juego.
 
 const JUNIOR: StringName = &"junior"
 const SENIOR: StringName = &"senior"
 const ALL: Array[StringName] = [JUNIOR, SENIOR]
 
-const NAMES: Dictionary[StringName, String] = { JUNIOR: "Fácil", SENIOR: "Reto" }
+const NAMES: Dictionary[StringName, String] = { JUNIOR: "Fácil", SENIOR: "Normal" }
 const AGES: Dictionary[StringName, String] = { JUNIOR: "5 a 9 años", SENIOR: "10 a 14 años" }
 
 

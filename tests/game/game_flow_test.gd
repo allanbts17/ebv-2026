@@ -1,8 +1,8 @@
 extends GameFlowTestBase
 ## Recorre el juego con clics de ratón: portada, mapa general, las cinco vistas de nivel y las
-## recompensas con la expedición de prueba. Comprueba los estados de niveles y puntos, los
+## recompensas con la expedición de prueba. Comprueba los estados de niveles y zonas desafío, los
 ## bloqueos, que los medallones queden sobre la ilustración visible en vertical y en ancho, la
-## reanudación de un punto, «¡Punto completado!», la entrega única de cada Sello de Valor, «¡Nuevo
+## reanudación de una zona desafío, «¡Zona desafío completada!», la entrega única de cada Sello de Valor, «¡Nuevo
 ## nivel!», el cuaderno, el avance tras cerrar el juego, los dobles toques y el botón de sonido.
 ## La Carta Sellada está en `sealed_letter_test` y las dificultades en `difficulty_test`.
 ## Ejecutar: godot --path . res://tests/game/game_flow_test.tscn
@@ -52,7 +52,7 @@ func _check_data() -> void:
 	level.id = &"x"
 	level.points = expedition.get_level(0).points.duplicate()
 	level.background = expedition.get_level(0).background
-	_check(not level.is_valid(), "un nivel con escenario necesita una posición por punto")
+	_check(not level.is_valid(), "un nivel con escenario necesita una posición por zona desafío")
 	level.point_positions = expedition.get_level(0).point_positions.duplicate()
 	_check(level.is_valid(), "con las posiciones el nivel es válido")
 	level.point_positions[0] = Vector2(1.2, 0.5)
@@ -65,13 +65,13 @@ func _check_level_rules() -> void:
 	var progress := ExpeditionProgress.new()
 	_check(progress.get_level_state(expedition, 0) == LevelState.AVAILABLE, "el primer nivel empieza disponible")
 	_check(progress.get_level_state(expedition, 1) == LevelState.LOCKED, "el segundo nivel empieza bloqueado")
-	_check(progress.get_next_point(expedition.get_level(0)) == 0, "el siguiente punto es el primero")
+	_check(progress.get_next_point(expedition.get_level(0)) == 0, "la siguiente zona desafío es la primera")
 	_complete_points(progress, expedition.get_level(0), 4)
-	_check(progress.get_next_point(expedition.get_level(0)) == 4, "el siguiente punto es el primero sin completar")
-	_check(progress.get_level_state(expedition, 1) == LevelState.LOCKED, "con un punto pendiente el nivel sigue abierto")
+	_check(progress.get_next_point(expedition.get_level(0)) == 4, "la siguiente zona desafío es la primera sin completar")
+	_check(progress.get_level_state(expedition, 1) == LevelState.LOCKED, "con una zona desafío pendiente el nivel sigue abierto")
 	_complete_points(progress, expedition.get_level(0), 5)
-	_check(progress.get_level_state(expedition, 0) == LevelState.COMPLETED, "con todos sus puntos el nivel se completa")
-	_check(progress.get_next_point(expedition.get_level(0)) == -1, "un nivel completo no tiene siguiente punto")
+	_check(progress.get_level_state(expedition, 0) == LevelState.COMPLETED, "con todas sus zonas desafío el nivel se completa")
+	_check(progress.get_next_point(expedition.get_level(0)) == -1, "un nivel completo no tiene siguiente zona desafío")
 	_check(progress.get_level_state(expedition, 1) == LevelState.AVAILABLE, "completar un nivel desbloquea el siguiente")
 	_check(progress.get_level_state(expedition, 2) == LevelState.LOCKED, "solo se desbloquea el nivel siguiente")
 	_check(progress.count_completed_levels(expedition) == 1, "cuenta los niveles completados")
@@ -248,23 +248,23 @@ func _walk_level_locked() -> void:
 	_check(view.get_board().texture.resource_path.ends_with("mapa-campamento-base.webp"), "usa el fondo aprobado de El Campamento Base")
 	_check(view.get_header().get_caption() == "NIVEL 1 · REVERENCIA" and view.get_header().get_title() == "El Campamento Base",
 		"la cabecera dice nivel, tema y nombre")
-	_check(view.get_header().get_progress_text() == "0 de 5 puntos", "el nivel empieza con 0 de 5 puntos")
+	_check(view.get_header().get_progress_text() == "0 de 5 zonas desafío", "el nivel empieza con 0 de 5 zonas desafío")
 	_check(_point_looks(view) == [Look.AVAILABLE, Look.LOCKED, Look.LOCKED, Look.LOCKED, Look.LOCKED],
-		"el punto 1 está disponible y los demás bloqueados")
+		"la zona desafío 1 está disponible y las demás bloqueadas")
 	_check(view.get_seal_button().look == FooterAction.Look.NEUTRAL and view.get_seal_button().has_badge()
 		and view.get_seal_button().get_detail() == "Bloqueado", "el sello del nivel empieza bloqueado con candado")
-	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Punto 1",
-		"la acción principal invita a explorar el punto 1")
-	_check(_game.get_dialog().is_open() == false, "el segundo toque no abre un punto")
+	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Zona Desafío 1",
+		"la acción principal invita a explorar la zona desafío 1")
+	_check(_game.get_dialog().is_open() == false, "el segundo toque no abre una zona desafío")
 	_check_level_layout(view, "nivel 1 vertical")
 	await _screenshot("juego_04_nivel_1")
 
 	await _click(view.get_marker(2))
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_text() == "Primero completa el punto 2.",
-		"un punto bloqueado explica qué completar")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and _dialog().get_text() == "Primero completa la zona desafío 2.",
+		"una zona desafío bloqueada explica qué completar")
 	await _choose(1)
 	await _click(view.get_seal_button())
-	_check(_dialog().get_text().begins_with("Completa los 5 puntos"), "el sello bloqueado pide los cinco puntos")
+	_check(_dialog().get_text().begins_with("Completa las 5 zonas desafío"), "el sello bloqueado pide las cinco zonas desafío")
 	await _close_dialog()
 
 
@@ -272,44 +272,44 @@ func _walk_point_resume_and_finish() -> void:
 	await _wait_shield()
 	_double_click(_level_view().get_marker(0))
 	await _frames()
-	_check(_game.get_screen_kind() == GameFlow.Screen.POINT, "el medallón disponible abre el punto")
-	_check(_session().get_point_index() == 0 and _session().get_exercise_index() == 0, "empieza en el primer ejercicio")
-	_check(_round().find_child("Header", true, false).get_caption() == "Nivel 1 · Punto 1", "la ronda se ubica en el nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT, "el medallón disponible abre la zona desafío")
+	_check(_session().get_point_index() == 0 and _session().get_exercise_index() == 0, "empieza en el primer reto")
+	_check(_round().find_child("Header", true, false).get_caption() == "Nivel 1 · Zona Desafío 1", "la ronda se ubica en el nivel")
 	await _solve_and_continue()
-	_check(_session().get_exercise_index() == 1, "avanza al segundo ejercicio")
+	_check(_session().get_exercise_index() == 1, "avanza al segundo reto")
 	await _leave_point()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "salir del punto lleva al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "salir de la zona desafío lleva al nivel")
 	var view := _level_view()
 	_check(view.get_marker(0).get_state() == State.IN_PROGRESS and view.get_marker(0).get_look() == Look.CURRENT
-		and view.get_marker(0).get_status_text() == "En curso", "el punto queda en curso con su resplandor")
-	_check(view.get_play_button().get_title() == "¡Continuar!" and view.get_play_button().get_detail() == "Punto 1",
-		"la acción principal invita a continuar el punto")
+		and view.get_marker(0).get_status_text() == "En curso", "la zona desafío queda en curso con su resplandor")
+	_check(view.get_play_button().get_title() == "¡Continuar!" and view.get_play_button().get_detail() == "Zona Desafío 1",
+		"la acción principal invita a continuar la zona desafío")
 	await _screenshot("juego_05_punto_en_curso")
 
 	await _wait_shield()
 	_double_click(view.get_play_button())
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT and _session().get_exercise_index() == 1,
-		"«¡Continuar!» reanuda en el ejercicio pendiente")
+		"«¡Continuar!» reanuda en el reto pendiente")
 	await _solve_and_continue()
 	await _solve_and_continue()
-	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE, "al completar el punto aparece «¡Punto completado!»")
+	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE, "al completar la zona desafío aparece «¡Zona desafío completada!»")
 	var done := _point_done()
-	_check(done.get_header().get_title() == "¡Punto completado!" and done.get_header().get_caption() == "NIVEL 1 · PUNTO 1",
-		"la cabecera ubica el punto completado")
-	_check(done.get_hero_title() == "¡Gran trabajo!" and done.get_hero_text() == "Resolviste los ejercicios del punto 1.",
-		"felicita por el punto")
+	_check(done.get_header().get_title() == "¡Zona desafío completada!" and done.get_header().get_caption() == "NIVEL 1 · ZONA DESAFÍO 1",
+		"la cabecera ubica la zona desafío completada")
+	_check(done.get_hero_title() == "¡Gran trabajo!" and done.get_hero_text() == "Resolviste los retos de la zona desafío 1.",
+		"felicita por la zona desafío")
 	var panels := done.get_panels()
 	_check(panels[0].get_title().ends_with(" puntos") and panels[0].get_text() == "¡Lo lograste!" and panels[0].has_mark(), "muestra el puntaje")
-	_check(panels[1].get_title() == "El Campamento Base" and panels[1].get_text() == "1 de 5 puntos completados",
+	_check(panels[1].get_title() == "El Campamento Base" and panels[1].get_text() == "1 de 5 zonas desafío completadas",
 		"muestra el avance del nivel")
 	_check(done.get_point_track().get_marks() == [Mark.DONE, Mark.NEXT, Mark.PENDING, Mark.PENDING, Mark.PENDING],
-		"la fila de puntos marca el completado y el siguiente")
-	_check(done.get_next_step() == NextStep.NEXT_POINT and panels[2].get_text() == "Punto 2 · Continúa la expedición."
-		and done.get_primary_button().get_title() == "¡Continuar!", "anuncia el siguiente punto")
+		"la fila de zonas desafío marca la completada y la siguiente")
+	_check(done.get_next_step() == NextStep.NEXT_POINT and panels[2].get_text() == "Zona Desafío 2 · Continúa la expedición."
+		and done.get_primary_button().get_title() == "¡Continuar!", "anuncia la siguiente zona desafío")
 	_check(done.get_secondary_button().get_title() == "Volver al nivel", "ofrece volver al nivel")
-	_check(_saved().is_point_completed(_level(0), 0), "el punto ya está guardado al mostrar la recompensa")
-	_check_reward_layout(done, "punto completado")
+	_check(_saved().is_point_completed(_level(0), 0), "la zona desafío ya está guardada al mostrar la recompensa")
+	_check_reward_layout(done, "zona desafío completada")
 	await _screenshot("juego_06a_punto_completado")
 	await _wait_shield()
 	_double_click(done.get_secondary_button())
@@ -317,11 +317,11 @@ func _walk_point_resume_and_finish() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Volver al nivel» lleva al nivel")
 	view = _level_view()
 	_check(_point_looks(view).slice(0, 3) == [Look.COMPLETED, Look.AVAILABLE, Look.LOCKED],
-		"el punto 1 queda completado y se desbloquea el 2")
-	_check(view.get_header().get_progress_text() == "1 de 5 puntos" and view.get_header().get_steps().filled == 1,
-		"la cabecera cuenta el punto completado")
-	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Punto 2",
-		"la acción principal pasa al punto 2")
+		"la zona desafío 1 queda completada y se desbloquea la 2")
+	_check(view.get_header().get_progress_text() == "1 de 5 zonas desafío" and view.get_header().get_steps().filled == 1,
+		"la cabecera cuenta la zona desafío completada")
+	_check(view.get_play_button().get_title() == "¡A explorar!" and view.get_play_button().get_detail() == "Zona Desafío 2",
+		"la acción principal pasa a la zona desafío 2")
 	_check(not _dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.LEVEL,
 		"el segundo toque no abre nada en el nivel")
 	await _screenshot("juego_06_punto_completado")
@@ -334,26 +334,26 @@ func _walk_reload() -> void:
 	_check(_point_looks(_level_view()).slice(0, 2) == [Look.COMPLETED, Look.AVAILABLE], "el avance sigue tras cerrar el juego")
 
 
-## Desde «¡Punto completado!», «¡Continuar!» abre el siguiente punto.
+## Desde «¡Zona desafío completada!», «¡Continuar!» abre la siguiente zona desafío.
 func _walk_next_point_from_reward() -> void:
 	await _click(_level_view().get_marker(1))
 	await _solve_and_continue()
 	await _solve_and_continue()
 	var done := _point_done()
-	_check(done != null and done.get_header().get_caption() == "NIVEL 1 · PUNTO 2", "el punto 2 termina en su recompensa")
-	_check(done.get_point_track().get_marks().slice(0, 3) == [Mark.DONE, Mark.DONE, Mark.NEXT], "la fila marca dos puntos")
+	_check(done != null and done.get_header().get_caption() == "NIVEL 1 · ZONA DESAFÍO 2", "la zona desafío 2 termina en su recompensa")
+	_check(done.get_point_track().get_marks().slice(0, 3) == [Mark.DONE, Mark.DONE, Mark.NEXT], "la fila marca dos zonas desafío")
 	await _wait_shield()
 	_double_click(done.get_primary_button())
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT and _session().get_point_index() == 2
-		and _session().get_exercise_index() == 0, "«¡Continuar!» abre el punto 3 desde su primer ejercicio")
+		and _session().get_exercise_index() == 0, "«¡Continuar!» abre la zona desafío 3 desde su primer reto")
 	await _wait_shield()
-	_check(_session().get_exercise_index() == 0, "el segundo toque no resuelve nada en el punto nuevo")
+	_check(_session().get_exercise_index() == 0, "el segundo toque no resuelve nada en la zona desafío nueva")
 	await _leave_point()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "se sale del punto 3 al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "se sale de la zona desafío 3 al nivel")
 
 
-## Completa el nivel 1 jugando su último ejercicio: entrega del sello y nuevo nivel.
+## Completa el nivel 1 jugando su último reto: entrega del sello y nuevo nivel.
 func _walk_level_completed() -> void:
 	var level := _level(0)
 	_complete_points(_game.get_progress(), level, 4)
@@ -361,15 +361,15 @@ func _walk_level_completed() -> void:
 	_save()
 	_game.show_level(0)
 	await _click(_level_view().get_play_button())
-	_check(_session().get_point_index() == 4 and _session().get_exercise_index() == 1, "se juega el último ejercicio del nivel")
+	_check(_session().get_point_index() == 4 and _session().get_exercise_index() == 1, "se juega el último reto del nivel")
 	await _solve_and_continue()
 	var done := _point_done()
-	_check(done != null and done.get_next_step() == NextStep.SEAL, "el último punto anuncia el sello")
+	_check(done != null and done.get_next_step() == NextStep.SEAL, "la última zona desafío anuncia el sello")
 	var seal_panel := done.get_panels()[2]
 	_check(seal_panel.get_title() == "¡Tu sello está listo!" and seal_panel.get_image() == level.seal_icon
 		and done.get_primary_button().get_title() == "¡Ver sello!", "invita a ver el sello")
 	_check(done.get_point_track().get_marks().all(func(mark: Mark) -> bool: return mark == Mark.DONE),
-		"los cinco puntos quedan completados")
+		"las cinco zonas desafío quedan completadas")
 	_check(_saved().is_seal_pending(level), "el sello está ganado y aún sin entregar")
 	await _screenshot("juego_07a_ultimo_punto")
 
@@ -420,7 +420,7 @@ func _walk_level_completed() -> void:
 	await _screenshot("juego_08_mapa_nivel_2")
 
 
-## Un sello entregado se consulta, pero no se vuelve a entregar: ni al repetir un punto ni al
+## Un sello entregado se consulta, pero no se vuelve a entregar: ni al repetir una zona desafío ni al
 ## volver a abrir el juego.
 func _walk_seal_delivered_once() -> void:
 	await _click(_map().get_marker(0))
@@ -438,11 +438,11 @@ func _walk_seal_delivered_once() -> void:
 
 	await _click(view.get_marker(0))
 	await _choose(0)
-	_check(_session().is_replay(), "un punto completado se repite")
+	_check(_session().is_replay(), "una zona desafío completada se repite")
 	for exercise in 3:
 		await _solve_and_continue()
 	var done := _point_done()
-	_check(done != null and done.get_next_step() == NextStep.LEVEL, "al repetir el punto no se vuelve a entregar el sello")
+	_check(done != null and done.get_next_step() == NextStep.LEVEL, "al repetir la zona desafío no se vuelve a entregar el sello")
 	_check(done.get_panels()[2].get_title() == "Nivel completado" and done.get_primary_button().get_title() == "¡Continuar!",
 		"recuerda que el nivel ya está completo")
 	await _click(done.get_primary_button())

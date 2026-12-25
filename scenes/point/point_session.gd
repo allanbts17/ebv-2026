@@ -1,19 +1,19 @@
 class_name PointSession
 extends Control
-## Juega la serie de ejercicios de un punto. Conoce la secuencia y el avance; cada ejercicio lo
+## Juega la serie de retos de una zona desafío. Conoce la secuencia y el avance; cada reto lo
 ## presenta un `TriviaRound`. El avance se registra y se guarda al pulsar «Continuar» tras
-## resolver cada ejercicio o al confirmar la salida con un ejercicio resuelto.
+## resolver cada reto o al confirmar la salida con un reto resuelto.
 ## Si falla el guardado, permanece en la misma ronda. Repetir no modifica el progreso, solo puede
 ## mejorar el puntaje. `PointRun` lleva el tiempo y los puntos: el reloj corre mientras se juega y se
-## detiene al leer la consigna, tras acertar y en la pausa. Si se acaba, el punto vuelve a empezar.
+## detiene al leer la consigna, tras acertar y en la pausa. Si se acaba, la zona desafío vuelve a empezar.
 
-## Se resolvió el último ejercicio. `was_replay` indica que el punto ya estaba completado.
+## Se resolvió el último reto. `was_replay` indica que la zona desafío ya estaba completada.
 signal point_completed(was_replay: bool)
-## «Volver» desde un ejercicio. El avance de los ejercicios anteriores ya está guardado.
+## «Volver» desde un reto. El avance de los retos anteriores ya está guardado.
 signal exit_requested
 ## El botón de pausa, solo con `pause_enabled`.
 signal pause_requested
-## Se acabó la arena. El punto ya quedó reiniciado; `retry()` lo muestra desde el principio.
+## Se acabó la arena. La zona desafío ya quedó reiniciada; `retry()` la muestra desde el principio.
 signal time_expired
 
 ## Un fotograma más largo (pestaña en segundo plano, tirón) no gasta más tiempo que este.
@@ -22,7 +22,7 @@ const ROUND_SCENE: PackedScene = preload("res://scenes/trivia/trivia_round.tscn"
 
 ## La cabecera ofrece «Pausa» en lugar de «Volver». Cambiarlo antes de `start()`.
 var pause_enabled: bool = false
-## El punto tiene tiempo límite. Cambiarlo antes de `start()`.
+## La zona desafío tiene tiempo límite. Cambiarlo antes de `start()`.
 var timer_enabled: bool = false
 ## GameFlow comparte su aviso; el laboratorio crea uno local solo al fallar.
 var save_dialog: InfoDialog
@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 		_expire()
 
 
-## Vuelve a mostrar el punto desde el primer ejercicio, tras `time_expired`.
+## Vuelve a mostrar la zona desafío desde el primer reto, tras `time_expired`.
 func retry() -> void:
 	_show_exercise(0)
 
@@ -101,7 +101,7 @@ func get_run() -> PointRun:
 	return _run
 
 
-## El puntaje del punto terminado; nulo antes.
+## El puntaje de la zona desafío terminada; nulo antes.
 func get_result() -> PointResult:
 	return _result
 
@@ -115,8 +115,8 @@ func is_replay() -> bool:
 	return _is_replay
 
 
-## Sale del punto tras confirmarlo en la pausa. Un ejercicio ya resuelto cuenta aunque falte pulsar
-## «Continuar»: el aviso promete conservar lo completado. Si era el último, el punto termina.
+## Sale de la zona desafío tras confirmarlo en la pausa. Un reto ya resuelto cuenta aunque falte pulsar
+## «Continuar»: el aviso promete conservar lo completado. Si era el último, la zona desafío termina.
 func leave() -> void:
 	if _is_finished or _transition_pending or (save_dialog != null and save_dialog.is_open()):
 		return
@@ -179,7 +179,7 @@ func _is_clock_running() -> bool:
 			and not (save_dialog != null and save_dialog.is_open())
 
 
-## Se acabó la arena: el punto empieza otra vez, con más tiempo. Si ya estaba completado, lo conserva.
+## Se acabó la arena: la zona desafío empieza otra vez, con más tiempo. Si ya estaba completada, la conserva.
 func _expire() -> void:
 	PromptNarrator.stop()
 	_run = PointRun.begin(_rules, _point(), _progress.difficulty, 0, _run.retries + 1)
@@ -207,7 +207,7 @@ func _show_save_error(retry: Callable) -> void:
 		save_dialog = preload("res://scenes/ui/info_dialog.tscn").instantiate() as InfoDialog
 		add_child(save_dialog)
 		save_dialog.closed.connect(_tap_shield.block_for)
-	ProgressSaveDialog.open(save_dialog, retry, "Seguir en el ejercicio")
+	ProgressSaveDialog.open(save_dialog, retry, "Seguir en el reto")
 
 
 func _point() -> PointData:
@@ -237,7 +237,7 @@ func _show_exercise(exercise_index: int) -> void:
 	else:
 		_round.back_requested.connect(leave, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
-	# Los dos modos comparten los ejercicios: «Fácil» añade lectura automática, pista y apoyos.
+	# Los dos modos comparten los retos: «Fácil» añade lectura automática, pista y apoyos.
 	var is_easy := Difficulty.shows_guides(_progress.difficulty)
 	_round.auto_narrate = is_easy
 	_round.with_clues = is_easy
@@ -251,7 +251,7 @@ func _on_round_completed(_used_help: bool, source: TriviaRound) -> void:
 	if save_dialog != null and save_dialog.is_open():
 		_round.allow_completion_retry()
 		return
-	# Activo antes del cambio diferido: un toque que llegue entretanto no cae en el ejercicio nuevo.
+	# Activo antes del cambio diferido: un toque que llegue entretanto no cae en el reto nuevo.
 	_tap_shield.block_for()
 	if not _record_exercise():
 		_show_save_error(_on_round_completed.bind(_used_help, source))

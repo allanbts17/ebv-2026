@@ -32,7 +32,7 @@ func show_level(expedition: ExpeditionData, level_index: int, progress: Expediti
 	var detail := "Los cinco sellos abren la Carta Sellada."
 	if not is_last and level_index + 1 < expedition.get_level_count():
 		detail = "Se desbloqueó %s." % expedition.get_level(level_index + 1).title
-	_add_panel(RewardPanel.Look.GREEN, "%d de %d puntos" % [level.get_point_count(), level.get_point_count()],
+	_add_panel(RewardPanel.Look.GREEN, "%d de %d zonas desafío" % [level.get_point_count(), level.get_point_count()],
 			detail, null, true)
 	_set_actions("Mi cuaderno", "¡Abrir la carta!" if is_last else "¡Continuar!")
 

@@ -1,13 +1,13 @@
 class_name TriviaRound
 extends VBoxContainer
-## Presenta un ejercicio con la plantilla aprobada: cabecera (volver, nivel y punto, formato,
-## avance y reiniciar), consigna con audio opcional, ejercicio, panel de respuesta y pie con
+## Presenta un reto con la plantilla aprobada: cabecera (volver, nivel y zona desafío, formato,
+## avance y reiniciar), consigna con audio opcional, reto, panel de respuesta y pie con
 ## «Ver ayuda» y la acción principal. Aplica las reglas comunes del GDD:
 ## - Un error muestra la pista y el niño sigue jugando, sin botón de reintento.
 ## - Tras dos errores se habilita «Ver ayuda», que resuelve el siguiente paso.
 ## - Los formatos de varios toques se comprueban con «Listo»; tras el acierto, la misma acción
 ##   pasa a «Continuar» y avisa `completed` una sola vez.
-## - «Reiniciar» vuelve a empezar el ejercicio.
+## - «Reiniciar» vuelve a empezar el reto.
 
 signal completed(used_help: bool)
 signal back_requested
@@ -18,7 +18,7 @@ signal help_used
 ## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
 const INPUT_GUARD_SECONDS := 0.35
-## Una consigna larga usa letra más pequeña para dejar sitio al ejercicio: desde cuántos
+## Una consigna larga usa letra más pequeña para dejar sitio al reto: desde cuántos
 ## caracteres y con qué tamaño, de más larga a más corta.
 const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
 ## La voz tarda un poco en empezar, y si se quedara colgada no debe detener el reloj para siempre.
@@ -28,7 +28,7 @@ const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
-## Si está activo, lee la consigna automáticamente al empezar el ejercicio.
+## Si está activo, lee la consigna automáticamente al empezar el reto.
 var auto_narrate: bool = false
 ## «Modo con pistas» de los formatos que lo ofrecen. Asignar antes de `start()`.
 var with_clues: bool = false
@@ -62,7 +62,7 @@ var _exercise_total: int = 1
 
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver")
-	_header.set_right_action(RESET_ICON, "Reiniciar ejercicio")
+	_header.set_right_action(RESET_ICON, "Reiniciar reto")
 	_header.left_pressed.connect(back_requested.emit)
 	_header.right_pressed.connect(restart)
 	_help_button.pressed.connect(_on_help_pressed)
@@ -71,7 +71,7 @@ func _ready() -> void:
 	refresh_voice()
 
 
-## `caption` ubica el ejercicio («Nivel 1 · Punto 1»); `exercise_index` empieza en 0.
+## `caption` ubica el reto («Nivel 1 · Zona Desafío 1»); `exercise_index` empieza en 0.
 ## Llamar antes de `start()`.
 func set_context(caption: String, exercise_index: int, exercise_total: int) -> void:
 	_caption = caption
@@ -95,9 +95,9 @@ func refresh_voice() -> void:
 
 func start(data: TriviaExerciseData) -> void:
 	_data = data
-	_header.set_texts(_caption, data.get_format_name() if data != null else "Ejercicio")
+	_header.set_texts(_caption, data.get_format_name() if data != null else "Reto")
 	var number := _exercise_index + 1
-	_header.set_progress("Ejercicio %d de %d" % [number, _exercise_total], number, _exercise_total)
+	_header.set_progress("Reto %d de %d" % [number, _exercise_total], number, _exercise_total)
 	var view := TriviaViewFactory.create_view(data)
 	_replace_view(view)
 	if view == null:
@@ -105,12 +105,12 @@ func start(data: TriviaExerciseData) -> void:
 		_generation += 1
 		_is_solved = false
 		_has_completed = false
-		_show_prompt("Este ejercicio no está disponible.")
-		_feedback.show_neutral("Vuelve al punto o avisa a un adulto. Tu avance se conserva.")
+		_show_prompt("Este reto no está disponible.")
+		_feedback.show_neutral("Vuelve a la zona desafío o avisa a un adulto. Tu avance se conserva.")
 		_audio_button.hide()
 		_primary_button.disabled = true
 		_help_button.disabled = true
-		push_warning("Ejercicio inválido o sin vista registrada.")
+		push_warning("Reto inválido o sin vista registrada.")
 		return
 	refresh_voice()
 	_show_prompt(data.prompt)

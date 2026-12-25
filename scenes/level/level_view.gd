@@ -1,7 +1,7 @@
 class_name LevelView
 extends VBoxContainer
 ## Vista ampliada de un nivel (nivel-1.html y principales.html): cabecera con nivel, tema y
-## avance de puntos; la ilustración completa con un medallón por punto; y un pie con el sello
+## avance de zonas desafío; la ilustración completa con un medallón por zona desafío; y un pie con el sello
 ## del nivel y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver sello!»).
 
 signal back_requested
@@ -43,7 +43,7 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	var point_count := level.get_point_count()
 	var completed := progress.count_completed_points(level)
 	_header.set_texts(level.get_caption(), level.title)
-	_header.set_progress("%d de %d puntos" % [completed, point_count], completed, point_count)
+	_header.set_progress("%d de %d zonas desafío" % [completed, point_count], completed, point_count)
 	for point_index in point_count:
 		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index),
 				progress.get_point_stars(level, point_index))
@@ -109,7 +109,7 @@ func _show_play_action(progress: ExpeditionProgress) -> void:
 		_play_button.set_texts("¡Ver sello!", "Nivel completado")
 		return
 	var in_progress := progress.get_point_state(_level, _next_point) == ExpeditionProgress.PointState.IN_PROGRESS
-	_play_button.set_texts("¡Continuar!" if in_progress else "¡A explorar!", "Punto %d" % (_next_point + 1))
+	_play_button.set_texts("¡Continuar!" if in_progress else "¡A explorar!", "Zona Desafío %d" % (_next_point + 1))
 
 
 func _on_play_pressed() -> void:

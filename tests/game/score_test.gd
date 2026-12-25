@@ -46,7 +46,7 @@ func _check_rules() -> void:
 					generous = generous and _rules.get_exercise_seconds(exercise, Difficulty.JUNIOR) \
 							> _rules.get_exercise_seconds(exercise, Difficulty.SENIOR)
 	_check(complete, "cada formato del juego tiene su tiempo")
-	_check(generous, "Fácil siempre da más tiempo que Reto")
+	_check(generous, "Fácil siempre da más tiempo que Normal")
 
 
 func _check_run() -> void:
@@ -87,7 +87,7 @@ func _check_saving() -> void:
 	_write(store.path, old)
 	loaded = store.load_progress(_expedition().levels)
 	_check(loaded.get_total_score(_expedition()) == 280 and loaded.scores.get_best(later) == 0,
-		"solo cuentan los puntajes de puntos completados")
+		"solo cuentan los puntajes de zonas desafío completadas")
 	_check(loaded.get_point_stars(_level(0), 0) == 2, "las estrellas salen del mejor puntaje")
 	store.clear()
 
@@ -96,7 +96,7 @@ func _walk_clock() -> void:
 	_game.show_level(0)
 	_game.open_point(0)
 	var session := _session()
-	_check(session.get_clock() != null and session.get_run().is_timed, "el punto muestra el reloj")
+	_check(session.get_clock() != null and session.get_run().is_timed, "la zona desafío muestra el reloj")
 	await _wait_narration()
 	var before := session.get_run().time_left
 	await _wait(0.4)
@@ -116,7 +116,7 @@ func _walk_clock() -> void:
 	_check(session.get_run().time_left == before, "leer la explicación no gasta tiempo")
 	session.get_run().time_left = _rules.warning_seconds - 1.0
 	await _click(_find(&"PrimaryButton") as Control)
-	_check(session.get_exercise_index() == 1 and session.get_clock().is_warning(), "el tiempo pasa al siguiente ejercicio y avisa al final")
+	_check(session.get_exercise_index() == 1 and session.get_clock().is_warning(), "el tiempo pasa al siguiente reto y avisa al final")
 	await _screenshot("puntos_02_poco_tiempo")
 	_check(session.get_run().scores[0].points == 100 and session.get_run().scores[0].bonus == 50, "sin errores y rápido: 150")
 
@@ -147,14 +147,14 @@ func _walk_time_up() -> void:
 	session.get_run().time_left = 0.01
 	await _frames(4)
 	_check(_dialog().is_open() and _dialog().get_title() == "¡Se acabó la arena!", "avisa que se acabó el tiempo")
-	_check(session.process_mode == Node.PROCESS_MODE_DISABLED, "el ejercicio se detiene")
+	_check(session.process_mode == Node.PROCESS_MODE_DISABLED, "el reto se detiene")
 	_check(_saved().get_completed_exercises(_level(0), 0) == 0 and not _saved().is_point_completed(_level(0), 0),
-		"el punto vuelve a empezar")
+		"la zona desafío vuelve a empezar")
 	_check_inside_screen(_dialog().find_child("Card", true, false) as Control, "el aviso de tiempo")
 	await _screenshot("puntos_03_se_acabo")
 	await _choose(0)
 	_check(session.get_exercise_index() == 0 and session.get_run().scores.is_empty()
-		and is_equal_approx(session.get_run().time_limit, limit * 1.25), "se repite el punto con más tiempo")
+		and is_equal_approx(session.get_run().time_limit, limit * 1.25), "se repite la zona desafío con más tiempo")
 	await _wait_narration()
 	session.get_run().time_left = 0.01
 	await _frames(4)
@@ -168,12 +168,12 @@ func _walk_time_up() -> void:
 	for exercise_index in 3:
 		await _solve_and_continue()
 	var done := _point_done()
-	_check(done != null and _saved().is_point_completed(_level(0), 0), "el punto se completa tras repetirlo")
+	_check(done != null and _saved().is_point_completed(_level(0), 0), "la zona desafío se completa tras repetirla")
 	_check(_saved().get_point_score(_level(0), 0) == 330 and done.get_panels()[0].get_title() == "330 puntos",
 		"guarda y muestra el puntaje (%d)" % _saved().get_point_score(_level(0), 0))
 	_check(done.get_stars().filled == 3, "muestra las estrellas")
 	_check(_saved().scores.get_run(ExpeditionProgress.point_key(_level(0), 0)) == null, "el intento terminado no queda guardado")
-	_check_reward_layout(done, "punto con puntaje")
+	_check_reward_layout(done, "zona desafío con puntaje")
 	await _screenshot("puntos_04_completado")
 
 
@@ -205,7 +205,7 @@ func _walk_replay() -> void:
 	await _screenshot("puntos_06_record")
 
 
-## Si no se puede guardar, al reintentar el ejercicio se puntúa una sola vez.
+## Si no se puede guardar, al reintentar el reto se puntúa una sola vez.
 func _walk_save_failure() -> void:
 	_game.open_point(1)
 	DirAccess.make_dir_absolute(_store().path + ".tmp")
@@ -231,7 +231,7 @@ func _walk_untimed() -> void:
 	_game.open_point(1)
 	_check(_session().get_clock() == null and not _session().get_run().is_timed, "sin tiempo no hay reloj")
 	await _solve_and_continue()
-	_check(_saved().get_point_score(_level(0), 1) == 250, "sin tiempo cada ejercicio vale hasta 100")
+	_check(_saved().get_point_score(_level(0), 1) == 250, "sin tiempo cada reto vale hasta 100")
 
 
 func _wait_narration() -> void:

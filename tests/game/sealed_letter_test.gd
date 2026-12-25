@@ -237,11 +237,11 @@ func _walk_message_and_summary() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver al inicio» lleva a la portada")
 
 
-## En Reto: las mismas frases, espacios sin símbolo y salir mientras la carta se abre.
+## En Normal: las mismas frases, espacios sin símbolo y salir mientras la carta se abre.
 func _walk_senior_letter() -> void:
 	await _click(_find(&"OptionsButton") as Control)
 	await _click((_find(&"DifficultySelector") as DifficultySelector).get_button(Difficulty.SENIOR))
-	_check(not _game.get_progress().is_letter_opened(), "la carta de Reto sigue cerrada aunque la de Fácil esté abierta")
+	_check(not _game.get_progress().is_letter_opened(), "la carta de Normal sigue cerrada aunque la de Fácil esté abierta")
 	for level in _expedition().levels:
 		_complete_points(_game.get_progress(), level, level.get_point_count())
 		_game.get_progress().deliver_seal(level)
@@ -251,25 +251,25 @@ func _walk_senior_letter() -> void:
 	var screen := _letter()
 	_check(screen.get_phrase(3).get_phrase_text().begins_with("No vino para mandar"), "usa las mismas frases")
 	_check(screen.get_phrases().all(func(phrase: LetterPhrase) -> bool: return phrase.get_badge().look == SealBadge.Look.BLANK),
-		"en Reto los espacios no muestran el símbolo")
-	_check_letter_layout("carta Reto")
+		"en Normal los espacios no muestran el símbolo")
+	_check_letter_layout("carta Normal")
 	await _screenshot("carta_13_reto")
 	await _resize_window(WIDE_SIZE)
-	_check_letter_layout("carta Reto en ancho")
+	_check_letter_layout("carta Normal en ancho")
 	await _resize_window(PORTRAIT_SIZE)
 	for seal in 5:
 		await _place(seal)
-	_check_letter_layout("carta Reto completa")
+	_check_letter_layout("carta Normal completa")
 	await _click(_header_back())
 	await _wait_letter_opening()
 	_check(_game.get_screen_kind() == GameFlow.Screen.MAP, "si se sale mientras se abre, el mensaje no aparece encima del mapa")
 	_check(_saved(Difficulty.SENIOR).is_letter_opened(), "aun así la carta queda abierta")
 	await _click(_map().get_letter_button())
 	_check(_message().get_message_text() == _expedition().letter.message, "muestra el mismo mensaje")
-	_check_reward_layout(_message(), "mensaje Reto")
+	_check_reward_layout(_message(), "mensaje Normal")
 	await _screenshot("carta_14_mensaje_reto")
 	await _resize_window(WIDE_SIZE)
-	_check_reward_layout(_message(), "mensaje Reto en ancho")
+	_check_reward_layout(_message(), "mensaje Normal en ancho")
 	await _resize_window(PORTRAIT_SIZE)
 
 

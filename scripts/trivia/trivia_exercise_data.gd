@@ -1,6 +1,6 @@
 class_name TriviaExerciseData
 extends Resource
-## Datos comunes de cualquier ejercicio de trivia: consigna, pista y explicación del acierto.
+## Datos comunes de cualquier reto: consigna, pista y explicación del acierto.
 ## Cada formato añade su solución en una subclase.
 
 ## Registro único de formatos: solo los recursos con una vista registrada son jugables.
@@ -37,7 +37,7 @@ const VIEW_SCENES := {
 
 
 func get_format_name() -> String:
-	return "Ejercicio"
+	return "Reto"
 
 
 func is_valid() -> bool:

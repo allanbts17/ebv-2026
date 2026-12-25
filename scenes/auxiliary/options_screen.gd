@@ -1,8 +1,8 @@
 class_name OptionsScreen
 extends RewardScreen
 ## «Opciones» desde la portada (dificultad y audio) y «Ajustes de audio» desde la pausa de un
-## ejercicio (auxiliares.html). En la pausa no se ofrece la dificultad: cambiarla cambiaría el
-## avance del punto que se está jugando. Solo avisa lo que se tocó; `GameFlow` guarda los ajustes.
+## reto (auxiliares.html). En la pausa no se ofrece la dificultad: cambiarla cambiaría el
+## avance de la zona desafío que se está jugando. Solo avisa lo que se tocó; `GameFlow` guarda los ajustes.
 
 signal difficulty_selected(difficulty: StringName)
 signal voice_toggled
@@ -47,7 +47,7 @@ func show_options(settings: GameSettings, with_difficulty: bool) -> void:
 		_untimed_switch.pressed.connect(timer_toggled.emit)
 	# «Modo debug» ocupa el lugar de la nota final para que todo siga cabiendo sin desplazarse.
 	if with_difficulty and GameSettings.DEBUG_OPTION:
-		_debug_switch = _add_switch("Modo debug", "Abre todos los ejercicios.", settings.debug_enabled)
+		_debug_switch = _add_switch("Modo debug", "Abre todos los retos.", settings.debug_enabled)
 		_debug_switch.pressed.connect(debug_toggled.emit)
 	else:
 		_add_panel(RewardPanel.Look.BLUE, "Siempre puedes leer", "El audio es opcional y puedes jugar con o sin sonido.")
