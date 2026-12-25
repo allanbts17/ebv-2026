@@ -506,3 +506,11 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3830 comprobaciones. Después se amplió 6 px el margen de la arena y se repitieron las tres suites afectadas. Capturas revisadas. Sin probar en web ni celular.
 - **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, ya con «cinco desafíos», y su lip sync; los otros 25 clips no cambian. Son más lentas que las anteriores (10,5 s y 14,3 s; antes 9,6 s y 11,3 s). Pasan las 3 suites de diálogos, 254 comprobaciones.
 - **Pendiente.** Escuchar esas dos voces. Prueba de Allan en celular.
+
+## 2026-12-24 · Marcas discretas, candado estable y agua con corriente
+
+- **Marcas.** Los óvalos verde y rojo de diferencias, búsquedas y excavación (`OvalMark`) son finos y translúcidos; el azul de la ayuda sigue resaltando. «Arma la escena» queda sin marcas cuando todo está bien; si hay errores, sigue señalando qué piezas están bien y cuáles no.
+- **«Candado antiguo».** El texto se achicaba porque la explicación agranda el panel de abajo y las flechas tenían un alto fijo. Ahora se encogen las flechas (de 96 a 64 px como mínimo) y la letra depende solo del ancho.
+- **«Flujo de agua».** `WaterStream` dibuja el agua sobre las losetas con un shader (`water_flow.gdshader`) y gotas de partículas: avanza loseta por loseta, se seca donde se corta y la meta cobra vida cuando le llega. No usa imágenes. El acierto se sigue decidiendo al instante en `WaterPathBoard`.
+- **Verificación.** Godot 4.8 en Windows. Regresión sin ventana: 34 de 35 suites; falló `new_mechanism_flow_test` por falta de espera en una comprobación nueva. Corregida la prueba, esa suite pasa en ventana y tres veces sin ventana (61 comprobaciones). Capturas revisadas. Sin probar en web ni celular.
+- **Pendiente.** Arte opcional del manantial, el pozo de llegada y el árbol. Comprobar en celular la fluidez del agua.

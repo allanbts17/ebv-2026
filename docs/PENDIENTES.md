@@ -19,6 +19,8 @@ Van primero y en este orden. Se marca cada casilla al terminarla y probarla.
 - [x] **0.9 «Excavación en la arena».** Un solo espacio grande cubierto de arena con los tres objetos mezclados, sin cuadros ni nombres; cada objeto conserva su área táctil.
 - [x] **0.10 Voces.** Regenerar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, y su lip sync, con «cinco desafíos». Falta escucharlas (6.2).
 
+- [x] **0.11 Segundo repaso (2026-12-24).** Óvalos finos y translúcidos en diferencias, búsquedas y excavación; «Arma la escena» sin marcas al acertar; texto del candado siempre del mismo tamaño; agua con corriente animada.
+
 ## 1. Revisión del contenido (75 retos)
 
 - [ ] Coherencia: la consigna, las opciones, la respuesta, la pista y la explicación dicen lo mismo y no se contradicen.
@@ -42,7 +44,7 @@ Van primero y en este orden. Se marca cada casilla al terminarla y probarla.
 - [ ] Prueba de Allan en celular: ritmo, tamaño y claridad de cada una; ajustar velocidades y tiempos.
 - [x] «Con pistas / Sin pistas»: son los modos Fácil y Normal, sobre un solo banco de 75 retos (2026-12-24).
 - [x] Llevarlas a las zonas, detenerlas en la pausa y añadirlas al GDD.
-- [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales.
+- [ ] Arte y sonido definitivos (opcional): canasta, fondos, candado, arena, losetas, manantial y árbol se dibujan por código o son provisionales. En «Flujo de agua», para el agente de arte: borde del manantial, pozo de llegada y árbol seco/florecido (`PathEnds`). El agua ya es un shader y no necesita imágenes.
 
 ### Tiempo y puntuación (2026-12-24)
 
