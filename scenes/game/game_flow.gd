@@ -1,14 +1,14 @@
 class_name GameFlow
 extends Control
-## Recorrido del juego: portada → mapa general → vista de nivel → punto → «¡Punto completado!»,
+## Recorrido del juego: portada → mapa general → vista de nivel → zona desafío → «¡Zona desafío completada!»,
 ## y al completar un nivel la entrega de su Sello de Valor → «¡Nuevo nivel!» o, con todos los
 ## sellos, «¡Los cinco sellos!». Con ellos, la Carta Sellada → su mensaje → «¡Expedición
 ## completada!»; abierta la carta, su mensaje se vuelve a ver desde el cuaderno y el mapa. El
 ## cuaderno se abre desde el mapa y desde las recompensas.
 ## GameProfile gestiona los ajustes y el avance separado por dificultad y modo debug.
-## PointSession confirma cada ejercicio; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
+## PointSession confirma cada reto; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
-## del punto, que conserva el ejercicio como estaba. Las escenas de Sofía y Mateo aparecen una vez
+## de la zona desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
 ## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
@@ -47,8 +47,7 @@ var _expedition_valid: bool = false
 var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
-## «Ajustes de audio» sobre el punto en pausa, o nulo.
-var _audio_settings: OptionsScreen
+var _point_pause := PointPause.new()
 var _level_index: int = -1
 var _point_index: int = -1
 
@@ -68,13 +67,15 @@ func _ready() -> void:
 	if _expedition_valid:
 		levels = expedition.levels
 	_profile = GameProfile.new(settings_path, progress_path_format, levels)
+	_point_pause.setup(_profile, _dialog, _tap_shield, _screen_host)
+	add_child(_point_pause)
 	show_title()
 	if not _expedition_valid:
 		_show_content_error()
 
 
 func _show_content_error() -> void:
-	_dialog.open("Expedición no disponible", "No se pudieron cargar los ejercicios. Avisa a un adulto. Tu avance se conserva.", "Entendido")
+	_dialog.open("Expedición no disponible", "No se pudieron cargar los retos. Avisa a un adulto. Tu avance se conserva.", "Entendido")
 
 
 func show_title() -> void:
@@ -156,7 +157,7 @@ func show_level(level_index: int) -> void:
 		_play_dialogue(DialogueCatalog.level_start_id(_current_level()))
 
 
-## Juega un punto desbloqueado del nivel abierto.
+## Juega una zona desafío desbloqueada del nivel abierto.
 func open_point(point_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
@@ -164,11 +165,8 @@ func open_point(point_index: int) -> void:
 	_point_index = point_index
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
-	session.pause_enabled = true
 	session.timer_enabled = _profile.settings.timer_enabled
-	session.save_dialog = _dialog
-	session.pause_requested.connect(_show_pause)
-	session.time_expired.connect(_on_time_expired)
+	_point_pause.watch(session)
 	session.point_completed.connect(_on_point_completed.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _profile.progress, _profile.store)
@@ -176,7 +174,7 @@ func open_point(point_index: int) -> void:
 		session.add_child(DEBUG_SKIP_SCENE.instantiate())
 
 
-## «¡Punto completado!» tras el último ejercicio del punto abierto, también al repetirlo.
+## «¡Zona desafío completada!» tras el último reto de la zona desafío abierta, también al repetirla.
 ## Sin `result` no muestra el puntaje.
 func show_point_complete(result: PointResult = null) -> void:
 	var level := _current_level()
@@ -307,7 +305,7 @@ func get_dialog() -> InfoDialog:
 
 ## «Ajustes de audio» abiertos desde la pausa, o nulo.
 func get_audio_settings() -> OptionsScreen:
-	return _audio_settings
+	return _point_pause.get_audio_settings()
 
 
 func get_tap_shield() -> TapShield:
@@ -329,7 +327,7 @@ func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
 func _replace_screen(screen: Control, kind: Screen) -> void:
 	_dialog.dismiss()
 	_dialogue.stop()
-	_close_audio_settings()
+	_point_pause.close_audio_settings()
 	PromptNarrator.stop()
 	if _screen != null:
 		_screen_host.remove_child(_screen)
@@ -386,77 +384,11 @@ func _on_dialogue_finished(sequence_id: StringName, _was_skipped: bool) -> void:
 	_profile.mark_dialogue_seen(sequence_id)
 
 
-# --- Pausa ----------------------------------------------------------------------
-
-func _show_pause() -> void:
-	# No sustituir un aviso modal activo (por ejemplo, un guardado fallido).
-	if _dialog.is_open():
-		return
-	PromptNarrator.stop()
-	# Detiene lo que se mueve en el ejercicio: canasta, burbujas y animaciones.
-	_screen.process_mode = Node.PROCESS_MODE_DISABLED
-	PointDialogs.open_pause(_dialog, _screen as PointSession, _resume_point, _open_audio_settings, _confirm_exit)
-
-
-func _resume_point() -> void:
-	_screen.process_mode = Node.PROCESS_MODE_INHERIT
-
-
-## Detiene el punto como la pausa, hasta que el niño decide.
-func _on_time_expired() -> void:
-	var session := _screen as PointSession
-	session.process_mode = Node.PROCESS_MODE_DISABLED
-	PointDialogs.open_time_up(_dialog, session.is_replay(), _retry_point, _leave_point)
-
-
-func _retry_point() -> void:
-	_resume_point()
-	(_screen as PointSession).retry()
-
-
-func _confirm_exit() -> void:
-	var session := _screen as PointSession
-	PointDialogs.open_exit(_dialog, session.is_replay(), _resume_point, _leave_point)
-
-
-func _leave_point() -> void:
-	_resume_point()
-	(_screen as PointSession).leave()
-
-
-## Encima del punto, sin cerrarlo: al volver sigue la misma pausa y el mismo ejercicio.
-func _open_audio_settings() -> void:
-	_audio_settings = OPTIONS_SCENE.instantiate() as OptionsScreen
-	_screen_host.add_child(_audio_settings)
-	_audio_settings.show_options(_profile.settings, false)
-	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
-	_audio_settings.sound_toggled.connect(_toggle_sound)
-	_audio_settings.voice_toggled.connect(_toggle_voice.bind(_audio_settings))
-	_audio_settings.back_requested.connect(_return_to_pause)
-	_audio_settings.primary_pressed.connect(_return_to_pause)
-
-
-func _return_to_pause() -> void:
-	_close_audio_settings()
-	(_screen as PointSession).get_round().refresh_voice()
-	_tap_shield.block_for()
-	_show_pause()
-
-
-func _close_audio_settings() -> void:
-	if _audio_settings != null:
-		_screen_host.remove_child(_audio_settings)
-		_audio_settings.queue_free()
-		_audio_settings = null
-
-
 # --- Ajustes --------------------------------------------------------------------
 
 
 func _toggle_sound() -> void:
 	_profile.toggle_sound()
-	if _audio_settings != null:
-		_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	if _screen.has_method(&"set_sound_enabled"):
 		_screen.call(&"set_sound_enabled", _profile.settings.sound_enabled)
 
@@ -483,10 +415,12 @@ func _on_difficulty_selected(difficulty: StringName) -> void:
 	_profile.select_difficulty(difficulty)
 
 
-## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego.
+## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego. El de retos
+## usa además los ajustes del juego (`profile`).
 func _open_lab(scene_path: String) -> void:
 	var lab := (load(scene_path) as PackedScene).instantiate() as Control
 	lab.set(&"can_exit", true)
+	lab.set(&"profile", _profile)
 	lab.connect(&"exit_requested", show_labs)
 	_replace_screen(lab, Screen.LAB)
 
@@ -563,7 +497,7 @@ func _on_seal_requested() -> void:
 		_show_seal_details(_level_index)
 	else:
 		_dialog.open("Sello del nivel",
-				"Completa los %d puntos para ganar el sello de %s." % [level.get_point_count(), level.title],
+				"Completa las %d zonas desafío para ganar el sello de %s." % [level.get_point_count(), level.title],
 				"Volver al nivel", PADLOCK_IMAGE)
 
 
