@@ -140,7 +140,7 @@ func start(data: TriviaExerciseData) -> void:
 	restart()
 	JuiceFx.fade_in(_exercise_holder)
 	if auto_narrate:
-		_is_narrating = PromptNarrator.speak(_prompt_label.text)
+		_is_narrating = PromptNarrator.speak(_prompt_label.text, _prompt_clip_id())
 		_narration_msec = Time.get_ticks_msec()
 
 
@@ -295,7 +295,13 @@ func _stop_auto_finish() -> void:
 func _on_audio_pressed() -> void:
 	if _view == null:
 		return
-	PromptNarrator.speak(_prompt_label.text)
+	PromptNarrator.speak(_prompt_label.text, _prompt_clip_id())
+
+
+func _prompt_clip_id() -> String:
+	if _data == null or _data.resource_path.is_empty():
+		return ""
+	return _data.resource_path.get_file().get_basename()
 
 
 func _mark_input_guard() -> void:
