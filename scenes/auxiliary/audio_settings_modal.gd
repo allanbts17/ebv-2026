@@ -28,7 +28,7 @@ func _ready() -> void:
 	_sound_switch.pressed.connect(sound_toggled.emit)
 	_music_switch = _add_row("Música", "Música de fondo")
 	_music_switch.pressed.connect(music_toggled.emit)
-	_voice_switch = _add_row("Lectura en voz alta", "Voces y consignas")
+	_voice_switch = _add_row("Lectura en voz alta", "Voces e instrucciones")
 	_voice_switch.pressed.connect(voice_toggled.emit)
 	_close_button.pressed.connect(_on_close_pressed)
 	JuiceFx.attach_button_feel(_close_button)

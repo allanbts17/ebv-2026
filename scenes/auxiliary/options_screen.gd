@@ -162,7 +162,7 @@ func _add_difficulty_panel(settings: GameSettings, text: String) -> RewardPanel:
 
 
 func _add_voice_switch(settings: GameSettings) -> void:
-	_voice_switch = _add_switch("Lectura en voz alta", "Escucha las consignas cuando lo necesites.", settings.voice_enabled)
+	_voice_switch = _add_switch("Lectura en voz alta", "Escucha las instrucciones de cada reto.", settings.voice_enabled)
 	_voice_switch.pressed.connect(voice_toggled.emit)
 
 
