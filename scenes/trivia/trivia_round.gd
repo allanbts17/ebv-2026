@@ -1,12 +1,12 @@
 class_name TriviaRound
 extends VBoxContainer
-## Presenta un reto con la plantilla aprobada: cabecera (volver, nivel y zona desafío, formato,
+## Presenta un reto con la plantilla aprobada: cabecera (volver, zona y desafío, formato,
 ## avance y reiniciar), consigna con audio opcional, reto, panel de respuesta y pie con
 ## «Ver ayuda» y la acción principal. Aplica las reglas comunes del GDD:
 ## - Un error muestra la pista y el niño sigue jugando, sin botón de reintento.
 ## - Tras dos errores se habilita «Ver ayuda», que resuelve el siguiente paso.
 ## - Los formatos de varios toques se comprueban con «Listo»; tras el acierto, la misma acción
-##   pasa a «Continuar» y avisa `completed` una sola vez.
+##   pasa a «Continuar» y avisa `completed` una sola vez. Algunos formatos avanzan solos.
 ## - «Reiniciar» vuelve a empezar el reto.
 
 signal completed(used_help: bool)
@@ -18,6 +18,8 @@ signal help_used
 ## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
 const INPUT_GUARD_SECONDS := 0.35
+## En los formatos que avanzan solos, cuánto se ve la explicación.
+const AUTO_FINISH_SECONDS := 1.6
 ## Una consigna larga usa letra más pequeña para dejar sitio al reto: desde cuántos
 ## caracteres y con qué tamaño, de más larga a más corta.
 const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
@@ -47,6 +49,7 @@ var _is_narrating: bool = false
 var _narration_msec: int = 0
 ## Invalida las esperas pendientes al reiniciar.
 var _generation: int = 0
+var _finish_tween: Tween
 var _caption: String = ""
 var _exercise_index: int = 0
 var _exercise_total: int = 1
@@ -71,7 +74,7 @@ func _ready() -> void:
 	refresh_voice()
 
 
-## `caption` ubica el reto («Nivel 1 · Zona Desafío 1»); `exercise_index` empieza en 0.
+## `caption` ubica el reto («Zona 1 · Desafío 1»); `exercise_index` empieza en 0.
 ## Llamar antes de `start()`.
 func set_context(caption: String, exercise_index: int, exercise_total: int) -> void:
 	_caption = caption
@@ -106,7 +109,7 @@ func start(data: TriviaExerciseData) -> void:
 		_is_solved = false
 		_has_completed = false
 		_show_prompt("Este reto no está disponible.")
-		_feedback.show_neutral("Vuelve a la zona desafío o avisa a un adulto. Tu avance se conserva.")
+		_feedback.show_neutral("Vuelve al desafío o avisa a un adulto. Tu avance se conserva.")
 		_audio_button.hide()
 		_primary_button.disabled = true
 		_help_button.disabled = true
@@ -123,6 +126,7 @@ func start(data: TriviaExerciseData) -> void:
 func restart() -> void:
 	if _view == null:
 		return
+	_stop_auto_finish()
 	_generation += 1
 	_attempts.reset()
 	_used_help = false
@@ -197,6 +201,11 @@ func _on_answered(is_correct: bool) -> void:
 		_is_solved = true
 		_view.set_interactive(false)
 		_feedback.show_success(_data.explanation)
+		if _view.finishes_by_itself():
+			# Ligado a la ronda: la pausa también lo detiene.
+			_finish_tween = create_tween()
+			_finish_tween.tween_interval(AUTO_FINISH_SECONDS)
+			_finish_tween.tween_callback(_finish)
 	else:
 		_attempts.register_failure()
 		mistake_made.emit()
@@ -238,11 +247,24 @@ func _on_primary_pressed() -> void:
 	if _view == null or not is_accepting_input() or _has_completed:
 		return
 	if _is_solved:
-		_has_completed = true
-		_refresh_actions()
-		completed.emit(_used_help)
+		_finish()
 	elif _view.needs_confirmation() and _view.is_ready_to_confirm():
 		_view.confirm()
+
+
+func _finish() -> void:
+	_stop_auto_finish()
+	if _has_completed:
+		return
+	_has_completed = true
+	_refresh_actions()
+	completed.emit(_used_help)
+
+
+func _stop_auto_finish() -> void:
+	if _finish_tween != null:
+		_finish_tween.kill()
+		_finish_tween = null
 
 
 func _on_audio_pressed() -> void:

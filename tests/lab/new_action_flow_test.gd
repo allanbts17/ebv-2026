@@ -178,16 +178,17 @@ func _walk_stamps() -> void:
 	await _screenshot("nueva_09_sello_ayuda")
 	await _wait_round_guard()
 	await _drag([center, center - Vector2(170, 0)])
-	await _wait(0.2)
+	_check(view.get_card_index() == 1 and view._card.visible, "acertar muestra la siguiente tarjeta sin esperar la animación")
 	await _screenshot("nueva_10_sello_estampado")
-	await _wait(0.8)
-	_check(view.get_card_index() == 1, "acertar pasa a la siguiente tarjeta")
 	for index in range(1, data.cards.size()):
-		var button := view._buttons[data.card_sides[index]]
-		_double_click(button)
-		await _wait(0.95)
+		await _wait(StampSortExerciseView.CLASSIFY_GUARD_MSEC / 1000.0 + 0.02)
+		_double_click(view._buttons[data.card_sides[index]])
+		await get_tree().process_frame
 		_check(view.get_card_index() == index + 1, "doble toque clasifica una sola tarjeta (%d)" % (index + 1))
-	await _check_solved("sello")
+	_check(_round().is_solved() and _feedback_state() == TriviaFeedback.State.CORRECT, "sello: se resuelve con la última tarjeta")
+	var before := _completed_count
+	await _wait(TriviaRound.AUTO_FINISH_SECONDS + 0.3)
+	_check(_completed_count == before + 1 and _is_catalog_visible(), "sello: termina solo, sin «Continuar», y avanza una vez")
 	await _open_new("sello_actitudes", true)
 	view = _view() as StampSortExerciseView
 	_check(not HintOutline.is_marked(view._buttons[0]), "con pistas, primero deja pensar")

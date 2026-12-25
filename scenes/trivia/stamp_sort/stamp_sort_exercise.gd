@@ -1,19 +1,22 @@
 class_name StampSortExerciseView
 extends ClueExerciseView
 ## «Inspector con sello»: el niño desliza cada tarjeta a un lado o toca el sello correspondiente.
-## Si acierta, la tarjeta queda sellada y sale hacia ese lado; si falla, vuelve al centro.
+## Si acierta, la tarjeta sale sellada hacia ese lado mientras la siguiente ya se puede clasificar: el
+## ritmo lo pone el niño. Si falla, vibra y vuelve al centro. Con la última, el reto termina solo.
 
 ## Cuánto hay que deslizar la tarjeta para que cuente al soltarla.
 const SWIPE_DISTANCE := 110.0
 const CARD_MAX_SIZE := Vector2(430, 460)
-const STAMP_SECONDS := 0.4
-const FLY_SECONDS := 0.28
+const STAMP_SECONDS := 0.12
+const FLY_SECONDS := 0.26
+## Tras un acierto, el segundo toque de un doble toque no clasifica la tarjeta que acaba de aparecer.
+const CLASSIFY_GUARD_MSEC := 180
 
 var _data: StampSortExerciseData
 var _index: int = 0
 var _is_dragging: bool = false
 var _drag_start_x: float = 0.0
-var _is_leaving: bool = false
+var _last_stamp_msec: int = -CLASSIFY_GUARD_MSEC
 var _tween: Tween
 var _error_detail: String = ""
 
@@ -36,6 +39,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as StampSortExerciseData
 	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	_index = 0
+	_last_stamp_msec = -CLASSIFY_GUARD_MSEC
 	_error_detail = ""
 	for side: StampSortExerciseData.Group in [StampSortExerciseData.Group.LEFT, StampSortExerciseData.Group.RIGHT]:
 		_buttons[side].text = _data.get_side_label(side)
@@ -69,12 +73,16 @@ func get_intro_message() -> String:
 	return "Desliza la tarjeta hacia su grupo o toca el sello."
 
 
+func finishes_by_itself() -> bool:
+	return true
+
+
 func get_card_index() -> int:
 	return _index
 
 
 func _show_clue() -> void:
-	if not _is_leaving:
+	if _can_play():
 		_mark_button(_data.card_sides[_index])
 
 
@@ -103,7 +111,9 @@ func _release(distance: float) -> void:
 
 
 func _classify(side: StampSortExerciseData.Group) -> void:
-	if not _can_play():
+	if not _can_play() or Time.get_ticks_msec() - _last_stamp_msec < CLASSIFY_GUARD_MSEC:
+		if not _is_dragging:
+			_return_card()
 		return
 	_is_dragging = false
 	_restart_clue_wait()
@@ -114,47 +124,52 @@ func _classify(side: StampSortExerciseData.Group) -> void:
 		TouchFx.shake(_buttons[side])
 		answered.emit(false)
 		return
-	_mark_button(-1)
-	_is_leaving = true
-	_refresh_buttons()
-	_card.set_state(StampCard.State.STAMPED, _data.get_side_label(side))
-	interacted.emit()
-	var direction := -1.0 if side == StampSortExerciseData.Group.LEFT else 1.0
-	_stop_tween()
-	_tween = create_tween()
-	_tween.tween_interval(STAMP_SECONDS)
-	_tween.tween_property(_card, "position:x", _card.position.x + direction * _stage.size.x, FLY_SECONDS).set_ease(Tween.EASE_IN)
-	_tween.parallel().tween_property(_card, "rotation", direction * 0.35, FLY_SECONDS)
-	_tween.tween_callback(_on_card_left)
-
-
-func _on_card_left() -> void:
+	_last_stamp_msec = Time.get_ticks_msec()
+	_send_off(side)
 	_index += 1
 	if _index < _data.cards.size():
 		_show_current_card()
+		interacted.emit()
 		return
-	_is_leaving = false
+	_stop_tween()
+	_mark_button(-1)
 	_card.hide()
 	_refresh_progress()
 	answered.emit(true)
 
 
+## Una copia sellada sale hacia su lado; la tarjeta real ya muestra la siguiente.
+func _send_off(side: StampSortExerciseData.Group) -> void:
+	var stamped := StampCard.new()
+	_stage.add_child(stamped)
+	stamped.size = _card.size
+	stamped.pivot_offset = _card.pivot_offset
+	stamped.position = _card.position
+	stamped.rotation = _card.rotation
+	stamped.show_card(_data.cards[_index], _data.get_card_image(_index))
+	stamped.set_state(StampCard.State.STAMPED, _data.get_side_label(side))
+	var direction := -1.0 if side == StampSortExerciseData.Group.LEFT else 1.0
+	var tween := stamped.create_tween()
+	tween.tween_interval(STAMP_SECONDS)
+	tween.tween_property(stamped, "position:x", stamped.position.x + direction * _stage.size.x, FLY_SECONDS).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(stamped, "rotation", direction * 0.35, FLY_SECONDS)
+	tween.tween_callback(stamped.queue_free)
+
+
 func _can_play() -> bool:
-	return _is_interactive and not _is_leaving and _data != null and _index < _data.cards.size()
+	return _is_interactive and _data != null and _index < _data.cards.size()
 
 
 # --- Representación ------------------------------------------------------------
 
 func _show_current_card() -> void:
 	_stop_tween()
-	_is_leaving = false
 	_is_dragging = false
 	_restart_clue_wait()
 	_mark_button(-1)
 	_card.show()
 	_card.show_card(_data.cards[_index], _data.get_card_image(_index))
 	_layout()
-	TouchFx.bounce(_card, 0.05)
 	_refresh_buttons()
 	_refresh_progress()
 
@@ -181,7 +196,7 @@ func _card_rect() -> Rect2:
 
 
 func _layout() -> void:
-	if _data == null or _is_leaving:
+	if _data == null:
 		return
 	var rect := _card_rect()
 	_card.size = rect.size

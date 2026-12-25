@@ -3,7 +3,7 @@ extends Control
 ## Base de las escenas de reto. Cada formato representa sus datos, maneja su interacción
 ## y avisa el resultado con `answered`. Las reglas de ayuda y el avance viven en TriviaRound.
 ##
-## Tras un error la vista sigue activa: muestra sus marcas («No es esta», «revisa») y las quita
+## Tras un error la vista sigue activa: muestra sus marcas y las quita
 ## ella misma al siguiente toque, sin botón de reintento. Los formatos de varios toques se
 ## comprueban con «Listo», que está en el pie común: la vista dice si lo necesita
 ## (`needs_confirmation`), si ya se puede pulsar (`is_ready_to_confirm`) y comprueba en `confirm`.
@@ -64,6 +64,11 @@ func needs_confirmation() -> bool:
 
 ## «Listo» se puede pulsar (por ejemplo, con todas las casillas llenas).
 func is_ready_to_confirm() -> bool:
+	return false
+
+
+## Tras acertar, el reto pasa solo al siguiente, sin esperar «Continuar».
+func finishes_by_itself() -> bool:
 	return false
 
 
