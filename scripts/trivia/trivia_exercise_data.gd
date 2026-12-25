@@ -7,7 +7,7 @@ extends Resource
 ## Las escenas se cargan al pedirlas; las exportaciones incluyen todos los recursos del juego.
 const VIEW_SCENES := {
 	"choice_exercise_data.gd": "choice/choice_exercise.tscn",
-	"who_is_exercise_data.gd": "choice/choice_exercise.tscn",
+	"who_is_exercise_data.gd": "choice/who_is_exercise.tscn",
 	"fill_blank_exercise_data.gd": "fill_blank/fill_blank_exercise.tscn",
 	"what_would_you_do_exercise_data.gd": "what_would_you_do/what_would_you_do_exercise.tscn",
 	"pairing_exercise_data.gd": "pairing/pairing_exercise.tscn",

@@ -1,7 +1,7 @@
 extends LabFlowTest
 ## Recorre «¿Quién o qué es?» en el laboratorio con clics de ratón enviados al viewport. Las reglas de
-## la tarjeta son las de «Escoge» (choice_flow_test); aquí se comprueban los retratos, la fila
-## de tarjetas, el catálogo desplazable y el flujo completo con este formato.
+## la tarjeta son las de «Escoge» (choice_flow_test); aquí se comprueban los retratos, su
+## composición en desorden, el catálogo desplazable y el flujo completo con este formato.
 ## Ejecutar: godot --path . res://tests/lab/who_is_flow_test.tscn
 
 const WHO_IS_SAMPLE := 6
@@ -16,7 +16,7 @@ func _run() -> void:
 	await _check_scrollable_catalog()
 	await _open_sample(WHO_IS_SAMPLE)
 	_check(_round() != null and _round().get_title() == "¿Quién o qué es?", "abre «¿Quién o qué es?» desde el catálogo")
-	await _check_portrait_row()
+	await _check_portraits()
 	await _walk_error_help_and_success()
 	await _walk_restart_and_continue()
 	await _walk_object_sample()
@@ -42,7 +42,7 @@ func _check_scrollable_catalog() -> void:
 	await _screenshot("quien_01_catalogo_desplazado")
 
 
-func _check_portrait_row() -> void:
+func _check_portraits() -> void:
 	var cards := _cards()
 	var sample := _sample()
 	_check(cards.size() == 3, "muestra un retrato por personaje")
@@ -54,10 +54,30 @@ func _check_portrait_row() -> void:
 		all_names = all_names and (cards[index].find_child("OptionText", true, false) as Label).text == sample.options[index]
 	_check(all_portraits, "cada tarjeta muestra su retrato")
 	_check(all_names, "cada retrato lleva su nombre visible")
-	_check(is_equal_approx(cards[0].global_position.y, cards[2].global_position.y), "los retratos van en una fila")
-	var row := _lab.find_child("Cards", true, false) as Control
-	_check(row.get_combined_minimum_size().x <= row.size.x + 0.5, "la fila de retratos cabe en vertical")
+	_check_scatter("inicio")
 	await _screenshot("quien_02_ronda")
+
+
+## Tarjetas grandes a distinta altura; se montan un poco sin tapar ningún nombre ni salirse.
+func _check_scatter(context: String) -> void:
+	var cards := _cards()
+	var area := Rect2(Vector2.ZERO, (_lab.find_child("Cards", true, false) as Control).size)
+	var heights := {}
+	var fits := true
+	var overlap := 0.0
+	var covers_name := false
+	for index in cards.size():
+		heights[int(cards[index].position.y)] = true
+		fits = fits and area.grow(1.0).encloses(cards[index].get_rect())
+		var name_label := cards[index].find_child("OptionText", true, false) as Label
+		var name_rect := Rect2(cards[index].position + name_label.global_position - cards[index].global_position, name_label.size)
+		for front in range(index + 1, cards.size()):
+			overlap = maxf(overlap, cards[index].get_rect().intersection(cards[front].get_rect()).get_area() / cards[index].get_rect().get_area())
+			covers_name = covers_name or cards[front].get_rect().intersects(name_rect)
+	_check(heights.size() == cards.size(), "%s: cada tarjeta está a una altura distinta" % context)
+	_check(fits, "%s: las tarjetas no se salen del área" % context)
+	_check(overlap < 0.2 and not covers_name, "%s: el solape es leve (%.2f) y no tapa ningún nombre" % [context, overlap])
+	_check((cards[0].find_child("PortraitImage", true, false) as Control).size.y > 200.0, "%s: las imágenes son grandes" % context)
 
 
 func _walk_error_help_and_success() -> void:
@@ -113,6 +133,7 @@ func _walk_object_sample() -> void:
 		shown = shown and image.visible and image.texture == data.option_images[index]
 	_check(shown, "cada objeto o lugar muestra su imagen")
 	_check_round_fits("objetos en vertical")
+	_check_scatter("objetos")
 	await _screenshot("quien_07_objetos")
 	await _click(_cards()[1])
 	_check(_cards()[1].state == S.WRONG and not _feedback().get_message().is_empty(), "un lugar equivocado se marca con un ánimo")
