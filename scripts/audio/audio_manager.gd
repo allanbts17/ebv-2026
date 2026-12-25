@@ -9,6 +9,8 @@ const TRIVIA_VOICE_PATH := "res://assets/audio/trivias/%s.ogg"
 const SFX_PLAYERS := 8
 const SILENT_DB := -60.0
 const MUSIC_BASE_DB := -8.0
+## La narración de los retos suena más baja que su grabación original.
+const TRIVIA_VOICE_DB := -6.0
 const DUCK_DB := -22.0
 const DUCK_SECONDS := 0.28
 const DEFAULT_FADE_SECONDS := 1.2
@@ -52,6 +54,7 @@ func _ready() -> void:
 		_music_players.append(music_player)
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.bus = &"Voice"
+	_voice_player.volume_db = TRIVIA_VOICE_DB
 	_voice_player.finished.connect(_update_ducking)
 	add_child(_voice_player)
 	var bus := AudioServer.get_bus_index(&"Music")

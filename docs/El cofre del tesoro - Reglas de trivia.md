@@ -9,8 +9,9 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Normal, 10–14 años) 
 ## Reglas comunes
 - **Estructura definitiva:** 5 zonas × 5 desafíos por zona × 3 retos por desafío = **15 retos por zona** y **75 en total**, los mismos para todos los jugadores. La interfaz muestra «Zona», «Desafío» y «Reto», con el avance correspondiente.
 - **Dos modos por edad.** Comparten retos, respuestas y explicaciones; cambia el apoyo:
-  - **Fácil (5–9 años, con pistas):** lectura automática de la consigna, pista escrita al fallar, señales y ritmo más lento en los formatos dinámicos, rompecabezas de 2×2, 3 diferencias y símbolo guía en la Carta Sellada.
-  - **Normal (10–14 años, sin pistas):** lectura con el botón de audio, mensaje de ánimo en lugar de la pista, rompecabezas de 3×3, 5 diferencias y `?` en la Carta Sellada.
+  - **Fácil (5–9 años, con pistas):** pista escrita al fallar, señales y ritmo más lento en los formatos dinámicos, rompecabezas de 2×2, 3 diferencias y símbolo guía en la Carta Sellada.
+  - **Normal (10–14 años, sin pistas):** mensaje de ánimo en lugar de la pista, rompecabezas de 3×3, 5 diferencias y `?` en la Carta Sellada.
+  - **En los dos modos:** la consigna se lee sola al abrir cada reto (si «Lectura en voz alta» está activa) y se puede repetir con el botón de audio.
   - «Ver ayuda» está disponible en los dos modos.
 - **Comprobación:** Las rondas de una sola respuesta se comprueban al tocar. Las que reúnen varias elecciones se comprueban con «Listo». Antes de confirmar, el niño puede corregir sus elecciones.
 - **Acierto, error y pista opcional:** Un acierto muestra una explicación breve y habilita «Continuar». Un error permite reintentar; la pista escrita (`hint`) solo se muestra en Fácil; en Normal aparece qué revisar o un mensaje breve de ánimo. Tras dos intentos fallidos se ofrece «Ver ayuda», que resuelve el siguiente paso o muestra la respuesta para que el niño la reproduzca.

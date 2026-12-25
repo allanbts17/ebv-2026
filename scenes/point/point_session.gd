@@ -257,9 +257,9 @@ func _show_exercise(exercise_index: int) -> void:
 		_round.set_sound_enabled(_sound_enabled)
 		_round.audio_settings_requested.connect(audio_settings_requested.emit, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
-	# Los dos modos comparten los retos: «Fácil» añade lectura automática, pista y apoyos.
+	# Los dos modos comparten los retos y la lectura automática; «Fácil» añade pista y apoyos.
 	var is_easy := Difficulty.shows_guides(_progress.difficulty)
-	_round.auto_narrate = is_easy
+	_round.auto_narrate = true
 	_round.with_clues = is_easy
 	_round.shows_hint = is_easy
 	_round.start(_point().get_exercise(exercise_index))
