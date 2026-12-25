@@ -32,7 +32,8 @@ Lista vigente de lo que falta, ampliada por Allan el 2026-12-23. Marca cada casi
 ### Tiempo y puntuación (2026-12-24)
 
 - [x] Reloj por punto, puntos, estrellas, rangos, «Mis puntos» y «Jugar sin tiempo».
-- [ ] Ajustar los segundos de cada formato en `data/puntuacion/reglas.tres`, probando en celular y con niños de ambos rangos.
+- [x] Primer recorte de tiempos, a petición de Allan: cerca de 40 % menos en Fácil y 33 % menos en Reto (2026-12-24).
+- [ ] Confirmar los tiempos nuevos (`data/puntuacion/reglas.tres`) en celular y con niños de ambos rangos.
 - [ ] Acabado visual con el estilo nuevo: reloj de arena, estrellas, insignias de rango, animaciones y sonidos. Hoy el reloj y las estrellas se dibujan por código.
 
 ## 3. Estética general

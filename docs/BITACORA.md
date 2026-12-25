@@ -467,3 +467,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Verificación.** Godot 4.8 en Linux: 34 de 34 suites, 3772 comprobaciones. La PWA exportada incluye `lipsync.json`, las bocas y los ojos, y carga en Chrome sin errores. Se revisaron capturas de diálogos, mapa y nivel 1.
 - **Nota.** El secreto `FIREBASE_SERVICE_ACCOUNT` ya está configurado: las publicaciones `beta/…` de hoy terminaron bien. `GameSettings.DEBUG_OPTION` sigue en `true`.
 - **Pendiente.** Revisar el lip sync y el rediseño en celulares reales.
+
+## 2026-12-24 · Tiempos más cortos
+
+- **Resultado.** Allan jugó y vio demasiado tiempo. Se recortaron los 21 formatos en `data/puntuacion/reglas.tres`: cada punto pasa de 240–360 s a 135–215 s en Fácil y de 135–240 s a 90–150 s en Reto. No cambian los puntos, las estrellas, los rangos ni el 25 % extra al repetir.
+- **Criterio.** Se recortó menos donde hay que leer mucho («¿Qué harías tú?», «Inspector con sello») y más donde sobraba, como canasta, burbujas y rompecabezas. Son estimaciones. El rompecabezas de Reto (3 × 3) baja a 55 s porque Fácil debe dar siempre más tiempo.
+- **Efecto.** El premio por rapidez se mide contra el tiempo del ejercicio, así que ahora exige más velocidad.
+- **Verificación.** Godot 4.8, headless en Windows: 34 de 34 suites, 3772 comprobaciones. Sin probar con niños ni en celular.
