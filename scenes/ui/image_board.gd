@@ -11,6 +11,8 @@ const META_WIDTH := &"board_width"
 const SOFIA: Texture2D = preload("res://assets/personajes/sofia/base.webp")
 const MATEO: Texture2D = preload("res://assets/personajes/mateo/base.webp")
 const FRAME_COLOR := Color("c49b5c")
+## Ancho máximo, en cada lado del mapa, en el que se funde con el paisaje lateral.
+const EDGE_BLEND := 44.0
 const EXTENSION_SHADER = preload("res://scenes/ui/map_extension.gdshader")
 
 var _extension_layer: ColorRect
@@ -74,7 +76,6 @@ func _update_extension() -> void:
 	var shown := get_shown_rect()
 	_extension_layer.position = Vector2.ZERO
 	_extension_layer.size = size
-	_extension_material.set_shader_parameter("original_map", texture)
 	_extension_material.set_shader_parameter("extended_map", _extension)
 	_extension_material.set_shader_parameter("board_size", size)
 	_extension_material.set_shader_parameter("core_position", shown.position)
@@ -118,7 +119,7 @@ func _draw() -> void:
 		var shown := get_shown_rect()
 		if map_frame and _extension == null:
 			draw_rect(shown.grow(3.0).intersection(Rect2(Vector2.ZERO, size)), FRAME_COLOR)
-		draw_texture_rect(texture, shown, false)
+		_draw_map(shown)
 		if map_frame and _extension == null:
 			draw_rect(shown, FRAME_COLOR, false, 2.0, true)
 		if show_guides:
@@ -127,6 +128,34 @@ func _draw() -> void:
 				var area: Rect2 = guides[index]
 				if area.has_area():
 					draw_texture_rect(SOFIA if index == 0 else MATEO, area, false)
+
+
+## Ancho del fundido con el paisaje lateral: 0 si el mapa llena el ancho o no tiene paisaje.
+func get_edge_blend() -> float:
+	if not map_frame or _extension == null:
+		return 0.0
+	return clampf(get_shown_rect().position.x, 0.0, EDGE_BLEND)
+
+
+## El mapa completo; si tiene paisaje a los lados, sus bordes se vuelven transparentes hacia él.
+func _draw_map(shown: Rect2) -> void:
+	var blend := get_edge_blend()
+	if blend <= 0.0:
+		draw_texture_rect(texture, shown, false)
+		return
+	var clear := Color(1, 1, 1, 0)
+	var inner := blend / shown.size.x
+	_draw_map_strip(shown, 0.0, inner, clear, Color.WHITE)
+	_draw_map_strip(shown, inner, 1.0 - inner, Color.WHITE, Color.WHITE)
+	_draw_map_strip(shown, 1.0 - inner, 1.0, Color.WHITE, clear)
+
+
+func _draw_map_strip(shown: Rect2, from: float, to: float, from_color: Color, to_color: Color) -> void:
+	var uvs := PackedVector2Array([Vector2(from, 0), Vector2(to, 0), Vector2(to, 1), Vector2(from, 1)])
+	var points := PackedVector2Array()
+	for uv in uvs:
+		points.append(shown.position + uv * shown.size)
+	draw_polygon(points, PackedColorArray([from_color, to_color, to_color, from_color]), uvs, texture)
 
 
 func _layout_children() -> void:

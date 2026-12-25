@@ -14,7 +14,7 @@ Al sustituir un recurso, conservar su ruta, su `.import`, su medida y lo indicad
 | Recurso | Medida | Contrato |
 |---|---|---|
 | `assets/mapa/mapa-*.webp` | 756 × 1344 | Medallones en `point_positions` de cada zona y `map_heights` de la expedición, en fracciones de la imagen visible. Se ajustan al sendero; no deben solaparse (huella de 164 × 175) ni salirse. |
-| `assets/mapa/extensiones/` | 1536 × 1024 | Solo decora el exterior del mapa (`map_extension.gdshader`); su centro nunca sustituye al mapa. |
+| `assets/mapa/extensiones/` | 1536 × 1024 | Solo decora el exterior del mapa (`map_extension.gdshader`); su centro nunca sustituye al mapa. Los bordes del mapa se funden con él (`ImageBoard.EDGE_BLEND`) y solo se desvanece hacia el papel si no alcanza a cubrir la pantalla. |
 | `assets/trivias/tarjetas/` | 512 × 512 | Objetos con transparencia. |
 | `assets/trivias/escenas/` | 1152 × 864 | Objetivos de la linterna en `target_areas` de cada `.tres`; si cambia el dibujo, hay que recalibrarlos. |
 | `assets/trivias/diferencias/` | 1152 × 864 | Tres tripletas con una base común. Las variantes cambian solo dentro de sus zonas; importación sin pérdida. |

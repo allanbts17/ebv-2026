@@ -106,12 +106,10 @@ func _update_landscape() -> void:
 	_last_texture = art
 	_landscape.position = Vector2(0.0, bounds.position.y - global_position.y)
 	_landscape.size = Vector2(size.x, bounds.size.y)
-	_landscape_material.set_shader_parameter("original_map", art)
 	_landscape_material.set_shader_parameter("extended_map", extension)
 	_landscape_material.set_shader_parameter("board_size", _landscape.size)
 	_landscape_material.set_shader_parameter("core_position", shown.position - global_position - _landscape.position)
 	_landscape_material.set_shader_parameter("core_size", shown.size)
-	_landscape_material.set_shader_parameter("covers_core", covers_core)
 	_landscape_material.set_shader_parameter("extension_ratio", float(extension.get_width()) / extension.get_height())
 	_landscape.show()
 

@@ -61,5 +61,7 @@ func _check_board(board: ImageBoard, original: Texture2D, viewport: Vector2i) ->
 	var landscape := _game.find_child("MapLandscape", true, false) as ColorRect
 	_check(landscape.visible and landscape.mouse_filter == Control.MOUSE_FILTER_IGNORE
 		and absf(landscape.size.x - _game.size.x) < 1.0, "paisaje a todo el ancho, sin capturar toques")
-	_check((landscape.material as ShaderMaterial).get_shader_parameter("original_map") == original,
-		"costura parte de la textura original")
+	_check((landscape.material as ShaderMaterial).get_shader_parameter("extended_map") == board.get_side_extension(),
+		"el paisaje pinta la extensión de este mapa")
+	_check(is_equal_approx(board.get_edge_blend(), clampf(shown.position.x, 0.0, ImageBoard.EDGE_BLEND)),
+		"%s: el borde del mapa solo se funde si hay espacio a los lados" % viewport)
