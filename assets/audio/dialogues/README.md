@@ -10,7 +10,7 @@ Al abrir Godot se importan. Deben quedar sin bucle («Loop» desactivado).
 | `intro_juego_02_mateo` | ¡Y yo soy Mateo! Traje mi sombrero, mi mochila… y muchas ganas de descubrir el gran secreto de El Cofre de los Tesoros. |
 | `intro_juego_03_sofia` | Juntos vamos a recorrer cinco lugares increíbles para ganar los cinco Sellos de Valor y abrir la Carta Sellada. ¿Te unes a nuestro equipo? ¡Vamos! |
 | `n1_inicio_01_mateo` | ¡Listo, llegamos al Campamento Base! Aquí empieza la aventura… ¡espera, casi se me cae el sombrero! |
-| `n1_inicio_02_sofia` | Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la Reverencia. ¡Ayúdanos a completar las cinco zonas desafío! |
+| `n1_inicio_02_sofia` | Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la Reverencia. ¡Ayúdanos a completar los cinco desafíos! |
 | `n1_fin_01_mateo` | ¡Sí! ¡Lo lograste! Mira cómo brilla nuestro primer sello: el Sello de la Reverencia. |
 | `n1_fin_02_sofia` | ¡Qué gran comienzo de equipo! Guárdalo en el cuaderno porque el mapa ya nos llama hacia el Valle de las Aguas. |
 | `n2_inicio_01_sofia` | ¡Escucha ese sonido! Llegamos al Valle de las Aguas. Aquí el paisaje es precioso. |
@@ -26,7 +26,7 @@ Al abrir Godot se importan. Deben quedar sin bucle («Loop» desactivado).
 | `n4_fin_01_sofia` | ¡Cuarto sello en el cuaderno! El Sello del Servicio nos enseña a ayudar con alegría, igual que Jesús. |
 | `n4_fin_02_mateo` | ¡Solo nos falta un destino en todo el mapa! Prepárate, porque el siguiente lugar es el más especial de todos: ¡El Santuario! |
 | `n5_inicio_01_mateo` | ¡Guau! Por fin llegamos al Santuario… ¡se siente súper emocionante! |
-| `n5_inicio_02_sofia` | Este es el último tramo de nuestra expedición. Si completamos estas cinco zonas desafío, ganaremos el Sello de la Confianza y podremos abrir la Carta Sellada. ¡Tú puedes! |
+| `n5_inicio_02_sofia` | Este es el último tramo de nuestra expedición. Si completamos estos cinco desafíos, ganaremos el Sello de la Confianza y podremos abrir la Carta Sellada. ¡Tú puedes! |
 | `n5_fin_01_sofia` | ¡Lo logramos! ¡El quinto sello, Confianza, ya es nuestro! |
 | `n5_fin_02_mateo` | ¡Nuestro cuaderno está completo! ¡Corre, corre, ya podemos desbloquear y abrir la Carta Sellada! |
 | `final_juego_01_sofia` | ¡Qué mensaje tan hermoso! Al principio buscábamos un tesoro escondido… y descubrimos que el mayor tesoro de todos es Jesús caminando contigo cada día. |

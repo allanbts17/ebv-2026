@@ -15,7 +15,7 @@ text = "¡Guau! Por fin llegamos al Santuario… ¡se siente súper emocionante!
 script = ExtResource("2")
 speaker = ExtResource("3")
 expression = &"alegre"
-text = "Este es el último tramo de nuestra expedición. Si completamos estas cinco zonas desafío, ganaremos el Sello de la [b]Confianza[/b] y podremos abrir la Carta Sellada. ¡Tú puedes!"
+text = "Este es el último tramo de nuestra expedición. Si completamos estos cinco desafíos, ganaremos el Sello de la [b]Confianza[/b] y podremos abrir la Carta Sellada. ¡Tú puedes!"
 
 [resource]
 script = ExtResource("1")

@@ -15,7 +15,7 @@ text = "¡Listo, llegamos al Campamento Base! Aquí empieza la aventura… ¡esp
 script = ExtResource("2")
 speaker = ExtResource("3")
 expression = &"risa"
-text = "Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la [b]Reverencia[/b]. ¡Ayúdanos a completar las cinco zonas desafío!"
+text = "Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la [b]Reverencia[/b]. ¡Ayúdanos a completar los cinco desafíos!"
 
 [resource]
 script = ExtResource("1")
