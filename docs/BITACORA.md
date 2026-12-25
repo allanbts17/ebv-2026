@@ -528,3 +528,14 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Decisiones.** «Menos movimiento», aprobado por Allan, está en «Opciones». Para que todo quepa sin desplazarse, esa pantalla ya no lleva el rótulo «Juega a tu manera». Los ajustes al plan están en su sección 0.1.
 - **Verificación.** `tests/ui/juice_fx_test.tscn` y capturas a mitad de las animaciones.
 - **Pendiente.** No hay archivos de sonido todavía: las llamadas ya están puestas.
+
+## 2026-12-25 · Efectos y animaciones, etapas 2 a 5: mapas, diálogos, carta y los 21 formatos
+
+- **Mapas y zonas.** Los medallones entran en cadena, el siguiente respira, el que se acaba de desbloquear lo celebra y uno bloqueado se sacude al tocarlo. Cada zona tiene partículas propias muy tenues (`ZoneAmbience`).
+- **Diálogos.** Quien habla da un saltito, el texto hace pausas en los signos y el botón de avanzar late cuando toca.
+- **Recompensas y Carta Sellada.** El cuaderno, la zona desbloqueada, los cinco sellos, la carta y el resumen tienen su celebración. Si hay diálogo, espera a que termine.
+- **Retos.** Las fichas de orden y de reparto vuelan a su sitio, el pareo une las parejas con una línea, los óvalos se trazan, las piezas levantadas llevan sombra, las escenas terminadas reciben un barrido de luz, y burbujas, canasta, sello, candado, arena, linterna, memorama y agua tienen su propio efecto. Los vuelos solo desplazan el dibujo (`offset_transform`): el área táctil ya está en su sitio.
+- **Sonido.** Se conectaron los 35 efectos y las 3 pistas de música de `assets/audio/`. «Opciones» y «Ajustes de audio» añaden «Música», junto a «Sonidos», que sigue silenciando todo. Los efectos bajan 6 dB para no tapar las voces.
+- **Decisiones respetadas.** Sin textos nuevos al comprobar, óvalos finos, «Arma la escena» limpia al terminar, letra del candado estable y tarjeta siguiente del sello sin espera.
+- **Verificación.** Godot 4.8 en Windows, sin ventana: 37 de 37 suites, 4022 comprobaciones. Capturas revisadas a mitad de las animaciones en 11 formatos, mapas, carta y resumen. Sin escuchar el sonido ni probar en celular.
+- **Pendiente.** Escuchar el sonido en un dispositivo real, parpadeos y expresiones (Antigravity), y revisión de Allan en celular.
