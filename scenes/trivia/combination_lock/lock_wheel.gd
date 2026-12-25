@@ -8,7 +8,7 @@ signal turned
 enum State { NORMAL, CORRECT, WRONG }
 
 const ARROW_HEIGHT := 96.0
-## Si falta alto se encogen las flechas, nunca el texto.
+## Si falta alto para ver las opciones vecinas se encogen las flechas, nunca el texto.
 const MIN_ARROW_HEIGHT := 64.0
 const FACE_HEIGHT := 84.0
 const FONT_SIZE := 34
@@ -20,6 +20,12 @@ var options := PackedStringArray()
 var selected: int = 0
 var state: State = State.NORMAL
 var is_enabled: bool = false
+## Alto que se reserva a cada lado de la elegida para sus vecinas. Es el mismo en todas las ruedas
+## del candado, para que sus flechas queden iguales.
+var neighbor_height: float = 0.0:
+	set(value):
+		neighbor_height = value
+		_layout()
 
 var _up := Button.new()
 var _down := Button.new()
@@ -102,7 +108,7 @@ func _on_window_gui_input(event: InputEvent) -> void:
 
 
 func _layout() -> void:
-	var arrow_height := clampf((size.y - GAP * 2.0 - FACE_HEIGHT) / 2.0, MIN_ARROW_HEIGHT, ARROW_HEIGHT)
+	var arrow_height := clampf((size.y - FACE_HEIGHT) / 2.0 - GAP - neighbor_height, MIN_ARROW_HEIGHT, ARROW_HEIGHT)
 	_up.size = Vector2(size.x, arrow_height)
 	_up.position = Vector2.ZERO
 	_down.size = _up.size
@@ -129,21 +135,22 @@ func _draw_window() -> void:
 	elif state == State.WRONG:
 		look = UiPalette.CARDS.wrong
 	var area := Rect2(Vector2.ZERO, _window.size)
-	# Las vecinas se ven solo si caben enteras a los lados de la elegida.
 	var spare := (area.size.y - FACE_HEIGHT) / 2.0
-	var row := (FACE_HEIGHT + spare) / 2.0 if spare >= _tallest_text() else area.size.y
 	_window.draw_style_box(TriviaPalette.make_box(Color("e3c791"), Color("79552b")), area)
 	var face := Rect2(4.0, (area.size.y - FACE_HEIGHT) / 2.0, area.size.x - 8.0, FACE_HEIGHT)
 	var face_box := TriviaPalette.make_box(look.fill, look.edge)
 	face_box.set_border_width_all(5)
 	_window.draw_style_box(face_box, face)
 	for offset in range(-2, 3):
+		var option := options[posmod(selected + offset, options.size())]
+		# La vecina que no cabe entera asoma por el borde, sin montarse sobre la elegida.
+		var row := (FACE_HEIGHT + maxf(spare, _text_height(option))) / 2.0
 		var center_y := area.size.y / 2.0 + (offset + _slide) * row
 		if center_y < -row or center_y > area.size.y + row:
 			continue
 		var is_center := absf(offset + _slide) < 0.5
 		var color := Color(look.text, 1.0) if is_center else Color(UiPalette.INK, 0.5)
-		_draw_option(options[posmod(selected + offset, options.size())], center_y, color)
+		_draw_option(option, center_y, color)
 
 
 ## Tamaño de letra de una opción: depende del ancho, no del alto de la rueda, que cambia con el panel
@@ -156,7 +163,8 @@ func _text_height(text: String) -> float:
 	return ArcadeItem.FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, _window.size.x - 20.0, get_font_size(text)).y
 
 
-func _tallest_text() -> float:
+## Alto de la opción más alta con el ancho actual de la rueda.
+func get_tallest_text() -> float:
 	var tallest := 0.0
 	for option in options:
 		tallest = maxf(tallest, _text_height(option))

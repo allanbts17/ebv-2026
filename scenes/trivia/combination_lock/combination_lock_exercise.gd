@@ -167,3 +167,8 @@ func _layout() -> void:
 	for index in _wheels.size():
 		_wheels[index].position = Vector2(MARGIN + index * (width + GAP), LockBody.SHACKLE_HEIGHT + MARGIN)
 		_wheels[index].size = Vector2(width, height - LockBody.SHACKLE_HEIGHT - MARGIN * 2.0)
+	var tallest := 0.0
+	for wheel in _wheels:
+		tallest = maxf(tallest, wheel.get_tallest_text())
+	for wheel in _wheels:
+		wheel.neighbor_height = tallest

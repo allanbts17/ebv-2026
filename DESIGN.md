@@ -118,7 +118,7 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - Al comprobar, una opción solo cambia a verde con el gancho o a rojo, **sin textos que empujen su contenido**; el mensaje va en el panel inferior. En «Cuenta y reparte» se conserva «faltan / sobran», porque informa.
 - En búsquedas y diferencias, cada hallazgo se rodea con un óvalo ajustado, fino y translúcido, sin gancho, recuadro ni texto (tampoco «Aquí no»). Solo resalta el óvalo azul de la ayuda.
 - «Arma la escena» no señala los espacios con contornos ni números, salvo al pedir ayuda; con todo correcto, la escena queda sin marcas.
-- En «Candado antiguo» el texto de las ruedas no cambia de tamaño al comprobar.
+- En «Candado antiguo» el texto de las ruedas no cambia de tamaño al comprobar. Si falta alto, las flechas se encogen, iguales en todas las ruedas, para que se vean las opciones vecinas; la que aun así no cabe asoma recortada por el borde.
 - En «Flujo de agua» el agua avanza loseta por loseta, con corriente y gotas.
 - «Excavación de arena» es un solo terreno, con los objetos sin recuadro ni nombre.
 - «¿Quién o qué es?» reparte tarjetas grandes en cierto desorden, sin tapar ninguna imagen.
