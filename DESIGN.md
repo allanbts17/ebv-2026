@@ -101,7 +101,8 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - **Duraciones:** microinteracciones de 0,12–0,28 s, transiciones de 0,22–0,32 s y celebraciones de 0,45–0,90 s. El botón se hunde 0,07 s y rebota; las entradas crecen y se funden en cadena, sin deslizarse; el cambio de pantalla es un velo crema que se desvanece sobre la pantalla nueva, ya activa.
 - **Error amable:** vaivén suave en tono coral, sin parpadeos agresivos ni sacudidas bruscas. El vaivén vuelve al giro que tenía el control.
 - **Solo decorativos:** no reciben toques, no deciden la lógica, no retrasan el avance, no impiden leer ni cambian el tamaño del texto, y respetan la pausa.
-- **«Menos movimiento»** (en «Opciones»): solo fundidos de 0,1 s, sin partículas, sacudidas ni rebotes.
+- **Cielo de los mapas** (`MapAmbientLayer`): 4–6 nubes con opacidad de 0,35 a 0,65 y sombra marrón de 0,08 a 0,12, y aves ocasionales pequeñas; encima del mapa y su paisaje, debajo de medallones y etiquetas.
+- **«Menos movimiento»** (en «Opciones»): solo fundidos de 0,1 s, sin partículas, sacudidas ni rebotes. Las nubes quedan quietas y no hay aves.
 - **Rendimiento:** `Tween` y `CPUParticles2D` con texturas pequeñas compartidas; nunca `GPUParticles2D`.
 - **Audio:** nunca es obligatorio para jugar.
 

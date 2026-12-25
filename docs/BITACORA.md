@@ -112,3 +112,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisiones de Allan.** Pidió la pantalla inicial, sin llamarla «Opciones», y el borrado por modo con aviso previo.
 - **Criterios.** Quien ya jugaba no ve la configuración inicial. Con el modo debug se borra solo el avance de debug.
 - **Verificación.** 39 de 39 suites, 4142 comprobaciones, con la nueva `tests/game/setup_reset_test`. Sin probar en web ni celular.
+
+## 2026-12-25 · Nubes y aves sobre los mapas
+
+- **Resultado.** El mapa general y los de cada zona tienen cielo: unas cinco nubes translúcidas que derivan despacio con su sombra cálida sobre el terreno y, cada 7 a 16 s (la primera a los 2–4 s), un ave o una bandada escalonada de dos o tres que cruza en diagonal con su aleteo. `MapAmbientLayer` (`scenes/ui/`) la crea `ImageBoard` en los tableros con `map_frame`, como primer hijo, debajo de medallones y etiquetas y sin recibir toques. En pantalla ancha, `PaperBackdrop` pinta el mismo cielo sobre el paisaje lateral con dos `MapAmbientMirror`.
+- **Criterios.** Con «Menos movimiento» las nubes quedan quietas y no salen aves. El borde de las nubes del paisaje lateral se ajusta al píxel donde recorta el tablero, para que no quede una línea en la unión.
+- **Verificación.** Nueva `tests/ui/map_ambient_test` (29 comprobaciones) y las suites de mapas, fondo, efectos y flujo: 6 de 6, 592 comprobaciones, sin sonido y sin errores ni warnings nuevos. Capturas revisadas en retrato y 1280 × 720. Sin probar en web ni celular.

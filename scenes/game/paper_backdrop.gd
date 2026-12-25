@@ -9,6 +9,8 @@ const TITLE_EXTENSION = preload("res://assets/mapa/extensiones/mapa-general.webp
 var _landscape: ColorRect
 var _landscape_material: ShaderMaterial
 var _haze: TextureRect
+## Nubes y aves del mapa sobre el paisaje, a la izquierda y a la derecha de la columna.
+var _sky_sides: Array[MapAmbientMirror] = []
 var _board: ImageBoard
 var _last_core := Rect2()
 var _last_board := Rect2()
@@ -33,6 +35,9 @@ func show_screen(screen: Control) -> void:
 		region.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 	_landscape.hide()
 	_haze.hide()
+	for side in _sky_sides:
+		side.source = _board.get_ambient_layer() if _board != null else null
+		side.hide()
 	_last_header_rect = Rect2()
 	_last_footer_rect = Rect2()
 	queue_redraw()
@@ -48,6 +53,12 @@ func _ready() -> void:
 	_landscape.material = _landscape_material
 	add_child(_landscape)
 	_landscape.hide()
+	for side_name: String in ["SkyLeft", "SkyRight"]:
+		var side := MapAmbientMirror.new()
+		side.name = side_name
+		add_child(side)
+		side.hide()
+		_sky_sides.append(side)
 	_haze = TextureRect.new()
 	_haze.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_haze.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -97,6 +108,8 @@ func _update_landscape() -> void:
 		return
 	if art == null or extension == null or not shown.has_area() or not bounds.has_area():
 		_landscape.hide()
+		for side in _sky_sides:
+			side.hide()
 		return
 	if shown == _last_core and bounds == _last_board and size == _last_viewport and art == _last_texture:
 		return
@@ -112,6 +125,12 @@ func _update_landscape() -> void:
 	_landscape_material.set_shader_parameter("core_size", shown.size)
 	_landscape_material.set_shader_parameter("extension_ratio", float(extension.get_width()) / extension.get_height())
 	_landscape.show()
+	_layout_sky_sides(Rect2(bounds.position - global_position, bounds.size))
+
+## Fuera de la columna, el cielo del mapa sigue sobre el paisaje (el tablero recorta el suyo).
+func _layout_sky_sides(board: Rect2) -> void:
+	_sky_sides[0].cover(Rect2(0.0, board.position.y, maxf(0.0, board.position.x), board.size.y), true)
+	_sky_sides[1].cover(Rect2(board.end.x, board.position.y, maxf(0.0, size.x - board.end.x), board.size.y), false)
 
 func _draw() -> void:
 	if not is_instance_valid(_screen):

@@ -19,6 +19,8 @@ var _extension_layer: ColorRect
 var _extension_material: ShaderMaterial
 var _extension: Texture2D
 var _external_landscape := false
+## Nubes y aves; siempre el primer hijo, debajo de medallones y etiquetas.
+var _ambient: MapAmbientLayer
 
 @export var map_frame: bool = false
 @export var show_guides: bool = false
@@ -44,6 +46,9 @@ func _ready() -> void:
 	_extension_layer.material = _extension_material
 	add_child(_extension_layer)
 	_load_extension()
+	_ambient = MapAmbientLayer.new()
+	add_child(_ambient)
+	move_child(_ambient, 0)
 
 
 func _load_extension() -> void:
@@ -64,10 +69,17 @@ func set_external_landscape(enabled: bool) -> void:
 	_external_landscape = enabled
 	if _extension_layer != null:
 		_extension_layer.visible = _extension != null and not enabled
+	if _ambient != null:
+		_ambient.reaches_window = enabled
 
 
 func get_side_extension() -> Texture2D:
 	return _extension
+
+
+## Capa de nubes y aves; nula si el tablero no es un mapa.
+func get_ambient_layer() -> MapAmbientLayer:
+	return _ambient
 
 
 func _update_extension() -> void:
@@ -160,6 +172,12 @@ func _draw_map_strip(shown: Rect2, from: float, to: float, from_color: Color, to
 
 func _layout_children() -> void:
 	var shown := get_shown_rect()
+	if _ambient != null:
+		# Quien reordena los hijos (p. ej. el «Campamento» al fondo) no debe dejarla encima.
+		if _ambient.get_index() != 0:
+			move_child(_ambient, 0)
+		fit_child_in_rect(_ambient, Rect2(Vector2.ZERO, size))
+		_ambient.set_map_rect(shown)
 	for node in get_children():
 		var child := node as Control
 		if child == null or not child.visible or not child.has_meta(META_ANCHOR):
