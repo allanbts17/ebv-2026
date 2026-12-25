@@ -13,6 +13,8 @@ signal point_completed(was_replay: bool)
 signal exit_requested
 ## El botón de pausa, solo con `pause_enabled`.
 signal pause_requested
+## El botón de bocina en la cabecera del reto.
+signal audio_settings_requested
 ## Se acabó la arena. El desafío ya quedó reiniciado; `retry()` lo muestra desde el principio.
 signal time_expired
 
@@ -40,6 +42,8 @@ var _rules: ScoringRules = ScoringRules.load_default()
 var _run: PointRun
 var _result: PointResult
 var _clock: SandClock
+var _sound_enabled: bool = true
+var _audio_action_enabled: bool = false
 
 @onready var _round_host: Container = %RoundHost
 @onready var _tap_shield: TapShield = %TapShield
@@ -104,6 +108,19 @@ func get_run() -> PointRun:
 ## El puntaje del desafío terminado; nulo antes.
 func get_result() -> PointResult:
 	return _result
+
+
+## Activa el icono de ajustes de audio en la cabecera del reto.
+func enable_audio_action(is_enabled: bool) -> void:
+	_audio_action_enabled = true
+	set_sound_enabled(is_enabled)
+
+
+## Actualiza el icono de ajustes de audio si está habilitado.
+func set_sound_enabled(is_enabled: bool) -> void:
+	_sound_enabled = is_enabled
+	if _audio_action_enabled and _round != null:
+		_round.set_sound_enabled(is_enabled)
 
 
 ## Nulo si se juega sin tiempo.
@@ -236,6 +253,9 @@ func _show_exercise(exercise_index: int) -> void:
 		_round.back_requested.connect(pause_requested.emit, CONNECT_DEFERRED)
 	else:
 		_round.back_requested.connect(leave, CONNECT_DEFERRED)
+	if _audio_action_enabled:
+		_round.set_sound_enabled(_sound_enabled)
+		_round.audio_settings_requested.connect(audio_settings_requested.emit, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
 	# Los dos modos comparten los retos: «Fácil» añade lectura automática, pista y apoyos.
 	var is_easy := Difficulty.shows_guides(_progress.difficulty)

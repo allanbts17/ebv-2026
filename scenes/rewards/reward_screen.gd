@@ -6,7 +6,7 @@ extends VBoxContainer
 ## adónde ir.
 
 signal back_requested
-signal sound_toggled
+signal audio_settings_requested
 signal secondary_pressed
 signal primary_pressed
 
@@ -29,7 +29,7 @@ var _layout_pending := false
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver")
 	_header.left_pressed.connect(back_requested.emit)
-	_header.right_pressed.connect(sound_toggled.emit)
+	_header.right_pressed.connect(audio_settings_requested.emit)
 	ScreenSound.style_progress(_header)
 	_header.set_progress("")
 	_secondary_button.set_look(FooterAction.Look.BLUE)

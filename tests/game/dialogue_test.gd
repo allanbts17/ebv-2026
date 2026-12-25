@@ -115,7 +115,7 @@ func _walk_voice_setting() -> void:
 		_game.get_settings().voice_enabled = case[0]
 		_game.get_settings().sound_enabled = case[1]
 		_game.show_level(0)
-		_check(_dialogue().voice_enabled == (case[0] and case[1]), "voz con lectura %s y sonidos %s" % case)
+		_check(_dialogue().voice_enabled == case[0], "voz depende solo de lectura %s (sonidos %s)" % case)
 	_game.get_settings().sound_enabled = true
 	_game.get_settings().voice_enabled = true
 	_game.show_map()

@@ -105,3 +105,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 ## 2026-12-25 · Limpieza de la documentación
 
 - **Resultado.** Se eliminaron los planes ya ejecutados (efectos, formatos dinámicos y diálogos), el informe de continuidad y el de QA; sus reglas vigentes pasaron a `CLAUDE.md`, el GDD y `DESIGN.md`. Los siete registros de arte quedaron en `docs/design/recursos-visuales.md`, y se corrigieron las contradicciones entre documentos.
+
+## 2026-12-25 · Configuración inicial, «Borrar avance» y ajustes más seguros
+
+- **Resultado.** La primera vez, el juego abre «Prepara tu aventura» con la dificultad, el audio y los demás ajustes. «Opciones» permite borrar el avance de cada modo, con advertencia y confirmación. Los ajustes se guardan ahora con la misma escritura segura que el avance (`SafeFile`).
+- **Decisiones de Allan.** Pidió la pantalla inicial, sin llamarla «Opciones», y el borrado por modo con aviso previo.
+- **Criterios.** Quien ya jugaba no ve la configuración inicial. Con el modo debug se borra solo el avance de debug.
+- **Verificación.** 39 de 39 suites, 4142 comprobaciones, con la nueva `tests/game/setup_reset_test`. Sin probar en web ni celular.

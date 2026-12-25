@@ -7,7 +7,7 @@ const SWITCH_SIZE := Vector2(124, 96)
 
 var is_on: bool = true:
 	set(value):
-		if value != is_on and is_inside_tree():
+		if value != is_on and is_visible_in_tree():
 			AudioManager.play_sfx(&"ui_switch")
 			JuiceFx.bounce(self, 0.1)
 		is_on = value

@@ -66,6 +66,7 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 
 ## 7. Dispositivos y publicación
 
+- [ ] Prueba de Allan de la configuración inicial y de «Borrar avance».
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, guardado, uso sin conexión y todos los formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
@@ -77,7 +78,6 @@ No implementarlas hasta que Allan las apruebe.
 
 - **Prueba con niños:** 2 o 3 de cada rango de edad, observando dónde se atascan, antes del pulido final.
 - **Varios niños por dispositivo:** perfiles con nombre o dibujo; hoy el avance se separa solo por modo.
-- **Empezar de nuevo:** borrar el avance desde «Opciones», con confirmación, para pasar el dispositivo a otro niño.
 - **Accesibilidad:** texto más grande y estados que no dependan solo del color.
 - **Créditos:** equipo, música, ilustraciones, tipografías y licencias.
 - **Aviso de versión nueva:** hoy hay que abrir la PWA dos veces con internet para actualizarla.

@@ -6,7 +6,7 @@ extends Control
 signal play_requested
 signal help_requested
 signal options_requested
-signal sound_toggled
+signal audio_settings_requested
 
 ## Motas de polvo por cada ancho de columna: la portada las reparte por toda la ventana.
 const DUST_PER_COLUMN := 16
@@ -25,7 +25,7 @@ const COLUMN_WIDTH := 720.0
 func _ready() -> void:
 	_play_button.pressed.connect(play_requested.emit)
 	_help_button.pressed.connect(help_requested.emit)
-	_sound_button.pressed.connect(sound_toggled.emit)
+	_sound_button.pressed.connect(audio_settings_requested.emit)
 	_options_button.pressed.connect(options_requested.emit)
 	resized.connect(_layout_scenery)
 	get_viewport().size_changed.connect(_layout_scenery)
@@ -41,9 +41,7 @@ func _ready() -> void:
 
 
 func set_sound_enabled(is_enabled: bool) -> void:
-	_sound_button.icon = ScreenSound.SOUND_ON_ICON if is_enabled else ScreenSound.SOUND_OFF_ICON
-	_sound_button.tooltip_text = "Sonido activado" if is_enabled else "Sonido desactivado"
-	_sound_button.accessibility_name = _sound_button.tooltip_text
+	ScreenSound.show_on_button(_sound_button, is_enabled)
 
 
 ## En ventanas anchas `PaperBackdrop` pinta el paisaje completo detrás de la portada, sin la unión

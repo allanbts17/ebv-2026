@@ -69,22 +69,29 @@ func _walk_options() -> void:
 	var options := _game.get_screen() as OptionsScreen
 	_check(options != null and options.get_header().get_title() == "Opciones" and options.get_difficulty_selector() != null,
 		"«Opciones» incluye la dificultad")
+	var options_right := options.get_header().find_child("RightButton", true, false) as Button
+	_check(options_right.disabled and options_right.icon == null, "«Opciones» no muestra el botón de bocina en la cabecera")
 	_check_options_layout(options, "opciones")
 	await _screenshot("auxiliar_02_opciones")
-	await _click(options.get_sound_switch())
-	_check(_is_muted() and not options.get_sound_switch().is_on and options.get_sound_switch().text == "No",
-		"el interruptor silencia los sonidos")
-	await _click(options.get_header().find_child("RightButton", true, false) as Control)
-	_check(not _is_muted() and options.get_sound_switch().is_on, "el botón de la cabecera mueve el mismo interruptor")
+	var master_bus := AudioServer.get_bus_index(&"Master")
 	var music_bus := AudioServer.get_bus_index(&"Music")
+	var voice_bus := AudioServer.get_bus_index(&"Voice")
+	await _click(options.get_sound_switch())
+	_check(_is_muted() and not AudioServer.is_bus_mute(master_bus) and not AudioServer.is_bus_mute(music_bus)
+		and not AudioServer.is_bus_mute(voice_bus) and not options.get_sound_switch().is_on and options.get_sound_switch().text == "No",
+		"el interruptor silencia solo los efectos de sonido")
+	await _click(options.get_sound_switch())
+	_check(not _is_muted() and options.get_sound_switch().is_on, "los efectos de sonido vuelven")
 	await _click(options.get_music_switch())
-	_check(AudioServer.is_bus_mute(music_bus) and not _is_muted() and not options.get_music_switch().is_on
-		and not GameSettings.load_from(_settings_path()).music_enabled, "la música se apaga sola, sin los demás sonidos")
+	_check(AudioServer.is_bus_mute(music_bus) and not _is_muted() and not AudioServer.is_bus_mute(voice_bus)
+		and not options.get_music_switch().is_on and not GameSettings.load_from(_settings_path()).music_enabled,
+		"la música se apaga sola, sin los demás sonidos")
 	await _click(options.get_music_switch())
 	_check(not AudioServer.is_bus_mute(music_bus) and options.get_music_switch().is_on, "la música vuelve")
 	await _click(options.get_voice_switch())
-	_check(not PromptNarrator.is_enabled and not options.get_voice_switch().is_on and not _is_muted(),
-		"la lectura se desactiva sin silenciar los sonidos")
+	_check(not PromptNarrator.is_enabled and AudioServer.is_bus_mute(voice_bus) and not options.get_voice_switch().is_on
+		and not _is_muted() and not AudioServer.is_bus_mute(music_bus),
+		"la lectura se desactiva sin silenciar los sonidos ni la música")
 	_check(not GameSettings.load_from(_settings_path()).voice_enabled, "la lectura se guarda al tocarla")
 	await _screenshot("auxiliar_03_opciones_sin_lectura")
 	await _click(options.get_primary_button())
@@ -143,6 +150,8 @@ func _walk_audio_from_pause() -> void:
 	var audio := _game.get_audio_settings()
 	_check(audio != null and audio.get_header().get_title() == "Ajustes de audio" and audio.get_difficulty_selector() == null,
 		"la pausa abre los ajustes de audio, sin dificultad")
+	var audio_right := audio.get_header().find_child("RightButton", true, false) as Button
+	_check(audio_right.disabled and audio_right.icon == null, "«Ajustes de audio» no muestra el botón de bocina en la cabecera")
 	_check_options_layout(audio, "ajustes de audio")
 	await _screenshot("auxiliar_06_ajustes_audio")
 	await _click(audio.get_music_switch())
@@ -158,6 +167,22 @@ func _walk_audio_from_pause() -> void:
 	await _choose(0)
 	_check(_round() == trivia_round and trivia_round.is_solved() and (_find(&"AudioButton") as Control).visible,
 		"el reto sigue igual y vuelve a ofrecer la lectura")
+	# El icono de bocina en la cabecera del reto abre el modal compacto de ajustes de audio.
+	var trivia_audio_btn := _round().get_header().get_right_extra_button()
+	_check(trivia_audio_btn.visible and trivia_audio_btn.icon == ScreenSound.SOUND_ON_ICON,
+		"el reto muestra el botón de bocina en la esquina superior derecha")
+	await _click(trivia_audio_btn)
+	var modal := _game.get_audio_modal()
+	_check(modal.is_open() and _session().process_mode == Node.PROCESS_MODE_DISABLED,
+		"la bocina del reto abre el modal compacto y detiene el reto")
+	await _click(modal.get_voice_switch())
+	_check(not PromptNarrator.is_enabled and not (_find(&"AudioButton") as Control).visible,
+		"el modal del reto actualiza la lectura en voz alta al instante")
+	await _click(modal.get_voice_switch())
+	await _wait(AudioSettingsModal.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(modal.get_close_button())
+	_check(not modal.is_open() and _session().process_mode == Node.PROCESS_MODE_INHERIT
+		and (_find(&"AudioButton") as Control).visible, "cerrar el modal reanuda el reto")
 
 
 func _walk_exit() -> void:
@@ -245,4 +270,4 @@ func _check_dialog(context: String, texts: Array) -> void:
 
 
 func _is_muted() -> bool:
-	return AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Master"))
+	return AudioServer.is_bus_mute(AudioServer.get_bus_index(&"SFX"))

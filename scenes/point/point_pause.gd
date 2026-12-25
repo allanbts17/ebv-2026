@@ -102,6 +102,7 @@ func _open_audio_settings() -> void:
 
 func _return_to_pause() -> void:
 	close_audio_settings()
+	_session.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	_session.get_round().refresh_voice()
 	_tap_shield.block_for()
 	_show_pause()

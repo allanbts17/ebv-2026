@@ -9,7 +9,7 @@ signal level_requested(level_index: int)
 signal notebook_requested
 signal score_requested
 signal letter_requested
-signal sound_toggled
+signal audio_settings_requested
 
 const BOOK_ICON: Texture2D = preload("res://assets/ui/rewards/book.png")
 const STAR_ICON: Texture2D = preload("res://assets/ui/rewards/star-pickup.png")
@@ -36,7 +36,7 @@ var _sound_enabled: bool = true
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver al inicio")
 	_header.left_pressed.connect(back_requested.emit)
-	_header.right_pressed.connect(sound_toggled.emit)
+	_header.right_pressed.connect(audio_settings_requested.emit)
 	ScreenSound.style_progress(_header)
 	_notebook_button.set_look(FooterAction.Look.BLUE)
 	_notebook_button.set_icon_texture(BOOK_ICON)

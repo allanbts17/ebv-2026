@@ -7,7 +7,7 @@ extends VBoxContainer
 signal back_requested
 signal point_requested(point_index: int)
 signal seal_requested
-signal sound_toggled
+signal audio_settings_requested
 
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PADLOCK_ICON: Texture2D = preload("res://assets/ui/rewards/padlock.png")
@@ -27,7 +27,7 @@ var _ambience: ZoneAmbience
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver al mapa")
 	_header.left_pressed.connect(back_requested.emit)
-	_header.right_pressed.connect(sound_toggled.emit)
+	_header.right_pressed.connect(audio_settings_requested.emit)
 	ScreenSound.style_progress(_header)
 	_seal_button.pressed.connect(seal_requested.emit)
 	_play_button.set_look(FooterAction.Look.GOLD)

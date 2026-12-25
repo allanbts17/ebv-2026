@@ -511,21 +511,44 @@ func _walk_wide() -> void:
 func _walk_sound() -> void:
 	_game.show_title()
 	await _wait_shield()
+	var sfx := AudioServer.get_bus_index(&"SFX")
+	var music := AudioServer.get_bus_index(&"Music")
+	var voice := AudioServer.get_bus_index(&"Voice")
 	var master := AudioServer.get_bus_index(&"Master")
-	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el sonido empieza activado")
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(sfx), "el sonido empieza activado")
 	var sound := _find(&"SoundButton") as Button
 	await _click(sound)
-	_check(not _game.get_settings().sound_enabled and AudioServer.is_bus_mute(master), "el botón de sonido silencia el juego")
-	_check(sound.icon == ScreenSound.SOUND_OFF_ICON, "el botón muestra el sonido desactivado")
+	var modal := _game.get_audio_modal()
+	_check(modal.is_open(), "el botón de bocina abre el modal de ajustes de audio")
+	await _click(modal.get_sound_switch())
+	_check(not _game.get_settings().sound_enabled and AudioServer.is_bus_mute(sfx)
+		and not AudioServer.is_bus_mute(master) and not AudioServer.is_bus_mute(music)
+		and not AudioServer.is_bus_mute(voice), "«Sonidos» silencia solo los efectos de sonido")
+	_check(sound.icon == ScreenSound.SOUND_ON_ICON, "la bocina sigue activa mientras haya música o lectura")
+	await _click(modal.get_music_switch())
+	await _click(modal.get_voice_switch())
+	_check(AudioServer.is_bus_mute(music) and AudioServer.is_bus_mute(voice) and sound.icon == ScreenSound.SOUND_OFF_ICON,
+		"al apagar los tres canales la bocina muestra silencio")
 	_check(not GameSettings.load_from(_settings_path()).sound_enabled, "el ajuste de sonido se guarda")
+	await _wait(AudioSettingsModal.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(modal.get_close_button())
+	_check(not modal.is_open(), "«Listo» cierra el modal de audio")
 	await _click(_find(&"PlayButton") as Control)
 	var right := _map().get_header().find_child("RightButton", true, false) as Button
-	_check(right.icon == ScreenSound.SOUND_OFF_ICON, "el mapa muestra el mismo ajuste de sonido")
+	_check(right.icon == ScreenSound.SOUND_OFF_ICON, "el mapa muestra el mismo estado de audio")
 	await _reopen_game()
 	_check(not _game.get_settings().sound_enabled and (_find(&"SoundButton") as Button).icon == ScreenSound.SOUND_OFF_ICON,
-		"el ajuste de sonido sigue tras cerrar el juego")
+		"el ajuste de audio sigue tras cerrar el juego")
 	await _click(_find(&"SoundButton") as Control)
-	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el botón vuelve a activar el sonido")
+	modal = _game.get_audio_modal()
+	await _click(modal.get_sound_switch())
+	await _click(modal.get_music_switch())
+	await _click(modal.get_voice_switch())
+	await _wait(AudioSettingsModal.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(modal.get_close_button())
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(sfx)
+		and not AudioServer.is_bus_mute(music) and not AudioServer.is_bus_mute(voice),
+		"el modal vuelve a activar los tres canales de audio")
 
 
 func _row_seals(notebook: NotebookScreen) -> Array:

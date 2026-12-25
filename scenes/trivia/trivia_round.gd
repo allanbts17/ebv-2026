@@ -11,6 +11,7 @@ extends VBoxContainer
 
 signal completed(used_help: bool)
 signal back_requested
+signal audio_settings_requested
 ## Cada error y cada «Ver ayuda», para el puntaje. «Reiniciar» no los deshace.
 signal mistake_made
 signal help_used
@@ -53,6 +54,8 @@ var _finish_tween: Tween
 var _caption: String = ""
 var _exercise_index: int = 0
 var _exercise_total: int = 1
+var _sound_enabled: bool = true
+var _shows_audio_action: bool = false
 
 @onready var _header: ScreenHeader = %Header
 @onready var _prompt_label: Label = %PromptLabel
@@ -68,6 +71,9 @@ func _ready() -> void:
 	_header.set_right_action(RESET_ICON, "Reiniciar reto")
 	_header.left_pressed.connect(back_requested.emit)
 	_header.right_pressed.connect(restart)
+	_header.right_extra_pressed.connect(audio_settings_requested.emit)
+	if _shows_audio_action:
+		ScreenSound.show_on_header_extra(_header, _sound_enabled)
 	_help_button.pressed.connect(_on_help_pressed)
 	_primary_button.pressed.connect(_on_primary_pressed)
 	_audio_button.pressed.connect(_on_audio_pressed)
@@ -87,6 +93,18 @@ func set_context(caption: String, exercise_index: int, exercise_total: int) -> v
 ## El botón de la cabecera abre la pausa en lugar de salir (sigue avisando `back_requested`).
 func show_pause_action() -> void:
 	_header.set_left_action(PAUSE_ICON, "Pausa")
+
+
+## Muestra el botón de ajustes de audio en la esquina superior derecha de la cabecera.
+func set_sound_enabled(is_enabled: bool) -> void:
+	_sound_enabled = is_enabled
+	_shows_audio_action = true
+	if is_node_ready():
+		ScreenSound.show_on_header_extra(_header, is_enabled)
+
+
+func get_header() -> ScreenHeader:
+	return _header
 
 
 func show_clock(clock: SandClock) -> void:
