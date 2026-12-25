@@ -20,7 +20,8 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Normal, 10–14 años) 
 
 ## Tiempo y puntuación
 - **Reloj por desafío:** suma el tiempo de sus retos según el formato y el modo; Fácil siempre da más que Normal. Se ve como reloj de arena con los segundos que quedan y avisa en los últimos 15.
-- **Cuándo se detiene:** en la pausa, durante la lectura automática de la consigna y mientras se lee la explicación del acierto.
+- **Cuándo empieza:** en cada reto, al terminar la lectura automática de la consigna o cuando el niño toca el reto para jugar, lo que ocurra primero. Sin lectura en voz alta, solo empieza con ese toque.
+- **Cuándo se detiene:** en la pausa y mientras se lee la explicación del acierto.
 - **Tiempo agotado:** se repite el desafío desde el primer reto, con un 25 % más de tiempo cada vez. Un desafío ya completado no se pierde.
 - **Puntos por reto:** 100 sin errores, 70 con un error, 50 con dos o más y 30 con «Ver ayuda». Sin errores ni ayuda se suma un premio por rapidez de hasta 50.
 - **Sin trucos:** «Reiniciar» no borra los errores, y salir del desafío conserva el tiempo y los errores.

@@ -102,7 +102,7 @@ func _walk_hard_mode() -> void:
 	var puzzle := _exercise() as JigsawExerciseData
 	_check(puzzle != null and puzzle.columns == 3, "el modo Normal abre su variante")
 	_check(_lab.get_session().get_run().time_limit == _rules.get_exercise_seconds(puzzle, Difficulty.SENIOR), "con el tiempo del modo Normal")
-	_check(not _round().auto_narrate and not _round().shows_hint and not _round().with_clues, "y sin apoyos")
+	_check(_round().auto_narrate and not _round().shows_hint and not _round().with_clues, "lee la consigna, pero sin apoyos")
 	await _screenshot("lab_06_reto")
 	await _leave()
 	_check(_is_catalog_visible(), "la pausa permite volver al laboratorio")

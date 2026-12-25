@@ -138,3 +138,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Resultado.** Cuando la ventana es más ancha que el paisaje, sus extremos se desvanecen hacia el papel en lugar de continuar en espejo, también en la portada. Nubes, aves y viento se limitan al paisaje visible y se desvanecen con la misma curva (`map_sky_fade.gdshader`). En celular y tableta vertical no cambia nada.
 - **Decisión de Allan.** Prefirió el desvanecido a la simetría del espejo, y que las aves vuelen solo sobre el mapa visible.
 - **Verificación.** 40 de 40 suites. Capturas de la portada y los seis mapas en 768 × 1024, 1024 × 768, 1360 × 853, 1920 × 1080 y 1900 × 534. Sin probar en web ni celular.
+
+## 2026-12-25 · El reloj empieza al jugar
+
+- **Resultado.** En cada reto, el reloj arranca al terminar la lectura de la consigna o con el primer toque sobre el reto, lo que ocurra primero. Sin lectura en voz alta, solo arranca con ese toque. El premio por rapidez se mide desde el mismo momento.
+- **Decisión de Allan.** Pidió que empezar a jugar inicie el tiempo aunque la lectura siga.
+- **Verificación.** `score_test` (con comprobaciones nuevas), `lab_game_test`, `new_action_flow_test`, `choice_flow_test` y `difficulty_test`. Sin probar en web ni celular.

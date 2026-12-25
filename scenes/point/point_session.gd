@@ -4,8 +4,8 @@ extends Control
 ## presenta un `TriviaRound`. El avance se registra y se guarda al pulsar «Continuar» tras
 ## resolver cada reto o al confirmar la salida con un reto resuelto.
 ## Si falla el guardado, permanece en la misma ronda. Repetir no modifica el progreso, solo puede
-## mejorar el puntaje. `PointRun` lleva el tiempo y los puntos: el reloj corre mientras se juega y se
-## detiene al leer la consigna, tras acertar y en la pausa. Si se acaba, el desafío vuelve a empezar.
+## mejorar el puntaje. `PointRun` lleva el tiempo y los puntos: el reloj de cada reto empieza al
+## terminar la lectura de la consigna o con el primer toque, y se detiene tras acertar y en la pausa. Si se acaba, el desafío vuelve a empezar.
 
 ## Se resolvió el último reto. `was_replay` indica que el desafío ya estaba completado.
 signal point_completed(was_replay: bool)
@@ -192,7 +192,7 @@ func _save_run() -> void:
 
 func _is_clock_running() -> bool:
 	return _run != null and _round != null and not _is_finished and not _transition_pending \
-			and _round.is_playable() and not _round.is_solved() and not _round.is_narrating() \
+			and _round.is_playable() and not _round.is_solved() and _round.has_started() \
 			and not (save_dialog != null and save_dialog.is_open())
 
 

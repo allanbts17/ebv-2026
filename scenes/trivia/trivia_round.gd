@@ -48,6 +48,8 @@ var _actions_changed_msec: int = -100000
 ## Lectura automática de la consigna en curso.
 var _is_narrating: bool = false
 var _narration_msec: int = 0
+## Terminó la lectura automática o el niño ya empezó a jugar. «Reiniciar» no lo deshace.
+var _has_started: bool = false
 ## Invalida las esperas pendientes al reiniciar.
 var _generation: int = 0
 var _finish_tween: Tween
@@ -144,6 +146,18 @@ func start(data: TriviaExerciseData) -> void:
 		_narration_msec = Time.get_ticks_msec()
 
 
+## El primer toque sobre el reto cuenta como empezar a jugar, aunque el formato no avise
+## `interacted` en ese momento. Se mira aquí porque cada vista consume sus propios toques.
+func _input(event: InputEvent) -> void:
+	var button := event as InputEventMouseButton
+	if _has_started or _view == null or button == null or not button.pressed \
+			or button.button_index != MOUSE_BUTTON_LEFT or TapShield.is_any_blocking(get_tree()):
+		return
+	var local := _exercise_holder.make_input_local(button) as InputEventMouseButton
+	if Rect2(Vector2.ZERO, _exercise_holder.size).has_point(local.position):
+		_has_started = true
+
+
 func restart() -> void:
 	if _view == null:
 		return
@@ -179,12 +193,20 @@ func is_playable() -> bool:
 	return _view != null
 
 
-## Se está leyendo la consigna al empezar: el tiempo aún no corre. Escucharla otra vez con el botón
-## no lo detiene.
+## El tiempo ya puede correr: el niño tocó el reto o terminó la lectura automática, lo que ocurra
+## primero. Sin lectura en voz alta, solo cuenta el toque.
+func has_started() -> bool:
+	is_narrating()
+	return _has_started
+
+
+## Se está leyendo la consigna al empezar. Escucharla otra vez con el botón no cuenta.
 func is_narrating() -> bool:
 	if _is_narrating:
 		var msec := Time.get_ticks_msec() - _narration_msec
 		_is_narrating = msec < NARRATION_START_MSEC or (msec < NARRATION_MAX_MSEC and PromptNarrator.is_speaking())
+		if not _is_narrating and PromptNarrator.is_enabled:
+			_has_started = true
 	return _is_narrating
 
 
@@ -217,6 +239,7 @@ func _replace_view(new_view: TriviaExerciseView) -> void:
 func _on_answered(is_correct: bool) -> void:
 	if _is_solved:
 		return
+	_has_started = true
 	_mark_input_guard()
 	if is_correct:
 		_is_solved = true
@@ -252,6 +275,7 @@ func _resume_after_guard() -> void:
 
 
 func _on_interacted() -> void:
+	_has_started = true
 	if _feedback.state == TriviaFeedback.State.WRONG:
 		_feedback.show_neutral(_view.get_intro_message())
 	_refresh_actions()
@@ -260,6 +284,7 @@ func _on_interacted() -> void:
 func _on_help_pressed() -> void:
 	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
+	_has_started = true
 	_used_help = true
 	AudioManager.play_sfx(&"help_used")
 	help_used.emit()
