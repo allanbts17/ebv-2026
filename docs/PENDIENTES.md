@@ -70,7 +70,7 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, guardado, uso sin conexión y todos los formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
-- [ ] Al compartir el juego: `GameSettings.DEBUG_OPTION` en `false` (también oculta «Laboratorios»), volver a excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA), exportar y publicar. Por ahora sigue en `true` por decisión de Allan.
+- [ ] Si algún día se retira el modo debug: `GameSettings.DEBUG_OPTION` en `false` (también oculta «Laboratorios»), excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA), exportar y publicar. Por decisión de Allan, el juego se comparte con la opción visible y desactivada por defecto.
 
 ## Propuestas sin confirmar
 

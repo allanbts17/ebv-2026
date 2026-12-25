@@ -53,7 +53,7 @@ El avance se guarda en cada dispositivo y navegador; borrar los datos del sitio 
 
 ## Piezas
 
-- `export_presets.cfg`: perfiles «Web» y «PWA», sin hilos. Excluyen pruebas, documentación y expedición de prueba. Los laboratorios van incluidos mientras `DEBUG_OPTION` esté activo; hay que excluirlos al compartir el juego (ver `PENDIENTES.md`).
+- `export_presets.cfg`: perfiles «Web» y «PWA», sin hilos. Excluyen pruebas, documentación y expedición de prueba. Los laboratorios van incluidos mientras `DEBUG_OPTION` esté activo, también al compartir el juego (ver `PENDIENTES.md`).
 - `web/pagina-juego.html`: pantalla de carga. En la PWA guarda el motor y los datos desde la primera visita (Godot lo hace en la segunda).
 - `web/sin-conexion.html`: aviso si se abre sin conexión antes de completar la descarga.
 - `web/icono-*.png`, `assets/branding/icono.png`, `assets/branding/pantalla-carga.png`: iconos con el Arca y logo de portada.

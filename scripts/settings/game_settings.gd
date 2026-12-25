@@ -5,7 +5,7 @@ extends RefCounted
 ## exclusivamente su canal: «Sonidos» silencia el bus SFX, «Música» silencia Music y «Lectura en
 ## voz alta» controla el bus Voice y la lectura del sistema (`PromptNarrator`).
 
-## Muestra «Modo debug» en «Opciones». PONER EN FALSE ANTES DE COMPARTIR EL JUEGO: también apaga el
+## Muestra «Modo debug» en «Opciones». Se comparte visible, pero apagado por defecto (`debug_enabled`). En false también apaga el
 ## modo en los dispositivos que lo dejaron activado.
 const DEBUG_OPTION := true
 
