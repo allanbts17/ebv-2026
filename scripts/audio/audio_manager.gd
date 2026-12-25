@@ -55,15 +55,24 @@ func _notification(what: int) -> void:
 			_music_player.stream_paused = false
 
 
-## `pitch_jitter` varía un poco el tono para que un sonido repetido no canse.
-func play_sfx(id: StringName, pitch_jitter: float = 0.04, pitch: float = 1.0) -> void:
+## Solo estos sonidos no musicales reciben una variación mínima de tono para no cansar al repetirse.
+const FOLEY_IDS: Array[StringName] = [
+	&"ui_tap", &"sand_brush", &"card_flip", &"page_turn", &"stamp_hit", &"tile_rotate", &"score_tick",
+]
+const FOLEY_JITTER := 0.015
+
+
+## Tono firme por defecto (`pitch_jitter = 0.0`) para que los efectos musicales no suenen desafinados.
+## Si no se indica `pitch_jitter` y el sonido es foley repetitivo, aplica una variación mínima.
+func play_sfx(id: StringName, pitch_jitter: float = -1.0, pitch: float = 1.0) -> void:
 	var stream := _load_stream(SFX_PATH % id)
 	if stream == null:
 		return
+	var jitter := FOLEY_JITTER if (pitch_jitter < 0.0 and id in FOLEY_IDS) else maxf(pitch_jitter, 0.0)
 	var player := _sfx_players[_next_player]
 	_next_player = (_next_player + 1) % SFX_PLAYERS
 	player.stream = stream
-	player.pitch_scale = pitch * randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter)
+	player.pitch_scale = pitch * (randf_range(1.0 - jitter, 1.0 + jitter) if jitter > 0.0 else 1.0)
 	player.play()
 
 
