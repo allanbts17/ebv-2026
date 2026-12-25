@@ -250,7 +250,7 @@ func _check_game_maps() -> void:
 	_game.expedition = expedition
 	add_child(_game)
 	await _frames()
-	for viewport: Vector2i in [PORTRAIT_SIZE, WIDE_SIZE]:
+	for viewport: Vector2i in [PORTRAIT_SIZE, Vector2i(768, 1024), WIDE_SIZE]:
 		await _resize_window(viewport)
 		_game.show_map()
 		await _frames(4)
@@ -318,17 +318,27 @@ func _put_cloud_on_edge(layer: MapAmbientLayer) -> void:
 	right.fraction = Vector2(cloud.fraction.x + (layer.get_parent() as Control).size.x / sky.size.x, 0.5)
 
 
-## En pantalla ancha, un solo cielo cubre el mapa y el paisaje lateral, sin capturar toques.
+## Un solo cielo cubre el mapa y su paisaje lateral, sin capturar toques. Si la ventana es más
+## ancha que el paisaje, el cielo termina con él y se desvanece igual.
 func _check_sides(layer: MapAmbientLayer, viewport: Vector2i) -> void:
 	var board := layer.get_parent() as ImageBoard
 	var window := board.get_viewport_rect().size
 	var area := layer.get_global_rect()
-	_check(absf(area.position.x) < 1.0 and absf(area.end.x - window.x) < 1.0
+	var shown := board.get_shown_rect()
+	shown.position += board.global_position
+	var reach := ImageBoard.get_side_reach(board.get_side_extension(), shown)
+	_check(absf(area.position.x - maxf(0.0, shown.position.x - reach)) < 1.0
+		and absf(area.end.x - minf(window.x, shown.end.x + reach)) < 1.0
 		and absf(area.size.y - board.size.y) < 1.0 and layer.mouse_filter == Control.MOUSE_FILTER_IGNORE,
-		"%s: el cielo llega a los bordes de la ventana" % viewport)
-	_check(layer.clip_contents and not board.clip_contents and layer.reaches_window,
+		"%s: el cielo cubre el paisaje visible y no pasa de él" % viewport)
+	_check(layer.get_sky_rect().position.x >= -0.1 and layer.get_sky_rect().end.x <= layer.size.x + 0.1,
+		"%s: nubes, aves y viento se quedan sobre el paisaje" % viewport)
+	_check(layer.clip_contents and not board.clip_contents and layer.covers_landscape,
 		"%s: el cielo se recorta una sola vez, sin unión en el borde del tablero" % viewport)
 	var landscape := (_game.find_child("MapLandscape", true, false) as ColorRect).material as ShaderMaterial
+	var feather: float = landscape.get_shader_parameter("feather")
+	_check((feather > 0.0) == (shown.position.x > reach + 0.01) and absf(layer.get_side_feather() - feather) < 0.5,
+		"%s: los lados y el cielo se desvanecen juntos, solo si sobra pantalla" % viewport)
 	var watery := board.get_water_layer().visible
 	_check(landscape.get_shader_parameter("has_water") == watery
 		and (not watery or is_equal_approx(landscape.get_shader_parameter("phase"), board.get_water_layer().get_phase())),

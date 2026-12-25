@@ -110,7 +110,7 @@ func _update_landscape() -> void:
 	ImageBoard.setup_landscape(_landscape_material, extension, _landscape.size,
 			Rect2(shown.position - global_position - _landscape.position, shown.size))
 	_landscape.show()
-	# El cielo del mapa llega a los bordes de la ventana, aunque el tablero no cambie de tamaño.
+	# El cielo del mapa cubre también el paisaje, aunque el tablero no cambie de tamaño.
 	if is_instance_valid(_board):
 		_board.queue_sort()
 

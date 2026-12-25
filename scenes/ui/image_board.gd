@@ -16,6 +16,9 @@ const PANORAMA_PATH := "res://assets/mapa/panoramas/"
 ## del original: ahí va la unión con el paisaje lateral (`BAND` de `tools/generar_panoramas.py`).
 ## Entre x e y aparece el original, donde los dos son iguales y el fundido no se nota.
 const SEAM_BAND := Vector2(140.0 / 756.0, 160.0 / 756.0)
+## Ancho máximo del desvanecido hacia el papel en cada extremo del panorama, en pantallas más
+## anchas que él.
+const SIDE_FEATHER := 220.0
 const EXTENSION_SHADER = preload("res://scenes/ui/map_extension.gdshader")
 
 var _extension_layer: ColorRect
@@ -105,10 +108,10 @@ func set_external_landscape(enabled: bool) -> void:
 	if _extension_layer != null:
 		_extension_layer.visible = _extension != null and not enabled
 	if _ambient != null:
-		# El cielo sale del tablero hasta los bordes de la ventana y se recorta él mismo.
+		# El cielo sale del tablero hasta donde llega el paisaje y se recorta él mismo.
 		clip_contents = not enabled
 		_ambient.clip_contents = enabled
-		_ambient.reaches_window = enabled
+		_ambient.covers_landscape = enabled
 		queue_sort()
 
 
@@ -131,6 +134,19 @@ func get_guide_layer() -> MapGuideLayer:
 	return _guides
 
 
+## Lo que el panorama cubre a cada lado del mapa `core`.
+static func get_side_reach(panorama: Texture2D, core: Rect2) -> float:
+	return maxf(0.0, (core.size.y * panorama.get_size().aspect() - core.size.x) * 0.5)
+
+
+## Ancho del desvanecido en los extremos del panorama. Es 0 mientras cubra `layer_width` y crece
+## poco a poco cuando la pantalla lo supera, para que no aparezca de golpe.
+static func get_side_feather(panorama: Texture2D, layer_width: float, core: Rect2) -> float:
+	var reach := get_side_reach(panorama, core)
+	var gap := maxf(core.position.x, layer_width - core.end.x)
+	return clampf((gap - reach) * 4.0, 0.0, minf(SIDE_FEATHER, reach))
+
+
 ## Prepara `material` (`EXTENSION_SHADER`) para pintar `panorama` en una capa de `layer_size`, con
 ## el mapa en `core`.
 static func setup_landscape(material: ShaderMaterial, panorama: Texture2D, layer_size: Vector2, core: Rect2) -> void:
@@ -139,6 +155,7 @@ static func setup_landscape(material: ShaderMaterial, panorama: Texture2D, layer
 	material.set_shader_parameter("board_size", layer_size)
 	material.set_shader_parameter("core_position", core.position)
 	material.set_shader_parameter("core_size", core.size)
+	material.set_shader_parameter("feather", get_side_feather(panorama, layer_size.x, core))
 	var mask := MapWaterLayer.panorama_mask_for(panorama)
 	material.set_shader_parameter("water_mask", mask)
 	material.set_shader_parameter("has_water", mask != null)
@@ -230,12 +247,22 @@ func _layout_children() -> void:
 		_water.set_edge_fade(get_seam_fade())
 	if _ambient != null:
 		var sky := Rect2(Vector2.ZERO, size)
+		var feather := 0.0
 		if _external_landscape:
-			var left := minf(-global_position.x, 0.0)
-			sky.position.x = left
-			sky.size.x = maxf(get_viewport_rect().size.x - global_position.x, size.x) - left
+			var window_width := get_viewport_rect().size.x
+			sky.position.x = minf(-global_position.x, 0.0)
+			sky.end.x = maxf(window_width - global_position.x, size.x)
+			if _extension != null:
+				# Nada vuela sobre el papel: el cielo termina donde termina el paisaje.
+				var core := Rect2(shown.position + global_position, shown.size)
+				feather = get_side_feather(_extension, window_width, core)
+				if feather > 0.0:
+					var reach := get_side_reach(_extension, shown)
+					sky.position.x = maxf(sky.position.x, shown.position.x - reach)
+					sky.end.x = minf(sky.end.x, shown.end.x + reach)
 		fit_child_in_rect(_ambient, sky)
 		_ambient.set_map_rect(Rect2(shown.position - sky.position, shown.size))
+		_ambient.set_side_feather(feather)
 	for node in get_children():
 		var child := node as Control
 		if child == null or not child.visible or not child.has_meta(META_ANCHOR):

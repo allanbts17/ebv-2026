@@ -6,14 +6,16 @@ extends Control
 ## espaciadas. Es solo decorativa: no recibe toques y la dibuja `_draw()`. `ImageBoard` la crea en
 ## los tableros con `map_frame`, del tamaño del tablero, encima del agua y debajo de Sofía, Mateo,
 ## medallones y etiquetas. Con «Menos movimiento» las nubes se quedan quietas y no salen aves,
-## viento ni arena. En pantalla ancha, `ImageBoard` la extiende hasta los bordes de la ventana, así
-## que nubes, aves y viento cruzan del mapa al paisaje lateral sin uniones.
+## viento ni arena. En pantalla ancha, `ImageBoard` la extiende sobre todo el paisaje, así
+## que nubes, aves y viento cruzan del mapa al paisaje lateral sin uniones,
+## y se desvanecen con él si termina antes que la ventana.
 
 enum Weather { CLOUDS, DESERT_WIND }
 
 ## Mapas sin nubes, con viento y arena.
 const DESERT_MAPS: PackedStringArray = ["mapa-santuario.webp"]
 
+const FADE_SHADER = preload("res://scenes/ui/map_sky_fade.gdshader")
 const CLOUD_TEXTURES: Array[Texture2D] = [
 	preload("res://assets/mapa/ambiente/nube-1.webp"),
 	preload("res://assets/mapa/ambiente/nube-2.webp"),
@@ -120,10 +122,10 @@ class Mote:
 	var phase: float
 
 
-## Con el paisaje lateral a todo el ancho, el cielo llega hasta los bordes de la ventana.
-var reaches_window: bool = false:
+## Con paisaje lateral, el cielo ocupa toda la capa, que `ImageBoard` extiende sobre él.
+var covers_landscape: bool = false:
 	set(value):
-		reaches_window = value
+		covers_landscape = value
 		queue_redraw()
 
 ## Nubes o viento del desierto; lo elige `ImageBoard` según la ilustración (`weather_for`).
@@ -173,15 +175,32 @@ func set_map_rect(rect: Rect2) -> void:
 		queue_redraw()
 
 
-## Zona del cielo: la ilustración visible y, en pantalla ancha, hasta los bordes de la ventana.
+## Zona del cielo: la ilustración visible y, si lo hay, su paisaje lateral.
 func get_sky_rect() -> Rect2:
 	var area := _map_rect if _map_rect.has_area() else Rect2(Vector2.ZERO, size)
-	if reaches_window and is_inside_tree():
-		var left := -get_global_rect().position.x
-		var right := left + get_viewport_rect().size.x
-		var start := minf(left, area.position.x)
-		area = Rect2(start, area.position.y, maxf(right, area.end.x) - start, area.size.y)
+	if covers_landscape:
+		area = Rect2(0.0, area.position.y, size.x, area.size.y)
 	return area
+
+
+## Desvanece el cielo en sus extremos, `feather` unidades hacia dentro; 0, sin desvanecido.
+func set_side_feather(feather: float) -> void:
+	if feather <= 0.0:
+		material = null
+		return
+	if material == null:
+		material = ShaderMaterial.new()
+		(material as ShaderMaterial).shader = FADE_SHADER
+	var window_width := get_viewport_rect().size.x
+	var area := get_global_rect()
+	(material as ShaderMaterial).set_shader_parameter("ends", Vector2(area.position.x, area.end.x) / window_width)
+	(material as ShaderMaterial).set_shader_parameter("feather", feather / window_width)
+
+
+func get_side_feather() -> float:
+	if material == null:
+		return 0.0
+	return float((material as ShaderMaterial).get_shader_parameter("feather")) * get_viewport_rect().size.x
 
 
 func get_cloud_count() -> int:

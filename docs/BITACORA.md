@@ -132,3 +132,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Pidió quitar los cortes en todos los tamaños, también en escritorio, y conservar nubes, viento y agua.
 - **Criterios.** Los mapas y las extensiones originales no cambian. Junto al borde del mapa se ve el panorama; en vertical, sin lados, se ve el original completo. Esta entrada reemplaza lo dicho antes sobre `EXTENSION_SKIP` y el fundido de 14 px.
 - **Verificación.** 40 de 40 suites, 4288 comprobaciones. Capturas de la portada y los seis mapas en 390 × 844, 554 × 748, 768 × 1024, 1366 × 768, 1720 × 720, 1920 × 1080 y 1900 × 534. Sin probar en web ni celular.
+
+## 2026-12-25 · Lados desvanecidos en pantallas grandes
+
+- **Resultado.** Cuando la ventana es más ancha que el paisaje, sus extremos se desvanecen hacia el papel en lugar de continuar en espejo, también en la portada. Nubes, aves y viento se limitan al paisaje visible y se desvanecen con la misma curva (`map_sky_fade.gdshader`). En celular y tableta vertical no cambia nada.
+- **Decisión de Allan.** Prefirió el desvanecido a la simetría del espejo, y que las aves vuelen solo sobre el mapa visible.
+- **Verificación.** 40 de 40 suites. Capturas de la portada y los seis mapas en 768 × 1024, 1024 × 768, 1360 × 853, 1920 × 1080 y 1900 × 534. Sin probar en web ni celular.
