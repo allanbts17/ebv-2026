@@ -1,14 +1,14 @@
 class_name GameFlow
 extends Control
-## Recorrido del juego: portada → mapa general → vista de nivel → zona desafío → «¡Zona desafío completada!»,
-## y al completar un nivel la entrega de su Sello de Valor → «¡Nuevo nivel!» o, con todos los
+## Recorrido del juego: portada → mapa general → vista de zona → desafío → «¡Desafío completado!»,
+## y al completar una zona la entrega de su Sello de Valor → «¡Nueva zona!» o, con todos los
 ## sellos, «¡Los cinco sellos!». Con ellos, la Carta Sellada → su mensaje → «¡Expedición
 ## completada!»; abierta la carta, su mensaje se vuelve a ver desde el cuaderno y el mapa. El
 ## cuaderno se abre desde el mapa y desde las recompensas.
 ## GameProfile gestiona los ajustes y el avance separado por dificultad y modo debug.
 ## PointSession confirma cada reto; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
-## de la zona desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
+## del desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
 ## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
@@ -138,7 +138,7 @@ func show_map() -> void:
 	_play_dialogue(DialogueCatalog.INTRO)
 
 
-## Abre la vista de un nivel desbloqueado.
+## Abre la vista de una zona desbloqueada.
 func show_level(level_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
@@ -152,12 +152,12 @@ func show_level(level_index: int) -> void:
 	view.point_requested.connect(_on_point_requested)
 	view.seal_requested.connect(_on_seal_requested)
 	view.sound_toggled.connect(_toggle_sound)
-	# Un avance anterior a los diálogos puede tener el nivel ya completado: no se presenta de nuevo.
+	# Un avance anterior a los diálogos puede tener la zona ya completada: no se presenta de nuevo.
 	if not _profile.progress.is_level_completed(_current_level()):
 		_play_dialogue(DialogueCatalog.level_start_id(_current_level()))
 
 
-## Juega una zona desafío desbloqueada del nivel abierto.
+## Juega un desafío desbloqueado de la zona abierta.
 func open_point(point_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
@@ -174,29 +174,24 @@ func open_point(point_index: int) -> void:
 		session.add_child(DEBUG_SKIP_SCENE.instantiate())
 
 
-## «¡Zona desafío completada!» tras el último reto de la zona desafío abierta, también al repetirla.
+## «¡Desafío completado!» tras el último reto del desafío abierto, también al repetirlo.
 ## Sin `result` no muestra el puntaje.
 func show_point_complete(result: PointResult = null) -> void:
 	var level := _current_level()
 	var next_step := PointCompleteScreen.NextStep.LEVEL
 	if _profile.progress.is_seal_pending(level):
 		next_step = PointCompleteScreen.NextStep.SEAL
-	elif _profile.progress.get_next_point(level) != -1:
-		next_step = PointCompleteScreen.NextStep.NEXT_POINT
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
 	screen.show_result(level, _point_index, _profile.progress, next_step, result)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
-	match next_step:
-		PointCompleteScreen.NextStep.SEAL:
-			screen.primary_pressed.connect(show_level_complete)
-		PointCompleteScreen.NextStep.NEXT_POINT:
-			screen.primary_pressed.connect(open_point.bind(_profile.progress.get_next_point(level)))
-		PointCompleteScreen.NextStep.LEVEL:
-			screen.primary_pressed.connect(show_level.bind(_level_index))
+	if next_step == PointCompleteScreen.NextStep.SEAL:
+		screen.primary_pressed.connect(show_level_complete)
+	else:
+		screen.primary_pressed.connect(show_level.bind(_level_index))
 
 
-## «¡Nivel completado!»: entrega el sello del nivel abierto y guarda que ya se entregó.
+## «¡Zona completada!»: entrega el sello de la zona abierta y guarda que ya se entregó.
 func show_level_complete() -> void:
 	if not _profile.deliver_seal(_current_level()):
 		ProgressSaveDialog.open(_dialog, show_level_complete, "Volver")
@@ -212,7 +207,7 @@ func show_level_complete() -> void:
 	_play_dialogue(DialogueCatalog.level_end_id(_current_level()))
 
 
-## «¡Nuevo nivel!»: anuncia el nivel que se acaba de desbloquear.
+## «¡Nueva zona!»: anuncia la zona que se acaba de desbloquear.
 func show_level_unlocked(level_index: int) -> void:
 	var screen := _open_reward(LEVEL_UNLOCKED_SCENE, Screen.LEVEL_UNLOCKED) as LevelUnlockedScreen
 	screen.show_unlocked(expedition, level_index, _profile.progress)
@@ -344,7 +339,7 @@ func _on_level_requested(level_index: int) -> void:
 		return
 	var previous := expedition.get_level(level_index - 1)
 	_dialog.open(expedition.get_level(level_index).title,
-			"Completa el nivel %d para desbloquear esta zona." % previous.number, "Volver al mapa", PADLOCK_IMAGE)
+			"Completa la zona %d para desbloquear esta zona." % previous.number, "Volver al mapa", PADLOCK_IMAGE)
 
 
 func _on_point_requested(point_index: int) -> void:
@@ -487,7 +482,7 @@ func _read_message_aloud() -> void:
 				"Entendido", SCROLL_IMAGE)
 
 
-## «Sello del nivel» y «¡Ver sello!» de la vista del nivel: sin completar el nivel explica qué
+## «Sello de la zona» y «¡Ver sello!» de la vista de la zona: sin completar la zona explica qué
 ## falta; con el sello sin entregar, lo entrega; ya entregado, lo muestra.
 func _on_seal_requested() -> void:
 	var level := _current_level()
@@ -496,12 +491,12 @@ func _on_seal_requested() -> void:
 	elif _profile.progress.has_seal(level):
 		_show_seal_details(_level_index)
 	else:
-		_dialog.open("Sello del nivel",
-				"Completa las %d zonas desafío para ganar el sello de %s." % [level.get_point_count(), level.title],
-				"Volver al nivel", PADLOCK_IMAGE)
+		_dialog.open("Sello de la zona",
+				"Completa los %d desafíos para ganar el sello de %s." % [level.get_point_count(), level.title],
+				"Volver a la zona", PADLOCK_IMAGE)
 
 
-## El sello de un nivel, o cómo conseguirlo si aún falta.
+## El sello de una zona, o cómo conseguirlo si aún falta.
 func _show_seal_details(level_index: int) -> void:
 	var level := expedition.get_level(level_index)
 	if not _profile.progress.has_seal(level):
