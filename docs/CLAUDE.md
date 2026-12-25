@@ -61,7 +61,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Usa el skill `a
 - **Sin sonido, antes que nada:** Allan trabaja en otras cosas mientras tanto. Abre siempre Godot con `--audio-driver Dummy` (pruebas, laboratorio, capturas o el juego) y el navegador con `--mute-audio`. No cambies para eso los ajustes de sonido del juego ni el volumen de la PC. Ese parámetro no calla la lectura en voz alta, que usa la voz del sistema. Solo se prueba con sonido si Allan lo pide.
 - Máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`, y usa un archivo de avance propio. Ver `tests/README.md`.
 - Prueba cada reto nuevo por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
-- Para revisar cualquier reto sin desbloquearlo, activa «Modo debug» en «Opciones», que ofrece también «Laboratorios» (`scenes/debug/labs_screen.gd`). Solo aparece con `GameSettings.DEBUG_OPTION`, que se queda en `true` al compartir el juego: cada persona lo activa si quiere y viene apagado por defecto.
+- Para revisar cualquier reto sin desbloquearlo, activa «Modo debug» en «Opciones», que ofrece también «Laboratorios» (`scenes/debug/labs_screen.gd`). Solo aparece con `GameSettings.DEBUG_OPTION` en `true`; ahora está en `false` por decisión de Allan y así debe compartirse el juego.
 
 ## Código y documentación
 
