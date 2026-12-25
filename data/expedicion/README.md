@@ -1,10 +1,10 @@
 # Expedición real
 
-Contenido definitivo de la EBV 2026: 5 niveles × 5 puntos × 3 ejercicios = **75 ejercicios**, según `docs/Planificacion_Trivias_EBV_2026.md`. `scenes/game/game.tscn` abre `expedicion.tres`.
+Contenido definitivo de la EBV 2026: 5 niveles × 5 zonas desafío × 3 retos = **75 retos**, según `docs/Planificacion_Trivias_EBV_2026.md`. `scenes/game/game.tscn` abre `expedicion.tres`.
 
-- `nivel_N/nN_pP_eE.tres`: un archivo por ejercicio, con el código del guion (`N1-P3-E1` → `n1_p3_e1`). Los dos modos usan el mismo. Para corregir un texto, edita ese archivo y el guion.
+- `nivel_N/nN_pP_eE.tres`: un archivo por reto, con el código del guion (`N1-P3-E1` → `n1_p3_e1`). Los dos modos usan el mismo. Para corregir un texto, edita ese archivo y el guion.
 - `*_facil.tres` y `*_reto.tres`: solo los 5 rompecabezas (4 o 9 piezas) y las 3 «Encuentra las diferencias» (3 o 5). **Comparten los textos: corrige los dos.**
-- `nivel_N_*.tres`: puntos, mapa, medallones y sello de cada nivel. `senior_points` son los puntos de Reto. Su `id` identifica el avance guardado: **no cambiarlo tras publicar**.
+- `nivel_N_*.tres`: zonas desafío, mapa, medallones y sello de cada nivel. `senior_points` son las zonas desafío del modo Normal. Su `id` identifica el avance guardado: **no cambiarlo tras publicar**.
 - **Orden de las opciones.** El juego las muestra como están guardadas; la posición de la correcta está repartida. `correct_index` debe seguir a su opción si se reordenan. Las tarjetas de «Inspector con sello» también salen en su orden, con los dos grupos mezclados.
 - **Zonas** (`target_areas`, `slot_areas`): fracciones de la imagen, de 0 a 1. Si dos objetivos se solapan, gana el más pequeño.
 - **«Flujo de agua».** `tiles` y `rotations` van por filas; `is_valid()` exige que haya camino y que no empiece resuelto. `goal_name` y `goal_image` definen la meta; sin dibujo es un árbol.

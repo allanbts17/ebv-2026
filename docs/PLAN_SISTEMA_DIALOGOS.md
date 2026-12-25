@@ -137,7 +137,7 @@ Se monta en `scenes/game/game.tscn` como capa superpuesta (encima de `%ScreenHos
 - **Voces ya creadas en ElevenLabs** (clave en `.env`, ignorada en `.gitignore`):
   - **Sofía:** `IGmG6mZrUhcmIvTWKzOt`
   - **Mateo:** `FEfe5XY3TEf192kvoMQ2`
-- **Orden estricto (según `docs/PENDIENTES.md`):** primero revisar y aprobar el texto de `docs/GUION_DIALOGOS.md` y el contenido de los 150 ejercicios; **después** generar los `.ogg` en lote para no desperdiciar créditos ni regrabar.
+- **Orden estricto (según `docs/PENDIENTES.md`):** primero revisar y aprobar el texto de `docs/GUION_DIALOGOS.md` y el contenido de los 150 retos; **después** generar los `.ogg` en lote para no desperdiciar créditos ni regrabar.
 
 ---
 

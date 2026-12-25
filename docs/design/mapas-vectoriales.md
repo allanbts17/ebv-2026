@@ -15,9 +15,9 @@ Fecha: 24-12-2026. Fuente de estilo: [Oasis aprobado por Allan](prototypes/oasis
 
 Allan pidió eliminar mesetas simétricas y curvas repetidas. Se volvieron a generar Cumbre de Piedra, Valle de las Aguas y mapa general utilizando sus anteriores versiones vectoriales y las ilustraciones originales como referencia de topografía. Se conservan los seis escenarios, el puente, la ruta continua, las zonas y el estilo vectorial moderado. Las imágenes previas permanecen en Git. Se reajustaron 10 anclas del Valle y la Cumbre; no se cambiaron las alturas del mapa general. La primera iteración del Valle tenía un corte junto a la cascada, corregido en la versión final. 
 
-## Anclas de los puntos
+## Anclas de las zonas desafío
 
-Coordenadas normalizadas (x, y) sobre la imagen visible — de punto 1 a 5, no sobre la ventana. Ajustadas según el sendero, el objetivo final y la distancia visual entre medallones.
+Coordenadas normalizadas (x, y) sobre la imagen visible — de zona desafío 1 a 5, no sobre la ventana. Ajustadas según el sendero, el objetivo final y la distancia visual entre medallones.
 
 | Nivel | P1 · P2 · P3 · P4 · P5 |
 |---|---|
@@ -38,4 +38,4 @@ El mapa general mantiene `map_heights = PackedFloat32Array(0.86, 0.7, 0.51, 0.31
 
 ## Siguiente
 
-Etapa 3: objetos, iconografía y recursos de ejercicios. Etapa 4: interfaz. Etapa 5: pulido, parpadeo y expresiones de exploradores.
+Etapa 3: objetos, iconografía y recursos de retos. Etapa 4: interfaz. Etapa 5: pulido, parpadeo y expresiones de exploradores.

@@ -45,7 +45,7 @@
   - Termina al clasificar toda la pila.
 - **Ayuda / Modo con pistas:** Resalta en dorado el sello correcto para la tarjeta actual.
 - **Datos del recurso (`.tres`):** `left_label`, `right_label`, `cards` (texto e imagen opcional) y `card_sides` (izquierda o derecha).
-- **Reutilización:** Aprovecha las 36 tarjetas ya ilustradas en `assets/trivias/tarjetas/` y reemplaza muy bien varios ejercicios de *Elige todas las que encajan* y *Escoge*.
+- **Reutilización:** Aprovecha las 36 tarjetas ya ilustradas en `assets/trivias/tarjetas/` y reemplaza muy bien varios retos de *Elige todas las que encajan* y *Escoge*.
 
 ---
 
@@ -191,4 +191,4 @@ Para ver resultados divertidos rápido y validar en el celular antes de hacer ca
 
 ## Decisiones pendientes antes de empezar a programar
 - [x] ~~Elegir las 2 o 3 primeras pruebas~~: las 9 están en el laboratorio desde el 2026-12-24, sección «Pruebas nuevas». Falta probarlas y pulirlas; de la excavación solo está la variante A.
-- [x] ~~Confirmar si la **dificultad** pasa a ser «Con pistas / Sin pistas»~~: sí, como modos Fácil y Reto sobre un banco de 75 ejercicios, integrado en los niveles el 2026-12-24.
+- [x] ~~Confirmar si la **dificultad** pasa a ser «Con pistas / Sin pistas»~~: sí, como modos Fácil y Normal sobre un banco de 75 retos, integrado en los niveles el 2026-12-24.

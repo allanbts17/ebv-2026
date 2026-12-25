@@ -2,11 +2,11 @@
 ## Informe para retomar el proyecto desde cualquier dispositivo
 
 ### Idea y recorrido
-Juego infantil de la Escuela Bíblica de Vacaciones 2026 para Android y navegador (PWA) desarrollado en **Godot 4 (GDScript tipado, 2D, Compatibility)**. Los niños son arqueólogos en una expedición de época bíblica con **cinco niveles**, cada uno con **5 puntos** y **3 ejercicios por punto**, con un solo banco de **75 ejercicios** y **dos modos por rango de edad**, cada uno con su propio progreso:
+Juego infantil de la Escuela Bíblica de Vacaciones 2026 para Android y navegador (PWA) desarrollado en **Godot 4 (GDScript tipado, 2D, Compatibility)**. Los niños son arqueólogos en una expedición de época bíblica con **cinco niveles**, cada uno con **5 zonas desafío** y **3 retos por zona desafío**, con un solo banco de **75 retos** y **dos modos por rango de edad**, cada uno con su propio progreso:
 - **Fácil (5–9 años, con pistas):** `progreso_junior.json`.
-- **Reto (10–14 años, sin pistas):** `progreso_senior.json`.
+- **Normal (10–14 años, sin pistas):** `progreso_senior.json`.
 
-Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cuaderno de campo. Al reunir los cinco sellos al llegar a **El Santuario**, el jugador desbloquea una **Carta Sellada** (colocando cada valor en su frase sobre Jesús) que revela el mensaje final de amor.
+Completar todas las zonas desafío de un nivel entrega un **Sello de Valor** para el cuaderno de campo. Al reunir los cinco sellos al llegar a **El Santuario**, el jugador desbloquea una **Carta Sellada** (colocando cada valor en su frase sobre Jesús) que revela el mensaje final de amor.
 
 ### Niveles de la expedición (Nombres definitivos)
 
@@ -18,7 +18,7 @@ Completar todos los puntos de un nivel entrega un **Sello de Valor** para el cua
 | 4 | **El Oasis Escondido** | La Vara de Aarón | **Servicio** | Números 17:1–10 | Rama florida |
 | 5 | **El Santuario** | El Maná | **Confianza** | Éxodo 16:4–32; Juan 6:35 | Canasta |
 
-### Los formatos de trivia
+### Los formatos de los retos
 Los niveles usan los 9 formatos dinámicos (canasta, burbujas, sello, linterna, excavación, memorama, candado, agua y rompecabezas), uno de cada uno por nivel, y 8 de estos 12 clásicos (todos menos 1, 2, 6 y 8):
 1. Escoge la mejor opción (`ChoiceExerciseData`)
 2. Pareo (`PairingExerciseData`)
@@ -31,17 +31,17 @@ Los niveles usan los 9 formatos dinámicos (canasta, burbujas, sello, linterna, 
 9. Completa la frase (`FillBlankExerciseData`)
 10. Cuenta y reparte (`CountShareExerciseData`)
 11. **¿Qué harías tú?** *(Nuevo — dilemas cotidianos con 2 o 3 acciones)*
-12. **Encuentra las diferencias** *(Nuevo — 3 diferencias en Fácil, 5 en Reto)*
+12. **Encuentra las diferencias** *(Nuevo — 3 diferencias en Fácil, 5 en Normal)*
 
-**Pista escrita:** `hint` se muestra al fallar en Fácil y se omite en Reto, que solo da un mensaje de ánimo.
+**Pista escrita:** `hint` se muestra al fallar en Fácil y se omite en Normal, que solo da un mensaje de ánimo.
 
 ### Documentación vigente en el repositorio
 - `docs/El cofre del tesoro - Reglas de trivia.md` — GDD actualizado (21 formatos, 2 modos, 5 zonas y desenlace de Carta Sellada).
-- `docs/Planificacion_Trivias_EBV_2026.md` — Guion completo de los **75 ejercicios** y textos de la Carta Sellada listos para `.tres`.
+- `docs/Planificacion_Trivias_EBV_2026.md` — Guion completo de los **75 retos** y textos de la Carta Sellada listos para `.tres`.
 - `docs/CLAUDE.md` — Instrucciones técnicas y hoja de ruta vigente para Claude Code.
 - `docs/BITACORA.md` — Historial de hitos verificados (Fases 1–7, formatos #11 y #12, dos dificultades y Carta Sellada completos).
 
 ### Próximo paso inmediato
-Los 75 ejercicios reales ya están cargados en `data/expedicion/`.
+Los 75 retos reales ya están cargados en `data/expedicion/`.
 
 La versión Web/PWA está publicada en https://ebv-2027.web.app. Lo que falta está en `docs/PENDIENTES.md`, en orden de trabajo.

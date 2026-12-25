@@ -16,7 +16,7 @@ Ilustraciones originales generadas por ImageGen para este proyecto usando la ref
 | Panes | 1: 12 panes en bandeja (reserva) | `exec-8fb64363-6245-41c1-86fe-c702044b2250.png` (1774x887) | `fc344d998349fd1db42faa4a945c0f3578d21a736b5aadd732eec8e5bd3368e9` |
 | Canasta | 1: canasta de dos minijuegos | `exec-8a8fd662-7852-49b7-890d-c19dd5677e96.png` (1448x1086) | `2ea79e5fed0848d820cec39e2bef04e87fd6c263e5193c81efa8a9f030f2a4bf` |
 
-Las 18 tarjetas ahora pesan 2.167.004 bytes frente a 34.220.637 bytes de los originales (94 % menos en archivos fuente, no una medición de descarga web); importación operativa 512 × 512 sin cambios de identificadores. De 83 ejercicios/variantes de los niveles se encontraron 17 tarjetas de objetos activas; la de panes no aparece en el banco vigente, pero se conserva y muestra doce piezas. No se modificaron respuestas ni datos de ejercicios.
+Las 18 tarjetas ahora pesan 2.167.004 bytes frente a 34.220.637 bytes de los originales (94 % menos en archivos fuente, no una medición de descarga web); importación operativa 512 × 512 sin cambios de identificadores. De 83 retos/variantes de los niveles se encontraron 17 tarjetas de objetos activas; la de panes no aparece en el banco vigente, pero se conserva y muestra doce piezas. No se modificaron respuestas ni datos de retos.
 
 Canasta: 720 × 540, transparente, sustituye el SVG en ambas escenas. Arte ajustado a 4:3; `BasketTokens.ART_ASPECT` corresponde al PNG y `CatchExerciseView.MOUTH` se alinea a la boca visible (x .10, y .46, ancho .80, alto .16); se conserva tamaño de juego, velocidades y reglas. Se mantiene el SVG anterior como referencia.
 
@@ -25,5 +25,5 @@ Canasta: 720 × 540, transparente, sustituye el SVG en ambas escenas. Arte ajust
 - Godot 4.8 headless: las 25 texturas se importaron y cargaron con tamaños correctos y esquinas transparentes, usando los ajustes de importación existentes para las 24 sustituciones. También se verificó la geometría de boca con ImageFitting y dibujado de fichas con BasketTokens aislado. 0 errores. No equivale a prueba completa del juego.
 - Regresión completa de los mapas revisados (etapa 2) pasó: [Godot QA](https://github.com/allanbts17/ebv-2026/actions/runs/51610999407).
 - Pendiente: CI del nuevo commit, revisión en pantallas, acierto/error y captura táctil real.
-- Etapa 3B: escenas, retratos, diferencias y piezas de montaje. Generar y aprobar por ejercicio; para diferencias y búsquedas preservar exactamente regiones, cantidad de cambios y soluciones; para montaje, conservar escala y anclas. No reemplazar automáticamente.
+- Etapa 3B: escenas, retratos, diferencias y piezas de montaje. Generar y aprobar por reto; para diferencias y búsquedas preservar exactamente regiones, cantidad de cambios y soluciones; para montaje, conservar escala y anclas. No reemplazar automáticamente.
 - Etapa 3C: metas de agua, sellos, reloj, estrellas y otros recursos de dinámicas; etapa 4: revisión de la interfaz completa.

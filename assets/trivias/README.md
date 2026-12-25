@@ -1,15 +1,15 @@
-# Ilustraciones de trivias (`assets/trivias/`)
+# Ilustraciones de los retos (`assets/trivias/`)
 
-> Los usos y códigos de este inventario son los del banco anterior de 150 ejercicios. El uso vigente está en `docs/Planificacion_Trivias_EBV_2026.md`; varias tarjetas ya no aparecen en los niveles.
+> Los usos y códigos de este inventario son los del banco anterior de 150 retos. El uso vigente está en `docs/Planificacion_Trivias_EBV_2026.md`; varias tarjetas ya no aparecen en los niveles.
 
-Banco visual de las trivias: «¿Quién o qué es?», «Encuentra en la escena», «Encuentra las diferencias» y «Arma la escena».
+Banco visual de los retos: «¿Quién o qué es?», «Encuentra en la escena», «Encuentra las diferencias» y «Arma la escena».
 
 > **Etapa 3B2:** los cinco WebP compartidos de `assets/arca/` se adaptaron al estilo vectorial, conservando sus dimensiones y anclajes de montaje y linterna.
 
 ## Estado actual (2026-12-24)
 
 - **Generadas e integradas:** **73 / 73 (100 % completado)** ilustraciones en PNG, normalizadas y verificadas (`diferencias/`: 9/9, `escenas/`: 8/8, `arma/`: 20/20, `tarjetas/`: 36/36).
-- **Pendientes de generar:** **0** — banco visual completo para los 75 ejercicios de `data/expedicion/`.
+- **Pendientes de generar:** **0** — banco visual completo para los 75 retos de `data/expedicion/`.
 - **`metas/`:** dos SVG hechos para «Flujo de agua» (`meta_lavacro` y `meta_campamento`), pendientes del visto bueno de Allan.
 
 ## Inventario integrado (65)

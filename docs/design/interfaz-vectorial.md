@@ -8,12 +8,12 @@
 | Cabecera y pie | Barras crema con filete cálido, botón de ícono redondeado, segmento de avance con brillo mínimo y nombres accesibles en acciones de cabecera. |
 | Mapas | Marco fino fuera de la ilustración visible; tres medallones activos de 246 × 300 con estados distinguibles (número dinámico, check o candado), cintas y aro crema. Los dos SVG históricos se conservan. |
 | Nivel | Sofía y Mateo reutilizan los WebP aprobados. Se dibujan detrás de los medallones en las esquinas inferiores sin nodos táctiles. Se escala u oculta si el rectángulo invade un control. No se recalibran anclas ni se cambia la relación de aspecto. |
-| Trivias | Paneles de consigna y escenario del tema, tarjetas de los cinco estados, símbolos redondos con borde y luz, panel de feedback con relieve. |
+| Retos | Paneles de consigna y escenario del tema, tarjetas de los cinco estados, símbolos redondos con borde y luz, panel de feedback con relieve. |
 | Recompensa, cuaderno, puntuación y Carta Sellada | Base de pantallas de papel más clara, tarjetas con relieve, bandeja y frases con estados explícitos, mismos sellos/estrellas de 3C. |
 | Diálogos y auxiliares | Nuevo panel de diálogo SVG 200 × 140 de nueve segmentos, reusado en avisos y estilo de diálogo predeterminado. Nombre del personaje mantiene su color dinámico. No cambia ritmo, audio, navegación ni acciones. |
 | Portada | Se conservan logo, arte, animación y disposición funcional; adopta nueva familia de botones, marco y acabado. |
 
-Los 18 SVG son arte original vectorial realizado para el proyecto, no recursos descargados. Las rutas y archivos de importación anteriores permanecen; se añade únicamente el metadato del nuevo panel de diálogo. Sin cambios a datos de ejercicios, reglas, controles de progreso, guardado o imágenes aprobadas.
+Los 18 SVG son arte original vectorial realizado para el proyecto, no recursos descargados. Las rutas y archivos de importación anteriores permanecen; se añade únicamente el metadato del nuevo panel de diálogo. Sin cambios a datos de retos, reglas, controles de progreso, guardado o imágenes aprobadas.
 
 ## Validación
 

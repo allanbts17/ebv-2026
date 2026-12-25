@@ -474,3 +474,19 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Criterio.** Se recortó menos donde hay que leer mucho («¿Qué harías tú?», «Inspector con sello») y más donde sobraba, como canasta, burbujas y rompecabezas. Son estimaciones. El rompecabezas de Reto (3 × 3) baja a 55 s porque Fácil debe dar siempre más tiempo.
 - **Efecto.** El premio por rapidez se mide contra el tiempo del ejercicio, así que ahora exige más velocidad.
 - **Verificación.** Godot 4.8, headless en Windows: 34 de 34 suites, 3772 comprobaciones. Sin probar con niños ni en celular.
+
+## 2026-12-24 · Nuevos términos: «zona desafío» y «reto»
+
+- **Resultado.** Por decisión de Allan, «punto» pasa a «zona desafío», y «ejercicio» y «trivia» a «reto», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. «Nivel» sigue igual y «puntos» queda solo para el puntaje.
+- **Sin cambios.** Los nombres del código (`Point`, `Exercise`, `Trivia`), los archivos y las claves del avance guardado; tampoco las entradas anteriores de esta bitácora, el historial de `DESIGN.md` ni los prototipos HTML.
+- **Rótulos.** «Zona Desafío N» es más largo y se solapaba con el medallón vecino: la letra del título baja de 27 a 22 y el margen lateral de 14 a 8 (`PointMarker`).
+- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3801 comprobaciones. Se revisaron capturas del nivel, los avisos, «Cómo jugar» y la recompensa.
+- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, y su lip sync; los otros 25 clips no cambian. Falta escucharlas.
+- **Modo «Normal».** Por decisión de Allan, el modo de 10–14 años deja de llamarse «Reto» y pasa a «Normal». El identificador `senior` y su avance guardado no cambian. Las entradas anteriores conservan «Reto».
+
+## 2026-12-24 · El laboratorio juega como el juego
+
+- **Resultado.** El laboratorio de retos ya no usa una ronda aparte: cada reto se juega con la misma `PointSession`, con reloj, pausa, tiempo agotado, puntos, lectura automática y modo Fácil o Reto. Ofrece los 75 retos reales agrupados en sus 17 mecánicas, con los segundos de cada una, y conserva los ejemplos de práctica. Al terminar muestra tiempo usado, errores, puntos y estrellas, con «Repetir» y «Siguiente reto».
+- **Arquitectura.** `PointPause` (`scenes/point/point_pause.gd`) reúne la pausa, los ajustes de audio y el aviso de tiempo agotado, antes en `GameFlow`; lo usan el juego y el laboratorio. `LabExercise` presenta un reto suelto como un nivel de una zona desafío.
+- **Decisiones.** El modo y el reloj empiezan como en «Opciones», pero cambiarlos en el laboratorio no cambia el juego. Salir desde la pausa no pide confirmación. «Reiniciar» ya no borra la ayuda usada, igual que en el juego.
+- **Verificación.** Suite nueva `tests/lab/lab_game_test`; las del laboratorio salen por la pausa y juegan sin reloj, para que una prueba larga no agote la arena. Godot 4.8, headless en Windows: 35 de 35 suites, 3799 comprobaciones, junto con el renombrado de términos; tras los últimos cambios de texto se repitieron 11 suites. Capturas revisadas. Sin probar en web ni celular.

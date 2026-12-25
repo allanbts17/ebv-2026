@@ -17,11 +17,11 @@ Ilustraciones originales de la migración de EBV generadas con ImageGen, a parti
 | Rompecabezas | 4 | exec-24d8e07c-f7ac-48b6-ab7a-2138942b5f64.png | 505a64c6cfb489c90eba2f5822c9aad577d8cc7f3d68baadb1cabfbbfee746e0 |
 | Búsquedas | 4 | exec-852a906f-65fa-4daa-8c37-fd9e40b363f2.png | d689e0099eb8ab82cc68da221750a87888734282c6bf0c8c870eac8a7fd96608 |
 
-Tarjetas: 512×512, escala de importación anterior, 12 en uso entre 83 archivos de ejercicios/variantes y 6 en reserva. Escenas: 1152×864, 4:3 exacto. El conjunto fuente baja de 67.375.215 a 14.242.483 bytes; no es una medición de la PWA. Los cuatro rompecabezas conservan contenido (incluida la colocación intencionalmente incorrecta del candelabro, vara y maná alrededor del Arca) sin modificar divisiones o datos. El retrato genérico de explorador es una tarjeta de reserva, no reemplaza a Mateo.
+Tarjetas: 512×512, escala de importación anterior, 12 en uso entre 83 archivos de retos/variantes y 6 en reserva. Escenas: 1152×864, 4:3 exacto. El conjunto fuente baja de 67.375.215 a 14.242.483 bytes; no es una medición de la PWA. Los cuatro rompecabezas conservan contenido (incluida la colocación intencionalmente incorrecta del candelabro, vara y maná alrededor del Arca) sin modificar divisiones o datos. El retrato genérico de explorador es una tarjeta de reserva, no reemplaza a Mateo.
 
 ## Linterna
 
-| Ejercicio | Objetivo(s) y regiones normalizadas x, y, ancho, alto |
+| Reto | Objetivo(s) y regiones normalizadas x, y, ancho, alto |
 |---|---|
 | N2-P1-E3 | Tapa (0.21, 0.51, 0.58, 0.10); luz (0.38, 0.13, 0.24, 0.33). |
 | N3-P1-E3 | Nube (0.04, 0.015, 0.92, 0.15); fuego (0.39, 0.17, 0.23, 0.23); barrera (0.01, 0.75, 0.98, 0.10). Se evita solapar fuego y región de nube. |

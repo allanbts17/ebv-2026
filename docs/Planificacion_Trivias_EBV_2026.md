@@ -2,21 +2,21 @@
 
 > **Documento maestro de contenido (actualizado con los 9 formatos nuevos y dificultad unificada).**
 > - **Fuente bíblica y pedagógica:** `.sources/Manual_de_Maestro_El_Cofre_de_los_Tesoros_EBV.docx` (División Interamericana, 5 días = 5 niveles).
-> - **Estructura unificada:** 5 niveles × 5 puntos × 3 ejercicios = **75 ejercicios únicos** (ya no se duplican ejercicios por dificultad).
-> - **Variedad de juego:** **45 de los 75 ejercicios (60 %)** usan los **9 formatos nuevos** (todos aparecen 1 vez en cada uno de los 5 niveles) y **30 ejercicios (40 %)** conservan los mejores formatos clásicos con arte o reflexión.
+> - **Estructura unificada:** 5 niveles × 5 zonas desafío × 3 retos = **75 retos únicos** (ya no se duplican retos por dificultad).
+> - **Variedad de juego:** **45 de los 75 retos (60 %)** usan los **9 formatos nuevos** (todos aparecen 1 vez en cada uno de los 5 niveles) y **30 retos (40 %)** conservan los mejores formatos clásicos con arte o reflexión.
 > - **Desenlace:** Al completar cada nivel se obtiene un **Sello de Valor**. Los 5 sellos desbloquean la **Carta Sellada** con el mensaje final de Jesús.
 
 ---
 
 ## 1. Reglas comunes y sistema de dificultad simplificado
 
-### Un solo banco de contenido (75 ejercicios)
-Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas preguntas, respuestas y explicaciones. El selector de dificultad no cambia los ejercicios, sino **el nivel de apoyo y algunos parámetros del mismo formato**:
+### Un solo banco de contenido (75 retos)
+Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, respuestas y explicaciones. El selector de dificultad no cambia los retos, sino **el nivel de apoyo y algunos parámetros del mismo formato**:
 
-| Aspecto | Modo Fácil (con pistas · 5–9 años) | Modo Reto (sin pistas · 10–14 años) |
+| Aspecto | Modo Fácil (con pistas · 5–9 años) | Modo Normal (sin pistas · 10–14 años) |
 |---|---|---|
 | **Pista escrita (`hint`)** | Se muestra al fallar | Se omite (solo mensaje breve de ánimo) |
-| **Lectura en voz alta** | Automática al abrir el ejercicio | Bajo demanda con el botón de audio |
+| **Lectura en voz alta** | Automática al abrir el reto | Bajo demanda con el botón de audio |
 | **Rompecabezas** | Piezas más grandes (**2×2** = 4 piezas, sin marca de agua) | Piezas más pequeñas (**3×3** = 9 piezas, sin marca de agua) |
 | **Encuentra las diferencias** | **3 diferencias** (`*_facil_3.png`) | **5 diferencias** (`*_dificil_5.png`) |
 | **Carta Sellada** | Muestra el símbolo tenue del sello en cada espacio | Muestra `?` sin símbolo guía |
@@ -28,7 +28,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ### Reglas comunes de ronda
 - **Acierto:** Muestra la `explanation` y habilita «Continuar».
 - **Error:** Permite corregir sin *Game Over* definitivo. En **Atrapa en la canasta** y **Revienta burbujas**, equivocarse **resta 1 acierto** al contador (mínimo 0) para dar emoción y evitar toques al azar.
-- **Tiempo:** Cada punto tiene un reloj que suma el tiempo de sus ejercicios. Si se agota, se repite el punto con más tiempo. Ver «Tiempo y puntuación» en el GDD.
+- **Tiempo:** Cada zona desafío tiene un reloj que suma el tiempo de sus retos. Si se agota, se repite la zona desafío con más tiempo. Ver «Tiempo y puntuación» en el GDD.
 
 ---
 
@@ -45,7 +45,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 | **Memorama** | `MemoryExerciseData` | Voltea 6 u 8 cartas (3 o 4 parejas) para unir conceptos o ilustraciones relacionadas. |
 | **Candado antiguo** | `CombinationLockExerciseData` | Gira 3 ruedas de piedra/madera hasta alinear la combinación que abre el mecanismo. |
 | **Flujo de agua** | `WaterPathExerciseData` | Gira losetas de canales (4×4) para llevar el agua desde el inicio arriba hasta la meta abajo. |
-| **Rompecabezas** | `JigsawExerciseData` | Arma una ilustración recortada en código (2×2 en Fácil, 3×3 en Reto; sin marca de agua). |
+| **Rompecabezas** | `JigsawExerciseData` | Arma una ilustración recortada en código (2×2 en Fácil, 3×3 en Normal; sin marca de agua). |
 
 ### Formatos clásicos conservados
 - **Arma la escena** (`SceneBuildExerciseData`): reto final (`P5-E3`) de los 5 niveles.
@@ -73,7 +73,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ## Nivel 1 · El Campamento Base (Día 1)
 *Tema: Los Querubines | Valor: Reverencia | Texto base: Éxodo 25:18–22 | Sello 1: Reverencia (Dos alas)*
 
-### Punto 1 · El Santuario de Dios
+### Zona Desafío 1 · El Santuario de Dios
 
 #### `N1-P1-E1` · ¿Quién o qué es?
 - `prompt`: Es la tienda sagrada que Dios pidió construir como imagen del cielo para habitar en medio de su pueblo. ¿Qué es?
@@ -96,7 +96,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Sigue el agua azul desde arriba y gira la siguiente loseta hasta conectar con la salida de abajo.
 - `explanation`: ¡Agua limpia en el lavacro! Lavarse manos y pies recordaba que nos acercamos a Dios con respeto y pureza.
 
-### Punto 2 · La preparación de Aarón
+### Zona Desafío 2 · La preparación de Aarón
 
 #### `N1-P2-E1` · Excavación de arena
 - `prompt`: Aparta la arena para descubrir y tocar la prenda blanca que Aarón ponía en su cabeza para recordar pensamientos puros.
@@ -119,7 +119,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Antes de vestirse de blanco debía quitarse las joyas y lavarse con agua.
 - `explanation`: ¡Correcto! Para Dios lo más importante no es mostrar poder, sino tener un corazón humilde.
 
-### Punto 3 · Los Querubines sobre el Arca
+### Zona Desafío 3 · Los Querubines sobre el Arca
 
 #### `N1-P3-E1` · Linterna mágica
 - `prompt`: El Lugar Santísimo está en silencio y penumbra. Mueve la lámpara para alumbrar y tocar los 2 querubines de oro y el Propiciatorio.
@@ -129,17 +129,17 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N1-P3-E2` · Encuentra las diferencias
 - `prompt`: Observa con atención y toca las diferencias en la ilustración del ángel que adora a Dios.
-- `solution`: `dif_angel_original.png` vs. `dif_angel_facil_3.png` (3 en Fácil: cuello, mangas, anillos de trompeta) / `dif_angel_dificil_5.png` (5 en Reto: suma listón a la espalda y espiral de viento).
+- `solution`: `dif_angel_original.png` vs. `dif_angel_facil_3.png` (3 en Fácil: cuello, mangas, anillos de trompeta) / `dif_angel_dificil_5.png` (5 en Normal: suma listón a la espalda y espiral de viento).
 - `hint`: Revisa con calma la túnica del ángel, su trompeta y lo que hay detrás de él.
 - `explanation`: ¡Buen ojo de explorador! En el cielo los ángeles adoran a Dios diciendo: «¡Santo, Santo, Santo!» (Isaías 6:3).
 
 #### `N1-P3-E3` · Rompecabezas
 - `prompt`: Arma la ilustración del ángel que anuncia la santidad de Dios.
-- `solution`: `dif_angel_original.png` — Fácil: **2×2** (4 piezas grandes) | Reto: **3×3** (9 piezas). Sin marca de agua.
+- `solution`: `dif_angel_original.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Empieza ubicando las esquinas del cielo y las alas del ángel.
 - `explanation`: ¡Hermoso trabajo! Así como los ángeles adoran en el cielo, cada acto de reverencia entrena nuestro corazón para estar con Dios.
 
-### Punto 4 · Reverencia en acción
+### Zona Desafío 4 · Reverencia en acción
 
 #### `N1-P4-E1` · Atrapa en la canasta
 - `prompt`: ¡Desafío «Mirar al Centro»! Atrapa 5 actitudes de reverencia y esquiva las distracciones.
@@ -163,7 +163,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Recuerda lo que hacen los querubines: mantienen su mirada en Dios sin distraerse.
 - `explanation`: ¡Gran decisión! Guardar silencio y orar con respeto es una forma hermosa de adorar al Señor.
 
-### Punto 5 · El tesoro de El Campamento Base
+### Zona Desafío 5 · El tesoro de El Campamento Base
 
 #### `N1-P5-E1` · Inspector con sello
 - `prompt`: Clasifica cada tarjeta estampando si «Muestra reverencia» o «Distrae del culto».
@@ -194,7 +194,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ## Nivel 2 · El Valle de las Aguas (Día 2)
 *Tema: El Propiciatorio | Valor: Perdón | Texto base: Éxodo 25:21–22; Hebreos 4:16 | Sello 2: Perdón (Tapa dorada)*
 
-### Punto 1 · La tapa de oro del Arca
+### Zona Desafío 1 · La tapa de oro del Arca
 
 #### `N2-P1-E1` · ¿Quién o qué es?
 - `prompt`: Soy la tapa de oro que cubría el Arca del Pacto, el lugar donde Dios hablaba con su pueblo y mostraba Su perdón. ¿Qué soy?
@@ -204,7 +204,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N2-P1-E2` · Encuentra las diferencias
 - `prompt`: Encuentra las diferencias en la escena del Sumo Sacerdote junto al Arca del Pacto.
-- `solution`: `dif_sacerdote_arca_original.png` vs. `dif_sacerdote_arca_facil_3.png` (3 en Fácil: faja, borla cortina derecha, flecos alfombra) / `dif_sacerdote_arca_dificil_5.png` (5 en Reto: suma cola del turbante y borla cortina izquierda).
+- `solution`: `dif_sacerdote_arca_original.png` vs. `dif_sacerdote_arca_facil_3.png` (3 en Fácil: faja, borla cortina derecha, flecos alfombra) / `dif_sacerdote_arca_dificil_5.png` (5 en Normal: suma cola del turbante y borla cortina izquierda).
 - `hint`: Fíjate bien en el vestuario del sacerdote, las cortinas y el borde de la alfombra.
 - `explanation`: ¡Gran vista de explorador! En el Día de la Expiación el sacerdote se acercaba con reverencia para rociar la sangre sobre el Propiciatorio.
 
@@ -214,7 +214,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Apunta la luz justo a la tapa del Arca y al espacio entre las alas.
 - `explanation`: ¡Los descubriste! Dios prometió encontrarse con su pueblo y hablarle desde el Propiciatorio (Éxodo 25:22).
 
-### Punto 2 · El Día del Perdón
+### Zona Desafío 2 · El Día del Perdón
 
 #### `N2-P2-E1` · Ordena la historia
 - `prompt`: Ordena lo que sucedía en el Día de la Expiación, el gran día del perdón.
@@ -238,7 +238,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Conecta el agua desde la entrada superior rodeando las piedras hasta llegar abajo.
 - `explanation`: ¡El agua limpia ya corre! Cuando pedimos y ofrecemos perdón, dejamos fluir la paz de Dios en nuestro corazón.
 
-### Punto 3 · Jesús, nuestro Intercesor
+### Zona Desafío 3 · Jesús, nuestro Intercesor
 
 #### `N2-P3-E1` · Excavación de arena
 - `prompt`: En clase comparamos a Jesús con un objeto que protege nuestros ojos del brillo del sol para acercarnos a Dios sin miedo. ¡Desentiérralo!
@@ -262,7 +262,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: El perdón es un regalo que Jesús ya pagó en la cruz; Dios no borra Su Ley, la cubre con misericordia.
 - `explanation`: ¡Muy bien! El perdón no se compra ni se gana por ser perfectos: es un don de Dios por medio de Jesús.
 
-### Punto 4 · El Tribunal de Misericordia
+### Zona Desafío 4 · El Tribunal de Misericordia
 
 #### `N2-P4-E1` · ¿Qué harías tú?
 - `prompt`: Sin querer dañaste el cuaderno de un compañero o tomaste algo sin permiso y ahora te sientes culpable. ¿Qué harías tú?
@@ -291,7 +291,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Piensa en el título de Jesús cuando aboga por nosotros y en lo que hizo en la cruz.
 - `explanation`: ¡Candado abierto! El perdón no dice «no pasó nada», sino «alguien ya pagó por ti», y ese alguien es Jesús.
 
-### Punto 5 · El tesoro de El Valle de las Aguas
+### Zona Desafío 5 · El tesoro de El Valle de las Aguas
 
 #### `N2-P5-E1` · Ordena la palabra
 - `prompt`: Ordena las letras para formar el gran valor que descubrimos en el Propiciatorio.
@@ -301,7 +301,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N2-P5-E2` · Rompecabezas
 - `prompt`: Arma la escena del Arca y descubre los objetos que estaban alrededor de ella.
-- `solution`: `escena_arca_mal_acomodada.png` — Fácil: **2×2** (4 piezas grandes) | Reto: **3×3** (9 piezas). Sin marca de agua.
+- `solution`: `escena_arca_mal_acomodada.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Ubica primero la caja dorada del Arca en el centro.
 - `explanation`: ¡Armado! Recuerda que el candelabro iba en el Lugar Santo, mientras que las Tablas, la Vara y el Maná iban dentro del Arca.
 
@@ -316,7 +316,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ## Nivel 3 · La Cumbre de Piedra (Día 3)
 *Tema: Las Tablas de la Ley | Valor: Amor y Respeto | Texto base: Éxodo 20:1–17; Juan 14:15 | Sello 3: Amor y Respeto (Dos tablas)*
 
-### Punto 1 · El Monte Sinaí
+### Zona Desafío 1 · El Monte Sinaí
 
 #### `N3-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena para desenterrar el monte sagrado que se cubrió de nube, fuego y trompeta cuando Dios entregó su Ley.
@@ -336,7 +336,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Explora desde la cumbre del monte hasta la base donde esperaba el pueblo.
 - `explanation`: ¡Excelente exploración! Todo el monte reveló la santidad y grandeza del Legislador del universo.
 
-### Punto 2 · Dos tablas, diez tesoros
+### Zona Desafío 2 · Dos tablas, diez tesoros
 
 #### `N3-P2-E1` · Cuenta y reparte
 - `prompt`: Reparte los Diez Mandamientos en las dos tablas: coloca 4 en la Tabla 1 (amor a Dios) y 6 en la Tabla 2 (amor al prójimo).
@@ -358,7 +358,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Fue el líder que guió al pueblo de Israel desde Egipto hasta el Monte Sinaí.
 - `explanation`: ¡Exacto! Moisés recibió las Tablas para recordar que la palabra «Mandamiento» en hebreo significa «orden de alguien importante».
 
-### Punto 3 · Mandamientos en acción
+### Zona Desafío 3 · Mandamientos en acción
 
 #### `N3-P3-E1` · Memorama
 - `prompt`: Voltea las cartas y une cada acción cotidiana con el mandamiento que enseña.
@@ -388,7 +388,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: El 9.º mandamiento nos invita a hablar la verdad con amor.
 - `explanation`: ¡Valiente elección! Decir la verdad con respeto honra a Dios y protege la amistad verdadera.
 
-### Punto 4 · Vivir la Ley con amor
+### Zona Desafío 4 · Vivir la Ley con amor
 
 #### `N3-P4-E1` · Atrapa en la canasta
 - `prompt`: Atrapa 5 acciones que reflejan la Ley de amor de Dios y esquiva las actitudes que lastiman.
@@ -406,11 +406,11 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N3-P4-E3` · Rompecabezas
 - `prompt`: Arma la escena del salón donde los niños ponen los mandamientos en acción ayudando y devolviendo lo ajeno.
-- `solution`: `escena_salon_mandamientos.png` — Fácil: **2×2** (4 piezas grandes) | Reto: **3×3** (9 piezas). Sin marca de agua.
+- `solution`: `escena_salon_mandamientos.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Fíjate en las mesas y los libros para unir las piezas del salón.
 - `explanation`: ¡Excelente! Cuando devolvemos lo que no es nuestro y ayudamos con alegría, cumplimos la Ley de amor.
 
-### Punto 5 · El tesoro de La Cumbre de Piedra
+### Zona Desafío 5 · El tesoro de La Cumbre de Piedra
 
 #### `N3-P5-E1` · Candado antiguo
 - `prompt`: Alinea las 3 ruedas para abrir la frase de Jesús en Juan 14:15 y recordar por qué obedecemos.
@@ -438,7 +438,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ## Nivel 4 · El Oasis Escondido (Día 4)
 *Tema: La Vara de Aarón | Valor: Servicio y Liderazgo | Texto base: Números 17:1–10 | Sello 4: Servicio (Rama florida)*
 
-### Punto 1 · Las doce varas
+### Zona Desafío 1 · Las doce varas
 
 #### `N4-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena para descubrir y tocar el objeto seco que floreció con flores de almendro en una sola noche.
@@ -458,7 +458,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Empieza con las dudas del pueblo y termina con el lugar donde se guardó la vara.
 - `explanation`: ¡Muy bien! Dios respondió a las dudas no con gritos, sino con un hermoso milagro de vida.
 
-### Punto 2 · El milagro al amanecer
+### Zona Desafío 2 · El milagro al amanecer
 
 #### `N4-P2-E1` · Linterna mágica
 - `prompt`: Es de madrugada dentro del Tabernáculo. Mueve la lámpara entre las varas secas para encontrar y tocar la única vara elegida por Dios.
@@ -483,17 +483,17 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Recuerda las plantas resistentes de la clase (saguaros, orquídeas, lotos) y los frutos de la vara.
 - `explanation`: ¡Excelente! El poder de Dios hace que incluso lo que parecía seco vuelva a vivir.
 
-### Punto 3 · Observa cada detalle
+### Zona Desafío 3 · Observa cada detalle
 
 #### `N4-P3-E1` · Encuentra las diferencias
 - `prompt`: Observa con cuidado y toca las diferencias en la ilustración de la vara florecida de Aarón.
-- `solution`: `dif_vara_original.png` vs. `dif_vara_facil_3.png` (3 en Fácil: brote junto a la flor, hojas de arriba, almendra inferior izquierda) / `dif_vara_dificil_5.png` (5 en Reto: capullos superior e inferior, nudo central, hoja superior, almendra izquierda).
+- `solution`: `dif_vara_original.png` vs. `dif_vara_facil_3.png` (3 en Fácil: brote junto a la flor, hojas de arriba, almendra inferior izquierda) / `dif_vara_dificil_5.png` (5 en Normal: capullos superior e inferior, nudo central, hoja superior, almendra izquierda).
 - `hint`: Compara los brotes junto a la flor, el tallo central, las hojas y las almendras.
 - `explanation`: ¡Gran ojo de explorador! Así como viste cada detalle, Dios ve y valora cada gesto de servicio.
 
 #### `N4-P3-E2` · Rompecabezas
 - `prompt`: Arma la ilustración de la vara de Aarón florecida al amanecer.
-- `solution`: `escena_vara_signos_vida.png` — Fácil: **2×2** (4 piezas grandes) | Reto: **3×3** (9 piezas). Sin marca de agua.
+- `solution`: `escena_vara_signos_vida.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Une primero el tallo principal y la luz del amanecer detrás.
 - `explanation`: ¡Hermoso resultado! Cuando respondemos al llamado de Dios, nuestra vida florece.
 
@@ -503,7 +503,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Haz girar las piezas para que el agua azul baje desde el pozo sin chocar con las rocas.
 - `explanation`: ¡El oasis floreció! Cada vez que ayudas a alguien con amor, llevas agua fresca a su vida.
 
-### Punto 4 · ¡Florece en tu llamado!
+### Zona Desafío 4 · ¡Florece en tu llamado!
 
 #### `N4-P4-E1` · Atrapa en la canasta
 - `prompt`: ¡Lluvia de llamado! Atrapa 5 hojas y flores con formas de servir a Dios hoy y esquiva las actitudes egoístas.
@@ -528,7 +528,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Relaciona cada actividad diaria con el lugar donde sucede.
 - `explanation`: ¡Genial! En cualquier lugar donde estés puedes florecer sirviendo como la vara de Aarón.
 
-### Punto 5 · El tesoro de El Oasis Escondido
+### Zona Desafío 5 · El tesoro de El Oasis Escondido
 
 #### `N4-P5-E1` · Inspector con sello
 - `prompt`: Sella cada tarjeta indicando si refleja «Servicio humilde» o «Buscar solo poder».
@@ -559,7 +559,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 ## Nivel 5 · El Santuario (Día 5)
 *Tema: El Maná | Valor: Confianza y Gratitud | Texto base: Éxodo 16:4–32; Juan 6:35 | Sello 5: Confianza (Canasta)*
 
-### Punto 1 · El Pan del Cielo
+### Zona Desafío 1 · El Pan del Cielo
 
 #### `N5-P1-E1` · Excavación de arena
 - `prompt`: Aparta la arena del desierto para desenterrar el alimento blanco y dulce con sabor a miel que cayó del cielo durante 40 años.
@@ -581,7 +581,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Recorre la parte baja de la escena iluminando entre las hojuelas blancas.
 - `explanation`: ¡Las hallaste! Había que salir temprano antes de que el sol derritiera el maná, buscando a Dios cada mañana.
 
-### Punto 2 · Las reglas del Maná
+### Zona Desafío 2 · Las reglas del Maná
 
 #### `N5-P2-E1` · Cuenta y reparte
 - `prompt`: En «La Lluvia del Cielo», coloca 3 hojuelas en la canasta de un día normal (lunes a jueves) y 6 hojuelas (doble porción) en la canasta del viernes.
@@ -607,7 +607,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Empieza con Israel en el desierto y termina con la promesa del cielo nuevo.
 - `explanation`: ¡Maravilloso! Jesús siempre ha sido y será nuestro sustento eterno.
 
-### Punto 3 · Jesús, el Pan de Vida
+### Zona Desafío 3 · Jesús, el Pan de Vida
 
 #### `N5-P3-E1` · ¿Quién o qué es?
 - `prompt`: Según Mateo 4:4, no solo vivimos de pan físico, sino de este libro sagrado donde escuchamos la voz de Dios cada día. ¿Qué soy?
@@ -632,7 +632,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Toca las enseñanzas de confianza diaria, gratitud y generosidad.
 - `explanation`: ¡Muy bien! Dios nos da lo necesario cada día para que vivamos agradecidos y compartamos con otros.
 
-### Punto 4 · Confianza y gratitud cada día
+### Zona Desafío 4 · Confianza y gratitud cada día
 
 #### `N5-P4-E1` · ¿Qué harías tú?
 - `prompt`: En la escuela notas que un compañero no trajo merienda y tiene hambre, y tú tienes comida suficiente. ¿Qué harías tú?
@@ -642,7 +642,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 
 #### `N5-P4-E2` · Rompecabezas
 - `prompt`: Arma la escena del campamento al amanecer recogiendo el maná fresco.
-- `solution`: `escena_campamento_mana.png` — Fácil: **2×2** (4 piezas grandes) | Reto: **3×3** (9 piezas). Sin marca de agua.
+- `solution`: `escena_campamento_mana.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Busca el sol naciente en la parte superior y la canasta abajo.
 - `explanation`: ¡Excelente! Cada mañana es una nueva oportunidad para dar gracias y confiar en Dios.
 
@@ -652,7 +652,7 @@ Todos los jugadores recorren los **mismos 75 ejercicios** con las mismas pregunt
 - `hint`: Comienza por la entrada de agua arriba a la derecha y llévala hasta la salida inferior.
 - `explanation`: ¡Provisión completa! Confiar en Dios cada día es nuestro tesoro más grande.
 
-### Punto 5 · El tesoro de El Santuario
+### Zona Desafío 5 · El tesoro de El Santuario
 
 #### `N5-P5-E1` · Completa la frase
 - `prompt`: Completa el lema final del Día 5: «Confiar en Dios es mi ___ más grande».
@@ -684,7 +684,7 @@ Al reunir los **5 Sellos de Valor** en el cuaderno y completar **El Santuario**,
 
 ### Mecánica
 - Muestra **5 frases incompletas** sobre el carácter de Jesús y **5 espacios sellados**.
-- En **Modo Fácil**, cada espacio muestra el contorno tenue del símbolo del sello como pista visual; en **Modo Reto**, muestra `?` sin símbolo guía.
+- En **Modo Fácil**, cada espacio muestra el contorno tenue del símbolo del sello como pista visual; en **Modo Normal**, muestra `?` sin símbolo guía.
 - Al colocar los 5 sellos, la carta se despliega y revela el mensaje final (con lectura en voz alta opcional).
 
 ### Las 5 frases unificadas

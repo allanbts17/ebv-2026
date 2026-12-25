@@ -1,6 +1,6 @@
 # Etapa 3B2 — Montaje, Arca y diferencias vectoriales
 
-24-12-2026. Continuación de [etapa 3B1](escenas-tarjetas-vectoriales.md) en la rama de vista previa. Se conserva el diseño de los niños, los mapas y el propósito de cada ejercicio. Se migra el banco completo de montaje y diferencias; sin cambiar las mecánicas ni la cantidad de aciertos.
+24-12-2026. Continuación de [etapa 3B1](escenas-tarjetas-vectoriales.md) en la rama de vista previa. Se conserva el diseño de los niños, los mapas y el propósito de cada reto. Se migra el banco completo de montaje y diferencias; sin cambiar las mecánicas ni la cantidad de aciertos.
 
 ## Recursos integrados
 
@@ -11,7 +11,7 @@
 
 ## Comprobaciones
 
-Godot 4.8, proyecto aislado con los metadatos del repositorio: 34 de 34 texturas importadas, cero fallos, dimensiones y transparencia verificadas. Los nueve PNG de diferencias importados coinciden píxel a píxel con sus archivos fuente. Comparación RGB de cada variante con su base: píxeles con delta superior a 20 por zona y cero píxeles modificados fuera de la unión de las zonas. Se comprobaron también las superposiciones de montaje contra las anclas existentes. Queda pendiente probar la interacción de cada ejercicio en el juego real.
+Godot 4.8, proyecto aislado con los metadatos del repositorio: 34 de 34 texturas importadas, cero fallos, dimensiones y transparencia verificadas. Los nueve PNG de diferencias importados coinciden píxel a píxel con sus archivos fuente. Comparación RGB de cada variante con su base: píxeles con delta superior a 20 por zona y cero píxeles modificados fuera de la unión de las zonas. Se comprobaron también las superposiciones de montaje contra las anclas existentes. Queda pendiente probar la interacción de cada reto en el juego real.
 
 | Variante | Zonas | Píxeles significativos por zona | Píxeles fuera |
 |---|---|---|---|
