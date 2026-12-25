@@ -51,6 +51,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 - **Pantallas anchas:** lo jugable va dentro de `Column` (720 unidades); lo que cubre la pantalla (diálogos, avisos, velo, `TapShield`) va fuera, a todo el ancho y con su contenido centrado. `PaperBackdrop` pinta los lados. Plan en `docs/PLAN_RESPONSIVIDAD.md`.
 - **Audio:** `AudioManager.play_sfx(&"id")` y `play_music(&"id")` buscan `assets/audio/sfx|music/<id>.ogg`; sin el archivo no suena nada ni da error.
 - **Exportar y publicar:** `tools/exportar_web.ps1` o `/publicar`. Ver [`docs/Exportacion_Web.md`](Exportacion_Web.md).
+- **Pruebas sin sonido:** antes que nada, quita el sonido: Allan trabaja en otras cosas mientras tanto. Abre siempre Godot con `--audio-driver Dummy` (pruebas, laboratorio, capturas o el juego) y el navegador con `--mute-audio`. No cambies para eso los ajustes de sonido del juego ni el volumen de la PC. Ese parámetro no calla la lectura en voz alta, que usa la voz del sistema. Solo se prueba con sonido si Allan lo pide.
 - **Pruebas:** máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`.
 
 ## Código y verificación
