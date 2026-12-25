@@ -1,5 +1,5 @@
 extends LabFlowTest
-## Recorre la zona desafío jugable del laboratorio con clics de ratón: secuencia de retos de
+## Recorre el desafío jugable del laboratorio con clics de ratón: secuencia de retos de
 ## formatos distintos, avance solo al continuar, doble toque sin avance duplicado, salida y
 ## reanudación tras reabrir el laboratorio, desbloqueo, repetición y borrado del avance.
 ## Ejecutar: godot --path . res://tests/lab/point_flow_test.tscn
@@ -26,33 +26,33 @@ func _run() -> void:
 # --- Modelo sin interfaz ---------------------------------------------------------
 
 func _check_data() -> void:
-	_check(_level().is_valid(), "el nivel de práctica es válido")
-	_check(_level().get_point_caption(1) == "Nivel 1 · Zona Desafío 2", "la zona desafío se nombra desde 1")
+	_check(_level().is_valid(), "la zona de práctica es válida")
+	_check(_level().get_point_caption(1) == "Zona 1 · Desafío 2", "el desafío se nombra desde 1")
 	var formats := {}
 	for exercise in _level().get_point_for(0, Difficulty.JUNIOR).exercises:
 		formats[exercise.get_format_name()] = true
-	_check(formats.size() == 3, "la primera zona desafío combina tres formatos distintos")
-	_check(not PointData.new().is_valid(), "una zona desafío sin retos no es válida")
+	_check(formats.size() == 3, "el primer desafío combina tres formatos distintos")
+	_check(not PointData.new().is_valid(), "un desafío sin retos no es válido")
 	var level := LevelData.new()
 	level.points = _level().points
-	_check(not level.is_valid(), "un nivel sin identificador no es válido")
+	_check(not level.is_valid(), "una zona sin identificador no es válida")
 
 
 func _check_progress_model() -> void:
 	var level := _level()
 	var progress := ExpeditionProgress.new()
-	_check(progress.get_point_state(level, 0) == State.AVAILABLE, "la primera zona desafío empieza disponible")
-	_check(progress.get_point_state(level, 1) == State.LOCKED, "la segunda zona desafío empieza bloqueada")
-	_check(not progress.record_exercise(level, 1, 0), "no registra avance en una zona desafío bloqueada")
+	_check(progress.get_point_state(level, 0) == State.AVAILABLE, "el primer desafío empieza disponible")
+	_check(progress.get_point_state(level, 1) == State.LOCKED, "el segundo desafío empieza bloqueada")
+	_check(not progress.record_exercise(level, 1, 0), "no registra avance en un desafío bloqueado")
 	_check(not progress.record_exercise(level, 0, 1), "no registra un reto fuera de orden")
 	_check(progress.record_exercise(level, 0, 0), "registra el primer reto")
 	_check(not progress.record_exercise(level, 0, 0), "no registra dos veces el mismo reto")
-	_check(progress.get_point_state(level, 0) == State.IN_PROGRESS, "la zona desafío queda en curso")
+	_check(progress.get_point_state(level, 0) == State.IN_PROGRESS, "el desafío queda en curso")
 	_check(progress.get_start_exercise(level, 0) == 1, "se reanuda en el siguiente reto")
 	progress.record_exercise(level, 0, 1)
 	progress.record_exercise(level, 0, 2)
-	_check(progress.get_point_state(level, 0) == State.COMPLETED, "el último reto completa la zona desafío")
-	_check(progress.get_point_state(level, 1) == State.AVAILABLE, "completar una zona desafío desbloquea la siguiente")
+	_check(progress.get_point_state(level, 0) == State.COMPLETED, "el último reto completa el desafío")
+	_check(progress.get_point_state(level, 1) == State.AVAILABLE, "completar un desafío desbloquea la siguiente")
 	_check(progress.get_start_exercise(level, 0) == 0, "repetir empieza en el primer reto")
 	_check(not progress.record_exercise(level, 0, 0), "repetir no cambia el avance")
 	var copy := ExpeditionProgress.from_dict(progress.to_dict())
@@ -84,21 +84,21 @@ func _check_store() -> void:
 # --- Recorrido -----------------------------------------------------------------
 
 func _check_catalog_and_lock() -> void:
-	_check(_point_buttons().size() == 3, "el catálogo muestra las tres zonas desafío")
-	_check(_point_text(0).contains("Disponible") and _point_text(1).contains("Bloqueada"),
-		"los botones muestran el estado de cada zona desafío")
+	_check(_point_buttons().size() == 3, "el catálogo muestra los tres desafíos")
+	_check(_point_text(0).contains("Disponible") and _point_text(1).contains("Bloqueado"),
+		"los botones muestran el estado de cada desafío")
 	await _screenshot("punto_00_catalogo")
 	await _open_point(1)
-	_check(_lab.get_session() == null and _is_catalog_visible(), "una zona desafío bloqueada no se abre")
-	_check(_label_text("StatusLabel") == "Completa la zona desafío anterior.", "explica por qué está bloqueada")
+	_check(_lab.get_session() == null and _is_catalog_visible(), "un desafío bloqueado no se abre")
+	_check(_label_text("StatusLabel") == "Completa el desafío anterior.", "explica por qué está bloqueado")
 
 
 func _walk_first_exercise_and_double_tap() -> void:
 	await _open_point(0)
-	_check(_lab.get_session() != null and not _is_catalog_visible(), "abre la zona desafío disponible")
-	_check(_header().get_caption() == "Nivel 1 · Zona Desafío 1", "la cabecera ubica nivel y zona desafío")
+	_check(_lab.get_session() != null and not _is_catalog_visible(), "abre el desafío disponible")
+	_check(_header().get_caption() == "Zona 1 · Desafío 1", "la cabecera ubica zona y desafío")
 	_check(_header().get_progress_text() == "Reto 1 de 3", "la cabecera muestra el reto")
-	_check_round_fits("zona desafío vertical")
+	_check_round_fits("desafío vertical")
 	await _screenshot("punto_01_ejercicio_1")
 
 	await _solve_current()
@@ -126,9 +126,9 @@ func _walk_first_exercise_and_double_tap() -> void:
 func _walk_exit_and_resume() -> void:
 	await _leave()
 	await _frames()
-	_check(_is_catalog_visible() and _lab.get_session() == null, "«Volver» sale de la zona desafío")
+	_check(_is_catalog_visible() and _lab.get_session() == null, "«Volver» sale del desafío")
 	_check(_point_text(0).contains("En curso") and _point_text(0).contains("reto 2 de 3"),
-		"la zona desafío queda en curso con su siguiente reto")
+		"el desafío queda en curso con su siguiente reto")
 	_check(_progress().get_completed_exercises(_level(), 0) == 1, "salir con un error no registra avance")
 
 	await _reload_lab()
@@ -146,22 +146,22 @@ func _walk_finish_first_point() -> void:
 	await _wait_round_guard()
 	_double_click(_primary())
 	await _frames()
-	_check(_is_catalog_visible(), "el último reto cierra la zona desafío")
-	_check(_label_text("StatusLabel") == "Zona Desafío 1 completada.", "avisa que la zona desafío se completó")
-	_check(_progress().get_point_state(_level(), 0) == State.COMPLETED, "la zona desafío queda completada")
-	_check(_progress().count_completed_points(_level()) == 1, "un doble toque final completa una sola zona desafío")
-	_check(_saved().is_point_completed(_level(), 0), "la zona desafío completada se guarda")
-	_check(_point_text(1).contains("Disponible") and _point_text(2).contains("Bloqueada"),
-		"se desbloquea solo la zona desafío siguiente")
+	_check(_is_catalog_visible(), "el último reto cierra el desafío")
+	_check(_label_text("StatusLabel") == "Desafío 1 completado.", "avisa que el desafío se completó")
+	_check(_progress().get_point_state(_level(), 0) == State.COMPLETED, "el desafío queda completado")
+	_check(_progress().count_completed_points(_level()) == 1, "un doble toque final completa un solo desafío")
+	_check(_saved().is_point_completed(_level(), 0), "el desafío completado se guarda")
+	_check(_point_text(1).contains("Disponible") and _point_text(2).contains("Bloqueado"),
+		"se desbloquea solo el desafío siguiente")
 	await _click(_point_buttons()[1])
-	_check(_is_catalog_visible(), "el catálogo ignora un toque inmediato tras la zona desafío")
+	_check(_is_catalog_visible(), "el catálogo ignora un toque inmediato tras el desafío")
 	await _screenshot("punto_03_completado")
 
 
 func _walk_replay() -> void:
-	_check(_point_text(0).contains("Toca para repetir"), "la zona desafío completada ofrece repetir")
+	_check(_point_text(0).contains("Toca para repetir"), "el desafío completado ofrece repetir")
 	await _open_point(0)
-	_check(_lab.get_session().is_replay(), "abre la zona desafío como repetición")
+	_check(_lab.get_session().is_replay(), "abre el desafío como repetición")
 	_check(_header().get_progress_text() == "Reto 1 de 3", "la repetición empieza en el primero")
 	await _solve_and_continue()
 	_check(_lab.get_session().get_exercise_index() == 1, "la repetición avanza por la serie")
@@ -170,19 +170,19 @@ func _walk_replay() -> void:
 	await _leave()
 	await _frames()
 	_check(_is_catalog_visible(), "«Volver» sale de la repetición")
-	_check(_point_text(0).contains("Completada"), "salir de la repetición conserva la zona desafío completada")
+	_check(_point_text(0).contains("Completado"), "salir de la repetición conserva el desafío completado")
 
 
 func _walk_second_point_wide() -> void:
 	await _resize_window(WIDE_SIZE)
 	await _open_point(1)
-	_check(_header().get_caption() == "Nivel 1 · Zona Desafío 2", "abre la segunda zona desafío")
-	_check_round_fits("zona desafío ancho")
+	_check(_header().get_caption() == "Zona 1 · Desafío 2", "abre el segundo desafío")
+	_check_round_fits("desafío ancho")
 	await _screenshot("punto_04_ancho")
 	await _solve_and_continue()
 	await _solve_and_continue()
-	_check(_label_text("StatusLabel") == "Zona Desafío 2 completada.", "completa la segunda zona desafío")
-	_check(_point_text(2).contains("Disponible"), "se desbloquea la tercera zona desafío")
+	_check(_label_text("StatusLabel") == "Desafío 2 completado.", "completa el segundo desafío")
+	_check(_point_text(2).contains("Disponible"), "se desbloquea el tercer desafío")
 	await _screenshot("punto_05_catalogo_ancho")
 	await _resize_window(PORTRAIT_SIZE)
 
@@ -194,7 +194,7 @@ func _walk_clear_progress() -> void:
 	_scroll_to(button)
 	await _frames()
 	await _click(button)
-	_check(_point_text(0).contains("Disponible") and _point_text(1).contains("Bloqueada"),
+	_check(_point_text(0).contains("Disponible") and _point_text(1).contains("Bloqueado"),
 		"borrar el avance vuelve al inicio")
 	_check(not FileAccess.file_exists(_progress_path()), "borra el archivo de avance de prueba")
 

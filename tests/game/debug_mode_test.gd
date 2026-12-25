@@ -1,5 +1,5 @@
 extends GameFlowTestBase
-## «Modo debug» en «Opciones» (`GameSettings.DEBUG_OPTION`): abre cualquier zona desafío, permite saltar
+## «Modo debug» en «Opciones» (`GameSettings.DEBUG_OPTION`): abre cualquier desafío, permite saltar
 ## retos y no toca el avance normal. Usa la expedición real.
 
 const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
@@ -34,9 +34,9 @@ func _run() -> void:
 	await _frames()
 	await _click(_map().get_marker(4))
 	var view := _game.get_screen() as LevelView
-	_check(view != null and view.get_level().number == 5, "el nivel 5 se abre sin completar los anteriores")
+	_check(view != null and view.get_level().number == 5, "la zona 5 se abre sin completar las anteriores")
 	await _click(view.get_marker(4))
-	_check(_session() != null and _session().get_point_index() == 4, "su última zona desafío se abre directamente")
+	_check(_session() != null and _session().get_point_index() == 4, "su último desafío se abre directamente")
 	await _screenshot("debug_saltar")
 	await _click(_skip_button())
 	_check(_session().get_exercise_index() == 1, "«Saltar» pasa al siguiente reto")
@@ -66,7 +66,7 @@ func _run() -> void:
 	_game.show_map()
 	await _frames()
 	await _click(_map().get_marker(4))
-	_check(_dialog().is_open(), "al apagarlo, el nivel 5 vuelve a estar bloqueado")
+	_check(_dialog().is_open(), "al apagarlo, la zona 5 vuelve a estar bloqueada")
 	_game.show_level(0)
 	_game.open_point(0)
 	await _frames()
@@ -81,7 +81,7 @@ func _walk_arcade_pause() -> void:
 	_game.open_point(3)
 	await _wait_shield()
 	var view := _round()._view as CatchExerciseView
-	_check(view != null, "la zona desafío 4 del nivel 1 empieza con la canasta")
+	_check(view != null, "el desafío 4 de la zona 1 empieza con la canasta")
 	await _click(view._field)
 	await _wait(0.6)
 	_check(view.is_running() and view.get_items().size() > 0, "la canasta está en marcha")
@@ -100,7 +100,7 @@ func _walk_arcade_pause() -> void:
 	await _wait(0.5)
 	_check(item.position.y > stopped_at, "al seguir jugando continúan desde donde estaban")
 	await _leave_point()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "desde la pausa se puede salir al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "desde la pausa se puede salir a la zona")
 
 
 ## «Laboratorios» abre cada uno dentro del juego y permite volver.

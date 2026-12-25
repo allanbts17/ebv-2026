@@ -1,7 +1,7 @@
 class_name ExpeditionSummaryScreen
 extends RewardScreen
-## «¡Expedición completada!» (recompensas.html, resumen final): el logo, los niveles y los sellos
-## reunidos, el puntaje con su rango y el tema que se aprendió en cada nivel. Pie: «Mi cuaderno» y «Volver al inicio».
+## «¡Expedición completada!» (recompensas.html, resumen final): el logo, las zonas y los sellos
+## reunidos, el puntaje con su rango y el tema que se aprendió en cada zona. Pie: «Mi cuaderno» y «Volver al inicio».
 
 const LOGO_IMAGE: Texture2D = preload("res://assets/branding/logo-exploradores.webp")
 const CHECK_ICON: Texture2D = preload("res://assets/ui/icons/check.svg")
@@ -34,7 +34,7 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	var stats := HBoxContainer.new()
 	stats.name = "Stats"
 	stats.add_theme_constant_override(&"separation", 16)
-	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Niveles"))
+	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Zonas"))
 	stats.add_child(_make_stat("%d / %d" % [progress.count_seals(expedition), level_count], "Sellos"))
 	var total := progress.get_total_score(expedition)
 	var score_stat := _make_stat("%d puntos" % total, ScoringRules.load_default().get_rank_name(total))

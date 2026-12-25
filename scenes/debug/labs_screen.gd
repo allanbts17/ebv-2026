@@ -31,7 +31,7 @@ func show_labs() -> void:
 	compass.custom_minimum_size = Vector2(150, 150)
 	compass.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	compass.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_add_hero(compass, "Zona de pruebas", "Nada de lo que hagas aquí cambia el avance del juego.")
+	_add_hero(compass, "Área de pruebas", "Nada de lo que hagas aquí cambia el avance del juego.")
 	for lab in LABS:
 		var button := Button.new()
 		button.text = "Abrir"

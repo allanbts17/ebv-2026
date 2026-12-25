@@ -86,9 +86,9 @@ func _check_map_layout(context: String) -> void:
 		var edge_x := rect.position.x if level_index % 2 == 0 else rect.end.x
 		placed = placed and absf(edge_x - anchor.x) < 1.0 and absf(rect.get_center().y - anchor.y) < 1.0
 		inside = inside and shown.encloses(rect) and rect.size.y >= MIN_TOUCH
-	_check(placed, "%s: los niveles quedan a la altura aprobada y alternan de lado" % context)
-	_check(inside, "%s: los niveles caben en el mapa visible y son cómodos de tocar" % context)
-	_check(_none_overlap(map.get_markers()), "%s: los niveles no se tocan" % context)
+	_check(placed, "%s: las zonas quedan a la altura aprobada y alternan de lado" % context)
+	_check(inside, "%s: las zonas caben en el mapa visible y son cómodos de tocar" % context)
+	_check(_none_overlap(map.get_markers()), "%s: las zonas no se tocan" % context)
 	_check(_art_keeps_ratio(board), "%s: el mapa conserva su proporción" % context)
 	_check_header_and_footer(map, context)
 
@@ -139,7 +139,7 @@ func _open_game() -> void:
 	await _frames()
 
 
-## Los mismos niveles sin las escenas de Sofía y Mateo, que se prueban en `dialogue_test`.
+## Las mismas zonas sin las escenas de Sofía y Mateo, que se prueban en `dialogue_test`.
 func _without_dialogues(source: ExpeditionData) -> ExpeditionData:
 	var copy := source.duplicate() as ExpeditionData
 	copy.dialogues = null
@@ -187,7 +187,7 @@ func _choose(choice_index: int) -> void:
 	await _click(_dialog().get_choice_buttons()[choice_index])
 
 
-## Pausa → «Volver al nivel» → confirmar.
+## Pausa → «Volver a la zona» → confirmar.
 func _leave_point() -> void:
 	await _click(_header_back())
 	await _choose(2)

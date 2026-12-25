@@ -1,6 +1,6 @@
 extends GameFlowTestBase
 ## Las pantallas auxiliares con clics de ratón: «Cómo jugar», «Opciones» y sus ajustes de audio,
-## la pausa que conserva el reto, la salida con el avance guardado, la zona desafío bloqueada y la
+## la pausa que conserva el reto, la salida con el avance guardado, el desafío bloqueado y la
 ## repetición. La dificultad de «Opciones» está en `difficulty_test`.
 ## Ejecutar: godot --path . res://tests/game/auxiliary_test.tscn
 
@@ -97,16 +97,16 @@ func _walk_locked_point() -> void:
 	_game.show_level(0)
 	await _click(_level_view().get_marker(2))
 	_check(_dialog().get_title() == "¡Aún no está disponible!"
-		and _dialog().get_text() == "Primero completa la zona desafío 2.", "una zona desafío bloqueada explica qué falta")
+		and _dialog().get_text() == "Primero completa el desafío 2.", "un desafío bloqueado explica qué falta")
 	var panel := _dialog().get_extra() as RewardPanel
-	_check(panel.get_title() == "Zona Desafío 1" and panel.get_text() == "Disponible para explorar", "señala la zona desafío disponible")
-	_check_dialog("bloqueado", ["Ir a la zona desafío disponible", "Entendido"])
+	_check(panel.get_title() == "Desafío 1" and panel.get_text() == "Disponible para explorar", "señala el desafío disponible")
+	_check_dialog("bloqueado", ["Ir al desafío disponible", "Entendido"])
 	await _screenshot("auxiliar_04_bloqueado")
 	await _choose(1)
-	_check(not _dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Entendido» sigue en el nivel")
+	_check(not _dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.LEVEL, "«Entendido» sigue en la zona")
 	await _click(_level_view().get_marker(2))
 	await _choose(0)
-	_check(_session() != null and _session().get_point_index() == 0, "«Ir a la zona desafío disponible» la abre")
+	_check(_session() != null and _session().get_point_index() == 0, "«Ir al desafío disponible» lo abre")
 
 
 func _walk_pause() -> void:
@@ -120,7 +120,7 @@ func _walk_pause() -> void:
 	await _frames()
 	_check(_dialog().is_open() and _dialog().get_title() == "¿Necesitas una pausa?", "la cabecera del reto abre la pausa")
 	_check((_dialog().get_extra() as RewardPanel).get_title() == "Reto 2 de 3", "la pausa dice el reto")
-	_check_dialog("pausa", ["Continuar reto", "Ajustes de audio", "Volver al nivel"])
+	_check_dialog("pausa", ["Continuar reto", "Ajustes de audio", "Volver a la zona"])
 	await _screenshot("auxiliar_05_pausa")
 	# Un doble toque en «Continuar reto» no debe tocar el reto que hay debajo.
 	await _wait(InfoDialog.CLOSE_GUARD_MSEC / 1000.0)
@@ -154,16 +154,16 @@ func _walk_audio_from_pause() -> void:
 func _walk_exit() -> void:
 	await _click(_header_back())
 	await _choose(2)
-	_check(_dialog().get_title() == "¿Volver al nivel?" and _dialog().get_text().contains("se conservan"), "salir pide confirmación")
-	_check_dialog("salida", ["Seguir jugando", "Volver al nivel"])
+	_check(_dialog().get_title() == "¿Volver a la zona?" and _dialog().get_text().contains("se conservan"), "salir pide confirmación")
+	_check_dialog("salida", ["Seguir jugando", "Volver a la zona"])
 	await _screenshot("auxiliar_07_salida")
 	await _choose(0)
 	_check(_session() != null and _session().get_exercise_index() == 1, "«Seguir jugando» sigue en el reto")
 	await _leave_point()
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "al confirmar vuelve al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "al confirmar vuelve a la zona")
 	_check(_saved().get_completed_exercises(_level(0), 0) == 2, "conserva también el reto resuelto sin «Continuar»")
 	await _click(_level_view().get_marker(1))
-	_check((_dialog().get_extra() as RewardPanel).get_text() == "En curso", "el aviso de bloqueo dice que la zona desafío 1 está en curso")
+	_check((_dialog().get_extra() as RewardPanel).get_text() == "En curso", "el aviso de bloqueo dice que el desafío 1 está en curso")
 	await _choose(0)
 	_check(_session().get_exercise_index() == 2, "se reanuda en el reto pendiente")
 	await _leave_point()
@@ -177,23 +177,23 @@ func _walk_replay() -> void:
 	_game.show_level(0)
 	await _click(_level_view().get_marker(0))
 	_check(_dialog().get_title() == "¿Explorar otra vez?"
-		and (_dialog().get_extra() as RewardPanel).get_title() == "Zona Desafío 1 completada", "una zona desafío completada ofrece repetirla")
-	_check_dialog("repetición", ["¡Repetir zona desafío!", "Volver al nivel"])
+		and (_dialog().get_extra() as RewardPanel).get_title() == "Desafío 1 completado", "un desafío completado ofrece repetirlo")
+	_check_dialog("repetición", ["¡Repetir desafío!", "Volver a la zona"])
 	await _screenshot("auxiliar_08_repetir")
 	await _choose(1)
 	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL and not _dialog().is_open(), "se puede no repetir")
 	await _click(_level_view().get_marker(0))
 	await _choose(0)
-	_check(_session().is_replay() and _session().get_exercise_index() == 0, "«¡Repetir zona desafío!» empieza desde el primero")
+	_check(_session().is_replay() and _session().get_exercise_index() == 0, "«¡Repetir desafío!» empieza desde el primero")
 	await _solve()
 	await _click(_header_back())
 	await _choose(2)
-	_check(_dialog().get_text().contains("ya está completada"), "al salir recuerda que la zona desafío ya está completada")
+	_check(_dialog().get_text().contains("ya está completado"), "al salir recuerda que el desafío ya está completado")
 	await _choose(1)
 	_check(_saved().is_point_completed(_level(0), 0) and _game.get_screen_kind() == GameFlow.Screen.LEVEL, "repetir no cambia el avance")
 
 
-## Salir con el último reto ya resuelto termina la zona desafío, con su recompensa.
+## Salir con el último reto ya resuelto termina el desafío, con su recompensa.
 func _walk_leave_on_last_exercise() -> void:
 	var count := _level(0).get_point_for(1, Difficulty.JUNIOR).get_exercise_count()
 	for exercise_index in count - 1:
@@ -202,7 +202,7 @@ func _walk_leave_on_last_exercise() -> void:
 	await _solve()
 	await _leave_point()
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE and _saved().is_point_completed(_level(0), 1),
-		"salir con el último reto resuelto completa la zona desafío")
+		"salir con el último reto resuelto completa el desafío")
 
 
 func _walk_wide() -> void:
@@ -215,7 +215,7 @@ func _walk_wide() -> void:
 	_check_options_layout(_game.get_screen() as OptionsScreen, "opciones en ancho")
 	_game.open_point(2)
 	await _click(_header_back())
-	_check_dialog("pausa en ancho", ["Continuar reto", "Ajustes de audio", "Volver al nivel"])
+	_check_dialog("pausa en ancho", ["Continuar reto", "Ajustes de audio", "Volver a la zona"])
 	await _screenshot("auxiliar_09_pausa_ancha")
 	await _resize_window(PORTRAIT_SIZE)
 

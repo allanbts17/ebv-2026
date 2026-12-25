@@ -1,14 +1,14 @@
 class_name PointMarker
 extends MarkerButton
-## Botón de una zona desafío sobre la ilustración del nivel: medallón con el número y, debajo, un rótulo
-## con «Zona Desafío N» y su estado (nivel-1.html), o sus estrellas si se completó con puntaje. El rótulo monta un poco sobre el medallón. El alto
-## total (unos 175) guarda la proporción del prototipo, para que las zonas desafío cercanas del nivel, a un
+## Botón de un desafío sobre la ilustración de la zona: medallón con el número y, debajo, un rótulo
+## con «Desafío N» y su estado (nivel-1.html), o sus estrellas si se completó con puntaje. El rótulo monta un poco sobre el medallón. El alto
+## total (unos 175) guarda la proporción del prototipo, para que los desafíos cercanos de la zona, a un
 ## 20 % de distancia, no se toquen.
 
 const MEDAL_SIZE := Vector2(96, 117)
 const MIN_WIDTH := 164.0
-## «Zona Desafío N» debe caber en `MIN_WIDTH`: más ancho, tocaría el medallón vecino.
-const TITLE_SIZE := 22
+## «Desafío N» debe caber en `MIN_WIDTH`: más ancho, tocaría el medallón vecino.
+const TITLE_SIZE := 26
 const SIGN_MARGIN := 8
 const STATUS_SIZE := 20
 ## La fila de estrellas ocupa el mismo alto que el estado al que sustituye.
@@ -16,10 +16,10 @@ const STAR_SIZE := 28.0
 ## El rótulo sube sobre la base del medallón (margin-top: -10px del prototipo).
 const SIGN_OVERLAP := 18
 const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
-	ExpeditionProgress.PointState.LOCKED: "Bloqueada",
+	ExpeditionProgress.PointState.LOCKED: "Bloqueado",
 	ExpeditionProgress.PointState.AVAILABLE: "Disponible",
 	ExpeditionProgress.PointState.IN_PROGRESS: "En curso",
-	ExpeditionProgress.PointState.COMPLETED: "Completada",
+	ExpeditionProgress.PointState.COMPLETED: "Completado",
 }
 const LOOKS: Dictionary[ExpeditionProgress.PointState, MedalBadge.Look] = {
 	ExpeditionProgress.PointState.LOCKED: MedalBadge.Look.LOCKED,
@@ -63,7 +63,7 @@ func _init() -> void:
 ## `point_index` desde 0.
 func show_point(point_index: int, state: ExpeditionProgress.PointState, stars: int = 0) -> void:
 	_state = state
-	_show(LOOKS[state], point_index + 1, "Zona Desafío %d" % (point_index + 1), STATE_NAMES[state], _sign)
+	_show(LOOKS[state], point_index + 1, "Desafío %d" % (point_index + 1), STATE_NAMES[state], _sign)
 	_stars.filled = stars
 	_stars.visible = stars > 0
 	_status_label.visible = stars == 0

@@ -1,7 +1,7 @@
 class_name ScoreScreen
 extends RewardScreen
 ## «Mis puntos»: el puntaje total del modo, el rango y cuánto falta para el siguiente, y los puntos y
-## estrellas de cada nivel. Pie: «Mi cuaderno» y «Volver al mapa».
+## estrellas de cada zona. Pie: «Mi cuaderno» y «Volver al mapa».
 
 const STAR_IMAGE: Texture2D = preload("res://assets/ui/rewards/star-pickup.png")
 const BAR_HEIGHT := 30.0
@@ -20,12 +20,12 @@ func show_score(expedition: ExpeditionData, progress: ExpeditionProgress) -> voi
 	star.custom_minimum_size = Vector2(130, 130)
 	star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_add_hero(star, "%d puntos" % total, "Repite una zona desafío para mejorar tu puntaje.")
+	_add_hero(star, "%d puntos" % total, "Repite un desafío para mejorar tu puntaje.")
 
 	_rank_panel = _add_panel(RewardPanel.Look.BLUE, rules.get_rank_name(total), _describe_next_rank(rules, total))
 	_rank_panel.add_body(_make_rank_bar(rules, total))
 
-	var levels_panel := _add_panel(RewardPanel.Look.PAPER, "Puntos por nivel", "")
+	var levels_panel := _add_panel(RewardPanel.Look.PAPER, "Puntos por zona", "")
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override(&"separation", 10)
 	for level in expedition.levels:
@@ -38,7 +38,7 @@ func get_rank_panel() -> RewardPanel:
 	return _rank_panel
 
 
-## «12 de 15 estrellas · 980» de cada nivel, en orden.
+## «12 de 15 estrellas · 980» de cada zona, en orden.
 func get_level_texts() -> Array[String]:
 	return _level_texts
 

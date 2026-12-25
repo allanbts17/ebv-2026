@@ -37,11 +37,11 @@ func _check_corrupt_progress() -> void:
 		file.close()
 		var loaded := store.load_progress(REAL_EXPEDITION.levels)
 		_check(loaded.difficulty == difficulty, "%s: conserva la dificultad" % difficulty)
-		_check(loaded.is_point_completed(level, 0), "%s: conserva la zona desafío anterior válida" % difficulty)
+		_check(loaded.is_point_completed(level, 0), "%s: conserva el desafío anterior válido" % difficulty)
 		_check(loaded.get_start_exercise(level, 1) == 0 and loaded.get_completed_exercises(level, 1) == 0,
 			"%s: done=999 no bloquea la reanudación" % difficulty)
 		_check(loaded.to_dict().size() == 1 and not loaded.is_point_unlocked(level, 2)
-			and not loaded.is_level_unlocked(REAL_EXPEDITION, 1), "%s: descarta zonas desafío inválidas o fuera de secuencia" % difficulty)
+			and not loaded.is_level_unlocked(REAL_EXPEDITION, 1), "%s: descarta desafíos inválidos o fuera de secuencia" % difficulty)
 		_check(loaded.get_delivered_seals().is_empty() and not loaded.is_letter_opened(),
 			"%s: descarta sellos y carta no ganados" % difficulty)
 		_check(loaded.record_exercise(level, 1, 0), "%s: se puede continuar tras reparar" % difficulty)
@@ -119,16 +119,16 @@ func _walk_exit_failure() -> void:
 	_block_save()
 	await _leave_point()
 	_check(_dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.POINT
-		and not _saved().is_point_completed(_level(0), 0), "salir con acierto sin guardar no completa la zona desafío")
+		and not _saved().is_point_completed(_level(0), 0), "salir con acierto sin guardar no completa el desafío")
 	await _choose(1)
 	_check(not _dialog().is_open() and _round().is_solved(), "puede seguir en la misma ronda")
 	_unblock_save()
 	await _leave_point()
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE and _saved().is_point_completed(_level(0), 0),
-		"salida confirmada tras reparar completa y guarda la zona desafío")
+		"salida confirmada tras reparar completa y guarda el desafío")
 	await _reopen_game()
-	_check(_game.get_progress().is_point_completed(_level(0), 0), "al reabrir se conserva la zona desafío reparada")
+	_check(_game.get_progress().is_point_completed(_level(0), 0), "al reabrir se conserva el desafío reparado")
 
 
 func _walk_seal_failure() -> void:

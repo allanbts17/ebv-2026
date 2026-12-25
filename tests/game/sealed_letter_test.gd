@@ -26,8 +26,8 @@ func _run() -> void:
 
 func _check_data() -> void:
 	var letter := _expedition().letter
-	_check(letter != null and letter.is_valid(5), "la Carta Sellada es válida para cinco niveles")
-	_check(not letter.is_valid(4), "la carta necesita una frase por nivel")
+	_check(letter != null and letter.is_valid(5), "la Carta Sellada es válida para cinco zonas")
+	_check(not letter.is_valid(4), "la carta necesita una frase por zona")
 	var saved_order := letter.tray_order
 	letter.tray_order = PackedInt32Array([0, 0, 1, 2, 3])
 	_check(not letter.is_valid(5) and not _expedition().is_valid(), "la bandeja debe traer cada sello una vez")
@@ -83,7 +83,7 @@ func _check_progress() -> void:
 
 # --- Recorrido -------------------------------------------------------------------
 
-## Los cinco niveles completos, con el último sello ganado pero sin entregar.
+## Las cinco zonas completas, con el último sello ganado pero sin entregar.
 func _walk_all_seals() -> void:
 	for level in _expedition().levels:
 		_complete_points(_game.get_progress(), level, level.get_point_count())
@@ -218,7 +218,7 @@ func _walk_message_and_summary() -> void:
 		await _close_dialog()
 	await _click(message.get_primary_button())
 	var summary := _game.get_screen() as ExpeditionSummaryScreen
-	_check(summary != null and summary.get_stat_texts() == ["5 / 5", "5 / 5", "0 puntos"], "el resumen cuenta niveles, sellos y puntos")
+	_check(summary != null and summary.get_stat_texts() == ["5 / 5", "5 / 5", "0 puntos"], "el resumen cuenta zonas, sellos y puntos")
 	_check_reward_layout(summary, "resumen")
 	await _screenshot("carta_12_resumen")
 	await _resize_window(WIDE_SIZE)

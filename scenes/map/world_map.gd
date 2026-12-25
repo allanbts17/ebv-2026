@@ -1,7 +1,7 @@
 class_name WorldMap
 extends VBoxContainer
-## Mapa general (mapa.html): cabecera con el avance de niveles, el mapa original completo con un
-## botón por nivel que alterna de lado del camino, y un pie con el cuaderno, los puntos y la Carta Sellada.
+## Mapa general (mapa.html): cabecera con el avance de zonas, el mapa original completo con un
+## botón por zona que alterna de lado del camino, y un pie con el cuaderno, los puntos y la Carta Sellada.
 ## Solo muestra el estado y avisa lo que se tocó; las reglas viven en `ExpeditionProgress`.
 
 signal back_requested
@@ -59,7 +59,7 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 	var level_count := expedition.get_level_count()
 	var completed := progress.count_completed_levels(expedition)
 	_header.set_texts(Difficulty.get_caption(progress.difficulty).to_upper(), "Mapa de la aventura")
-	_header.set_progress("%d de %d niveles" % [completed, level_count], completed, level_count)
+	_header.set_progress("%d de %d zonas" % [completed, level_count], completed, level_count)
 	for level_index in level_count:
 		_markers[level_index].show_level(expedition.get_level(level_index), progress.get_level_state(expedition, level_index))
 	var seals := progress.count_seals(expedition)
@@ -116,7 +116,7 @@ func _rebuild_markers() -> void:
 	_markers.clear()
 	for level_index in _expedition.get_level_count():
 		var height := _expedition.map_heights[level_index]
-		# El nivel 1 tiene su zona a la izquierda del camino, así que su botón va a la derecha.
+		# La zona 1 tiene su zona a la izquierda del camino, así que su botón va a la derecha.
 		var on_right := level_index % 2 == 0
 		var marker := LevelMarker.new(on_right)
 		if on_right:

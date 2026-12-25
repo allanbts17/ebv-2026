@@ -1,7 +1,7 @@
 extends GameFlowTestBase
 ## Tiempo y puntuación: reglas, guardado (también con archivos antiguos o dañados), reloj que se
 ## detiene y se agota, puntaje sin trucos (reiniciar o salir), récords, «Jugar sin tiempo» y
-## estrellas del nivel. Las pantallas de puntaje están en `score_screens_test`.
+## estrellas de la zona. Las pantallas de puntaje están en `score_screens_test`.
 ## Ejecutar: godot --path . res://tests/game/score_test.tscn
 
 const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
@@ -87,7 +87,7 @@ func _check_saving() -> void:
 	_write(store.path, old)
 	loaded = store.load_progress(_expedition().levels)
 	_check(loaded.get_total_score(_expedition()) == 280 and loaded.scores.get_best(later) == 0,
-		"solo cuentan los puntajes de zonas desafío completadas")
+		"solo cuentan los puntajes de desafíos completados")
 	_check(loaded.get_point_stars(_level(0), 0) == 2, "las estrellas salen del mejor puntaje")
 	store.clear()
 
@@ -96,7 +96,7 @@ func _walk_clock() -> void:
 	_game.show_level(0)
 	_game.open_point(0)
 	var session := _session()
-	_check(session.get_clock() != null and session.get_run().is_timed, "la zona desafío muestra el reloj")
+	_check(session.get_clock() != null and session.get_run().is_timed, "el desafío muestra el reloj")
 	await _wait_narration()
 	var before := session.get_run().time_left
 	await _wait(0.4)
@@ -149,17 +149,17 @@ func _walk_time_up() -> void:
 	_check(_dialog().is_open() and _dialog().get_title() == "¡Se acabó la arena!", "avisa que se acabó el tiempo")
 	_check(session.process_mode == Node.PROCESS_MODE_DISABLED, "el reto se detiene")
 	_check(_saved().get_completed_exercises(_level(0), 0) == 0 and not _saved().is_point_completed(_level(0), 0),
-		"la zona desafío vuelve a empezar")
+		"el desafío vuelve a empezar")
 	_check_inside_screen(_dialog().find_child("Card", true, false) as Control, "el aviso de tiempo")
 	await _screenshot("puntos_03_se_acabo")
 	await _choose(0)
 	_check(session.get_exercise_index() == 0 and session.get_run().scores.is_empty()
-		and is_equal_approx(session.get_run().time_limit, limit * 1.25), "se repite la zona desafío con más tiempo")
+		and is_equal_approx(session.get_run().time_limit, limit * 1.25), "se repite el desafío con más tiempo")
 	await _wait_narration()
 	session.get_run().time_left = 0.01
 	await _frames(4)
 	await _choose(1)
-	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "también se puede volver al nivel")
+	_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL, "también se puede volver a la zona")
 	await _reopen_game()
 	_game.show_level(0)
 	_game.open_point(0)
@@ -168,20 +168,20 @@ func _walk_time_up() -> void:
 	for exercise_index in 3:
 		await _solve_and_continue()
 	var done := _point_done()
-	_check(done != null and _saved().is_point_completed(_level(0), 0), "la zona desafío se completa tras repetirla")
+	_check(done != null and _saved().is_point_completed(_level(0), 0), "el desafío se completa tras repetirla")
 	_check(_saved().get_point_score(_level(0), 0) == 330 and done.get_panels()[0].get_title() == "330 puntos",
 		"guarda y muestra el puntaje (%d)" % _saved().get_point_score(_level(0), 0))
 	_check(done.get_stars().filled == 3, "muestra las estrellas")
 	_check(_saved().scores.get_run(ExpeditionProgress.point_key(_level(0), 0)) == null, "el intento terminado no queda guardado")
-	_check_reward_layout(done, "zona desafío con puntaje")
+	_check_reward_layout(done, "desafío con puntaje")
 	await _screenshot("puntos_04_completado")
 
 
 func _walk_replay() -> void:
 	_game.show_level(0)
 	await _wait_shield()
-	_check(_level_view().get_marker(0).get_stars() == 3 and _level_view().get_marker(1).get_stars() == 0, "el nivel muestra las estrellas")
-	_check_level_layout(_level_view(), "nivel con estrellas")
+	_check(_level_view().get_marker(0).get_stars() == 3 and _level_view().get_marker(1).get_stars() == 0, "la zona muestra las estrellas")
+	_check_level_layout(_level_view(), "zona con estrellas")
 	await _screenshot("puntos_05_nivel")
 	_game.open_point(0)
 	await _wait_narration()

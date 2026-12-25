@@ -3,7 +3,7 @@ extends Control
 ## Laboratorio para revisar las mecánicas en las condiciones del juego: los retos reales, por
 ## formato, y ejemplos ficticios. Todo se juega con `PointSession` y `PointPause`, como en el juego:
 ## modo, reloj, pausa y puntos. Al resolver muestra el resultado y permite repetir o seguir. Solo
-## las zonas desafío de práctica guardan avance, en un archivo aparte.
+## los desafíos de práctica guardan avance, en un archivo aparte.
 
 ## Se pidió volver al juego, desde el catálogo.
 signal exit_requested
@@ -17,10 +17,10 @@ const ROUND_CAPTION := "Laboratorio · Datos de prueba"
 const EXIT_TEXT := "Volver al laboratorio"
 const LAB_PROGRESS_PATH := "user://lab_progreso.json"
 const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
-	ExpeditionProgress.PointState.LOCKED: "Bloqueada",
+	ExpeditionProgress.PointState.LOCKED: "Bloqueado",
 	ExpeditionProgress.PointState.AVAILABLE: "Disponible",
 	ExpeditionProgress.PointState.IN_PROGRESS: "En curso",
-	ExpeditionProgress.PointState.COMPLETED: "Completada",
+	ExpeditionProgress.PointState.COMPLETED: "Completado",
 }
 
 ## De aquí salen los retos reales.
@@ -29,7 +29,7 @@ const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
 @export var samples: Array[TriviaExerciseData] = []
 ## Ejemplos de las pruebas dinámicas (docs/PLAN_NUEVAS_PRUEBAS.md), aparte de los 12 formatos.
 @export var new_samples: Array[TriviaExerciseData] = []
-## Nivel ficticio para probar la zona desafío jugable.
+## Zona ficticia para probar el desafío jugable.
 @export var practice_level: LevelData
 ## Archivo del avance de prueba, separado del avance del juego. Asignar antes de añadir la escena.
 @export var progress_path: String = LAB_PROGRESS_PATH
@@ -105,10 +105,10 @@ func open_exercise(exercise: LabExercise, list: Array[LabExercise]) -> void:
 	_start_session(exercise, 0, progress, null)
 
 
-## Abre una zona desafío del nivel de práctica si está desbloqueada.
+## Abre un desafío de la zona de práctica si está desbloqueado.
 func open_point(point_index: int) -> void:
 	if not _progress.is_point_unlocked(practice_level, point_index):
-		_status_label.text = "Completa la zona desafío anterior."
+		_status_label.text = "Completa el desafío anterior."
 		return
 	_open_session().point_completed.connect(_on_point_completed.bind(point_index))
 	_start_session(practice_level, point_index, _progress, _store)
@@ -155,14 +155,14 @@ func get_session() -> PointSession:
 	return _session
 
 
-## Texto del botón de una zona desafío: número, estado y avance o acción.
+## Texto del botón de un desafío: número, estado y avance o acción.
 func describe_point(point_index: int) -> String:
 	var state := _progress.get_point_state(practice_level, point_index)
 	var total := practice_level.get_point_for(point_index, _progress.difficulty).get_exercise_count()
 	var detail := ""
 	match state:
 		ExpeditionProgress.PointState.LOCKED:
-			detail = "Completa la zona desafío anterior"
+			detail = "Completa el desafío anterior"
 		ExpeditionProgress.PointState.AVAILABLE:
 			detail = "%d retos" % total
 		ExpeditionProgress.PointState.IN_PROGRESS:
@@ -170,7 +170,7 @@ func describe_point(point_index: int) -> String:
 			detail = "Sigue en el reto %d de %d" % [next, total]
 		ExpeditionProgress.PointState.COMPLETED:
 			detail = "Toca para repetir"
-	return "Zona Desafío %d · %s\n%s" % [point_index + 1, STATE_NAMES[state], detail]
+	return "Desafío %d · %s\n%s" % [point_index + 1, STATE_NAMES[state], detail]
 
 
 func _refresh_points() -> void:
@@ -182,7 +182,7 @@ func _refresh_points() -> void:
 	for point_index in practice_level.get_point_count():
 		_point_list.add_child(_create_point_button(point_index))
 	var done := _progress.count_completed_points(practice_level)
-	_catalog_header.set_progress("%d de %d zonas desafío de práctica" % [
+	_catalog_header.set_progress("%d de %d desafíos de práctica" % [
 		done, practice_level.get_point_count()], done, practice_level.get_point_count())
 
 
@@ -339,7 +339,7 @@ func _on_exercise_completed(exercise: LabExercise) -> void:
 
 
 func _on_point_completed(was_replay: bool, point_index: int) -> void:
-	_status_label.text = "Zona Desafío %d %s." % [point_index + 1, "repetida" if was_replay else "completada"]
+	_status_label.text = "Desafío %d %s." % [point_index + 1, "repetido" if was_replay else "completado"]
 	_show_result(_status_label.text, [
 		InfoDialog.Choice.new("Repetir", FooterAction.Look.GOLD, open_point.bind(point_index)),
 	])

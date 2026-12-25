@@ -1,5 +1,5 @@
 extends GameFlowTestBase
-## Pantallas de puntaje: el total en el mapa, «Mis puntos» con el rango, las estrellas del nivel y el
+## Pantallas de puntaje: el total en el mapa, «Mis puntos» con el rango, las estrellas de la zona y el
 ## resumen final, también con el puntaje máximo.
 ## Ejecutar: godot --path . res://tests/game/score_screens_test.tscn
 
@@ -28,7 +28,7 @@ func _walk_score_screen() -> void:
 	_check(screen != null and screen.get_hero_title() == "700 puntos", "«Mis puntos» muestra el total")
 	_check(screen.get_rank_panel().get_title() == "Ayudante de campo"
 		and screen.get_rank_panel().get_text() == "Te faltan 800 puntos para ser Explorador.", "dice el rango y lo que falta")
-	_check(screen.get_level_texts()[0] == "6 de 15 estrellas · 700", "suma por nivel")
+	_check(screen.get_level_texts()[0] == "6 de 15 estrellas · 700", "suma por zona")
 	_check_reward_layout(screen, "mis puntos")
 	await _screenshot("puntos_09_mis_puntos")
 	await _resize_window(WIDE_SIZE)
@@ -50,7 +50,7 @@ func _walk_score_screen() -> void:
 	await _screenshot("puntos_10_mapa_maximo")
 	_game.show_level(0)
 	await _wait_shield()
-	_check_level_layout(_level_view(), "nivel con todas las estrellas")
+	_check_level_layout(_level_view(), "zona con todas las estrellas")
 	_game.show_summary()
 	await _wait_shield()
 	_check((_game.get_screen() as ExpeditionSummaryScreen).get_stat_texts()[2] == "11250 puntos", "el resumen final muestra el puntaje")

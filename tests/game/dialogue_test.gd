@@ -57,7 +57,7 @@ func _walk_intro() -> void:
 ## Salir de la pantalla a mitad no la da por vista.
 func _walk_interrupted() -> void:
 	_game.show_level(0)
-	_check(_is_showing(&"n1_inicio"), "al abrir el nivel 1 lo presentan")
+	_check(_is_showing(&"n1_inicio"), "al abrir la zona 1 lo presentan")
 	_game.show_map()
 	_check(not _dialogue().is_open() and not _saved().has_seen_dialogue(&"n1_inicio"), "si se interrumpe, no cuenta como vista")
 
@@ -66,16 +66,16 @@ func _walk_levels() -> void:
 	for level_index in 5:
 		var number := level_index + 1
 		_game.show_level(level_index)
-		_check(_is_showing(StringName("n%d_inicio" % number)), "nivel %d: presentación" % number)
+		_check(_is_showing(StringName("n%d_inicio" % number)), "zona %d: presentación" % number)
 		await _screenshot("dialogo_juego_02_n%d_inicio" % number)
 		await _skip()
-		_check(_saved().has_seen_dialogue(StringName("n%d_inicio" % number)), "nivel %d: saltada también queda vista" % number)
+		_check(_saved().has_seen_dialogue(StringName("n%d_inicio" % number)), "zona %d: saltada también queda vista" % number)
 		_game.show_level(level_index)
-		_check(not _dialogue().is_open(), "nivel %d: no se repite" % number)
+		_check(not _dialogue().is_open(), "zona %d: no se repite" % number)
 		_complete_points(_game.get_progress(), _level(level_index), _level(level_index).get_point_count())
 		_game.show_level_complete()
 		_check(_game.get_screen_kind() == GameFlow.Screen.LEVEL_DONE and _is_showing(StringName("n%d_fin" % number)),
-			"nivel %d: celebran el sello" % number)
+			"zona %d: celebran el sello" % number)
 		await _wait(0.5)
 		await _screenshot("dialogo_juego_03_n%d_fin" % number)
 		await _skip()
@@ -83,7 +83,7 @@ func _walk_levels() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.SEALS_READY and not _dialogue().is_open(), "después el recorrido sigue como siempre")
 	_game.get_progress().clear_seen_dialogues()
 	_game.show_level(0)
-	_check(not _dialogue().is_open(), "un nivel ya completado no se presenta")
+	_check(not _dialogue().is_open(), "una zona ya completada no se presenta")
 
 
 func _walk_finale() -> void:
