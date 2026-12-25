@@ -84,7 +84,7 @@ func _walk_help_removes_extra() -> void:
 	await _press_primary()
 	_check(_round().is_solved() and _primary().text == "Continuar" and _feedback().get_message() == _sample().explanation,
 			"acierta y muestra la explicación")
-	_check(basket.state == B.CORRECT and _status_of(basket) == "bien", "marca la canasta correcta")
+	_check(basket.state == B.CORRECT and _status_of(basket).is_empty(), "marca la canasta correcta, sin texto")
 	_check(_plus(0).disabled and _minus(0).disabled, "tras el acierto los botones se bloquean")
 	await _screenshot("cuenta_04_acierto")
 

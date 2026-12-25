@@ -73,7 +73,7 @@ func _walk_missing_then_extra() -> void:
 func _walk_help_removes_extra() -> void:
 	await _press_help()
 	var hinted := _choice_cards()[1]
-	_check(hinted.state == S.HINTED and _status_of(hinted) == "Quita esta", "la ayuda señala la tarjeta que sobra")
+	_check(hinted.state == S.HINTED, "la ayuda señala la tarjeta que sobra")
 	_check(_feedback().get_message().contains("no encaja"), "el panel explica que hay que quitarla")
 	_check(_count_in_state(S.HINTED) == 1, "la ayuda resuelve un solo paso")
 	await _screenshot("elige_04_ayuda_quitar")
@@ -82,7 +82,7 @@ func _walk_help_removes_extra() -> void:
 	await _press_primary()
 	_check(_round().is_solved() and _primary().text == "Continuar" and _feedback().get_message() == _sample().explanation,
 			"acierta y muestra la explicación")
-	_check(_count_in_state(S.CORRECT) == 3 and _status_of(_choice_cards()[0]) == "Encaja", "marca las tarjetas que encajan")
+	_check(_count_in_state(S.CORRECT) == 3, "marca las tarjetas que encajan")
 	await _screenshot("elige_05_acierto")
 	await _click(_choice_cards()[5])
 	_check(_choice_cards()[5].state == S.NORMAL, "ignora toques después del acierto")
@@ -96,7 +96,7 @@ func _walk_help_adds_missing() -> void:
 	_check(_feedback().get_message().contains("Faltan 2 por elegir"), "cuenta en plural las que faltan")
 	await _press_help()
 	var hinted := _choice_cards()[2]
-	_check(hinted.state == S.HINTED and _status_of(hinted) == "Elige esta", "sin tarjetas que sobren, la ayuda señala una que falta")
+	_check(hinted.state == S.HINTED, "sin tarjetas que sobren, la ayuda señala una que falta")
 	_check(_feedback().get_message().contains("también encaja"), "el panel explica que hay que elegirla")
 	await _click(hinted)
 	_check(hinted.state == S.SELECTED, "la tarjeta señalada queda elegida")
@@ -200,10 +200,6 @@ func _select(option_indices: Array) -> void:
 func _wait_toggle_guard() -> void:
 	await _wait(SelectAllExerciseView.TOGGLE_GUARD_MSEC / 1000.0)
 
-
-func _status_of(card: ChoiceCard) -> String:
-	var status := card.find_child("StatusText", true, false) as Label
-	return status.text if status.visible else ""
 
 
 func _count_in_state(state: ChoiceCard.State) -> int:

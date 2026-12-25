@@ -1,22 +1,20 @@
 class_name OrderBox
 extends Button
 ## Ficha o casilla de los formatos que colocan fichas, incluida la bandeja de «Arma la escena».
-## Muestra un dibujo opcional, un texto (una letra, el pie de una viñeta o el nombre de una pieza)
-## y, debajo, un estado breve. Sigue los prototipos: casilla vacía punteada, casilla ocupada en
+## Muestra un dibujo opcional y un texto (una letra, el pie de una viñeta o el nombre de una pieza). El
+## estado se ve en el color y en una marca en la esquina (✓, !). Sigue los prototipos: casilla vacía punteada, casilla ocupada en
 ## azul, ficha en tarjeta crema y ficha ya usada atenuada en su hueco.
 
-enum State { EMPTY, FILLED, USED, CORRECT, WRONG, HINTED, SELECTED }
+enum State { EMPTY, FILLED, USED, CORRECT, WRONG, HINTED }
 
 const STATE_LOOKS := {
-	State.EMPTY: {"colors": {}, "status": ""},
-	State.FILLED: {"colors": TriviaPalette.NEUTRAL, "status": ""},
+	State.EMPTY: {"colors": {}},
+	State.FILLED: {"colors": TriviaPalette.NEUTRAL},
 	## Ficha que ya está en una casilla: queda atenuada en su hueco de la bandeja.
-	State.USED: {"colors": TriviaPalette.NEUTRAL, "status": ""},
-	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "bien"},
-	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "revisa"},
-	State.HINTED: {"colors": TriviaPalette.HELP, "status": ""},
-	## Pieza elegida en la bandeja, a la espera de que se toque su lugar.
-	State.SELECTED: {"colors": TriviaPalette.SELECTED, "status": "elegida"},
+	State.USED: {"colors": TriviaPalette.NEUTRAL},
+	State.CORRECT: {"colors": TriviaPalette.SUCCESS},
+	State.WRONG: {"colors": TriviaPalette.ERROR},
+	State.HINTED: {"colors": TriviaPalette.HELP},
 }
 ## Contorno punteado y guía de una casilla vacía (.word-slot, .story-slot).
 const EMPTY_EDGE := Color("af8c5c")
@@ -25,6 +23,9 @@ const USED_ALPHA := 0.31
 ## Los pies y nombres en letra pequeña llevan los renglones más juntos, para que quepan.
 const SMALL_FONT_SIZE := 22
 const TIGHT_LINE_SPACING := -6
+const BADGE_SIDE := 30.0
+## Cuánto sobresale la marca de la esquina, para no tapar la letra.
+const BADGE_OVERHANG := 9.0
 const TITLE_FONT: Font = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const BODY_FONT: Font = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 
@@ -32,10 +33,19 @@ var state: State = State.EMPTY
 var shown_text: String = ""
 ## Las casillas ocupadas se ven en azul; las fichas, en crema.
 var _is_slot: bool = false
+var _badge := StateBadge.new()
 
 @onready var _image: TextureRect = %ItemImage
 @onready var _text_label: Label = %ItemText
-@onready var _status_label: Label = %StatusText
+
+
+func _ready() -> void:
+	_badge.outlined = true
+	_badge.size = Vector2.ONE * BADGE_SIDE
+	_badge.hide()
+	add_child(_badge)
+	_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
+	_badge.position += Vector2(BADGE_OVERHANG, -BADGE_OVERHANG)
 
 
 ## `use_title_font` dibuja el texto con Lilita One, como las letras de «Ordena la palabra».
@@ -49,9 +59,8 @@ func setup(box_size: Vector2, font_size: int, is_slot: bool = false, use_title_f
 	show_state(State.EMPTY)
 
 
-## `status` reemplaza el texto por defecto del estado; HINTED lo necesita («aquí», «toca»).
 ## En una casilla vacía, `text` es una guía discreta, como el número de la posición.
-func show_state(new_state: State, text: String = "", image: Texture2D = null, status: String = "") -> void:
+func show_state(new_state: State, text: String = "", image: Texture2D = null) -> void:
 	state = new_state
 	shown_text = text
 	var look: Dictionary = STATE_LOOKS[new_state]
@@ -65,10 +74,8 @@ func show_state(new_state: State, text: String = "", image: Texture2D = null, st
 	_text_label.text = text
 	var text_color: Color = EMPTY_TEXT if colors.is_empty() else colors.text
 	_text_label.add_theme_color_override("font_color", text_color)
-	var status_text: String = status if not status.is_empty() else look.status
-	_status_label.text = status_text
-	_status_label.add_theme_color_override("font_color", text_color)
-	_status_label.visible = not status_text.is_empty()
+	_badge.visible = new_state == State.CORRECT or new_state == State.WRONG
+	_badge.kind = StateBadge.Kind.CORRECT if new_state == State.CORRECT else StateBadge.Kind.WRONG
 	queue_redraw()
 
 

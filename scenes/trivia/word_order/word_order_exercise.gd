@@ -1,14 +1,14 @@
 class_name WordOrderExerciseView
 extends OrderingExerciseView
 ## «Ordena la palabra» (GDD §7): cada ficha es una letra. Las letras repetidas son
-## intercambiables. Tras un error, cada letra dice «bien» o «revisa»; las bien colocadas quedan
+## intercambiables. Tras un error, las casillas se ven en verde o en rojo; las bien colocadas quedan
 ## fijas y las demás se devuelven tocándolas. Las casillas se achican con palabras largas para
 ## que la fila quepa en vertical.
 
 ## Ancho útil de la fila de casillas en el área de juego de 720.
 const ROW_WIDTH := 660.0
 const SLOT_GAP := 8.0
-## Las casillas estrechas de una palabra larga no pierden altura: caben la letra y su estado.
+## Las casillas estrechas de una palabra larga no pierden altura: la letra se lee igual.
 const MIN_SLOT_HEIGHT := 98.0
 const MAX_SLOT_SIDE := 98.0
 const LETTER_FONT_SIZE := 50
@@ -18,7 +18,7 @@ var _letters := PackedStringArray()
 
 
 func get_help_message() -> String:
-	return "Toca la ficha marcada para ponerla en la casilla «aquí». Luego completa la palabra y pulsa «Listo»."
+	return "Toca la ficha amarilla para ponerla en la casilla amarilla. Luego completa la palabra y pulsa «Listo»."
 
 
 func get_intro_message() -> String:

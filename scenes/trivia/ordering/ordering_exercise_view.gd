@@ -3,7 +3,7 @@ extends TriviaExerciseView
 ## Base de los formatos de ordenar («Ordena la palabra», «Ordena la historia»). Tocar una ficha
 ## de la bandeja la pone en la primera casilla libre; tocar una casilla ocupada la devuelve.
 ## «Listo» (en el pie común) comprueba la fila. Tras un error, las casillas confirmadas quedan
-## fijas y las demás conservan su ficha con la marca «revisa» hasta el siguiente toque; el niño
+## fijas y las demás conservan su ficha marcada en rojo hasta el siguiente toque; el niño
 ## las devuelve a la bandeja tocándolas. La ayuda resuelve el siguiente paso: devuelve las fichas
 ## no confirmadas, señala la primera casilla libre y una ficha que va ahí.
 ##
@@ -47,7 +47,7 @@ func set_interactive(enabled: bool) -> void:
 	_refresh()
 
 
-## Quita las marcas «revisa»; las fichas se quedan donde están.
+## Quita las marcas de error; las fichas se quedan donde están.
 func clear_marks() -> void:
 	_is_checked = false
 	_wrong_slots.clear()
@@ -130,7 +130,7 @@ func _uses_title_font() -> bool:
 	return false
 
 
-## Casillas que se marcan con «revisa» tras un error. Por defecto, todas las equivocadas.
+## Casillas que se marcan en rojo tras un error. Por defecto, todas las equivocadas.
 func _select_wrong_slots(correct_by_slot: Array[bool]) -> Array[int]:
 	var wrong: Array[int] = []
 	for slot_index in correct_by_slot.size():
@@ -245,7 +245,7 @@ func _show_slot(slot_index: int) -> void:
 	box.disabled = not _is_interactive or item == OrderSlots.EMPTY or is_locked
 	if item == OrderSlots.EMPTY:
 		if slot_index == _hinted_slot:
-			box.show_state(OrderBox.State.HINTED, _get_empty_slot_text(slot_index), null, "aquí")
+			box.show_state(OrderBox.State.HINTED, _get_empty_slot_text(slot_index))
 		else:
 			box.show_state(OrderBox.State.EMPTY, _get_empty_slot_text(slot_index))
 		return
@@ -265,6 +265,6 @@ func _show_tile(tile_index: int) -> void:
 	if is_placed:
 		box.show_state(OrderBox.State.USED, _get_item_text(item), _get_item_image(item))
 	elif tile_index == _hinted_tile:
-		box.show_state(OrderBox.State.HINTED, _get_item_text(item), _get_item_image(item), "toca")
+		box.show_state(OrderBox.State.HINTED, _get_item_text(item), _get_item_image(item))
 	else:
 		box.show_state(OrderBox.State.FILLED, _get_item_text(item), _get_item_image(item))
