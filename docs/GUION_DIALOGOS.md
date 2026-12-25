@@ -22,7 +22,7 @@
 
 ### Al iniciar el nivel (`n1_inicio`)
 1. **Mateo** *(juguetón)*: «¡Listo, llegamos al Campamento Base! Aquí empieza la aventura… ¡espera, casi se me cae el sombrero!»
-2. **Sofía** *(riendo)*: «Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la **Reverencia**. ¡Ayúdanos a resolver los cinco puntos!»
+2. **Sofía** *(riendo)*: «Tranquilo, Mateo. En este lugar vamos a descubrir por qué el Santuario era tan especial y qué significa la **Reverencia**. ¡Ayúdanos a completar las cinco zonas desafío!»
 
 ### Al terminar el nivel (`n1_fin`)
 1. **Mateo** *(celebrando)*: «¡Sí! ¡Lo lograste! Mira cómo brilla nuestro primer sello: el Sello de la **Reverencia**.»
@@ -70,7 +70,7 @@
 
 ### Al iniciar el nivel (`n5_inicio`)
 1. **Mateo** *(asombrado)*: «¡Guau! Por fin llegamos al Santuario… ¡se siente súper emocionante!»
-2. **Sofía** *(motivadora)*: «Este es el último tramo de nuestra expedición. Si resolvemos estos cinco puntos, ganaremos el Sello de la **Confianza** y podremos abrir la Carta Sellada. ¡Tú puedes!»
+2. **Sofía** *(motivadora)*: «Este es el último tramo de nuestra expedición. Si completamos estas cinco zonas desafío, ganaremos el Sello de la **Confianza** y podremos abrir la Carta Sellada. ¡Tú puedes!»
 
 ### Al terminar el nivel (`n5_fin`)
 1. **Sofía** *(celebrando)*: «¡Lo logramos! ¡El quinto sello, **Confianza**, ya es nuestro!»
@@ -93,7 +93,7 @@
 Espacio reservado para futuras intervenciones breves si se decide incluirlas:
 - `cuaderno_primera_vez` — Primera visita al Cuaderno de Sellos.
 - `ayuda_activada` — Mensaje breve de ánimo al pulsar «Ver ayuda».
-- `punto_completado` — 3–4 celebraciones cortas aleatorias al terminar un punto.
+- `punto_completado` — 3–4 celebraciones cortas aleatorias al terminar una zona desafío.
 - `carta_desbloqueada` — Intervención justo antes de armar las 5 frases de la Carta Sellada.
 
 ---
