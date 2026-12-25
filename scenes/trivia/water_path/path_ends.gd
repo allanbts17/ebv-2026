@@ -1,7 +1,7 @@
 class_name PathEnds
 extends Control
 ## Manantial sobre la loseta de entrada y meta junto a la de salida: un dibujo o, si no lo hay, un
-## árbol seco. Cobra vida cuando llega el agua.
+## árbol seco. Cobra vida cuando llega el agua, que dibuja WaterStream.
 
 const TRUNK := Color("7d5630")
 const SOIL := Color("c99a5b")
@@ -11,6 +11,8 @@ const GOAL_DIM := Color(0.72, 0.66, 0.58)
 
 var spring := Vector2.ZERO
 var goal := Vector2.ZERO
+## Lado de las losetas, para que los canales tengan el mismo ancho.
+var tile_side: float = 0.0
 ## Lado de la salida en que va el dibujo: 1 derecha, -1 izquierda.
 var goal_side: float = 1.0
 var goal_image: Texture2D
@@ -30,12 +32,11 @@ func _draw() -> void:
 	draw_circle(pool + Vector2(0, 4), 42.0, Color("99744c"), true, -1.0, true)
 	draw_circle(pool, 42.0, Color("c5a578"), true, -1.0, true)
 	draw_arc(pool, 39.0, PI, TAU, 24, Color("ead2a1"), 4.0, true)
-	draw_circle(pool, 32.0, PathTile.WATER, true, -1.0, true)
-	draw_arc(pool + Vector2(-5, -2), 20.0, PI * 1.12, PI * 1.65, 16, PathTile.WATER_LIGHT, 4.0, true)
-	draw_line(spring, spring + Vector2(0, 44), PathTile.WATER, 30.0, true)
-	draw_line(spring + Vector2(-4, 6), spring + Vector2(-4, 44), PathTile.WATER_LIGHT, 3.0, true)
-	draw_line(goal + Vector2(0, -44), goal + Vector2(0, -6), PathTile.DRY.lerp(PathTile.WATER, bloom), 26.0)
-	draw_circle(goal + Vector2(0, 2), 24.0, SOIL.lerp(PathTile.WATER, bloom))
+	draw_line(pool, spring + Vector2(0, 34), PathTile.BANK, tile_side * 0.4)
+	draw_line(goal + Vector2(0, -40), goal, PathTile.BANK, tile_side * 0.4)
+	draw_circle(goal, WaterStream.GOAL_RADIUS + 5.0, PathTile.BANK, true, -1.0, true)
+	draw_circle(goal, WaterStream.GOAL_RADIUS, SOIL, true, -1.0, true)
+	draw_line(goal + Vector2(0, -40), goal, PathTile.DRY, tile_side * 0.28)
 	var base := goal + Vector2(74.0 * goal_side, 34.0)
 	if goal_image != null:
 		var side := GOAL_SIZE * (1.0 + 0.1 * bloom)

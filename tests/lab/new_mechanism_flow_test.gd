@@ -66,6 +66,7 @@ func _walk_lock() -> void:
 	await _screenshot("nueva_32_candado_abierto")
 	await _check_solved("candado")
 	await _open_new("candado_santuario")
+	_check_wheel_text()
 	await _screenshot("nueva_33_candado_tres")
 	_check(not (_view() as CombinationLockExerciseView)._sentence_panel.visible, "sin frase no se muestra su recuadro")
 	var data := _round()._data.duplicate() as CombinationLockExerciseData
@@ -73,6 +74,17 @@ func _walk_lock() -> void:
 	_check(not data.is_valid(), "candado: la frase necesita un espacio por rueda")
 	data.sentence = "Primero ___, luego ___ y al final ___."
 	_check(data.is_valid(), "candado: acepta una frase con sus tres espacios")
+
+
+## Con el alto mínimo del candado el texto conserva su tamaño y cabe en la rueda.
+func _check_wheel_text() -> void:
+	var wheel := (_view() as CombinationLockExerciseView).get_wheels()[2]
+	var before := wheel.get_font_size("Lugar Santísimo")
+	var full_size := wheel.size
+	wheel.size.y = 240.0
+	_check(wheel.get_font_size("Lugar Santísimo") == before and wheel._window.size.y >= LockWheel.FACE_HEIGHT - 4.0
+			and wheel.get_down_button().size.y >= LockWheel.MIN_ARROW_HEIGHT, "con poco alto se encogen las flechas, no el texto")
+	wheel.size = full_size
 
 
 func _turn_to_solution(index: int) -> void:
@@ -152,6 +164,8 @@ func _walk_water() -> void:
 	var board := view.get_board()
 	await _screenshot("nueva_39_agua")
 	_check(board.get_wet_cells() == [0], "el agua empieza en la primera loseta")
+	await _wait(0.4)
+	_check(view._stream.is_settled() and view._stream.has_reached(0), "el agua llena la primera loseta")
 	await _click(view._tiles[6])
 	_check(view._turn_count == 0, "la roca no gira")
 	for i in WaterPathExerciseView.TURNS_BEFORE_HELP:
@@ -166,7 +180,11 @@ func _walk_water() -> void:
 			await _wait(0.3)
 			await _screenshot("nueva_40_agua_a_medias")
 		guard -= 1
-	await _wait(0.9)
+	_check(not view._stream.is_settled() and is_zero_approx(view._ends.bloom), "el agua avanza hasta la meta, no aparece de golpe")
+	await _wait(0.12)
+	await _screenshot("nueva_40b_agua_avanza")
+	await _wait(1.6)
+	_check(view._stream.is_settled() and view._ends.bloom > 0.95, "al llegar el agua, la meta cobra vida")
 	await _screenshot("nueva_41_agua_final")
 	await _check_solved("agua")
 	await _open_new("agua_corta")

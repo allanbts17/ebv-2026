@@ -1,7 +1,7 @@
 class_name PathTile
 extends Button
-## Loseta de «Flujo de agua». Un toque la gira un cuarto de vuelta; el canal se dibuja seco o con
-## agua sobre la piedra, que no gira.
+## Loseta de «Flujo de agua». Un toque la gira un cuarto de vuelta; el canal seco se dibuja sobre
+## la piedra, que no gira; el agua va encima, en WaterStream.
 
 const TURN_SECONDS := 0.16
 const STONE := Color("ebd09b")
@@ -9,15 +9,9 @@ const STONE_LIGHT := Color("f9e6bc")
 const STONE_EDGE := Color("b98f55")
 const BANK := Color("9b6f3d")
 const DRY := Color("cba873")
-const WATER := Color("2f9fd0")
-const WATER_LIGHT := Color("a9e2f5")
 const ROCK := Color("a3937c")
 
 var tile: int
-var is_wet: bool = false:
-	set(value):
-		is_wet = value
-		queue_redraw()
 
 var _angle: float = 0.0:
 	set(value):
@@ -61,14 +55,13 @@ func _draw() -> void:
 		return
 	draw_set_transform(center, _angle)
 	_draw_channel(BANK, size.x * 0.4)
-	_draw_channel(WATER if is_wet else DRY, size.x * 0.28)
-	if is_wet:
-		_draw_channel(WATER_LIGHT, size.x * 0.06)
+	_draw_channel(DRY, size.x * 0.28)
 	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_channel(color: Color, width: float) -> void:
-	var reach := size.x / 2.0 - 2.0
+	# Hasta el borde, para que el canal siga sin cortes en la loseta vecina.
+	var reach := size.x / 2.0
 	if tile == WaterPathBoard.Tile.CURVE:
 		# Cuarto de círculo entre el lado de arriba y el derecho.
 		draw_arc(Vector2(reach, -reach), reach, PI / 2.0, PI, 20, color, width, true)

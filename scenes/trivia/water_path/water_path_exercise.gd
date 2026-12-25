@@ -15,20 +15,24 @@ var _tiles: Array[PathTile] = []
 var _total_turns: Array[int] = []
 var _turn_count: int = 0
 var _hinted_cell: int = -1
+var _bloom_tween: Tween
 
 @onready var _stage: Control = %Stage
 @onready var _ends: PathEnds = %Ends
+@onready var _tile_layer: Control = %Tiles
+@onready var _stream: WaterStream = %Stream
 
 
 func _ready() -> void:
 	_stage.resized.connect(_layout)
+	_stream.goal_reached.connect(_on_goal_reached)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as WaterPathExerciseData
 	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	for tile in _tiles:
-		_stage.remove_child(tile)
+		_tile_layer.remove_child(tile)
 		tile.queue_free()
 	_tiles.clear()
 	_total_turns.clear()
@@ -37,17 +41,19 @@ func show_exercise(data: TriviaExerciseData) -> void:
 		var tile := PathTile.new(_board.tiles[cell], _board.rotations[cell])
 		tile.accessibility_name = "Loseta %d" % (cell + 1)
 		tile.pressed.connect(_on_tile_pressed.bind(cell))
-		_stage.add_child(tile)
+		_tile_layer.add_child(tile)
 		_tiles.append(tile)
 		_total_turns.append(_board.rotations[cell])
 	_turn_count = 0
 	_hinted_cell = -1
+	if _bloom_tween != null:
+		_bloom_tween.kill()
 	_ends.bloom = 0.0
 	_ends.goal_image = _data.goal_image
 	# En la última columna el dibujo va a la izquierda para no salirse del área.
 	_ends.goal_side = -1.0 if _data.goal_column == _data.columns - 1 else 1.0
 	_restart_clue_wait()
-	_refresh_water()
+	_stream.show_board(_board)
 	_layout()
 
 
@@ -85,11 +91,9 @@ func _on_tile_pressed(cell: int) -> void:
 	_turn_count += 1
 	_total_turns[cell] += 1
 	_tiles[cell].turn(_total_turns[cell])
-	_refresh_water()
+	_stream.refresh(cell)
 	if _board.is_solved():
 		_mark_cell(-1)
-		create_tween().tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		TouchFx.burst(_stage, _ends.goal, PathTile.WATER, 20)
 		answered.emit(true)
 		return
 	if _hinted_cell != -1 and _board.next_wrong_cell() != _hinted_cell:
@@ -98,11 +102,9 @@ func _on_tile_pressed(cell: int) -> void:
 	interacted.emit()
 
 
-func _refresh_water() -> void:
-	var wet := _board.get_wet_cells()
-	for cell in _tiles.size():
-		if _tiles[cell].is_wet != wet.has(cell):
-			_tiles[cell].is_wet = wet.has(cell)
+func _on_goal_reached() -> void:
+	_bloom_tween = create_tween()
+	_bloom_tween.tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _mark_cell(marked: int) -> void:
@@ -125,4 +127,6 @@ func _layout() -> void:
 		_tiles[cell].position = origin + Vector2(cell % _board.columns, cell / _board.columns) * side
 	_ends.spring = origin + Vector2((_data.start_column + 0.5) * side, -34.0)
 	_ends.goal = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
+	_ends.tile_side = side
 	_ends.queue_redraw()
+	_stream.place(origin, side, _ends.spring + Vector2(0, -6), _ends.goal)
