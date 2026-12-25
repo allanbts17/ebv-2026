@@ -1,7 +1,7 @@
 class_name ExpeditionContentTest
 extends FlowTestBase
-## Juega con clics los 15 retos de un nivel de la expedición real, en Fácil y en Normal, en una
-## sesión de zona desafío como la del juego. En cada uno comprueba, en vertical y en ancho, que la
+## Juega con clics los 15 retos de una zona de la expedición real, en Fácil y en Normal, en una
+## sesión de desafío como la del juego. En cada uno comprueba, en vertical y en ancho, que la
 ## plantilla cabe, que ningún texto se corta y que cada zona táctil responde en su lugar.
 ## Ejecutar: godot --path . res://tests/content/contenido_nivel_1_test.tscn (y 2 a 5; hasta tres a
 ## la vez). Guarda una captura por reto con el prefijo «contenido_».
@@ -11,9 +11,9 @@ const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tsc
 const COLUMN_WIDTH := 720.0
 const POINTS_PER_LEVEL := 5
 const EXERCISES_PER_POINT := 3
-## Los formatos dinámicos aparecen una vez en cada nivel.
+## Los formatos dinámicos aparecen una vez en cada zona.
 const DYNAMIC_FORMATS: Array[String] = ["Atrapa en la canasta", "Revienta burbujas", "Inspector con sello",
-	"Linterna mágica", "Excavación de arena", "Memorama", "Candado antiguo", "Flujo de agua", "Rompecabezas"]
+	"Busca en la oscuridad", "Excavación de arena", "Memorama", "Candado antiguo", "Flujo de agua", "Rompecabezas"]
 
 @export_range(1, 5) var level_number: int = 1
 
@@ -29,8 +29,8 @@ func _run() -> void:
 		progress.difficulty = difficulty
 		for point_index in level.get_point_count():
 			await _play_point(level, point_index, progress)
-		_check(progress.is_level_completed(level), "%s: el nivel queda completado" % difficulty)
-	_check(_finished_points == POINTS_PER_LEVEL * Difficulty.ALL.size(), "se terminan las diez zonas desafío")
+		_check(progress.is_level_completed(level), "%s: la zona queda completada" % difficulty)
+	_check(_finished_points == POINTS_PER_LEVEL * Difficulty.ALL.size(), "se terminan los diez desafíos")
 	_run_finished = true
 
 
@@ -40,7 +40,7 @@ func _check_structure() -> void:
 	_check(game.expedition == EXPEDITION, "el juego abre la expedición real")
 	game.free()
 	var level := EXPEDITION.get_level(level_number - 1)
-	_check(level.number == level_number and not String(level.id).begins_with("prueba"), "el nivel tiene su número y un identificador propio")
+	_check(level.number == level_number and not String(level.id).begins_with("prueba"), "la zona tiene su número y un identificador propio")
 	for difficulty in Difficulty.ALL:
 		var points := level.get_points_for(difficulty)
 		var complete := points.size() == POINTS_PER_LEVEL
@@ -49,7 +49,7 @@ func _check_structure() -> void:
 			for exercise in point.exercises:
 				_check(not exercise.explanation.is_empty() and not exercise.prompt.contains("[") and not exercise.prompt.contains("___"),
 						"%s: consigna limpia y con explicación" % _file_id(exercise))
-		_check(complete, "%s: cinco zonas desafío de tres retos" % difficulty)
+		_check(complete, "%s: cinco desafíos de tres retos" % difficulty)
 	_check_shared_bank(level)
 
 
@@ -73,7 +73,7 @@ func _check_shared_bank(level: LevelData) -> void:
 			else:
 				_check(easy == hard, "%s: es el mismo reto en los dos modos" % id)
 	for format in DYNAMIC_FORMATS:
-		_check(formats.count(format) == 1, "«%s» aparece una vez en el nivel" % format)
+		_check(formats.count(format) == 1, "«%s» aparece una vez en la zona" % format)
 
 
 func _play_point(level: LevelData, point_index: int, progress: ExpeditionProgress) -> void:
@@ -111,7 +111,13 @@ func _play_point(level: LevelData, point_index: int, progress: ExpeditionProgres
 		await _wait(0.4)
 		if _is_visual(exercise) or _is_dynamic(exercise) or exercise is WordOrderExerciseData or exercise is StoryOrderExerciseData or exercise is CountShareExerciseData:
 			await _screenshot("contenido_%s_resuelto" % id)
-		await _click(_find("PrimaryButton"))
+		if exercise is StampSortExerciseData:
+			# Avanza solo tras mostrar la explicación.
+			var solved_round := _session.get_round()
+			while not done[0] and _session.get_round() == solved_round:
+				await get_tree().process_frame
+		else:
+			await _click(_find("PrimaryButton"))
 		await _frames()
 	_finished_points += 1 if done[0] else 0
 	remove_child(_session)
@@ -248,16 +254,28 @@ func _solve_search(data: SceneSearchExerciseData) -> void:
 		await _click_at(image.get_global_transform() * spot)
 
 
-## Pone cada pieza que va en la escena; los distractores se quedan en la bandeja.
+## Arrastra cada pieza que va en la escena; los distractores se quedan en la bandeja.
 func _solve_build(data: SceneBuildExerciseData) -> void:
 	for slot_index in data.get_slot_count():
 		for piece_index in data.get_piece_count():
 			var tile := _children("Tray")[piece_index] as OrderBox
 			if data.fits(piece_index, slot_index) and tile.state != OrderBox.State.USED:
-				await _click(tile)
-				await _click(_children("Slots")[slot_index])
+				var slot := _children("Slots")[slot_index] as Control
+				await _wait_ready()
+				await _drag(tile.get_global_rect().get_center(), slot.get_global_rect().get_center())
+				_check(tile.state == OrderBox.State.USED, "«%s» queda en la escena" % data.piece_names[piece_index])
 				break
 	await _click(_find("PrimaryButton"))
+
+
+func _drag(from: Vector2, to: Vector2) -> void:
+	_push_mouse_motion_at(from)
+	_push_mouse_button_at(from, true)
+	for step in 5:
+		await get_tree().process_frame
+		_push_drag(from.lerp(to, (step + 1.0) / 5.0))
+	_push_mouse_button_at(to, false)
+	await _frames()
 
 
 ## El reloj lo mueve la prueba. Los objetos aparecen de los datos; todos deben poder mostrarse.
@@ -294,7 +312,7 @@ func _solve_stamps(data: StampSortExerciseData) -> void:
 	var view := _exercise_view() as StampSortExerciseView
 	for card_index in data.cards.size():
 		await _click(view._buttons[data.card_sides[card_index]])
-		await _wait(0.9)
+		await _wait(StampSortExerciseView.CLASSIFY_GUARD_MSEC / 1000.0 + 0.02)
 
 
 ## Lleva la luz a cada objetivo y lo toca cuando ya se ve.
@@ -311,7 +329,7 @@ func _solve_lantern(data: LanternSearchExerciseData) -> void:
 
 func _solve_excavation(data: ExcavationExerciseData) -> void:
 	var view := _exercise_view() as ExcavationExerciseView
-	var mound := view.get_mounds()[data.correct_index]
+	var mound := view.get_items()[data.correct_index]
 	await _wait_ready()
 	var last := _at(mound, Vector2(12.0, mound.size.y * 0.1))
 	_push_mouse_button_at(last, true)
@@ -324,7 +342,7 @@ func _solve_excavation(data: ExcavationExerciseData) -> void:
 			await get_tree().process_frame
 	_push_mouse_button_at(last, false)
 	await _wait(0.4)
-	_check(mound.is_excavated(), "frotar desentierra «%s»" % data.item_names[data.correct_index])
+	_check(mound.is_excavated, "frotar desentierra «%s»" % data.item_names[data.correct_index])
 	await _click_at(_at(mound, mound.size / 2.0))
 
 

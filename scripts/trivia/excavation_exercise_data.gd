@@ -9,6 +9,8 @@ const MAX_ITEMS := 4
 @export var item_names: PackedStringArray = PackedStringArray()
 @export var item_images: Array[Texture2D] = []
 @export var correct_index: int = 0
+## Las imágenes son paisajes con fondo propio: se recortan en círculo para que no parezcan tarjetas.
+@export var has_round_images: bool = false
 
 
 func get_format_name() -> String:

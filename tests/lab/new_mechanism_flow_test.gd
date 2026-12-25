@@ -89,36 +89,57 @@ func _walk_excavation() -> void:
 	await _open_new("excava_arca")
 	var view := _view() as ExcavationExerciseView
 	await _screenshot("nueva_34_excavacion")
-	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
-	_check(not _round().is_solved() and not view.get_mounds()[1].is_excavated(), "tocar un montículo cubierto no responde")
+	_check(view.find_children("*", "SandField", true, false).size() == 1 and view.find_children("*", "Label", true, false).is_empty(),
+			"un solo terreno de arena, sin nombres")
+	_check_buried_layout(view, "tres objetos")
+	await _click_at(_item_center(1))
+	_check(not _round().is_solved() and not view.get_items()[1].is_excavated, "tocar la arena sobre un objeto no responde")
 	await _dig(0)
-	_check(view.get_mounds()[0].is_excavated() and not _is_wrong() and not _round().is_solved(), "frotar desentierra sin responder")
-	await _dig(2, 0.55)
+	_check(view.get_items()[0].is_excavated and not _is_wrong() and not _round().is_solved(), "frotar desentierra sin responder")
+	_check(not view.get_items()[1].is_excavated, "los demás siguen enterrados")
+	await _dig(2, 0.45)
 	await _screenshot("nueva_35_excavacion_medias")
-	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
-	_check(_is_wrong(), "elegir el equivocado es un error")
+	await _click_at(_item_center(0))
+	_check(_is_wrong() and view.get_items()[0].mark.kind == OvalMark.Kind.WRONG, "elegir el equivocado es un error")
 	await _screenshot("nueva_36_excavacion_error")
 	await _wait_round_guard()
-	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
+	await _click_at(_item_center(0))
 	await _press_help()
-	_check(HintOutline.is_marked(view.get_mounds()[1]), "la ayuda señala el montículo correcto")
+	_check(view.get_items()[1].mark.kind == OvalMark.Kind.HINT, "la ayuda señala dónde está el correcto")
 	await _wait_round_guard()
 	await _dig(1)
-	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
+	await _click_at(_item_center(1))
 	await _wait(0.4)
 	await _screenshot("nueva_37_excavacion_final")
 	await _check_solved("excavación")
 	await _open_new("excava_luz")
+	_check_buried_layout(_view() as ExcavationExerciseView, "cuatro objetos")
 	await _screenshot("nueva_38_excavacion_cuatro")
 
 
+## Los objetos caben en el terreno y ninguno cae encima de otro.
+func _check_buried_layout(view: ExcavationExerciseView, context: String) -> void:
+	var stage := Rect2(Vector2.ZERO, (view.find_child("Stage", true, false) as Control).size)
+	var is_good := true
+	for item in view.get_items():
+		is_good = is_good and stage.encloses(item.get_rect())
+		for other in view.get_items():
+			is_good = is_good and (other == item or not item.get_rect().grow(-6.0).intersects(other.get_rect().grow(-6.0)))
+	_check(is_good, "%s: caben en el terreno sin taparse" % context)
+
+
+func _item_center(index: int) -> Vector2:
+	var item := (_view() as ExcavationExerciseView).get_items()[index]
+	return _at(item, item.size / 2.0)
+
+
 func _dig(index: int, part: float = 1.0) -> void:
-	var mound := (_view() as ExcavationExerciseView).get_mounds()[index]
+	var item := (_view() as ExcavationExerciseView).get_items()[index]
 	var points: Array[Vector2] = []
 	for row in 5:
-		var y := mound.size.y * part * (0.1 + row * 0.17)
-		points.append(_at(mound, Vector2(12.0 if row % 2 == 0 else mound.size.x - 12.0, y)))
-		points.append(_at(mound, Vector2(mound.size.x - 12.0 if row % 2 == 0 else 12.0, y)))
+		var y := item.size.y * part * (0.1 + row * 0.2)
+		points.append(_at(item, Vector2(12.0 if row % 2 == 0 else item.size.x - 12.0, y)))
+		points.append(_at(item, Vector2(item.size.x - 12.0 if row % 2 == 0 else 12.0, y)))
 	await _drag(points, 4)
 	await _wait(0.4)
 

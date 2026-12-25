@@ -9,6 +9,7 @@
 script = ExtResource("1")
 item_names = PackedStringArray("El Monte Carmelo", "El Monte Sinaí", "El Monte de los Olivos")
 correct_index = 1
+has_round_images = true
 item_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
 prompt = "Aparta la arena para desenterrar el monte sagrado que se cubrió de nube, fuego y trompeta cuando Dios entregó su Ley."
 hint = "Su nombre aparece en Éxodo 19 cuando el pueblo acampó al pie de la montaña."
