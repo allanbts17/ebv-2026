@@ -4,7 +4,6 @@ extends RewardScreen
 ## estrellas de cada zona. Pie: «Mi cuaderno» y «Volver al mapa».
 
 const STAR_IMAGE: Texture2D = preload("res://assets/ui/rewards/star-pickup.png")
-const BAR_HEIGHT := 30.0
 const TEXT_SIZE := 25
 
 var _rank_panel: RewardPanel
@@ -51,24 +50,12 @@ static func _describe_next_rank(rules: ScoringRules, total: int) -> String:
 
 
 ## Avance entre el rango actual y el siguiente; llena en el más alto.
-static func _make_rank_bar(rules: ScoringRules, total: int) -> ProgressBar:
-	var bar := ProgressBar.new()
-	bar.custom_minimum_size.y = BAR_HEIGHT
-	bar.show_percentage = false
-	bar.max_value = 1.0
-	bar.step = 0.0
-	bar.value = 1.0
+static func _make_rank_bar(rules: ScoringRules, total: int) -> RankProgressBar:
+	var ratio := 1.0
 	if not rules.is_top_rank(total):
 		var rank := rules.get_rank_index(total)
-		bar.value = inverse_lerp(rules.rank_scores[rank], rules.rank_scores[rank + 1], total)
-	for part: Array in [[&"background", UiPalette.WHITE], [&"fill", UiPalette.BUTTONS.gold.bottom]]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = part[1]
-		style.border_color = UiPalette.CARDS.selected.edge
-		style.set_border_width_all(2)
-		style.set_corner_radius_all(int(BAR_HEIGHT / 2.0))
-		bar.add_theme_stylebox_override(part[0], style)
-	return bar
+		ratio = inverse_lerp(rules.rank_scores[rank], rules.rank_scores[rank + 1], total)
+	return RankProgressBar.new(ratio)
 
 
 func _make_level_row(level: LevelData, progress: ExpeditionProgress) -> VBoxContainer:
