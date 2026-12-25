@@ -8,19 +8,25 @@ extends Container
 const META_ANCHOR := &"board_anchor"
 const META_PIVOT := &"board_pivot"
 const META_WIDTH := &"board_width"
-const SOFIA: Texture2D = preload("res://assets/personajes/sofia/base.webp")
-const MATEO: Texture2D = preload("res://assets/personajes/mateo/base.webp")
+const SOFIA: Texture2D = MapGuideLayer.SOFIA
+const MATEO: Texture2D = MapGuideLayer.MATEO
 const FRAME_COLOR := Color("c49b5c")
-## Ancho máximo, en cada lado del mapa, en el que se funde con el paisaje lateral.
-const EDGE_BLEND := 44.0
+const PANORAMA_PATH := "res://assets/mapa/panoramas/"
+## Franja de cada borde del mapa, en fracciones de su ancho, en la que se ve el panorama en lugar
+## del original: ahí va la unión con el paisaje lateral (`BAND` de `tools/generar_panoramas.py`).
+## Entre x e y aparece el original, donde los dos son iguales y el fundido no se nota.
+const SEAM_BAND := Vector2(140.0 / 756.0, 160.0 / 756.0)
 const EXTENSION_SHADER = preload("res://scenes/ui/map_extension.gdshader")
 
 var _extension_layer: ColorRect
 var _extension_material: ShaderMaterial
 var _extension: Texture2D
 var _external_landscape := false
-## Nubes y aves; siempre el primer hijo, debajo de medallones y etiquetas.
+## Capas decorativas, siempre los primeros hijos y en este orden, debajo de medallones y
+## etiquetas: agua animada, cielo (nubes, aves o viento) y Sofía y Mateo.
+var _water: MapWaterLayer
 var _ambient: MapAmbientLayer
+var _guides: MapGuideLayer
 
 @export var map_frame: bool = false
 @export var show_guides: bool = false
@@ -30,12 +36,17 @@ var _ambient: MapAmbientLayer
 		texture = value
 		if is_node_ready():
 			_load_extension()
+			_apply_map_effects()
 		queue_sort()
 		queue_redraw()
 
 
 func _ready() -> void:
+	if show_guides:
+		_guides = MapGuideLayer.new(self)
+		add_child(_guides)
 	if not map_frame:
+		_order_layers()
 		return
 	_extension_layer = ColorRect.new()
 	_extension_layer.name = "SideLandscape"
@@ -46,9 +57,33 @@ func _ready() -> void:
 	_extension_layer.material = _extension_material
 	add_child(_extension_layer)
 	_load_extension()
+	_water = MapWaterLayer.new()
+	_water.add_landscape(_extension_material)
+	add_child(_water)
 	_ambient = MapAmbientLayer.new()
 	add_child(_ambient)
-	move_child(_ambient, 0)
+	_order_layers()
+	_apply_map_effects()
+
+
+## Agua y clima propios de la ilustración actual.
+func _apply_map_effects() -> void:
+	if _water != null:
+		_water.set_map(texture)
+	if _ambient != null:
+		_ambient.weather = MapAmbientLayer.weather_for(texture)
+
+
+## Las capas decorativas, al fondo y en orden; quien reordena los hijos (p. ej. el «Campamento»
+## al fondo) no debe dejarlas encima.
+func _order_layers() -> void:
+	var index := 0
+	for layer: Control in [_water, _ambient, _guides]:
+		if layer == null:
+			continue
+		if layer.get_index() != index:
+			move_child(layer, index)
+		index += 1
 
 
 func _load_extension() -> void:
@@ -56,7 +91,7 @@ func _load_extension() -> void:
 		return
 	_extension = null
 	if texture != null:
-		var path := "res://assets/mapa/extensiones/" + texture.resource_path.get_file()
+		var path := PANORAMA_PATH + texture.resource_path.get_file()
 		if ResourceLoader.exists(path, "Texture2D"):
 			_extension = load(path) as Texture2D
 	_extension_layer.visible = _extension != null and not _external_landscape
@@ -70,7 +105,11 @@ func set_external_landscape(enabled: bool) -> void:
 	if _extension_layer != null:
 		_extension_layer.visible = _extension != null and not enabled
 	if _ambient != null:
+		# El cielo sale del tablero hasta los bordes de la ventana y se recorta él mismo.
+		clip_contents = not enabled
+		_ambient.clip_contents = enabled
 		_ambient.reaches_window = enabled
+		queue_sort()
 
 
 func get_side_extension() -> Texture2D:
@@ -82,17 +121,36 @@ func get_ambient_layer() -> MapAmbientLayer:
 	return _ambient
 
 
+## Capa de agua animada; nula si el tablero no es un mapa (oculta si el mapa no tiene agua).
+func get_water_layer() -> MapWaterLayer:
+	return _water
+
+
+## Capa de Sofía y Mateo; nula sin `show_guides`.
+func get_guide_layer() -> MapGuideLayer:
+	return _guides
+
+
+## Prepara `material` (`EXTENSION_SHADER`) para pintar `panorama` en una capa de `layer_size`, con
+## el mapa en `core`.
+static func setup_landscape(material: ShaderMaterial, panorama: Texture2D, layer_size: Vector2, core: Rect2) -> void:
+	material.set_shader_parameter("panorama", panorama)
+	material.set_shader_parameter("panorama_pixels", panorama.get_size())
+	material.set_shader_parameter("board_size", layer_size)
+	material.set_shader_parameter("core_position", core.position)
+	material.set_shader_parameter("core_size", core.size)
+	var mask := MapWaterLayer.panorama_mask_for(panorama)
+	material.set_shader_parameter("water_mask", mask)
+	material.set_shader_parameter("has_water", mask != null)
+
+
 func _update_extension() -> void:
 	if _extension == null or _extension_layer == null:
 		return
 	var shown := get_shown_rect()
 	_extension_layer.position = Vector2.ZERO
 	_extension_layer.size = size
-	_extension_material.set_shader_parameter("extended_map", _extension)
-	_extension_material.set_shader_parameter("board_size", size)
-	_extension_material.set_shader_parameter("core_position", shown.position)
-	_extension_material.set_shader_parameter("core_size", shown.size)
-	_extension_material.set_shader_parameter("extension_ratio", float(_extension.get_width()) / _extension.get_height())
+	setup_landscape(_extension_material, _extension, size, shown)
 
 
 ## Coloca `child` con su `pivot` sobre `anchor`. Con `width_fraction` mayor que 0, el hijo toma
@@ -134,32 +192,26 @@ func _draw() -> void:
 		_draw_map(shown)
 		if map_frame and _extension == null:
 			draw_rect(shown, FRAME_COLOR, false, 2.0, true)
-		if show_guides:
-			var guides := get_guide_rects()
-			for index in guides.size():
-				var area: Rect2 = guides[index]
-				if area.has_area():
-					draw_texture_rect(SOFIA if index == 0 else MATEO, area, false)
 
 
-## Ancho del fundido con el paisaje lateral: 0 si el mapa llena el ancho o no tiene paisaje.
-func get_edge_blend() -> float:
-	if not map_frame or _extension == null:
-		return 0.0
-	return clampf(get_shown_rect().position.x, 0.0, EDGE_BLEND)
+## Fracciones del ancho entre las que el mapa aparece sobre su panorama (`SEAM_BAND`); cero si el
+## mapa llena el ancho o no tiene paisaje.
+func get_seam_fade() -> Vector2:
+	if not map_frame or _extension == null or get_shown_rect().position.x <= 0.0:
+		return Vector2.ZERO
+	return SEAM_BAND
 
 
-## El mapa completo; si tiene paisaje a los lados, sus bordes se vuelven transparentes hacia él.
+## El mapa completo; si tiene paisaje a los lados, sus bordes los pinta el panorama.
 func _draw_map(shown: Rect2) -> void:
-	var blend := get_edge_blend()
-	if blend <= 0.0:
+	var fade := get_seam_fade()
+	if fade.y <= 0.0:
 		draw_texture_rect(texture, shown, false)
 		return
 	var clear := Color(1, 1, 1, 0)
-	var inner := blend / shown.size.x
-	_draw_map_strip(shown, 0.0, inner, clear, Color.WHITE)
-	_draw_map_strip(shown, inner, 1.0 - inner, Color.WHITE, Color.WHITE)
-	_draw_map_strip(shown, 1.0 - inner, 1.0, Color.WHITE, clear)
+	_draw_map_strip(shown, fade.x, fade.y, clear, Color.WHITE)
+	_draw_map_strip(shown, fade.y, 1.0 - fade.y, Color.WHITE, Color.WHITE)
+	_draw_map_strip(shown, 1.0 - fade.y, 1.0 - fade.x, Color.WHITE, clear)
 
 
 func _draw_map_strip(shown: Rect2, from: float, to: float, from_color: Color, to_color: Color) -> void:
@@ -172,17 +224,26 @@ func _draw_map_strip(shown: Rect2, from: float, to: float, from_color: Color, to
 
 func _layout_children() -> void:
 	var shown := get_shown_rect()
+	_order_layers()
+	if _water != null:
+		fit_child_in_rect(_water, shown)
+		_water.set_edge_fade(get_seam_fade())
 	if _ambient != null:
-		# Quien reordena los hijos (p. ej. el «Campamento» al fondo) no debe dejarla encima.
-		if _ambient.get_index() != 0:
-			move_child(_ambient, 0)
-		fit_child_in_rect(_ambient, Rect2(Vector2.ZERO, size))
-		_ambient.set_map_rect(shown)
+		var sky := Rect2(Vector2.ZERO, size)
+		if _external_landscape:
+			var left := minf(-global_position.x, 0.0)
+			sky.position.x = left
+			sky.size.x = maxf(get_viewport_rect().size.x - global_position.x, size.x) - left
+		fit_child_in_rect(_ambient, sky)
+		_ambient.set_map_rect(Rect2(shown.position - sky.position, shown.size))
 	for node in get_children():
 		var child := node as Control
 		if child == null or not child.visible or not child.has_meta(META_ANCHOR):
 			continue
 		fit_child_in_rect(child, _anchored_rect(child, shown))
+	if _guides != null:
+		fit_child_in_rect(_guides, Rect2(Vector2.ZERO, size))
+		_guides.queue_redraw()
 	queue_redraw()
 
 

@@ -5,12 +5,10 @@ const SAND := Color(0.976, 0.898, 0.745, 1)
 const MAP_PAPER := Color("fff1d7")
 const TITLE_PAPER := Color("fae5b6")
 const EXTENSION_SHADER = preload("res://scenes/ui/map_extension.gdshader")
-const TITLE_EXTENSION = preload("res://assets/mapa/extensiones/mapa-general.webp")
+const TITLE_EXTENSION = preload("res://assets/mapa/panoramas/mapa-general.webp")
 var _landscape: ColorRect
 var _landscape_material: ShaderMaterial
 var _haze: TextureRect
-## Nubes y aves del mapa sobre el paisaje, a la izquierda y a la derecha de la columna.
-var _sky_sides: Array[MapAmbientMirror] = []
 var _board: ImageBoard
 var _last_core := Rect2()
 var _last_board := Rect2()
@@ -31,13 +29,11 @@ func show_screen(screen: Control) -> void:
 	if screen is WorldMap or screen is LevelView:
 		_board = screen.get_board()
 		_board.set_external_landscape(true)
+		_board.get_water_layer().add_landscape(_landscape_material)
 		var region := _board.get_parent() as PanelContainer
 		region.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 	_landscape.hide()
 	_haze.hide()
-	for side in _sky_sides:
-		side.source = _board.get_ambient_layer() if _board != null else null
-		side.hide()
 	_last_header_rect = Rect2()
 	_last_footer_rect = Rect2()
 	queue_redraw()
@@ -53,12 +49,6 @@ func _ready() -> void:
 	_landscape.material = _landscape_material
 	add_child(_landscape)
 	_landscape.hide()
-	for side_name: String in ["SkyLeft", "SkyRight"]:
-		var side := MapAmbientMirror.new()
-		side.name = side_name
-		add_child(side)
-		side.hide()
-		_sky_sides.append(side)
 	_haze = TextureRect.new()
 	_haze.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_haze.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -108,8 +98,6 @@ func _update_landscape() -> void:
 		return
 	if art == null or extension == null or not shown.has_area() or not bounds.has_area():
 		_landscape.hide()
-		for side in _sky_sides:
-			side.hide()
 		return
 	if shown == _last_core and bounds == _last_board and size == _last_viewport and art == _last_texture:
 		return
@@ -119,18 +107,12 @@ func _update_landscape() -> void:
 	_last_texture = art
 	_landscape.position = Vector2(0.0, bounds.position.y - global_position.y)
 	_landscape.size = Vector2(size.x, bounds.size.y)
-	_landscape_material.set_shader_parameter("extended_map", extension)
-	_landscape_material.set_shader_parameter("board_size", _landscape.size)
-	_landscape_material.set_shader_parameter("core_position", shown.position - global_position - _landscape.position)
-	_landscape_material.set_shader_parameter("core_size", shown.size)
-	_landscape_material.set_shader_parameter("extension_ratio", float(extension.get_width()) / extension.get_height())
+	ImageBoard.setup_landscape(_landscape_material, extension, _landscape.size,
+			Rect2(shown.position - global_position - _landscape.position, shown.size))
 	_landscape.show()
-	_layout_sky_sides(Rect2(bounds.position - global_position, bounds.size))
-
-## Fuera de la columna, el cielo del mapa sigue sobre el paisaje (el tablero recorta el suyo).
-func _layout_sky_sides(board: Rect2) -> void:
-	_sky_sides[0].cover(Rect2(0.0, board.position.y, maxf(0.0, board.position.x), board.size.y), true)
-	_sky_sides[1].cover(Rect2(board.end.x, board.position.y, maxf(0.0, size.x - board.end.x), board.size.y), false)
+	# El cielo del mapa llega a los bordes de la ventana, aunque el tablero no cambie de tamaño.
+	if is_instance_valid(_board):
+		_board.queue_sort()
 
 func _draw() -> void:
 	if not is_instance_valid(_screen):

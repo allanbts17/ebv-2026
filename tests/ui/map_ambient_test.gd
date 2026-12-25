@@ -1,9 +1,22 @@
 extends FlowTestBase
-## Nubes y aves de los mapas (`MapAmbientLayer`): solo en tableros con marco de mapa, sin
-## capturar toques, debajo de medallones y etiquetas, en movimiento y quietas con «Menos movimiento».
+## Ambiente de los mapas: nubes y aves (`MapAmbientLayer`), viento y arena sin nubes en El
+## Santuario, agua animada en el Valle y el Oasis (`MapWaterLayer`) y Sofía y Mateo
+## (`MapGuideLayer`) encima del cielo. Solo en tableros con marco de mapa, sin capturar toques,
+## debajo de medallones y etiquetas, en movimiento y quietos con «Menos movimiento».
 ## Ejecutar: godot --audio-driver Dummy --path . res://tests/ui/map_ambient_test.tscn
 
 const MAP: Texture2D = preload("res://assets/mapa/mapa-general.webp")
+const SANCTUARY: Texture2D = preload("res://assets/mapa/mapa-santuario.webp")
+const WATER_MAPS: Array[Texture2D] = [
+	preload("res://assets/mapa/mapa-valle-aguas.webp"),
+	preload("res://assets/mapa/mapa-oasis-escondido.webp"),
+]
+const DRY_MAPS: Array[Texture2D] = [
+	preload("res://assets/mapa/mapa-general.webp"),
+	preload("res://assets/mapa/mapa-campamento-base.webp"),
+	preload("res://assets/mapa/mapa-cumbre-piedra.webp"),
+	preload("res://assets/mapa/mapa-santuario.webp"),
+]
 
 var _host: Control
 var _game: GameFlow
@@ -21,16 +34,20 @@ func _run() -> void:
 	await _check_board_layer()
 	await _check_simulation()
 	await _check_reduced_motion()
+	await _check_desert()
+	await _check_water()
+	await _check_guides()
 	await _check_game_maps()
 	JuiceFx.reduce_motion = false
 	_run_finished = true
 
 
-func _make_board(is_map: bool) -> ImageBoard:
+func _make_board(is_map: bool, map: Texture2D = MAP, guides := false) -> ImageBoard:
 	var board := ImageBoard.new()
 	board.map_frame = is_map
+	board.show_guides = guides
 	board.clip_contents = true
-	board.texture = MAP
+	board.texture = map
 	_host.add_child(board)
 	board.size = Vector2(540, 960)
 	return board
@@ -52,7 +69,8 @@ func _check_board_layer() -> void:
 	_check(layer.size.is_equal_approx(board.size) and layer.position == Vector2.ZERO, "la capa cubre el tablero")
 	board.move_child(button, 0)
 	await _frames()
-	_check(layer.get_index() == 0, "si se reordenan los hijos, la capa vuelve al fondo")
+	_check(board.get_water_layer().get_index() == 0 and layer.get_index() == 1,
+		"si se reordenan los hijos, la capa vuelve al fondo, justo encima del agua")
 	var presses := [0]
 	button.pressed.connect(func() -> void: presses[0] += 1)
 	layer.launch_flock(3)
@@ -122,6 +140,106 @@ func _check_reduced_motion() -> void:
 	board.free()
 
 
+func _check_desert() -> void:
+	var board := _make_board(true, SANCTUARY)
+	await _frames()
+	var layer := board.get_ambient_layer()
+	layer.set_process(false)
+	_check(layer.weather == MapAmbientLayer.Weather.DESERT_WIND, "El Santuario tiene viento del desierto")
+	var gusted := false
+	var before := PackedVector2Array()
+	for step in 40:
+		layer.advance(0.1)
+		gusted = gusted or layer.get_gust_count() > 0
+		if step == 0:
+			before = layer.get_mote_positions()
+	_check(layer.get_cloud_count() == 0, "en El Santuario no hay nubes")
+	_check(gusted, "en El Santuario soplan ráfagas de viento")
+	var after := layer.get_mote_positions()
+	var blown := layer.get_mote_count() >= MapAmbientLayer.SAND_COUNT and after.size() == before.size()
+	var downwind := 0
+	for index in mini(before.size(), after.size()):
+		if after[index].distance_to(before[index]) > 1.0:
+			downwind += 1
+	_check(blown and downwind > before.size() / 2, "la arena se mueve con el viento (%d motas)" % layer.get_mote_count())
+	var most := 0
+	for step in 200:
+		layer.advance(0.25)
+		most = maxi(most, layer.get_gust_count())
+	_check(most <= MapAmbientLayer.GUST_MAX and layer.get_cloud_count() == 0,
+		"las ráfagas no se acumulan y siguen sin nubes (máximo %d)" % most)
+	layer.set_process(true)
+	layer.launch_flock(2)
+	JuiceFx.reduce_motion = true
+	await _frames()
+	_check(layer.is_still() and layer.get_gust_count() == 0 and layer.get_mote_count() == 0
+		and layer.get_bird_count() == 0, "con «Menos movimiento» no hay viento, arena ni aves")
+	await _wait(0.4)
+	layer.launch_gust()
+	_check(layer.get_gust_count() == 0 and layer.get_mote_count() == 0, "con «Menos movimiento» no vuelve el viento")
+	JuiceFx.reduce_motion = false
+	await _wait(0.4)
+	_check(not layer.is_still() and layer.get_mote_count() > 0 and layer.get_cloud_count() == 0,
+		"al quitarlo, vuelve la arena, todavía sin nubes")
+	board.texture = MAP
+	await _frames()
+	_check(layer.weather == MapAmbientLayer.Weather.CLOUDS and layer.get_mote_count() == 0,
+		"al cambiar a un mapa con cielo, vuelven las nubes y se va la arena")
+	board.free()
+
+
+func _check_water() -> void:
+	for map in WATER_MAPS:
+		var board := _make_board(true, map)
+		await _frames()
+		var water := board.get_water_layer()
+		var map_name := map.resource_path.get_file()
+		_check(water != null and water.visible and water.get_mask() != null
+			and water.get_mask() == MapWaterLayer.WATER_MASKS[map_name], "%s: agua animada con su máscara" % map_name)
+		_check(water.get_mask().get_size() == map.get_size(), "%s: la máscara mide lo mismo que el mapa" % map_name)
+		_check(water.get_rect().is_equal_approx(board.get_shown_rect()), "%s: el agua cubre justo el mapa visible" % map_name)
+		_check(water.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s: el agua no recibe toques" % map_name)
+		_check(water.get_index() < board.get_ambient_layer().get_index(), "%s: el agua queda debajo del cielo" % map_name)
+		var start := water.get_phase()
+		await _wait(0.3)
+		_check(water.get_phase() > start, "%s: el agua se mueve" % map_name)
+		JuiceFx.reduce_motion = true
+		await _frames()
+		var frozen := water.get_phase()
+		await _wait(0.3)
+		_check(water.is_still() and is_equal_approx(water.get_phase(), frozen), "%s: con «Menos movimiento» el agua se queda quieta" % map_name)
+		JuiceFx.reduce_motion = false
+		board.free()
+	for map in DRY_MAPS:
+		var board := _make_board(true, map)
+		await _frames()
+		_check(not board.get_water_layer().visible and board.get_water_layer().get_mask() == null,
+			"%s: sin agua animada" % map.resource_path.get_file())
+		board.free()
+
+
+func _check_guides() -> void:
+	var plain := _make_board(true)
+	_check(plain.get_guide_layer() == null, "sin `show_guides` no hay capa de guías")
+	plain.free()
+	var board := _make_board(true, WATER_MAPS[0], true)
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(160, 120)
+	board.place(button, Vector2(0.5, 0.5))
+	await _frames()
+	var guides := board.get_guide_layer()
+	var layer := board.get_ambient_layer()
+	_check(guides != null and guides.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Sofía y Mateo no reciben toques")
+	_check(layer.get_index() < guides.get_index() and board.get_water_layer().get_index() < guides.get_index(),
+		"Sofía y Mateo quedan encima del agua, las nubes y el viento")
+	_check(guides.get_index() < button.get_index(), "Sofía y Mateo quedan debajo de los botones")
+	board.move_child(button, 0)
+	await _frames()
+	_check(board.get_water_layer().get_index() == 0 and layer.get_index() == 1 and guides.get_index() == 2,
+		"si se reordenan los hijos, las capas decorativas vuelven al fondo en orden")
+	board.free()
+
+
 func _check_game_maps() -> void:
 	_host.free()
 	_game = load("res://scenes/game/game.tscn").instantiate() as GameFlow
@@ -148,24 +266,40 @@ func _check_game_maps() -> void:
 		layer.launch_flock(3)
 		await _wait(1.0)
 		await _screenshot("ambiente_mapa_%dx%d" % [viewport.x, viewport.y])
-		_game.show_level(0)
-		await _frames(4)
-		var view := _game.get_screen() as LevelView
-		var level_layer := view.get_board().get_ambient_layer()
-		var under := level_layer != null
-		for marker in view.get_markers():
-			under = under and level_layer.get_index() < marker.get_index()
-		_check(under, "%s: en la zona, debajo de los desafíos" % viewport)
-		_check_sides(level_layer, viewport)
-		level_layer.launch_flock(2)
-		await _wait(1.0)
-		await _screenshot("ambiente_zona_%dx%d" % [viewport.x, viewport.y])
+		for level_index in _game.expedition.get_level_count():
+			await _check_level(level_index, viewport)
 	_game.show_options()
 	await _frames()
-	var hidden := true
-	for side_name: String in ["SkyLeft", "SkyRight"]:
-		hidden = hidden and not (_game.find_child(side_name, true, false) as Control).visible
-	_check(hidden, "fuera de los mapas no hay cielo a los lados")
+	_check(_game.find_child("MapAmbient", true, false) == null, "fuera de los mapas no hay cielo a los lados")
+
+
+## Cada zona: capas decorativas debajo de los desafíos, Sofía y Mateo encima del cielo, agua solo
+## en el Valle y el Oasis, y viento sin nubes en El Santuario.
+func _check_level(level_index: int, viewport: Vector2i) -> void:
+	_game.show_level(level_index)
+	await _frames(4)
+	var view := _game.get_screen() as LevelView
+	var board := view.get_board()
+	var context := "%s zona %d" % [viewport, level_index + 1]
+	var level_layer := board.get_ambient_layer()
+	var guides := board.get_guide_layer()
+	var under := level_layer != null and guides != null and level_layer.get_index() < guides.get_index()
+	for marker in view.get_markers():
+		under = under and guides.get_index() < marker.get_index()
+	_check(under, "%s: cielo debajo de Sofía y Mateo, y ellos debajo de los desafíos" % context)
+	_check_sides(level_layer, viewport)
+	var map_name := board.texture.resource_path.get_file()
+	var watery := MapWaterLayer.WATER_MASKS.has(map_name)
+	_check(board.get_water_layer().visible == watery, "%s: agua animada solo donde hay río (%s)" % [context, watery])
+	var desert := map_name in MapAmbientLayer.DESERT_MAPS
+	_check(level_layer.weather == (MapAmbientLayer.Weather.DESERT_WIND if desert else MapAmbientLayer.Weather.CLOUDS)
+		and (level_layer.get_cloud_count() == 0) == desert, "%s: %s" % [context, "viento sin nubes" if desert else "con nubes"])
+	level_layer.launch_flock(2)
+	if desert:
+		for count in 3:
+			level_layer.launch_gust()
+	await _wait(1.0)
+	await _screenshot("ambiente_zona%d_%dx%d" % [level_index + 1, viewport.x, viewport.y])
 
 
 ## Para la captura: una nube grande y opaca sobre el borde izquierdo de la columna, donde se
@@ -176,26 +310,26 @@ func _put_cloud_on_edge(layer: MapAmbientLayer) -> void:
 	cloud.scale = 1.0
 	cloud.alpha = 0.65
 	cloud.speed = 0.0
-	cloud.fraction = Vector2(-sky.position.x / sky.size.x, 0.3)
+	cloud.fraction = Vector2(((layer.get_parent() as Control).global_position.x - layer.global_position.x - sky.position.x) / sky.size.x, 0.3)
 	var right: MapAmbientLayer.Cloud = layer._clouds[1]
 	right.scale = 1.0
 	right.alpha = 0.65
 	right.speed = 0.0
-	right.fraction = Vector2((layer.size.x - sky.position.x) / sky.size.x, 0.5)
+	right.fraction = Vector2(cloud.fraction.x + (layer.get_parent() as Control).size.x / sky.size.x, 0.5)
 
 
-## En pantalla ancha, el cielo sigue sobre el paisaje lateral sin capturar toques.
+## En pantalla ancha, un solo cielo cubre el mapa y el paisaje lateral, sin capturar toques.
 func _check_sides(layer: MapAmbientLayer, viewport: Vector2i) -> void:
-	var sides: Array[MapAmbientMirror] = []
-	for side_name: String in ["SkyLeft", "SkyRight"]:
-		sides.append(_game.find_child(side_name, true, false) as MapAmbientMirror)
-	var wide := float(viewport.x) / viewport.y > 1.0
-	var ignore := sides.all(func(side: MapAmbientMirror) -> bool: return side.mouse_filter == Control.MOUSE_FILTER_IGNORE)
-	if wide:
-		var shown := layer.get_global_rect()
-		var ok := sides.all(func(side: MapAmbientMirror) -> bool: return side.visible and side.source == layer)
-		_check(ok and ignore and layer.reaches_window and layer.get_sky_rect().size.x > shown.size.x + 1.0,
-			"%s: nubes y aves siguen sobre el paisaje lateral" % viewport)
-	else:
-		_check(sides.all(func(side: MapAmbientMirror) -> bool: return not side.visible),
-			"%s: sin paisaje lateral no hay cielo fuera del mapa" % viewport)
+	var board := layer.get_parent() as ImageBoard
+	var window := board.get_viewport_rect().size
+	var area := layer.get_global_rect()
+	_check(absf(area.position.x) < 1.0 and absf(area.end.x - window.x) < 1.0
+		and absf(area.size.y - board.size.y) < 1.0 and layer.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+		"%s: el cielo llega a los bordes de la ventana" % viewport)
+	_check(layer.clip_contents and not board.clip_contents and layer.reaches_window,
+		"%s: el cielo se recorta una sola vez, sin unión en el borde del tablero" % viewport)
+	var landscape := (_game.find_child("MapLandscape", true, false) as ColorRect).material as ShaderMaterial
+	var watery := board.get_water_layer().visible
+	_check(landscape.get_shader_parameter("has_water") == watery
+		and (not watery or is_equal_approx(landscape.get_shader_parameter("phase"), board.get_water_layer().get_phase())),
+		"%s: el agua del paisaje lateral sigue el ritmo de la del mapa" % viewport)

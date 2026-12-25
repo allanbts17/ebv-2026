@@ -18,7 +18,7 @@ Identidad e interfaz de **El Cofre de los Tesoros**: cómo debe verse y sentirse
 - **Logo con los dos niños** (`logo-exploradores.webp`): se usa en «Cómo jugar» y en el resumen final.
 - **Personajes:** en diálogos, portada y zonas, `assets/personajes/{mateo,sofia}/base.webp`. Los rigs conservan respiración, gestos, parpadeo y expresiones; los lienzos son de 356 × 720 (Mateo) y 316 × 720 (Sofía), con alfa y apoyo inferior. En las zonas, los guías son decorativos: van en las esquinas inferiores, detrás de los medallones y sin recibir toques, y se reducen u omiten si no caben.
 - **`assets/branding/`:** archivos originales protegidos; no modificarlos ni borrarlos. No mezclar sus parches de ojos con las bases adaptadas.
-- **Mapas:** seis fondos en `assets/mapa/` (756 × 1344), más su paisaje lateral en `assets/mapa/extensiones/`, que nunca sustituye al mapa. Mantener el lienzo hasta aprobar otra resolución.
+- **Mapas:** seis fondos en `assets/mapa/` (756 × 1344), más su paisaje lateral en `assets/mapa/panoramas/`, alineado con el mapa y sin sustituirlo: a los lados no debe haber cortes ni franjas en ningún ancho de pantalla. Mantener el lienzo hasta aprobar otra resolución.
 - **Arca:** ilustración y piezas en `assets/arca/`.
 - **Formatos:** SVG editable para componentes escalables; PNG o WebP para ilustraciones. Los mapas y personajes son rasterizados: no vectorizarlos artificialmente ni ampliarlos como si fueran vectores.
 - **Procedencia, medidas y contratos de cada recurso:** [`docs/design/recursos-visuales.md`](docs/design/recursos-visuales.md).
@@ -101,8 +101,10 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - **Duraciones:** microinteracciones de 0,12–0,28 s, transiciones de 0,22–0,32 s y celebraciones de 0,45–0,90 s. El botón se hunde 0,07 s y rebota; las entradas crecen y se funden en cadena, sin deslizarse; el cambio de pantalla es un velo crema que se desvanece sobre la pantalla nueva, ya activa.
 - **Error amable:** vaivén suave en tono coral, sin parpadeos agresivos ni sacudidas bruscas. El vaivén vuelve al giro que tenía el control.
 - **Solo decorativos:** no reciben toques, no deciden la lógica, no retrasan el avance, no impiden leer ni cambian el tamaño del texto, y respetan la pausa.
-- **Cielo de los mapas** (`MapAmbientLayer`): 4–6 nubes con opacidad de 0,35 a 0,65 y sombra marrón de 0,08 a 0,12, y aves ocasionales pequeñas; encima del mapa y su paisaje, debajo de medallones y etiquetas.
-- **«Menos movimiento»** (en «Opciones»): solo fundidos de 0,1 s, sin partículas, sacudidas ni rebotes. Las nubes quedan quietas y no hay aves.
+- **Cielo de los mapas** (`MapAmbientLayer`): 4–6 nubes con opacidad de 0,35 a 0,65 y sombra marrón de 0,08 a 0,12, y aves ocasionales pequeñas. El Santuario no tiene nubes: ráfagas finas color crema con sombra cálida, motas de arena en diagonal y aves más espaciadas.
+- **Agua de los mapas** (`MapWaterLayer`): en el Valle de las Aguas y el Oasis Escondido, corrientes suaves con brillos aguamarina en ríos y lagunas, y caída rápida con espuma que respira en las cascadas; solo dentro de su máscara, sin tocar puentes, rocas, palmeras ni caminos.
+- **Capas del mapa**, de abajo arriba: ilustración y paisaje lateral, agua, cielo, Sofía y Mateo, y medallones y etiquetas. Ninguna capa decorativa recibe toques.
+- **«Menos movimiento»** (en «Opciones»): solo fundidos de 0,1 s, sin partículas, sacudidas ni rebotes. Las nubes y el agua quedan quietas, y no hay aves, viento ni arena.
 - **Rendimiento:** `Tween` y `CPUParticles2D` con texturas pequeñas compartidas; nunca `GPUParticles2D`.
 - **Audio:** nunca es obligatorio para jugar.
 
