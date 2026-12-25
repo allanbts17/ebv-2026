@@ -141,7 +141,7 @@ func _walk_retry_and_help() -> void:
 	await _place(0, ROOF)
 	await _press_primary()
 	_check(_feedback().get_message() == _sample(TENT_SAMPLE).explanation, "muestra la explicación al acertar")
-	_check(_round().is_solved() and not _primary().disabled and _slot(LEFT).state == SS.CORRECT, "habilita «Continuar» y marca todo bien")
+	_check(_round().is_solved() and not _primary().disabled and _slots().all(func(slot: BuildSlot) -> bool: return slot.state == SS.FILLED), "habilita «Continuar» y deja la escena sin marcas")
 	await _screenshot("arma_06_acierto")
 
 

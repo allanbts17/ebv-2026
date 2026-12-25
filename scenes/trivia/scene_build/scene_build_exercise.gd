@@ -4,7 +4,8 @@ extends TriviaExerciseView
 ## queda en el lugar más cercano; si cae lejos de todos, regresa a la bandeja. Una pieza colocada se
 ## puede arrastrar a otro lugar o sacarla de la escena, y ponerla sobre otra devuelve la anterior a la
 ## bandeja. «Listo» (en el pie común) comprueba cuando todos los lugares tienen pieza; las bien puestas
-## quedan fijas y las demás se marcan en rojo hasta el siguiente toque. La ayuda resuelve el siguiente
+## quedan fijas y las demás se marcan en rojo hasta el siguiente toque. Con todo bien, la escena queda
+## limpia, sin marcas. La ayuda resuelve el siguiente
 ## paso: devuelve las piezas no fijas, señala un lugar libre y una pieza que encaja en él. Las piezas
 ## que no van en la escena (distractores) se quedan en la bandeja.
 
@@ -316,11 +317,17 @@ func _show_slot(slot: BuildSlot) -> void:
 		slot.show_state(BuildSlot.State.HINTED if slot.slot_index == _hinted_slot else BuildSlot.State.EMPTY)
 		return
 	var state := BuildSlot.State.FILLED
-	if is_locked:
+	if _is_solved():
+		state = BuildSlot.State.FILLED
+	elif is_locked:
 		state = BuildSlot.State.CORRECT
 	elif _is_checked:
 		state = BuildSlot.State.WRONG
 	slot.show_state(state, _data.piece_images[piece])
+
+
+func _is_solved() -> bool:
+	return range(_slots.get_slot_count()).all(_slots.is_locked)
 
 
 func _show_tile(piece_index: int) -> void:
