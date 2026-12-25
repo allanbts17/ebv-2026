@@ -3,8 +3,8 @@
 Base: `02c3b03540710c6b204712c94984ba022c0563bc` de main. No cambia contenido de trivia, reglas, progreso, datos de expedición ni posiciones de marcadores.
 
 ## Arte y procedencia
-- `assets/branding/logo-portada.webp`: adaptación gráfica generada a partir de la marca EBV 26 V2 facilitada por Allan; conserva el título y Arca de la Alianza, con oro/ocre/chocolate y contorno crema. WebP alfa. El antiguo logo permanece intacto.
-- La portada instancia los mismos `mateo_rig.tscn` y `sofia_rig.tscn` de los diálogos; usa el lema como texto editable con Baloo 2 y una tarjeta de papel.
+- `assets/branding/logo-portada.webp`: adaptación gráfica generada a partir de la marca EBV 26 V2 facilitada por Allan; conserva el título y Arca de la Alianza, con oro/ocre/chocolate y contorno crema. WebP alfa, sin las siluetas gris azuladas bajo el Arca. El antiguo logo permanece intacto.
+- La portada instancia los mismos `mateo_rig.tscn` y `sofia_rig.tscn` de los diálogos; usa el lema como texto editable con Baloo 2 sobre una cinta decorativa de oro suave con extremos plegados, no interactiva y escalable.
 - `assets/mapa/extensiones/mapa-*.webp`: seis paisajes de ampliación generativa (1536 × 1024; WebP) a partir de los seis mapas existentes. Cada textura generada es una referencia de fondo: **su centro nunca sustituye al mapa aprobado**. Los seis originales (756 × 1344) permanecen byte a byte intactos, sin escalado no uniforme ni recorte, igual que los retratos de los personajes.
 - `map_extension.gdshader`: pinta sólo el área exterior al mapa; empalme corto de reflejo de borde con transición al paisaje decorativo, y caída gradual de alfa a papel crema. No coloca elementos de juego y no recibe entrada.
 - `paper_backdrop.gd`: extiende visualmente el fondo, las bandas de cabecera y pie; portada y mapas aprovechan el paisaje lateral incluso fuera de la columna. Se conserva la columna interactiva de 720 unidades y el formato vertical.

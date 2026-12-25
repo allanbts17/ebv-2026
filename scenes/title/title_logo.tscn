@@ -6,19 +6,9 @@
 [ext_resource type="PackedScene" path="res://scenes/dialogue/sofia_rig.tscn" id="6_girl"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="8_font"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tagline"]
-bg_color = Color(1, 0.943, 0.831, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 5
-border_color = Color(0.7176, 0.4824, 0.1373, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-content_margin_left = 16.0
-content_margin_right = 16.0
+[ext_resource type="Script" path="res://scenes/title/title_ribbon.gd" id="9_ribbon"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ribbon"]
 
 [node name="TitleLogo" type="Control"]
 layout_mode = 3
@@ -54,7 +44,8 @@ speed_scale = 0.9
 unique_name_in_owner = true
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_tagline")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ribbon")
+script = ExtResource("9_ribbon")
 
 [node name="Tagline" type="Label" parent="RibbonArt"]
 layout_mode = 2

@@ -7,7 +7,7 @@ const REFERENCE_SIZE := Vector2(640.0, 860.0)
 const TITLE_FRACTION := Rect2(12.0 / 640.0, 8.0 / 860.0, 616.0 / 640.0, 365.0 / 860.0)
 const BOY_FRACTION := Rect2(72.0 / 640.0, 365.0 / 860.0, 220.0 / 640.0, 418.0 / 860.0)
 const GIRL_FRACTION := Rect2(344.0 / 640.0, 365.0 / 860.0, 220.0 / 640.0, 418.0 / 860.0)
-const RIBBON_FRACTION := Rect2(58.0 / 640.0, 789.0 / 860.0, 524.0 / 640.0, 62.0 / 860.0)
+const RIBBON_FRACTION := Rect2(30.0 / 640.0, 777.0 / 860.0, 580.0 / 640.0, 79.0 / 860.0)
 
 const BOY_SHADOW_CENTER := Vector2(182.0 / 640.0, 780.0 / 860.0)
 const BOY_SHADOW_RADIUS := Vector2(104.0 / 640.0, 13.0 / 860.0)

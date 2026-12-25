@@ -118,6 +118,8 @@ func _walk_title() -> void:
 	_check(logo != null, "la portada usa la composición animada del logo")
 	_check(logo.get_title_art().texture.resource_path.ends_with("logo-portada.webp"), "la portada muestra la marca adaptada")
 	_check((logo.get_ribbon_art().get_node("Tagline") as Label).text == "Una promesa de amor para ti", "la portada muestra el lema editable")
+	_check(logo.get_ribbon_art().get_theme_stylebox("panel") is StyleBoxEmpty, "el lema evita la apariencia de botón")
+	_check(logo.get_ribbon_art().get_script().resource_path.ends_with("title_ribbon.gd"), "la portada dibuja una cinta decorativa escalable")
 	var boy := logo.get_boy()
 	var girl := logo.get_girl()
 	_check(boy.base_texture.resource_path.ends_with("personajes/mateo/base.webp") and boy.has_modular_face() and boy.get_bone_count() >= 6 and boy.is_animating(),
