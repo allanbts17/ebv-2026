@@ -1,6 +1,6 @@
 # Expresiones y lipsync de Sofía y Mateo
 
-Los diálogos usan las figuras base vectoriales animadas (`assets/personajes/sofia/base.webp` y `assets/personajes/mateo/base.webp`) con **rostro modular** sobre `ExplorerRig` (parches SVG anclados al hueso `Head`). Así conservan respiración, parpadeo, gestos y lipsync en todas las expresiones. Los originales de portada (`assets/branding/`) no cambian.
+Los diálogos usan las figuras base vectoriales animadas (`assets/personajes/sofia/base.webp` y `assets/personajes/mateo/base.webp`) con **rostro modular** sobre `ExplorerRig` (parches SVG anclados al hueso `Head`). Así conservan respiración, parpadeo, gestos y lipsync en todas las expresiones. La portada usa los mismos rigs; los originales de `assets/branding/` no cambian.
 
 - **`ojos_expresiones.svg` (8×1):** frames `0–1` parpadeo vectorial, `2` `alegre`, `3` `asombro`, `4` `carino`, `5` `celebrando`, `6` `risa`, `7` `curiosidad` (Sofía) / `cansancio` (Mateo).
 - **`bocas.svg` (9×1):** visemas de lipsync y bocas en reposo (`0` cerrada/M-B-P, `1` L/T/D/N/S, `2` A media, `3` A grande, `4` O, `5` U/W, `6` E/I, `7` F/V, `8` reposo `curiosidad`/`cansancio`). Los timelines de los 27 audios viven en `assets/audio/dialogues/lipsync.json` y se regeneran con `python tools/generar_lipsync.py`.

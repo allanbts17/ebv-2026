@@ -1,6 +1,6 @@
 # EBV 2026 · El Cofre de los Tesoros — Planificación Unificada de Contenido
 
-> **Documento maestro de contenido (actualizado con los 9 formatos nuevos y dificultad unificada).**
+> **Documento maestro de contenido.**
 > - **Fuente bíblica y pedagógica:** `.sources/Manual_de_Maestro_El_Cofre_de_los_Tesoros_EBV.docx` (División Interamericana, 5 días = 5 zonas).
 > - **Estructura unificada:** 5 zonas × 5 desafíos × 3 retos = **75 retos únicos** (ya no se duplican retos por dificultad).
 > - **Variedad de juego:** **45 de los 75 retos (60 %)** usan los **9 formatos nuevos** (todos aparecen 1 vez en cada una de las 5 zonas) y **30 retos (40 %)** conservan los mejores formatos clásicos con arte o reflexión.
@@ -8,27 +8,10 @@
 
 ---
 
-## 1. Reglas comunes y sistema de dificultad simplificado
+## 1. Reglas del contenido
 
-### Un solo banco de contenido (75 retos)
-Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, respuestas y explicaciones. El selector de dificultad no cambia los retos, sino **el nivel de apoyo y algunos parámetros del mismo formato**:
-
-| Aspecto | Modo Fácil (con pistas · 5–9 años) | Modo Normal (sin pistas · 10–14 años) |
-|---|---|---|
-| **Pista escrita (`hint`)** | Se muestra al fallar | Se omite (solo mensaje breve de ánimo) |
-| **Lectura en voz alta** | Automática al abrir el reto | Bajo demanda con el botón de audio |
-| **Rompecabezas** | Piezas más grandes (**2×2** = 4 piezas, sin marca de agua) | Piezas más pequeñas (**3×3** = 9 piezas, sin marca de agua) |
-| **Encuentra las diferencias** | **3 diferencias** (`*_facil_3.png`) | **5 diferencias** (`*_dificil_5.png`) |
-| **Carta Sellada** | Muestra el símbolo tenue del sello en cada espacio | Muestra `?` sin símbolo guía |
-| **Ayuda tras 2 errores** | Disponible en ambos modos («Ver ayuda») | Disponible en ambos modos («Ver ayuda») |
-
-### Citas bíblicas
-- Todo versículo entre comillas usa el texto exacto de la **Reina-Valera 1960**. Las paráfrasis van sin comillas, con su referencia.
-
-### Reglas comunes de ronda
-- **Acierto:** Muestra la `explanation` y habilita «Continuar».
-- **Error:** Permite corregir sin *Game Over* definitivo. En **Atrapa en la canasta** y **Revienta burbujas**, equivocarse **resta 1 acierto** al contador (mínimo 0) para dar emoción y evitar toques al azar.
-- **Tiempo:** Cada desafío tiene un reloj que suma el tiempo de sus retos. Si se agota, se repite el desafío con más tiempo. Ver «Tiempo y puntuación» en el GDD.
+- Los dos modos comparten los **mismos 75 retos**, con las mismas preguntas, respuestas y explicaciones. Solo cambian el tamaño de los rompecabezas (2×2 en Fácil, 3×3 en Normal) y la cantidad de diferencias (3 en Fácil, `*_facil_3.png`; 5 en Normal, `*_dificil_5.png`). Los apoyos de cada modo, las reglas de ronda y el tiempo están en el GDD.
+- **Citas bíblicas:** todo versículo entre comillas usa el texto exacto de la **Reina-Valera 1960**. Las paráfrasis van sin comillas, con su referencia.
 
 ---
 
@@ -58,17 +41,9 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 ---
 
-## 3. Las cinco zonas y correspondencia con el Manual EBV 2026
+## 3. Las cinco zonas
 
-| Zona / Día | Zona del mapa | Elemento del Arca | Sello de Valor | Texto base | Símbolo |
-|---|---|---|---|---|---|
-| **1 · Día 1** | El Campamento Base | Los Querubines | **Reverencia** | Éxodo 25:18–22 | Dos alas |
-| **2 · Día 2** | El Valle de las Aguas | El Propiciatorio | **Perdón** | Éxodo 25:21–22; Heb. 4:16 | Tapa dorada |
-| **3 · Día 3** | La Cumbre de Piedra | Las Tablas de la Ley | **Amor y Respeto** | Éxodo 20:1–17; Juan 14:15 | Dos tablas |
-| **4 · Día 4** | El Oasis Escondido | La Vara de Aarón | **Servicio** | Números 17:1–10 | Rama florida |
-| **5 · Día 5** | El Santuario | El Maná | **Confianza** | Éxodo 16:4–32; Juan 6:35 | Canasta |
-
----
+Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor, texto base y sello encabezan cada una.
 
 ## Zona 1 · El Campamento Base (Día 1)
 *Tema: Los Querubines | Valor: Reverencia | Texto base: Éxodo 25:18–22 | Sello 1: Reverencia (Dos alas)*
@@ -682,10 +657,7 @@ Todos los jugadores recorren los **mismos 75 retos** con las mismas preguntas, r
 
 Al reunir los **5 Sellos de Valor** en el cuaderno y completar **El Santuario**, se desbloquea la **Carta Sellada**.
 
-### Mecánica
-- Muestra **5 frases incompletas** sobre el carácter de Jesús y **5 espacios sellados**.
-- En **Modo Fácil**, cada espacio muestra el contorno tenue del símbolo del sello como pista visual; en **Modo Normal**, muestra `?` sin símbolo guía.
-- Al colocar los 5 sellos, la carta se despliega y revela el mensaje final (con lectura en voz alta opcional).
+La mecánica está en el GDD.
 
 ### Las 5 frases unificadas
 1. «Jesús es santo y digno de adoración; ante Su presencia guardamos **[Reverencia]**.» *(Dos alas)*

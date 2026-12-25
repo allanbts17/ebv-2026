@@ -30,13 +30,13 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Normal, 10–14 años) 
 - **No bloquea nada:** las zonas, los sellos y la Carta Sellada no dependen del puntaje.
 
 ## Datos para preparar una ronda
-Zona, desafío, orden del reto, dificultad (`junior` / `senior`), tipo de reto, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 75 retos y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.
+Zona, desafío, orden del reto, tipo de reto, consigna, solución, pista opcional (`hint`), explicación del acierto y recursos visuales o de audio. El banco completo de los 75 retos y los textos exactos de la Carta Sellada viven en `docs/Planificacion_Trivias_EBV_2026.md`.
 
 ---
 
 ## Los formatos de los retos
 
-Las zonas usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por zona, y 8 de los clásicos. «Encuentra en la escena», «Escoge la mejor opción», «Pareo» y «Elige todas las que encajan» siguen disponibles en el juego, pero el contenido actual no los usa. Donde un formato clásico menciona cantidades distintas para cada dificultad, manda la planificación.
+Las zonas usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por zona, y 8 de los clásicos. «Encuentra en la escena», «Escoge la mejor opción», «Pareo» y «Elige todas las que encajan» siguen disponibles en el juego, pero el contenido actual no los usa. Los dos modos usan el mismo contenido; solo «Rompecabezas» y «Encuentra las diferencias» cambian de tamaño o cantidad.
 
 ### Explorar y elegir
 
@@ -46,53 +46,55 @@ Las zonas usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por zona, 
 
 #### 2. Arma la escena
 - **Cómo se juega:** Arrastra cada pieza hasta la ilustración. Al soltarla, va al espacio más cercano; si queda lejos de todos, regresa a la bandeja. Los espacios no se señalan con contornos ni números. Puede volver a moverla o quitarla antes de pulsar «Listo». Se usa como **reto final (Desafío 5, Reto 3)** de cada zona.
-- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. En Normal puede incluir una pieza distractora.
+- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. Puede incluir una pieza distractora.
 
 #### 3. Escoge la mejor opción
 - **Cómo se juega:** Elige una de dos o tres tarjetas, con texto breve o dibujos. También cubre variantes ágiles como *Semáforo de decisiones* y *Verdadero o Falso*.
 - **Regla de acierto:** Hay una sola respuesta válida.
 
-#### 4. ¿Quién o qué es? *(Ampliado)*
+#### 4. ¿Quién o qué es?
 - **Cómo se juega:** Escucha o lee una pista y toca el retrato del **personaje bíblico** (Aarón, Moisés, Jesús) o la ilustración del **objeto/lugar sagrado** (Santuario, Lugar Santísimo, mitra, Propiciatorio, Día de la Expiación, Gafas del Perdón, Monte Sinaí, Vara de Aarón, Maná, la Biblia).
-- **Regla de acierto:** La pista identifica de forma inequívoca una tarjeta entre las opciones disponibles (2 en Fácil, 3 en Normal). Cada tarjeta lleva su nombre visible o narrado. Las tarjetas son grandes y se reparten en cierto desorden, con un solape leve que no tapa ninguna imagen.
+- **Regla de acierto:** La pista identifica de forma inequívoca una tarjeta entre las opciones disponibles. Cada tarjeta lleva su nombre visible o narrado. Las tarjetas son grandes y se reparten en cierto desorden, con un solape leve que no tapa ninguna imagen.
 
 ### Relacionar, ordenar y completar
 
 #### 5. Pareo
-- **Cómo se juega:** Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas; una combinación equivocada se suelta y permite volver a elegir. Ambos modos funcionan con tarjetas de texto claro y breve (sin requerir imágenes).
-- **Regla de acierto:** Termina cuando se forman todas las parejas (3 en Fácil, 4 en Normal).
+- **Cómo se juega:** Toca una tarjeta de cada grupo. Las parejas correctas quedan unidas; una combinación equivocada se suelta y permite volver a elegir. Las tarjetas llevan solo texto claro y breve.
+- **Regla de acierto:** Termina cuando se forman todas las parejas (hasta 4).
 
 #### 6. Ordena la historia
-- **Cómo se juega:** Toca tres viñetas (Fácil) o cuatro viñetas (Normal) para ponerlas en orden cronológico antes de pulsar «Listo».
+- **Cómo se juega:** Toca tres o cuatro viñetas para ponerlas en orden cronológico antes de pulsar «Listo».
 - **Regla de acierto:** La fila debe seguir la secuencia de la historia. Si hay un error, se señala la primera posición que conviene revisar.
 
 #### 7. Ordena la palabra
-- **Cómo se juega:** Toca las letras para llenar las casillas (de 3–5 letras en Fácil; de 6–8 letras en Normal, respetando `MAX_LETTERS := 8`). Toca una casilla ocupada para devolver su letra.
+- **Cómo se juega:** Toca las letras para llenar las casillas (hasta 8 letras). Toca una casilla ocupada para devolver su letra.
 - **Regla de acierto:** Al pulsar «Listo», la secuencia coincide con la palabra. Letras repetidas son intercambiables y las tildes se muestran en las fichas.
 
 #### 8. Completa la frase
-- **Cómo se juega:** Lee o escucha una frase corta o versículo y toca una de dos (Fácil) o tres (Normal) palabras para llenar el espacio.
+- **Cómo se juega:** Lee o escucha una frase corta o versículo y toca una de las palabras para llenar el espacio.
 - **Regla de acierto:** La palabra completa el sentido y coincide con la enseñanza. Al acertar se muestra la frase entera.
 
 ### Seleccionar, contar, decidir y observar
 
 #### 9. Elige todas las que encajan
-- **Cómo se juega:** Marca o desmarca tarjetas y pulsa «Listo» al terminar. Ambos modos funcionan con tarjetas de texto claro y breve (sin requerir imágenes).
+- **Cómo se juega:** Marca o desmarca tarjetas y pulsa «Listo» al terminar. Las tarjetas llevan solo texto claro y breve.
 - **Regla de acierto:** La selección debe incluir todos los elementos válidos. Si faltan o sobran tarjetas, la pista indica qué revisar.
 
 #### 10. Cuenta y reparte
-- **Cómo se juega:** Toca fichas para añadir o quitar porciones en una canasta (Fácil) o dos canastas (Normal) antes de pulsar «Listo».
+- **Cómo se juega:** Usa «−» y «+» para quitar o añadir fichas en una o más canastas antes de pulsar «Listo».
 - **Regla de acierto:** Cada recipiente debe quedar con la cantidad exacta solicitada.
 
-#### 11. ¿Qué harías tú? *(Nuevo)*
-- **Cómo se juega:** Se presenta una situación cotidiana ilustrada (en casa, la escuela o la iglesia) junto con un contexto breve. El niño elige la acción que refleja el valor del día entre 2 opciones (Fácil) o 3 opciones que incluyen una excusa común (Normal).
-- **Regla de acierto:** Hay una única acción coherente con el valor bíblico de la zona. Por su naturaleza reflexiva, la mayoría no requiere pista (`hint` vacío).
+#### 11. ¿Qué harías tú?
+- **Cómo se juega:** Se presenta una situación cotidiana (en casa, la escuela o la iglesia), con dibujo opcional. El niño elige la acción que refleja el valor de la zona entre 2 o 3 opciones, que pueden incluir una excusa común.
+- **Regla de acierto:** Hay una única acción coherente con el valor bíblico de la zona.
 
-#### 12. Encuentra las diferencias *(Nuevo)*
+#### 12. Encuentra las diferencias
 - **Cómo se juega:** Se muestran dos versiones de una misma ilustración (arriba/abajo en retrato o lado a lado en ancho). El niño toca los detalles distintos en la ilustración modificada hasta completar el contador (3 diferencias grandes en Fácil; 5 sutiles en Normal).
 - **Regla de acierto:** Completa al marcar todas las diferencias. Volver a tocar una ya hallada conserva el progreso. Cada hallazgo se rodea con un óvalo, sin ganchos ni textos. Reutiliza la lógica de objetivos y contador de «Encuentra en la escena».
 
 ### Pruebas dinámicas
+
+Equivocarse tiene una consecuencia leve, para que no se toque todo al azar, pero siempre se puede recuperar: nunca hay fin de juego ni se reinicia la pantalla. En Fácil se añaden señales y un ritmo más lento.
 
 #### 13. Atrapa en la canasta
 Mover la canasta para atrapar lo que encaja con la consigna. Un error resta 1 acierto (mínimo 0); lo que cae al suelo no penaliza. Termina al llegar a la meta. Empieza con el primer toque y se detiene en la pausa.
@@ -156,7 +158,7 @@ Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno
 
 ## Los 5 Sellos de Valor y el Desenlace (La Carta Sellada)
 
-- **Estados de las estacas:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
+- **Estados de los desafíos:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
 - **Recompensa por zona:** Completar los 5 desafíos de una zona entrega su **Sello de Valor** (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que se guarda en el cuaderno de campo.
 - **Desbloqueo de la Carta Sellada:** Al reunir los 5 Sellos de Valor, desde el cuaderno o al terminar **El Santuario** se abre la **Carta Sellada**. En lugar de abrir un cofre físico, la carta presenta 5 frases sobre el carácter de Jesús con espacios sellados. El niño coloca cada Sello de Valor en su frase correspondiente (con contornos guía de los símbolos en Fácil; solo por lectura en Normal).
 - **Revelación del mensaje final:** Al encajar el quinto sello, la carta se despliega y revela el mensaje final —«Una promesa de amor para ti»—, mostrando que el mayor tesoro es Jesús mismo, su amor por el niño y el hogar eterno que le prepara en el cielo. Una vez desbloqueada, la carta puede volver a leerse o escucharse desde el cuaderno y el mapa.

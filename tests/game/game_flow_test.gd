@@ -46,7 +46,7 @@ func _check_data() -> void:
 		_check(String(level.id).begins_with("prueba_"), "la zona %d se identifica como prueba" % level.number)
 	_check(titles == ["El Campamento Base", "El Valle de las Aguas", "La Cumbre de Piedra", "El Oasis Escondido", "El Santuario"],
 		"las zonas siguen el orden aprobado")
-	_check(expedition.get_level(0).point_positions[0] == Vector2(0.54, 0.89), "El Campamento Base usa los centros de DESIGN.md")
+	_check(expedition.get_level(0).point_positions[0] == Vector2(0.54, 0.89), "El Campamento Base usa los centros de la expedición de prueba")
 	var level := LevelData.new()
 	level.id = &"x"
 	level.points = expedition.get_level(0).points.duplicate()

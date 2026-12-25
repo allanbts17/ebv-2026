@@ -1,548 +1,107 @@
 # Bitácora de desarrollo · El cofre del tesoro
 
-Una entrada por hito. Anota el resultado, la verificación, las decisiones que afecten al siguiente paso y el trabajo pendiente.
-
-> **Nombres.** Desde «Zonas, desafíos y retos» (última entrada del 2026-12-24), cada mapa es una **zona** y cada círculo, un **desafío**. Las entradas anteriores los llaman «nivel» y «punto» o «zona desafío».
-
-## 2026-12-10 · GDD y gráficos de prototipo disponibles
-
-- **Resultado.** El GDD describe la expedición, diez tipos de trivia y el mapa de cinco zonas. Hay fondos del mapa y del nivel 1, una ilustración del Arca y cuatro piezas independientes.
-- **Verificación.** Los archivos están en el espacio de trabajo. La integración y las pruebas en Godot quedan pendientes.
-- **Siguiente paso.** Construir el laboratorio y probar «Escoge la mejor opción» con datos ficticios.
-
-## 2026-12-10 · Primera entrega: laboratorio con «Escoge la mejor opción»
-
-- **Resultado.** El proyecto abre en el laboratorio de trivias (escena principal `scenes/lab/trivia_lab.tscn`). Hay dos ejemplos ficticios de «Escoge la mejor opción», uno con tres tarjetas y otro con dos, guardados en `data/lab/` con el prefijo `lab_` y la marca «[Prueba]». La ronda aplica las reglas comunes del GDD: al acertar se ve la explicación y «Continuar»; al fallar, la pista e «Intentar de nuevo»; tras dos fallos, «Ver ayuda», que marca la respuesta para que el niño la toque. «Reiniciar» vuelve a empezar la ronda y borra los intentos.
-- **Arquitectura.** Los datos (`TriviaExerciseData` y `ChoiceExerciseData`) contienen la consigna, las opciones, la solución, la pista y la explicación. La escena de cada formato extiende `TriviaExerciseView` y avisa el resultado con la señal `answered`. `TriviaRound` aplica las reglas de reintento, ayuda y reinicio para todos los formatos, con `AttemptTracker` y `TriviaFeedback`. `TriviaViewFactory` asocia cada tipo de datos con su escena. Para añadir una mecánica hace falta un recurso de datos, una vista y una línea en la fábrica.
-- **Verificación.** Godot 4.7.2, Compatibility. La prueba `tests/lab/choice_flow_test.tscn` envía clics de ratón al viewport y recorre 29 comprobaciones: error con pista, bloqueo hasta reintentar, reintento, ayuda tras dos errores, acierto con explicación, toques ignorados tras acertar, reinicio y doble pulsación de «Continuar» en un mismo fotograma con un solo avance. Las capturas en 540×960 y 1280×720 confirman el diseño vertical y la columna centrada en ventana ancha. Se revisaron a ojo. La escena principal arranca sin errores.
-  - Ejecutar: `Godot_v4.7.2-stable_win64_console.exe --path . res://tests/lab/choice_flow_test.tscn` (código de salida 0 si todo pasa; capturas en `%APPDATA%\Godot\app_userdata\EBV2026\test_screenshots`).
-- **Decisiones.** Tras un error, las tarjetas se bloquean hasta pulsar «Intentar de nuevo», para que el niño lea la pista. Los estados de las tarjetas se distinguen por color y por texto («No es esta», «¡Esta es!», «Toca esta tarjeta»). No se usan símbolos como ✓ o ✗ porque la fuente por defecto podría no incluirlos en la web.
-- **Pendiente.** Faltan las plantillas de exportación de 4.7.2 (solo están instaladas las de 4.1.3 y 4.2.2), así que la prueba en navegador queda pendiente. Falta probar con toque real en Android.
-- **Siguiente paso.** Pareo, en el mismo laboratorio.
+Una entrada breve por hito, en orden cronológico y al final del archivo: resultado, decisiones de Allan y verificación. Las reglas vigentes están en `CLAUDE.md`, el GDD y `DESIGN.md`; lo pendiente, en `PENDIENTES.md`. Las publicaciones no se registran.
 
-## 2026-12-15 · Segunda mecánica: «Pareo»
+El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, desafío, reto, modo Normal, Sofía y Mateo). El detalle original de cada entrada está en el historial de git de este archivo.
 
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios de Pareo (`data/lab/lab_pareo_*.tres`), uno con tres parejas y otro con cuatro. Sigue el GDD §5: el niño toca una tarjeta de cada grupo, en cualquier orden, y la combinación se comprueba al formarla. Una pareja correcta queda unida en verde con «Pareja N: ¡unidas!» y el contador «Parejas unidas: N de M» avanza. Una equivocada se marca «No van juntas», cuenta como error y se suelta al pulsar «Intentar de nuevo». El ejercicio se resuelve al unir la última pareja. El grupo derecho se mezcla en cada inicio y nunca queda alineado con el izquierdo.
-- **Reglas.** Se aplican las comunes: error con pista, «Ver ayuda» tras dos errores, acierto con explicación, «Continuar» y «Reiniciar». La ayuda resuelve el siguiente paso: marca en amarillo la próxima pareja libre y el niño la une.
-- **Arquitectura.** `PairingExerciseData` guarda los dos grupos; la solución es la posición (`left_items[i]` con `right_items[i]`). `PairingBoard` registra las parejas unidas, sin interfaz. `PairingExerciseView` maneja la elección, la comprobación y la representación; `PairingItem` es cada tarjeta. Cambios compartidos: `TriviaPalette` reúne colores y cajas de tarjetas y paneles. `TriviaExerciseView.get_help_message()` permite que cada formato explique su ayuda. `LabFlowTest` reúne los ayudantes de las pruebas del laboratorio.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility sobre llvmpipe con Xvfb). `tests/lab/pairing_flow_test.tscn` recorre 49 comprobaciones con clics de ratón: elección, cambio y soltado de selección, inicio por el grupo derecho, pareja correcta unida e intocable, contador, error con pista sin deshacer las unidas, bloqueo hasta reintentar, ayuda de un solo paso, acierto final, reinicio sin tarjetas duplicadas, doble pulsación en la última tarjeta y en «Continuar» con un solo avance, validación de datos y del tablero, y que cuatro parejas con el panel de error quepan en 540×960 sin perder el margen superior. `choice_flow_test.tscn` sigue pasando. Las capturas (prefijo `pareo_`) en vertical y en ventana ancha se revisaron a ojo. La escena principal arranca sin errores.
-- **Decisiones.** El tamaño admitido es de 2 a 4 parejas para que quepan en vertical. Como en «Escoge», tras un error las tarjetas se bloquean hasta pulsar «Intentar de nuevo» para que el niño lea la pista.
-- **Pendiente.** Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Ordena la palabra», en el mismo laboratorio.
+## 2026-12-10 a 12-16 · Laboratorio y los diez primeros formatos
 
-## 2026-12-15 · Tercera mecánica: «Ordena la palabra»
+- **Resultado.** GDD, laboratorio de retos y diez formatos: «Escoge», «Pareo», «Ordena la palabra», «¿Quién es?», «Ordena la historia», «Encuentra en la escena», «Arma la escena», «Elige todas», «Completa la frase» y «Cuenta y reparte».
+- **Arquitectura.** Datos en `Resource`, una vista por formato y `TriviaRound` con las reglas comunes de error, ayuda y reinicio. Las posiciones sobre ilustraciones van en fracciones de la imagen (`ImageFitting`).
+- **Criterios.** La ayuda resuelve solo el siguiente paso. En «Elige todas» y «Cuenta y reparte» se dice qué revisar sin revelar la respuesta.
 
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_ordena_*.tres`): MAPA, con letras repetidas, y BRÚJULA, con tilde y siete letras. Sigue el GDD §7: tocar una ficha la pone en la primera casilla libre y tocar una casilla ocupada devuelve su letra a la bandeja. La ficha usada deja su hueco en la bandeja para que las demás no se muevan. «Listo» se activa con todas las casillas llenas y comprueba la palabra. Las letras repetidas son intercambiables y las tildes van en las fichas. Las fichas se mezclan en cada inicio sin mostrar ya la palabra.
-- **Reglas.** Se aplican las comunes. Al fallar, cada casilla dice «bien» o «revisa». Al reintentar, las letras bien colocadas quedan fijas y las demás vuelven a la bandeja. La ayuda resuelve el siguiente paso: marca la primera casilla libre («aquí») y una ficha con su letra («toca»).
-- **Arquitectura.** `WordOrderExerciseData` guarda la palabra (de 2 a 8 letras, sin espacios). `WordSlots` registra qué ficha ocupa cada casilla y cuáles están fijas, sin interfaz. `WordOrderExerciseView` maneja bandeja, casillas y «Listo». `LetterBox` representa tanto fichas como casillas.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/word_order_flow_test.tscn` recorre 54 comprobaciones con clics de ratón: colocar y devolver letras, llenar huecos, «Listo» bloqueado hasta llenar, error con marcas por casilla, bloqueo hasta reintentar, letras fijas intocables, ayuda de un solo paso, acierto, letras repetidas en cualquier orden, reinicio limpio, doble pulsación de «Listo» y de «Continuar» con un solo avance, validación de datos y de las casillas, y diseño con siete y ocho letras. Las pruebas de «Escoge» y «Pareo» siguen pasando. Las capturas (prefijo `ordena_`) se revisaron a ojo.
-- **Pendiente.** El catálogo del laboratorio llena ya la pantalla vertical con seis ejemplos; el próximo formato necesita una lista desplazable. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «¿Quién es?», reutilizando la escena de selección con retratos.
-
-## 2026-12-15 · Cuarta mecánica: «¿Quién es?» y catálogo desplazable
+## 2026-12-17 · Diseño aprobado y recorrido completo
 
-- **Resultado.** El laboratorio ofrece un ejemplo ficticio de «¿Quién es?» (`data/lab/lab_quien_lupa.tres`) con tres retratos de prueba (`assets/lab/retrato_prueba_*.svg`, marcados como figuras de laboratorio). Sigue el GDD §4: la consigna es la pista del personaje y cada retrato lleva su nombre visible. Las reglas son las de «Escoge»: se comprueba al tocar, error con pista, ayuda tras dos errores que marca el retrato correcto, acierto, «Continuar» y «Reiniciar».
-- **Arquitectura.** Reutiliza la escena de selección, como pide la guía. `ChoiceExerciseData` admite ahora un dibujo opcional por opción (`option_images`), lo que también permite «Escoge» con dibujos (GDD §3). `WhoIsExerciseData` lo extiende, cambia el nombre del formato y exige los retratos. `ChoiceCard` muestra el dibujo sobre el nombre, y `ChoiceExerciseView` pone las tarjetas en columna si son de texto y en fila si llevan dibujo. `TriviaViewFactory` no necesitó cambios.
-- **Catálogo.** La lista de ejemplos está en un `ScrollContainer`; el resultado de la última ronda queda fuera de la lista. Al volver de una ronda, el catálogo ignora los toques durante 0,4 s (`TriviaLab.TAP_GUARD_SECONDS`): con la lista desplazable, el segundo toque de un doble toque en «Continuar» caía sobre un ejemplo y lo abría. Las cuatro pruebas lo detectaron. El juego completo necesitará la misma protección en cada cambio de pantalla.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/who_is_flow_test.tscn` recorre 27 comprobaciones: validación de datos (retratos obligatorios, «Escoge» solo con texto, dibujos que no coinciden), catálogo desplazable, retratos y nombres visibles, fila que cabe en vertical, error, bloqueo, ayuda, acierto, reinicio y doble toque con un solo avance. `choice_flow_test` suma la comprobación del toque ignorado tras volver al catálogo (28). Pareo (49) y Ordena la palabra (54) siguen pasando. Capturas con prefijo `quien_` revisadas a ojo.
-- **Pendiente.** Narración opcional de la pista y de los nombres (el GDD dice «escucha o lee»). Retratos reales cuando haya arte. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Ordena la historia», en el mismo laboratorio.
-
-## 2026-12-15 · Quinta mecánica: «Ordena la historia»
-
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_historia_*.tres`), con cuatro y con tres viñetas de prueba (`assets/lab/vineta_prueba_*.svg`, la historia de una planta). Sigue el GDD §6: tocar una viñeta la pone en la primera casilla libre de la fila y tocar una casilla la devuelve a la bandeja, así que se puede retirar o cambiar antes de «Listo». Las casillas vacías muestran su posición (1, 2, 3, 4).
-- **Reglas.** Al fallar se señala solo la primera posición que conviene revisar («revisa»); las anteriores se dan por buenas («bien») y las posteriores no se marcan. Al reintentar, las viñetas anteriores quedan fijas y desde la posición señalada vuelven a la bandeja. La ayuda resuelve el siguiente paso: marca la casilla libre («aquí») y la viñeta que va en ella («toca»).
-- **Arquitectura.** «Ordena la palabra» y «Ordena la historia» comparten ahora `OrderingExerciseView`, que maneja bandeja, fila, «Listo», reintento y ayuda. Cada formato solo carga sus datos, dice qué elemento va en cada casilla, cómo se ve y qué casillas se marcan y se fijan tras un error. `WordSlots` pasó a llamarse `OrderSlots` y `LetterBox` pasó a ser `OrderBox`, con dibujo opcional. `StoryOrderExerciseData` guarda los pies (y dibujos opcionales) en el orden correcto.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/story_order_flow_test.tscn` recorre 46 comprobaciones: validación de datos, posiciones numeradas, viñetas mezcladas con dibujo, colocar, retirar y cambiar, error que señala solo la primera posición, bloqueo hasta reintentar, viñetas fijas, ayuda de un solo paso, acierto, reinicio, doble pulsación con un solo avance, y que cuatro viñetas con el panel de error quepan en vertical. Tras la refactorización, «Ordena la palabra» sigue pasando sus 54 comprobaciones, y «Escoge» (28), «Pareo» (49) y «¿Quién es?» (27) también pasan. Capturas con prefijo `historia_` revisadas a ojo.
-- **Pendiente.** Viñetas reales cuando haya arte. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Encuentra en la escena», con la ilustración del Arca o una figura de prueba.
-
-
-## 2026-12-15 · Sexta mecánica: «Encuentra en la escena»
-
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_encuentra_*.tres`) con ilustraciones de prueba (`assets/lab/escena_prueba_*.svg`): dos lámparas en un campamento apaisado y tres conchas pequeñas en unas dunas verticales. Sigue el GDD §1: tocar un objetivo lo marca en verde («Hallazgo: lámpara») y el contador avanza («Encontrados: 1 de 2»); volver a tocarlo conserva el progreso. Los objetivos sin encontrar son invisibles. Tocar otra parte de la ilustración es un error: se marca el lugar («Aquí no») y se muestra la pista. Tocar fuera de la imagen (las franjas libres) no cuenta.
-- **Reglas.** Se aplican las comunes. Lo encontrado se conserva tras un error y al reintentar se quita la marca. La ayuda resuelve el siguiente paso: marca en amarillo el próximo objetivo («Toca aquí»).
-- **Arquitectura.** `SceneSearchExerciseData` guarda la ilustración, los nombres y las zonas de los objetivos en fracciones de la imagen (de 0 a 1), independientes del tamaño en pantalla. `SceneSearchProgress` registra lo encontrado, sin interfaz. `ImageFitting` calcula el rectángulo visible de una imagen que conserva su proporción, convierte zonas a píxeles y agranda las pequeñas hasta 96 px; servirá también para el mapa, el Patio de las Alas y «Arma la escena». `SceneSearchExerciseView` coloca las zonas sobre la parte visible y las reubica al cambiar el tamaño. `SceneTarget` es la zona táctil y también la marca de error. `LabFlowTest` admite ahora clics en un punto (`_click_at`).
-- **Arca.** `arca-ilustracion.webp` no está en el repositorio. Para usarla basta copiarla a `assets/arca/` y crear un recurso `SceneSearchExerciseData` con dos zonas sobre los querubines, medidas en fracciones de la imagen.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/scene_search_flow_test.tscn` recorre 52 comprobaciones con clics de ratón: validación de datos, progreso y cálculos de ajuste; ilustración con su proporción y centrada; zonas centradas sobre cada objetivo en vertical, con el panel de error y en ventana ancha; encontrar, repetir sin perder progreso, tocar fuera de la imagen, error con marca y pista, bloqueo hasta reintentar, ayuda de un solo paso, acierto, toques ignorados tras acertar, reinicio, doble toque con un solo avance, y zonas cómodas para objetivos pequeños. Las otras cinco pruebas siguen pasando: «Escoge» (28), «Pareo» (49), «Ordena la palabra» (54), «¿Quién es?» (27) y «Ordena la historia» (46). Las capturas (prefijo `encuentra_`) se revisaron a ojo, y con ellas se detectó que las marcas no se dibujaban en un botón plano. La escena principal arranca sin errores.
-- **Decisiones.** Un toque equivocado cuenta como error con pista, igual que en los demás formatos, para que la ayuda aparezca tras dos fallos. La ilustración se achica mientras está abierto el panel de respuesta y las zonas la siguen.
-- **Pendiente.** Ilustración real del Arca con sus dos zonas. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Arma la escena», con las piezas del Arca o figuras de prueba.
-
-## 2026-12-15 · Séptima mecánica: «Arma la escena» y protección del panel de respuesta
-
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_arma_*.tres`) con piezas de prueba (`assets/lab/pieza_prueba_*.svg`). En el primero hay que armar una tienda con un techo y dos banderas iguales, intercambiables. En el segundo, una bandera roja a la izquierda y una azul a la derecha que no se pueden intercambiar, como los querubines. Sigue el GDD §2: el niño toca una pieza de la bandeja («elegida») y luego un lugar numerado de la ilustración; con una pieza elegida, los lugares libres se resaltan. Tocar una pieza colocada la devuelve a la bandeja ya elegida, así que el siguiente toque la mueve. Poner una pieza en un lugar ocupado devuelve la anterior. «Listo» se activa con todos los lugares ocupados.
-- **Reglas.** Se aplican las comunes. Al fallar, cada lugar dice «bien» o «revisa». Al reintentar, las piezas bien puestas quedan fijas y las demás vuelven a la bandeja. La ayuda resuelve el siguiente paso: marca un lugar libre («aquí») y una pieza que encaja en él («toca»).
-- **Arquitectura.** `SceneBuildExerciseData` guarda la base, las piezas y los lugares, medidos en fracciones de la base. Un lugar puede salir de ella, como una tapa que va encima: la vista ajusta a la pantalla el rectángulo que abarca la base y todos los lugares. Cada pieza y cada lugar tienen una clase y una pieza encaja en un lugar de su clase; las piezas de la misma clase son intercambiables. Se reutilizan `OrderSlots` (con el nuevo `place_at()` para elegir la casilla), `OrderBox` para la bandeja (con el nuevo estado «elegida») e `ImageFitting`. `BuildSlot` es el lugar táctil y dibuja la pieza en su zona real, aunque la zona táctil sea mayor.
-- **Doble toque.** Tocar dos veces una pieza la deja elegida. Durante 0,3 s después de colocar una pieza, tocar ese lugar no la retira (`SceneBuildExerciseView.REMOVE_GUARD_MSEC`).
-- **Panel de respuesta.** La prueba encontró que «Continuar» aparece justo donde estaba «Listo», así que el segundo toque de un doble toque saltaba la explicación. Ahora `TriviaFeedback` ignora sus botones durante 0,35 s después de aparecer. El cambio protege a todos los formatos. En las pruebas, `_click` espera ese instante cuando el botón está en el panel.
-- **Pruebas.** `LabFlowTest` cuenta ahora los errores de script con un `Logger` y falla si hay alguno. Antes, un error dentro de una función con `await` no detenía el recorrido y la prueba podía terminar «pasando». Se comprobó con un error provocado a propósito.
-- **Verificación.** Godot 4.7.2 (Linux, Compatibility, Xvfb). `tests/lab/scene_build_flow_test.tscn` recorre 68 comprobaciones con clics de ratón. Cubre la validación de datos, `place_at()`, que la base conserve su proporción, que todo quepa y que cada pieza se dibuje en su zona, con zonas táctiles cómodas. Recorre elegir, cambiar de pieza, colocar, reemplazar, devolver y mover, «Listo» bloqueado hasta llenar, el error con marcas, el bloqueo hasta reintentar, las piezas fijas, la ayuda de un solo paso, el acierto, el reinicio, las banderas intercambiadas que valen y las de lado cambiado que no. También comprueba los dobles toques en pieza, lugar, «Listo» y «Continuar», y que el panel de error quepa en vertical sin perder el margen superior. Sin la protección del panel, la prueba falla. Las otras seis pruebas pasan con la comprobación nueva de errores de script: «Escoge» (29), «Pareo» (50), «Ordena la palabra» (55), «¿Quién es?» (28), «Ordena la historia» (47) y «Encuentra en la escena» (53). Las capturas (prefijo `arma_`) se revisaron a ojo, y con ellas se detectó que el panel de error empujaba el margen superior; se redujeron el escenario y las fichas. La escena principal arranca sin errores.
-- **Arca.** Las piezas del Arca no están en el repositorio. Para usarlas, copia `arca-base.webp`, `arca-tapa.webp` y los dos querubines a `assets/arca/`. Luego crea un `SceneBuildExerciseData` con la tapa (clase propia) y un querubín por extremo; si cada querubín tiene su lado, cada uno lleva su propia clase.
-- **Pendiente.** Piezas reales del Arca. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Elige todas las que encajan», en el mismo laboratorio.
-
-## 2026-12-16 · Octava mecánica: «Elige todas las que encajan»
-
-- **Resultado.** El laboratorio ofrece dos ejemplos ficticios (`data/lab/lab_elige_*.tres`): seis tarjetas de las que encajan tres, con la cantidad anunciada («Elegidas: 1 de 3»), y cuatro tarjetas de las que encajan dos, sin anunciarla («Elegidas: 1»). Sigue el GDD §9: tocar una tarjeta la marca («Elegida») y volver a tocarla la desmarca. «Listo» se activa con al menos una tarjeta elegida y comprueba la selección, sin importar el orden.
-- **Reglas.** Se aplican las comunes. Al fallar, el panel dice qué revisar antes de la pista: «Falta 1 por elegir», «Sobran 2 tarjetas» o «Sobra 1 tarjeta y faltan 2 por elegir». No señala qué tarjetas están bien o mal, para que elegirlas todas no revele la respuesta. Al reintentar se conserva la selección para corregirla. La ayuda resuelve el siguiente paso: señala primero una tarjeta que sobra («Quita esta») y, si no sobra ninguna, una que falta («Elige esta»).
-- **Arquitectura.** `SelectAllExerciseData` guarda las opciones, las posiciones que encajan (al menos una que encaje y una que no, de 3 a 6 opciones) y si se anuncia la cantidad; cuenta las que faltan y las que sobran. `SelectAllExerciseView` es una escena propia porque la interacción es distinta (marcar y confirmar), y reutiliza `ChoiceCard`, que suma el estado «Elegida» y admite un texto de estado propio. Cambio compartido: `TriviaExerciseView.get_error_detail()` permite que cada formato diga qué revisar tras un error y `TriviaFeedback` lo muestra antes de la pista. `LabFlowTest._choice_cards()` reúne las tarjetas de los formatos de selección.
-- **Doble toque.** Un segundo toque sobre la misma tarjeta en menos de 0,3 s se ignora (`SelectAllExerciseView.TOGGLE_GUARD_MSEC`): un doble toque deja la tarjeta elegida en vez de dejarla como estaba.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/lab/select_all_flow_test.tscn` recorre 58 comprobaciones con clics de ratón. Cubre la validación de datos, los conteos y los textos de qué revisar. También comprueba las dos columnas, marcar y desmarcar, el contador, «Listo» bloqueado sin selección y el error que no señala tarjetas. Recorre el bloqueo hasta reintentar, la selección conservada, la ayuda para quitar y para elegir, el acierto con «Encaja», los toques ignorados tras acertar y el reinicio. Comprueba los dobles toques en tarjeta, «Listo» y «Continuar» con un solo avance, el ejemplo sin cantidad anunciada y que seis tarjetas con el panel de error quepan en vertical sin perder el margen superior. Las otras siete pruebas pasan: «Escoge» (29), «Pareo» (50), «Ordena la palabra» (55), «¿Quién es?» (28), «Ordena la historia» (47), «Encuentra en la escena» (53) y «Arma la escena» (68). Las capturas (prefijo `elige_`) se revisaron a ojo; con ellas se ajustó la altura de las tarjetas porque el panel de error empujaba el margen superior. La escena principal arranca sin errores.
-- **Observación.** «Pareo» falló dos veces de forma intermitente en Windows, con fallas distintas cada vez, también sobre el commit anterior a este cambio. Después pasó en siete ejecuciones seguidas. Las pruebas abren ahora una ventana real en vez de Xvfb; es probable que el ratón físico se cruce con los clics simulados. Conviene no mover el ratón sobre la ventana durante las pruebas o correrlas en una sesión aparte.
-- **Pendiente.** Tarjetas con dibujo (brotes, flores y almendras del ejemplo del GDD) cuando haya arte. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** «Completa la frase», en el mismo laboratorio.
-
-## 2026-12-16 · Novena y décima mecánicas: «Completa la frase» y «Cuenta y reparte»
-
-Con esta entrega quedan en el laboratorio los diez formatos del GDD.
-
-### «Completa la frase»
-
-- **Resultado.** Dos ejemplos ficticios (`data/lab/lab_completa_*.tres`), con tres y con dos palabras. Sigue el GDD §8: la frase va en un recuadro con su espacio («_______») y las palabras van en una fila debajo. Tocar una palabra la comprueba. Al acertar, la palabra llena el espacio en verde y se lee la frase entera.
-- **Reglas.** Son las de «Escoge»: error con pista, bloqueo hasta reintentar, ayuda tras dos errores que marca la palabra correcta, acierto, «Continuar» y «Reiniciar». Un error no llena el espacio.
-- **Arquitectura.** Como «¿Quién es?», reutiliza la selección. `FillBlankExerciseData` extiende `ChoiceExerciseData` con la frase, que debe tener un solo espacio (`___`) y palabras sin dibujo. `FillBlankExerciseView` extiende `ChoiceExerciseView` y añade el recuadro de la frase. `ChoiceExerciseView` tiene ahora dos ganchos para eso: `_uses_row()` (fila o columna) y `_show_answer()` (qué se muestra al elegir). `TriviaViewFactory` comprueba la frase antes que la selección, porque la extiende.
-- **Verificación.** `tests/lab/fill_blank_flow_test.tscn`: 35 comprobaciones con clics de ratón. Cubre la validación de datos, la elección de escena en la fábrica, el espacio visible, la fila que cabe y el error que no llena el espacio. Recorre el bloqueo, la ayuda, el acierto con la frase completa, el reinicio con el espacio de nuevo, los dobles toques con un solo avance y el panel de error en vertical.
-
-### «Cuenta y reparte»
-
-- **Resultado.** Dos ejemplos ficticios (`data/lab/lab_cuenta_*.tres`): una mochila que pide 4 fichas y un reparto entre Ana (3) y Beto (2). Sigue el GDD §10: la bandeja trae las fichas necesarias y algunas de sobra. Tocar una ficha la pone en la canasta elegida. Tocar una ficha de la canasta la devuelve al primer hueco libre de la bandeja; los huecos conservan su lugar para que las demás no se muevan. Cada canasta muestra «Llevas N fichas». Con una sola canasta ya está elegida. Con varias, se toca la canasta para elegirla («elegida») y devolver una ficha también la elige. «Listo» se activa con al menos una ficha puesta.
-- **Reglas.** Se aplican las comunes. Al fallar, cada canasta se marca «bien», «faltan fichas» o «sobran fichas», y el panel nombra las que hay que revisar («En «Beto» sobran fichas»). No dice cuántas faltan o sobran, para que el niño cuente. Las fichas se quedan donde estaban para corregir. La ayuda resuelve el siguiente paso: primero señala una ficha que sobra («quita»); si no sobra ninguna, elige la canasta a la que le falta y señala una ficha de la bandeja («toca»).
-- **Arquitectura.** `CountShareExerciseData` guarda los nombres y las cantidades de 1 a 3 canastas (de 1 a 6 fichas cada una) y las fichas de sobra (hasta 4). `CountBaskets` registra cuántas fichas tiene cada canasta y qué huecos de la bandeja siguen llenos, sin interfaz. `CountShareExerciseView` maneja la elección, las fichas, «Listo» y la ayuda. `CountBasket` es la canasta: reutiliza sus fichas y oculta las sobrantes para que ninguna desaparezca bajo el dedo. `CountToken` es la ficha redonda de 64 px.
-- **Verificación.** `tests/lab/count_share_flow_test.tscn`: 63 comprobaciones con clics de ratón. Cubre la validación de datos y del estado, las fichas cómodas de tocar, poner y devolver, los huecos que no añaden fichas y el contador. Recorre el error que dice si faltan o sobran sin la cantidad, el bloqueo, las fichas conservadas al reintentar, la ayuda para quitar y para añadir, el acierto, los toques ignorados tras acertar y el reinicio. También comprueba un doble toque en una ficha que añade solo una, los dobles toques en «Listo» y «Continuar», las dos canastas lado a lado, que sin canasta elegida no se mueva nada, el cambio de canasta, la marca por canasta, que devolver una ficha elija su canasta y que el panel de error quepa en vertical.
-
-### Conjunto
-
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). Las diez pruebas pasan: «Escoge» (29), «Pareo» (50), «Ordena la palabra» (55), «¿Quién es?» (28), «Ordena la historia» (47), «Encuentra en la escena» (53), «Arma la escena» (68), «Elige todas las que encajan» (58), «Completa la frase» (35) y «Cuenta y reparte» (63). Las capturas (prefijos `completa_` y `cuenta_`) se revisaron a ojo. Con ellas se corrigió el recuadro de la frase, que usaba el panel oscuro del tema, y la canasta que decía «aquí» cuando la ayuda pedía quitar una ficha. La escena principal arranca sin errores.
-- **Pendiente.** Fichas y canastas con dibujo cuando haya arte. Narración opcional de la frase. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** El punto jugable: encadenar ejercicios de distintos tipos en un punto de prueba.
-
-## 2026-12-17 · Integración visual: base compartida (fase 1) y diez trivias (fase 2)
-
-Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos y fondos). Las diez pruebas del laboratorio pasaban antes de empezar. Las fases 1 y 2 se cierran juntas porque la plantilla nueva cambia el alto de los botones y el diseño anterior ya no cabía en vertical.
-
-### Fase 1 · Base visual compartida
-
-- **Resultado.** `assets/theme/ebv_theme.tres` reescrito según `DESIGN.md`: Baloo 2 para el texto, Lilita One para títulos y acciones, Luckiest Guy para celebraciones. Los botones dorado, azul, verde, coral y neutro usan los SVG aprobados como nueve partes, con estados pulsado, desactivado y foco visibles. Hay paneles de papel, cabecera, pie y escenario. `UiPalette` y `TriviaPalette` leen los colores de `assets/ui/palette.json`; las tarjetas usan las texturas aprobadas de `assets/ui/cards/`.
-- **Componentes.** `ScreenHeader` (volver, ubicación, título, avance por segmentos, acción derecha), `StepProgress`, `StateBadge` (✓, !, ?), `OverlayZoneStyle` y `DashedOutline` para zonas sobre ilustraciones, y `PromptNarrator`.
-- **Laboratorio.** Columna centrada de 720 px con franjas laterales en ventana ancha. El catálogo usa la cabecera común y conserva sus ejemplos.
-- **Verificación.** `tests/ui/theme_test.tscn`: paleta frente al JSON, fuentes y variantes del tema, tamaño de texturas, cabecera y columna centrada; capturas vertical y ancha. Las pruebas comparten ahora `tests/flow_test_base.gd`.
-
-### Fase 2 · Las diez trivias con la plantilla aprobada
-
-- **Plantilla.** `TriviaRound` presenta cabecera, consigna con botón de audio, ejercicio, panel de respuesta siempre visible y pie con «Ver ayuda» y la acción principal. «Listo» está en el pie para los formatos de varios toques y pasa a «Continuar» tras el acierto. El panel muestra la instrucción, el error con la pista, la ayuda o el acierto, cada uno con su símbolo.
-- **Decisión: sin reintento.** Se aprobó el flujo de diseño sin botón «Reintentar». Tras un error el ejercicio sigue activo; sus marcas («revisa», «No es esta», «Aquí no») se quitan al siguiente toque y el panel vuelve a la instrucción. Durante 0,35 s tras un error o un cambio de la acción principal se ignoran los toques, así un doble toque no cuenta dos errores ni salta la explicación. La ayuda se habilita tras dos errores, como antes. Las vistas comunican el cambio con la señal `interacted` y el pie consulta `needs_confirmation`, `is_ready_to_confirm` y `confirm`.
-- **Decisión: «Cuenta y reparte» con «−» y «+».** Se adoptó la interacción del prototipo: cada canasta tiene su nombre, el dibujo con sus fichas, los botones «−» y «+» con el número en medio y «Llevas N fichas». «+» se bloquea cuando no quedan fichas y «−» con la canasta vacía. Un segundo toque del mismo botón dentro de 150 ms se ignora. La ayuda resalta en dorado el botón que conviene tocar. Se conservan los datos (`CountShareExerciseData`) y el estado (`CountBaskets`); se retiró `CountToken`.
-- **Audio provisional.** El botón de audio está visible y lee la consigna con la síntesis de voz del sistema (`PromptNarrator`, `audio/general/text_to_speech`). Es provisional hasta definir el audio del juego.
-- **Arte.** La canasta de «Cuenta y reparte» es el dibujo del prototipo, guardado como provisional en `assets/provisional/` con su README. Se añadieron dos ejemplos «[Prueba]» con el arte aprobado del Arca: «Encuentra en la escena» con los dos querubines (`lab_encuentra_querubines.tres`) y «Arma la escena» con base, tapa y querubines (`lab_arma_arca.tres`); las zonas salen de las coordenadas del prototipo.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). Pasan `theme_test` y las diez pruebas del laboratorio, adaptadas al flujo nuevo sin perder cobertura: error, ayuda, acierto, reinicio, toques ignorados y dobles toques con un solo avance. Cada prueba comprueba además que la cabecera y el pie caben en vertical y en ancho, y los dos ejemplos del Arca se recorren de punta a punta. Las capturas vertical y ancha se revisaron frente a la galería; con ellas se corrigieron las etiquetas de hallazgo que se tapaban entre querubines vecinos, la posición de las fichas en la canasta y el singular «Queda 1 ficha».
-- **Observación.** Los clics simulados mueven ahora el puntero en el mismo fotograma del pulso y de la suelta. Así un movimiento real del ratón sobre la ventana ya no hace perder clics, que era la causa probable de los fallos intermitentes anotados en «Elige todas las que encajan».
-- **Pendiente.** Dibujos definitivos para «Cuenta y reparte» y para los ejercicios que aún usan piezas de prueba. Audio definitivo. Reflejar en `DESIGN.md` las dos decisiones (sin reintento y «−»/«+»). Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 3: el punto jugable con datos ficticios, encadenando ejercicios de distintos tipos.
-
-## 2026-12-17 · Fase 3: punto jugable con desbloqueo, guardado, reanudación y repetición
-
-- **Resultado.** El laboratorio ofrece un nivel de práctica (`data/lab/lab_nivel_prueba.tres`, marcado «[Prueba]») con tres puntos que mezclan «Escoge», «¿Quién es?», «Elige todas» y «Completa la frase». Cada punto muestra su estado y avance: disponible, bloqueado («Completa el punto anterior»), en curso («Sigue en el ejercicio N de M») o completado («Toca para repetir»). Al tocar un punto se juegan sus ejercicios seguidos; la cabecera dice «Nivel 1 · Punto N» y «Ejercicio N de M». «Borrar avance de prueba» vuelve al inicio.
-- **Reglas.** El avance se registra y se guarda solo al pulsar «Continuar» tras resolver cada ejercicio, una vez y en orden; el último completa el punto y desbloquea el siguiente del nivel. «Volver» sale conservando lo completado y el punto se reanuda en el siguiente ejercicio pendiente, también tras cerrar el juego. Repetir un punto completado empieza en el primer ejercicio y no cambia el avance.
-- **Arquitectura.** Datos: `LevelData` (identificador, número, título y puntos) y `PointData` (ejercicios en orden). `ExpeditionProgress` aplica las reglas de avance sin interfaz; `ProgressStore` lo guarda en JSON (`user://progreso.json` en el juego; el laboratorio usa `user://lab_progreso.json` y las pruebas `user://test_progreso.json`). Un archivo dañado empieza de cero con un aviso. `PointSession` conoce la secuencia, crea un `TriviaRound` por ejercicio y avisa `point_completed` o `exit_requested`. `TapShield` absorbe los toques 0,4 s tras cada cambio de ejercicio, para que el segundo toque de un doble toque no caiga en el ejercicio nuevo; queda disponible para los demás cambios de pantalla.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/lab/point_flow_test.tscn` recorre 72 comprobaciones: reglas del modelo y del archivo, punto bloqueado, avance solo al continuar, doble toque en «Continuar» y en el último ejercicio con un solo avance, toque inmediato ignorado en el ejercicio nuevo, salida, reanudación tras reabrir el laboratorio, desbloqueo, repetición sin cambiar el avance, segundo punto en ventana ancha y borrado. Pasan también `theme_test` y las diez pruebas de trivias. Capturas con prefijo `punto_` revisadas a ojo. La escena principal arranca sin errores.
-- **Pendiente.** Pantalla «¡Punto completado!» (fase 5); por ahora el laboratorio lo avisa en el catálogo. Reflejar en `DESIGN.md` las decisiones de la fase 2. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 4: portada, mapa general y las cinco vistas de nivel con los fondos aprobados, usando `ExpeditionProgress` para los estados de los medallones.
-
-## 2026-12-17 · Fase 4: portada, mapa general y vistas de nivel
-
-- **Resultado.** El juego arranca ahora en la portada (`scenes/game/game.tscn` es la escena principal; el laboratorio sigue disponible abriendo `scenes/lab/trivia_lab.tscn`). Recorrido: portada → mapa general → vista de nivel → punto → de vuelta al nivel. La portada usa el logo original sobre el mapa suavizado, con «¡A explorar!» y «Cómo jugar». El mapa general muestra los cinco niveles alternando de lado del camino, el avance «N de 5 niveles», «Mi cuaderno» y «Tesoro final». Cada vista de nivel usa su fondo aprobado con cinco medallones, el avance de puntos, la pista del nivel y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver pista!»).
-- **Reglas.** Un nivel se completa con todos sus puntos y desbloquea el siguiente; el tesoro final se vuelve dorado con los cinco. Tocar un nivel o un punto bloqueado explica qué completar antes. Un punto en curso lleva resplandor y la etiqueta «En curso», y la acción principal lo reanuda. Al salir o terminar un punto se vuelve a su nivel con el avance ya guardado; tocar un punto completado lo repite.
-- **Datos de prueba.** `data/expedicion_prueba/` (con README) reúne cinco niveles con los nombres, temas y fondos aprobados, cinco puntos cada uno y los ejercicios ficticios del laboratorio. Los identificadores `prueba_nivel_N` no se mezclan con el avance del contenido definitivo. Posiciones: el Patio usa los centros de `DESIGN.md`; los niveles 2 a 5, los de `principales.html`, comprobados sobre cada ilustración (caen en arena libre a los lados del camino). Las alturas del mapa general son las de `DESIGN.md`.
-- **Arquitectura.** `LevelData` suma tema, fondo y posiciones de los medallones (fracciones de la ilustración visible); `ExpeditionData` reúne los niveles y el mapa general. `ExpeditionProgress` suma el estado de cada nivel y el siguiente punto pendiente. `GameFlow` decide la navegación y es dueño del avance y de los ajustes; las pantallas (`TitleScreen`, `WorldMap`, `LevelView`) solo muestran su estado y emiten señales. Componentes nuevos: `ImageBoard` (dibuja la ilustración sin deformarla y ubica a sus hijos por fracciones, de modo que los medallones siguen en su sitio al cambiar la ventana), `MedalBadge` (número dinámico, nunca dibujado en el fondo), `MarkerButton` con `LevelMarker` y `PointMarker`, `FooterAction` e `InfoDialog`. `TapShield` absorbe los toques tras cada cambio de pantalla y el aviso ignora su botón 0,35 s tras abrirse.
-- **Sonido.** El botón de las cabeceras silencia el bus principal y se guarda en `user://ajustes.json` (`GameSettings`). Íconos derivados de los prototipos: `audio_off.svg` y `help_light.svg` en `assets/theme/icons/`.
-- **Provisional.** Hasta sus fases, la pista, el cuaderno, el tesoro y «Cómo jugar» abren un aviso con los textos de los prototipos, marcados `PROVISIONAL` en `GameFlow`. El cuaderno cuenta como pista cada nivel completado. Al completar un punto se vuelve directo al nivel, sin «¡Punto completado!» (fase 5), y repetir un punto no pide confirmación (fase 7).
-- **Hallazgo.** `Button` no consulta `_get_minimum_size()` de un script: los botones con contenido propio copian el tamaño de su contenido a `custom_minimum_size`. Sin eso los marcadores medían cero y no se podían tocar.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/game/game_flow_test.tscn` recorre 161 comprobaciones con clics de ratón: datos y reglas de niveles, portada y aviso de instrucciones, mapa con niveles bloqueados, cuaderno y tesoro, «Volver» entre pantallas, nivel 1 con punto bloqueado y pista bloqueada, jugar, salir, reanudar con «¡Continuar!» y completar un punto, avance tras cerrar el juego, nivel completo con pista disponible, desbloqueo del nivel 2 y tesoro dorado con los cinco. En las cinco vistas comprueba que cada medallón queda centrado en su posición (menos de 1 unidad), dentro de la ilustración visible, sin tocar a los demás y de al menos 96 unidades; en el mapa, la altura y el lado de cada nivel. También comprueba la proporción de las ilustraciones, cabecera y pie dentro de la ventana en vertical y en ancho, la columna centrada, los dobles toques en «¡A explorar!», en un nivel, en un punto y en «¡Continuar!», y el sonido guardado tras reabrir. Pasan también `theme_test` y las once pruebas del laboratorio, incluido el punto jugable. Capturas `juego_*` revisadas a ojo frente a los prototipos; con ellas se ajustó el alto de los medallones de punto a la proporción del prototipo, porque los puntos 1 y 3 del Patio se tocaban. La escena principal y el laboratorio arrancan sin errores.
-- **Pendiente.** Reflejar en `DESIGN.md` las decisiones de la fase 2. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 5: «¡Punto completado!», «¡Nivel completado!» con entrega única de la pista, cuaderno y desbloqueo de la búsqueda con cinco pistas (`recompensas.html`).
-
-## 2026-12-17 · Fase 5: recompensas, pistas y cuaderno
-
-- **Resultado.** Al terminar un punto aparece «¡Punto completado!» con el medallón, los ejercicios resueltos, el avance del nivel en una fila de puntos y qué sigue. Al completar el último punto del nivel, «¡Ver pista!» abre «¡Nivel completado!», que entrega la pista: el fragmento del mapa general con el símbolo del nivel, ya guardado en el cuaderno. Después «¡Nuevo nivel!» presenta el nivel desbloqueado con su ilustración y la colección de pistas. Con la quinta pista se abre «¡Las cinco pistas!». «Mi cuaderno» (desde el mapa y las recompensas) muestra las pistas reunidas, una fila por nivel (tenue y con candado si falta) y el estado del tesoro final. Referencia: los seis primeros estados de `recompensas.html`.
-- **Reglas.** La pista queda en el cuaderno al completar el nivel y se entrega una sola vez. Repetir un punto de un nivel completo termina en «¡Punto completado!» sin nueva entrega. Una pista ganada que no llegó a mostrarse (el juego se cerró antes) se entrega al volver a la vista del nivel; una ya entregada se consulta en un aviso con su fragmento, desde el nivel o el cuaderno. «Buscar tesoro» se activa solo con todas las pistas. No hay monedas ni puntuación.
-- **Decisión de navegación.** En «¡Punto completado!», «¡Continuar!» abre directamente el siguiente punto pendiente y «Volver al nivel» lleva a la vista del nivel; el prototipo llevaba ambos al nivel porque no podía abrir un punto. El cuaderno vuelve siempre al mapa («Mapa» y «Volver»).
-- **Arquitectura.** `LevelData` suma el nombre y el símbolo de la pista; `ExpeditionData.get_clue_region()` da la franja del mapa de cada nivel. `ExpeditionProgress` distingue pista ganada (nivel completo) y entregada (`is_clue_pending`, `reveal_clue`). `ProgressStore` pasa al formato 2 con `revealed_clues` y sigue leyendo el formato 1. `GameFlow` decide la navegación y guarda la entrega. Las pantallas (`PointCompleteScreen`, `LevelCompleteScreen`, `LevelUnlockedScreen`, `NotebookScreen`, `CluesReadyScreen`) heredan de `RewardScreen` (cabecera, contenido y pie) y solo muestran su estado. Componentes: `RewardPanel`, `PointTrack`, `ClueCollection`, `CelebrationArt`, `NotebookRow`, `RoundedImage` (recorta una imagen sin deformarla y con esquinas redondeadas) y `ClueFragment`. `InfoDialog` admite un control bajo el texto. Símbolos de las pistas en `assets/theme/icons/clue_*.svg`, tomados del prototipo.
-- **Hallazgo.** Un `Container` pone en cero la rotación de sus hijos: el fragmento inclinado va dentro de un `Control` simple.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/game/game_flow_test.tscn` sube a 273 comprobaciones con clics de ratón: reglas de la pista (franja, símbolos, ganada, entregada una vez, guardado y archivo antiguo), cuaderno vacío, «¡Punto completado!» con su fila y «Volver al nivel», «¡Continuar!» que abre el punto siguiente, el último ejercicio del nivel («Cuenta y reparte») hasta la entrega de la pista, «¡Nuevo nivel!» y el nivel 2, consulta de la pista sin nueva entrega, repetición de un punto, reapertura del juego, cuaderno con una pista y sus avisos, entrega pendiente desde la vista del nivel, «¡Las cinco pistas!» y cuaderno completo. También comprueba dobles toques en las acciones de las recompensas, que el contenido quepa sin desplazarse en vertical y en ancho, y que el fragmento no deforme el mapa. Pasan también `theme_test` y las once pruebas del laboratorio. Capturas `juego_06a` a `juego_17` revisadas frente a `recompensas.html`; con ellas se corrigió la inclinación del fragmento y «Reúne los cinco fragmentos».
-- **Provisional.** «¡Buscar tesoro!» (en «¡Las cinco pistas!», el cuaderno y el tesoro del mapa) abre un aviso marcado `PROVISIONAL` en `GameFlow` hasta la fase 6.
-- **Pendiente.** Animaciones y sonidos de celebración. Reflejar en `DESIGN.md` las decisiones de la fase 2. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 6: búsqueda del tesoro (armar el mapa con los fragmentos, localizar el lugar), cofre, mensaje, consulta posterior desde el cuaderno y resumen final, con datos de prueba identificables.
-
-## 2026-12-17 · Fase 6: búsqueda del tesoro, cofre, mensaje y resumen final
-
-- **Resultado.** «¡Buscar tesoro!» (en «¡Las cinco pistas!», el cuaderno y el tesoro del mapa) abre la búsqueda. Primero se arma el mapa en fragmentos: el niño toca una pieza de la bandeja y luego su espacio, y puede recolocarla. «Listo» se activa con las cinco piezas puestas. Con el mapa unido aparecen tres lugares; tocar los relieves de alas abre «¡Encontraste el cofre!». «¡Abrir cofre!» muestra «¡Tesoro descubierto!» con los exploradores, el mensaje final y «Escuchar mensaje». «¡Terminar!» lleva a «¡Expedición completada!»: niveles y pistas reunidos y el tema de cada nivel. Referencia: los cinco últimos estados de `recompensas.html`.
-- **Reglas.** Una pieza puesta sobre otra la devuelve a la bandeja. Sin pieza elegida, tocar un espacio lleno levanta su pieza. Si el mapa no encaja, «Listo» marca el primer espacio equivocado con borde coral y «!», y la marca se quita al recolocar. Con el mapa unido el pie ofrece «Ver pista», que explica qué buscar; otro lugar dice «¡Casi!». La búsqueda no se guarda a medias: al salir empieza de nuevo. El tesoro encontrado se guarda al tocar el lugar, antes de abrir el cofre. Después el cuaderno («Ver mensaje») y el tesoro del mapa («Descubierto») abren el mensaje sin repetir la búsqueda. No hay monedas ni puntuación.
-- **Contenido de prueba.** `data/expedicion_prueba/tesoro_prueba.tres` (`prueba_tesoro`) reúne el orden de la bandeja, los tres lugares en las posiciones del prototipo (comprobadas sobre el mapa general), el lugar del cofre y el «Mensaje final propuesto» del prototipo. La mecánica exacta de la búsqueda y el mensaje del cofre siguen abiertos en el GDD.
-- **Arquitectura.** `TreasureData` (búsqueda y cofre) cuelga de `ExpeditionData`, que ya no es válida sin ella. `MapPuzzle` aplica las reglas del mapa en fragmentos sin interfaz; su solución sale de las mismas franjas que `get_clue_region`. `ExpeditionProgress` suma `find_treasure` e `is_treasure_found`; `ProgressStore` pasa al formato 3 con `treasure_found` y sigue leyendo los formatos 1 y 2. Las pantallas (`TreasureSearchScreen`, `ChestScreen`, `TreasureMessageScreen`, `ExpeditionSummaryScreen`, en `scenes/treasure/`) heredan de `RewardScreen` y solo avisan; `GameFlow` decide la navegación, guarda el hallazgo y lee el mensaje. Componentes: `MapPuzzleBoard` (columna de espacios con la proporción del mapa; unido, dibuja el mapa entero), `PuzzleSlot`, `PuzzlePiece`, `TreasureSpot` y `ChestScene` (fondo radial con rayos o papel claro, con la ilustración mezclada por multiplicación).
-- **Dobles toques.** Un segundo toque del mismo espacio o pieza dentro de 0,35 s se ignora, así no se levanta la pieza recién puesta. Tras «Listo», la acción principal ignora toques 0,35 s, así un doble toque no abre también la pista. El lugar del cofre avisa una sola vez y `TapShield` absorbe el segundo toque en el cofre.
-- **Audio provisional.** «Escuchar mensaje» usa `PromptNarrator`; sin voz disponible, un aviso invita a leerlo.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/game/game_flow_test.tscn` sube a 382 comprobaciones con clics de ratón. Cubre las reglas del mapa en fragmentos (elegir, soltar, poner, desplazar, recolocar, levantar, primer espacio equivocado), los datos de la búsqueda, el tesoro encontrado una sola vez, su guardado y la lectura de archivos del formato 2. Recorre la búsqueda desde el cuaderno, el mapa y «¡Las cinco pistas!»; las piezas con error, marca, recolocación y dobles toques; el mapa unido con los lugares en su posición, dentro del mapa y cómodos de tocar; «Ver pista», «¡Casi!» y la búsqueda que empieza de nuevo al volver. También recorre el doble toque en el lugar del cofre con un solo avance y guardado, el cofre, el mapa con el tesoro descubierto, el mensaje y su lectura, el resumen, el cuaderno con «Ver mensaje» tras reabrir el juego y «Volver al inicio». Comprueba la proporción del mapa y que el contenido quepa sin desplazarse en vertical y en ancho. Pasan también `theme_test` y las once pruebas del laboratorio. Capturas `juego_18` a `juego_26` revisadas frente a `recompensas.html`; con ellas se quitó una línea entre franjas del mapa unido (ahora se dibuja el mapa entero) y se agrandó el logo del resumen. La escena principal arranca sin errores.
-- **Pendiente.** Mensaje definitivo del cofre y forma final de la búsqueda (GDD). Animaciones y sonidos de apertura y celebración. Reflejar en `DESIGN.md` las decisiones de la fase 2. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 7: pantallas auxiliares (`auxiliares.html`): instrucciones, pausa, salida con avance conservado, punto bloqueado, repetición y ajustes de audio.
-
-## 2026-12-21 · Formatos #11 y #12 y pista opcional
-
-- **Resultado.** El laboratorio suma «¿Qué harías tú?» y «Encuentra las diferencias», con dos ejemplos ficticios de cada uno. En «¿Qué harías tú?» la viñeta de la situación va sobre las acciones: dos con dibujo en una fila, o tres de texto en columna. En «Encuentra las diferencias» la ilustración original y la modificada van una sobre otra en ventana vertical y lado a lado en ventana ancha, con contador de tres o cinco.
-- **Pista opcional.** Con `hint` vacío, el panel de error muestra «¡Casi! Piénsalo con calma.». Si el formato indica qué revisar, queda solo ese detalle, sin línea en blanco. Vale para todos los formatos.
-- **Reglas.** En las diferencias solo se toca la ilustración rotulada «Busca aquí»; tocar la original no cuenta como error. Una diferencia encontrada lleva borde y ✓, sin etiqueta con su nombre, porque taparía lo que falta por comparar. Las marcas de «¿Qué harías tú?» son «Piénsalo mejor» y «¡Buena decisión!».
-- **Arquitectura.** `WhatWouldYouDoExerciseData` extiende `ChoiceExerciseData` y suma `situation_image`, opcional. `SpotDifferenceExerciseData` extiende `SceneSearchExerciseData` y suma `original_image`; exige tres o cinco diferencias y dos ilustraciones del mismo tamaño. Sus vistas extienden las de «Escoge» y «Encuentra en la escena». `ChoiceCard.fit_height_to_content()` hace crecer una tarjeta con su texto; por ahora solo la usa «¿Qué harías tú?». El tema suma `CompactScenePanel`, el marco de escena con menos margen.
-- **Para preparar el contenido.** En vertical, una ilustración 4:3 se ve a unas 280–320 unidades de ancho. Cada diferencia necesita una zona de 96 unidades, así que sus centros deben quedar separados cerca de un tercio del ancho o casi la mitad del alto. Conviene usar ilustraciones apaisadas: una vertical se vería mucho más pequeña. La viñeta de la situación se encoge cuando el texto es largo.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/lab/what_would_you_do_flow_test.tscn` (115 comprobaciones) y `tests/lab/spot_difference_flow_test.tscn` (67) cubren acierto, error con y sin pista, segundo intento, ayuda, reinicio, dobles toques y diseño en vertical y en ancho. La primera comprueba también que quepan los textos largos de `N1-P4-E2`, en ambas dificultades. Pasan además `theme_test`, `game_flow_test` y las otras once pruebas del laboratorio. Capturas `que_harias_*` y `diferencias_*` revisadas a ojo; con ellas se redujo el marco de las ilustraciones y se apartó el texto de la marca ✓.
-- **Pendiente.** Pares de ilustraciones definitivas (ángel, sacerdote con el Arca, vara florecida) y viñetas de las situaciones. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Ampliar «¿Quién es?» a «¿Quién o qué es?» y seguir con las dos dificultades.
-
-## 2026-12-21 · «¿Quién o qué es?», dos dificultades y Carta Sellada
-
-- **«¿Quién o qué es?».** El formato cambia de nombre y su instrucción sirve para personajes, objetos y lugares. El laboratorio suma un ejemplo con dos objetos y un lugar (`data/lab/lab_que_es_lampara.tres`), sin pista escrita.
-- **Dos dificultades.** La portada ofrece «Fácil · 5 a 9 años» y «Difícil · 10 a 14 años»; la elección se guarda en `ajustes.json` y el mapa la muestra en su cabecera. Cada una tiene su avance (`progreso_junior.json` y `progreso_senior.json`), con sus sellos y su carta. `LevelData.senior_points` guarda los ejercicios de Difícil sobre los mismos puntos del mapa; vacío, usa los de Fácil. Por ahora solo el nivel 1 de prueba tiene ejercicios propios de Difícil.
-- **Sellos de Valor.** Reemplazan a las pistas en todo el juego: recompensas, cuaderno, vista de nivel y mapa. Se siguen entregando una sola vez.
-- **Carta Sellada.** Reemplaza la búsqueda, el rompecabezas y el cofre, que se quitaron del proyecto. El niño toca un sello y luego su frase. Un error marca la frase y devuelve el sello; tras dos errores «Ver ayuda» señala el sello y su frase, y el niño los coloca. En Fácil los espacios muestran el símbolo tenue; en Difícil, «?». Al encajar el quinto se guarda, y 1,6 segundos después se despliega el mensaje. Si se sale antes, la carta queda abierta y el mensaje se ve desde el mapa o el cuaderno. Los textos son los de la planificación, en `data/carta/carta_sellada.tres`.
-- **Arquitectura.** `Difficulty` reúne identificadores y textos. `ExpeditionProgress.difficulty` dice qué ejercicios cuenta el avance, y `ProgressStore.for_difficulty()` da su archivo. `SealedLetter` tiene las reglas de la carta sin interfaz y `SealedLetterData` sus textos. `SealBadge` dibuja el sello en todos sus estados. El archivo de avance pasa a la versión 4.
-- **Avance anterior.** El `progreso.json` de las pruebas previas ya no se lee ni se borra: ambas dificultades empiezan de cero.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). La prueba del juego se dividió en tres escenas con archivos propios, que se pueden ejecutar a la vez: `game_flow_test` (267 comprobaciones), `sealed_letter_test` (165) y `difficulty_test` (58). Pasan además `theme_test` y las trece del laboratorio. Capturas `carta_*`, `dificultad_*` y `juego_*` revisadas a ojo; con ellas se centraron las alas en su sello y se suavizó el borde del lacre.
-- **Pendiente.** Aprobación visual del selector, los sellos y la carta, que no tienen prototipo HTML. Prueba en navegador y toque real en Android.
-- **Siguiente paso.** Fase 7: pantallas auxiliares.
-
-## 2026-12-22 · Fase 7: pantallas auxiliares
-
-- **Resultado.** «Cómo jugar» explica los cuatro pasos hasta la Carta Sellada. «Opciones», desde la portada, reúne la dificultad, los sonidos y la lectura en voz alta. En un punto, la cabecera ofrece «Pausa»: continuar, ajustes de audio o volver al nivel, que pide confirmación. Un punto bloqueado dice qué completar y lleva al disponible. Un punto completado pregunta antes de repetirse. Referencia: `auxiliares.html`.
-- **Decisión de Allan.** El selector de dificultad no va en la portada, sino en el menú de opciones.
-- **Decisiones de implementación.** «Pausa» ocupa el lugar de «Volver» en la cabecera del ejercicio (el prototipo no dice desde dónde se abre). Desde la pausa no se cambia la dificultad, porque cambiaría el avance del punto abierto.
-- **Reglas.** La pausa y sus ajustes van encima del punto, que conserva el ejercicio como estaba. Al salir, un ejercicio resuelto cuenta aunque falte pulsar «Continuar», para cumplir lo que promete el aviso; si era el último, el punto termina con su recompensa. Uno sin resolver empieza de nuevo al volver.
-- **Audio.** `GameSettings` suma `voice_enabled`; un archivo sin esa clave la deja activada. Los sonidos silencian el bus principal; la lectura es independiente, porque la voz del sistema no pasa por él. Sin lectura no aparece el botón de escuchar la consigna. La lectura se calla al pausar y al cambiar de pantalla. El juego aún no tiene efectos de sonido.
-- **Arquitectura.** Pantallas nuevas en `scenes/auxiliary/`: `HelpScreen` y `OptionsScreen` heredan de `RewardScreen`; `PointDialogs` arma los cuatro avisos con `InfoDialog.open_choices()`; `SettingSwitch` es el interruptor. `PointSession` suma `pause_enabled`, `pause_requested` y `leave()`; el laboratorio conserva «Volver». Cerrar cualquier aviso activa `TapShield`, así un doble toque no cae en lo que hay debajo.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/game/auxiliary_test.tscn` es nueva (105 comprobaciones). Pasan además las otras tres del juego, `theme_test` y las trece del laboratorio, ejecutadas de tres en tres. Capturas `auxiliar_*` y `juego_00_portada` revisadas a ojo; con ellas se acortó el aviso de punto bloqueado.
-- **Pendiente.** Aprobación visual de «Opciones» y del botón de pausa. Prueba en navegador y toque real en Android, incluido el botón «atrás». Lectura automática en Fácil.
-- **Siguiente paso.** Cargar la expedición real (150 ejercicios).
-
-## 2026-12-22 · Ajustes previos a la carga real: solo texto en Pareo/Elige todas, textos largos, lectura automática en Fácil e inicio del banco visual
-
-- **Decisión de contenido (Punto 1).** «Pareo» y «Elige todas las que encajan» se mantienen solo con texto en ambas dificultades (los ejercicios reales tratan frases, días y valores que dependen de texto, y en móvil vertical dos columnas o 2×3 con imagen encogerían la lectura). En «Escoge la mejor opción» la imagen queda opcional donde aporte (`N3-P3-E3` semáforo y `N5-P1-E2` hojuelas de maná). Se actualizaron `docs/Planificacion_Trivias_EBV_2026.md` (27 reemplazos) y `docs/El cofre del tesoro - Reglas de trivia.md` (3 reemplazos).
-- **Textos largos en «Escoge la mejor opción».** `ChoiceExerciseView` ahora ajusta el tamaño de fuente (`LONG_TEXT_SIZE := 26` cuando alguna opción supera 45 caracteres), aplica `_card_min_height()` y llama a `ChoiceCard.fit_height_to_content()`. `WhatWouldYouDoExerciseView` sobrescribe `_text_size()` (evita conectar la señal dos veces) y `FillBlankExerciseView` sobrescribe `_card_min_height()` (`WORD_CARD_HEIGHT := 96.0`). `choice_flow_test` verifica ahora los textos reales más largos del guion (`N2-P3-E3` Difícil y `N5-P4-E2` Fácil) en vertical y en ancho.
-- **Lectura automática en Fácil.** `TriviaRound` suma `auto_narrate` (solo al abrir en `start()`, no en reinicio manual) y `PointSession` lo activa cuando `_progress.difficulty == Difficulty.JUNIOR`, deteniendo cualquier voz previa al cambiar de ejercicio. `PromptNarrator` expone `last_requested_text` y `reset_last_request()` para poder probarlo. `difficulty_test` verifica que Fácil lee automáticamente al abrir y avanzar, que Difícil no lee solo y que con `voice_enabled = false` no se solicita lectura.
-- **Verificación (Godot 4.8, Windows, ejecución secuencial, 0 errores de script):** `choice_flow_test` (82), `what_would_you_do_flow_test` (115), `fill_blank_flow_test` (37), `who_is_flow_test` (38), `difficulty_test` (67), `auxiliary_test` (105) y `game_flow_test` (265). Todas con código de salida `0`.
-- **Banco visual (`assets/trivias/`).** Se generaron **11 / 73** ilustraciones en paralelo en estilo acuarela/gouache sin texto, convertidas a PNG: 6 tarjetas (`retrato_moises`, `retrato_rey_terrenal`, `retrato_pastor`, `objeto_tunica_lino`, `objeto_propiciatorio`, `objeto_mesa_comun`), 2 escenas 4:3 (`escena_arca_iluminada`, `escena_doce_varas`) y 3 de «Arma la escena» (`base_arca_interior_parcial`, `pieza_candelabro`, `pieza_borde_dorado`, las dos piezas con fondo blanco extraído a transparencia real). Las **62** restantes (`diferencias/`: 9, `escenas/`: 6, `arma/`: 17, `tarjetas/`: 30) quedaron pendientes por límite de cuota del modelo generador (`HTTP 429 RESOURCE_EXHAUSTED`, reinicio ~5 h). Inventario completo y prioridades en `assets/trivias/README.md`.
-- **Pendiente.** Generar las 62 ilustraciones restantes cuando se restablezca la cuota (priorizando `diferencias/`, `escenas/` y `arma/`). Efectos de sonido y animaciones de celebración. Cargar los 150 ejercicios reales y probar en Web/Android.
-
-## 2026-12-22 · Integración de 54 ilustraciones adicionales desde Descargas (65 / 73)
-
-- **Resultado.** Se extrajeron, normalizaron a PNG y verificaron **54 imágenes** de los 4 ZIPs en `Downloads` (`Diferencias`, `Escenas y Bases`, `Piezas Arma`, `Tarjetas`), sin sobrescribir las 11 previas ni `assets/arca/`. El banco visual pasa de 11/73 a **65/73**: `diferencias/` (9/9), `escenas/` (8/8), bases de `arma/` (4/4), retratos (7/7) y lugares (11/11) están completos.
-- **Postprocesado.** Se renombraron 8 alias a la convención del README (`escena_salon_mandamientos`, `escena_vara_signos_vida`, `escena_mana_promesas`, `escena_campamento_mana`, `pieza_resplandor_divino`, `pieza_figura_barro`, `pieza_corona_oro`, `pieza_vasija_base`). Se removió el fondo blanco a `pieza_vasija_barro.png` (`62.7 %` transparente, `cornerA=0`); las otras 9 piezas importadas ya traían canal alfa.
-- **Verificación visual y técnica.** Las 3 tripletas de `diferencias/` miden exactamente `1152×864` (4:3) y se comprobaron con mapas de diferencias: todas preservan la escena original con exactamente 3 cambios en Fácil y 5 en Difícil. Se documentaron las diferencias reales en `assets/trivias/README.md` (en `dif_sacerdote_arca_*` los cambios están en faja, cortinas, flecos de alfombra y cola del turbante). También se revisaron visualmente `pieza_vasija_barro`, `pieza_resplandor_divino`, `pieza_flores_almendro`, las 3 bases nuevas, `escena_arca_mal_acomodada`, `escena_salon_mandamientos`, `retrato_aaron` y `objeto_gafas_perdon`.
-- **Pendiente.** Solo **8 ilustraciones**, todas de Nivel 5: 4 piezas de `arma/` (`pieza_hojuelas_mana`, `pieza_vasija_mana_llena`, `pieza_tablas_juntas`, `pieza_vara_florecida`) y 4 objetos de `tarjetas/` (`objeto_tortas_cebada`, `objeto_biblia`, `objeto_mochila`, `objeto_lampara_aceite`). Efectos de sonido, animaciones de celebración, carga de los 150 ejercicios reales y pruebas Web/Android.
-
-## 2026-12-23 · Modo debug en «Opciones»
-
-- **Resultado.** «Opciones» ofrece «Modo debug»: abre todos los niveles y puntos, y «Saltar» (o la tecla N en PC) pasa al siguiente ejercicio. Publicado en https://ebv-2027.web.app para revisar en celulares.
-- **Flag.** `GameSettings.DEBUG_OPTION`, ahora en `true`. En `false` desaparece la opción y se apaga el modo donde haya quedado activado. **Ponerlo en `false` y volver a publicar antes de compartir el juego.**
-- **Arquitectura.** El ajuste activa `ExpeditionProgress.unlock_all`; el avance va en archivos `debug_…`, sin tocar el normal. Mientras el flag esté activo, el panel ocupa el lugar de la nota «Siempre puedes leer» y la brújula es algo menor.
-- **Verificación.** `tests/game/debug_mode_test.tscn` recorre los 150 ejercicios; pasan las otras cuatro pruebas del juego. Comprobado con toque emulado en la PWA.
-
-## 2026-12-23 · PWA publicada en Firebase Hosting
-
-- **Resultado.** El juego está en https://ebv-2027.web.app (proyecto `ebv-2027`, plan sin cambiar). Pasos para actualizarlo en `docs/Exportacion_Web.md`.
-- **Decisión.** Allan eligió el identificador, porque `ebv-2026` estaba ocupado. Los archivos se sirven con `no-cache` para que los dispositivos detecten las versiones nuevas.
-- **Verificación.** Los archivos servidos son idénticos a los exportados y la primera descarga ronda los 30 MB. Chrome con móvil emulado abre la dirección, la considera instalable y vuelve a abrirla sin red.
-- **Pendiente.** Instalar y probar en Android e iPhone reales. Decidir el plan de Firebase antes del evento, por el límite diario de descarga.
-
-## 2026-12-23 · Exportación Web y PWA
-
-- **Resultado.** `tools/exportar_web.ps1` genera `build/web/` (página) y `build/pwa/` (instalable y sin conexión), de unos 53 MB sin comprimir. Guía en `docs/Exportacion_Web.md`. Plantillas oficiales de Godot 4.8 instaladas en la PC original.
-- **Error corregido.** En el juego exportado las respuestas llegaban vacías: 140 de los 150 ejercicios eran inválidos. Los datos declaraban `@export var x: PackedStringArray = []`; ahora usan `PackedStringArray()`. El editor y las pruebas no lo muestran, así que el script de exportación se detiene si reaparece y borra `.godot/exported`, que conserva conversiones antiguas.
-- **Sin conexión.** La página de carga propia guarda el motor y los datos desde la primera visita y permite abrir la dirección de la carpeta (`/`) sin internet.
-- **Nombre e icono.** El proyecto pasa a llamarse «El Cofre de los Tesoros», como el logo. La carpeta de datos en Windows sigue siendo `EBV2026`, para conservar el avance y las capturas. Icono nuevo con el Arca y pantalla de carga con el logo; se retiró el icono de Godot.
-- **Verificación.** Chrome en Windows con toque emulado (412×915) y ventana ancha (1280×720): ambas versiones cargan sin errores del juego y Chrome considera instalable la PWA. Con el servidor apagado tras la primera visita se abrió, se resolvió `N1-P1-E1` y, al cerrar y reabrir, continuó en el ejercicio 2. Pasan las 23 pruebas; `word_order_flow_test` perdió un toque en la primera ejecución, con otra ventana de Godot abriéndose a la vez, y pasó en las tres repeticiones.
-- **Pendiente.** Aprobación visual del icono y la pantalla de carga. Probar en Android e iPhone reales: instalación, toque, lectura en voz alta y botón «atrás». Los demás formatos no se han jugado en navegador.
-
-## 2026-12-23 · Cierre del banco visual: últimas 8 ilustraciones de Nivel 5 (73 / 73)
-
-- **Resultado.** Se generaron, convirtieron a PNG, importaron a `512 px` (WebP 0.85) y conectaron en `data/expedicion/nivel_5/` las últimas **8 ilustraciones** pendientes de Nivel 5:
-  - `arma/` (4 piezas 1:1 con fondo blanco extraído a transparencia real y recortes `AtlasTexture` en `n5_p5_e3_facil.tres` y `n5_p5_e3_dificil.tres`): `pieza_hojuelas_mana.png` (`78.3 %` trans.), `pieza_vasija_mana_llena.png` (`74.1 %`), `pieza_tablas_juntas.png` (`39.9 %`, números romanos `I–IV` / `V–X` exactos) y `pieza_vara_florecida.png` (`81.8 %`).
-  - `tarjetas/` (4 objetos 1:1 sobre fondo crema `#FFF8E7`, conectados en `n5_p1_e1_dificil.tres` y `n5_p3_e1_dificil.tres`): `objeto_tortas_cebada.png`, `objeto_biblia.png`, `objeto_mochila.png` y `objeto_lampara_aceite.png`.
-- **Limpieza.** Sin referencias restantes, se retiraron los 8 archivos provisionales equivalentes (y sus `.import`) de `assets/provisional/` (quedan solo `canasta-prueba.svg`, `semaforo_verde.svg` y `semaforo_rojo.svg`). Se actualizaron `assets/provisional/README.md`, `assets/trivias/README.md` y `docs/CLAUDE.md`.
-- **Verificación.** Conteo final en `assets/trivias/`: **73 / 73 PNG** (`diferencias/`: 9, `escenas/`: 8, `arma/`: 20, `tarjetas/`: 36). En Godot 4.8, `tests/content/contenido_nivel_5_test.tscn` pasó completo (código de salida `0`, `0` errores de script) y se revisaron visualmente las capturas `contenido_n5_p1_e1_dificil`, `contenido_n5_p3_e1_dificil`, `contenido_n5_p5_e3_facil_resuelto` y `contenido_n5_p5_e3_dificil_resuelto`.
-- **Pendiente.** Efectos de sonido, animaciones de celebración y pruebas Web/Android (paso 7).
-
-## 2026-12-22 · Expedición real: 150 ejercicios cargados
-
-- **Resultado.** `data/expedicion/` (con README) reúne los cinco niveles con sus 150 ejercicios, un archivo por ejercicio con el código del guion. `game.tscn` abre esta expedición. La de prueba se conserva para las pruebas de `tests/game/`.
-- **Formatos.** «Arma la escena» admite distractores: piezas cuya clase no está en ningún lugar y que se quedan en la bandeja (hasta 5 piezas). «Cuenta y reparte» admite hasta 12 fichas por canasta, para las 11 varas de `N4-P1-E2`.
-- **Textos largos.** La consigna, la frase de «Completa la frase» y las tarjetas de «Pareo» y «Elige todas las que encajan» reducen la letra según su longitud. «Ordena la historia» sin dibujos usa viñetas anchas: tres en una fila o cuatro en dos.
-- **Zonas táctiles.** Conservan los 96 px mínimos, pero ceden los toques que caen en la zona real de una vecina (`ImageFitting.owns_point`).
-- **Decisiones de contenido.** La posición de la respuesta correcta está repartida, porque en el guion casi siempre es la primera. Se quitaron de las consignas las referencias a páginas del cuadernillo. Las pistas de las diferencias describen los cambios reales de las ilustraciones, y `N4-P5-E3` Difícil ya no pide guardar la vara en el Arca. El guion refleja los cambios de pistas y textos. La cita de `N1-P4-E3` Fácil pasa de Isaías 6:1 a Isaías 6:3, en el guion y en el juego.
-- **Imágenes.** Se corrigieron tres ilustraciones de diferencias que tenían cambios de más. Las 8 pendientes de Nivel 5 y el semáforo usan dibujos provisionales (`assets/provisional/`). Importadas ocupan unos 6,4 MB.
-- **Verificación.** Godot 4.8 (Windows, Compatibility, ventana real). `tests/content/` es nueva: juega con clics los 30 ejercicios de cada nivel y comprueba en vertical y en ancho que la plantilla y los textos caben y que cada objetivo responde en su lugar. Pasan los cinco niveles, las cuatro pruebas del juego, `theme_test` y las trece del laboratorio, de tres en tres. En una ejecución falló un «Pareo» de Nivel 5 y no se repitió en las siguientes; coincide con los clics perdidos entre ventanas ya anotados, sin causa confirmada.
-- **Pruebas en paralelo.** `point_flow_test` falló al ejecutarse junto a otras porque todas las del laboratorio borraban el mismo archivo de avance. Ahora cada una usa el suyo. Además, las esperas entre toques usan tiempo real (`FlowTestBase._wait`): con un fotograma atascado, un temporizador de 170 ms duraba 16 ms y el juego descartaba el toque siguiente como doble. Eso explica los clics perdidos de «Cuenta y reparte»; el juego no tenía el defecto.
-- **Pendiente.** Arte definitivo de las 8 imágenes y del semáforo. Dibujos de situaciones y acciones en «¿Qué harías tú?», hoy solo con texto. Exportación Web/PWA y prueba táctil en Android.
-
-## 2026-12-23 · Correcciones de QA: H03 y H04
-
-- **Rama:** `fix/qa-progress-integrity`, basada en `main` en `e84e36868143565b7f4501faac1697ae3b447181` (arte final de Nivel 5). Sin cambios directos a `main` ni a `qa/audit`.
-- **H03 (High):** al cargar, se valida el avance contra los niveles y ejercicios reales de cada dificultad. Una entrada imposible (por ejemplo, `done=999`, cantidad negativa/fraccionaria o un punto completado con contador parcial) no deja al niño atrapado. Se conservan los puntos previos válidos; se reinicia el punto afectado y se descartan los avances posteriores que dependían de él, los sellos no ganados y la apertura de carta sin requisitos. No se modifica el archivo al leerlo: se guarda el estado saneado en el siguiente guardado exitoso.
-- **H04 (High):** los ejercicios, la entrega de sellos y la apertura de la Carta Sellada se confirman en memoria y en pantalla solo después de guardar correctamente. Se escribe y comprueba un archivo temporal en el mismo directorio antes de reemplazar el anterior, sin borrarlo previamente. Al fallar aparece «No se pudo guardar», con posibilidad de reintentar sin perder la respuesta acertada. Tampoco se avanza al confirmar la salida de un punto si no se pudo guardar. El laboratorio aplica la misma regla.
-- **Regresión:** nueva escena `tests/game/progress_integrity_test.tscn` con 52 comprobaciones: corrupción semántica en ambas dificultades, conservación de progreso válido, escritura/renombrado fallidos, reintento, salida, sellos y carta. Se ejecutaron también las 23 escenas existentes (contenido, juego, laboratorio y tema): 24 suites, 2.936 comprobaciones exitosas y 0 fallos de aserción o de script.
-- **Entorno:** Godot 4.8 en Linux headless. Se omitieron únicamente las capturas gráficas en una copia de trabajo temporal para poder ejecutar las pruebas; ese cambio no forma parte de la rama. El resultado no acredita revisión visual, persistencia del navegador ni Android/Windows real, ni durabilidad ante corte eléctrico. Pendiente repetir en los destinos de exportación.
-- **Integración en `main` (2026-12-23):** conflicto en `GameFlow._load_progress()` con el modo debug, que juega en cualquier orden: su avance, en archivo aparte, no se sanea al cargar (comprobación nueva en `debug_mode_test`). Las 25 escenas de prueba pasan en Windows con ventana real. Pendiente comprobar el guardado en el navegador y en Android.
-
-## 2026-12-23 · Cierre de correcciones pendientes de la auditoría QA
-
-- **Base:** main `8fd0d4c` (posterior a la corrida 03); H03, H04 y L03 ya estaban integrados y fueron revalidados.
-- **Ramas:** `qa/fix-trivia-validation` (M02–M04); `qa/fix-headless-ci` (M06); `qa/refactor-game-flow` (L02, basada en la primera por GameFlow). `qa/verify-all-fixes` integra las propuestas únicamente para comprobarlas. Sin cambios directos a main.
-- **Evidencia:** 26/26 suites, 2.983 comprobaciones correctas, cero fallos o errores de script en Godot 4.8 headless. Exportación PCK del preset Web: 150 ejercicios válidos y sus 150 vistas instanciadas desde el paquete. Se mantienen pendientes pruebas físicas, voz y guardado en dispositivos y navegador.
-- **Informe:** [QA_CORRECCIONES_2026-12-23.md](QA_CORRECCIONES_2026-12-23.md), con estado de los 13 hallazgos, commits, comprobaciones y enlaces a GitHub Actions.
-
-## 2026-12-23 · Sistema de diálogos de Emma y Lucca
-
-- **Resultado.** Las 12 escenas del guion (27 líneas) aparecen en el juego: presentación al entrar al mapa, inicio y cierre de cada nivel, y despedida tras la Carta Sellada. Cada una sale una vez por dificultad y queda vista al terminarla o saltarla. Laboratorio en `scenes/lab/dialogue_lab.tscn`, con tres disposiciones de los retratos.
-- **Arquitectura.** Datos en `scripts/dialogue/` y `data/dialogos/`; ventana en `scenes/dialogue/`. `ExpeditionData.dialogues` es opcional: sin catálogo, el recorrido no cambia. `GameFlow` decide cuándo aparece cada escena. El avance pasa a la versión 5 (`seen_dialogues`) y lee los archivos anteriores. Bus de audio `Voice`, dentro de `Master`.
-- **Recursos por nombre.** Las voces y expresiones se conectan solas al dejarlas en `assets/audio/dialogues/` y `assets/personajes/` con los nombres de sus README. Comprobado también en un paquete exportado, con archivos de muestra.
-- **Decisiones.** Lucca ya no menciona la lupa, porque en el dibujo la lleva Emma. Las expresiones del guion se agrupan en 12 dibujos. Silenciar los sonidos también calla las voces. Si no se puede guardar que una escena se vio, no se interrumpe al niño.
-- **Verificación.** Godot 4.8 (Windows, ventana real). Pruebas nuevas: `dialogue_flow_test`, `dialogue_script_test` (cada línea en vertical, alargado y ancho) y `dialogue_test`. Pasan las 28 escenas de prueba. `point_flow_test` falló una vez («pasado el instante, el ejercicio responde») al ejecutarse junto a otras y mientras se copiaba el proyecto; pasó sola en cuatro repeticiones, sin causa confirmada.
-- **Pendiente.** Aprobación visual y del guion, 12 expresiones y 27 voces (Allan). Probar las voces en navegador, Android e iPhone cuando existan. La versión publicada en Firebase no incluye este cambio.
-
-## 2026-12-23 · Laboratorios dentro del juego
-
-- **Resultado.** Con «Modo debug» activado, «Opciones» muestra «Laboratorios», que abre el de trivias y el de diálogos y permite volver. No cambian el avance del juego.
-- **Exportación.** Los presets Web y PWA ya incluyen los laboratorios (unos 300 KB) para probarlos en dispositivos. Sin ellos o con `DEBUG_OPTION` en `false`, el botón no aparece. Hay que volver a excluirlos en la versión final (`docs/PENDIENTES.md`, sección 8).
-- **Decisiones de Allan.** Guion de diálogos aprobado y disposición con los dos personajes.
-- **Verificación.** De las 28 pruebas, 27 pasan a la primera. `pairing_flow_test` falló una vez al ejecutarse junto a otras (se perdió un toque y arrastró 9 comprobaciones) y pasó en 11 repeticiones: 2 sola y 9 de tres en tres. Sospecha sin confirmar: otra ventana de prueba que se abre entre pulsar y soltar quita el foco.
-
-## 2026-12-23 · Publicación con diálogos y modo debug
-
-- **Resultado.** El commit `e880097` está publicado en https://ebv-2027.web.app. Incluye los diálogos de Emma y Lucca, el modo debug con los laboratorios y la protección del avance (H03/H04).
-- **Verificación.** Pasan las 28 pruebas a la primera. La exportación (53,6 MB) carga sin errores en un navegador oculto con tamaño de celular, y los 15 archivos publicados coinciden con los locales.
-- **Pendiente.** Probar en celulares reales los diálogos y la lectura del avance guardado con la versión anterior. Faltan 27 voces y 12 expresiones. `DEBUG_OPTION` sigue en `true`: el modo debug está visible para todos.
-
-## 2026-12-23 · Integración de los arreglos de QA en `main`
-
-- **Ramas.** `qa/fix-trivia-validation` (M02–M04), `qa/fix-headless-ci` (M06), `qa/refactor-game-flow` (L02) y `qa/verify-all-fixes` (solo aportaba el informe).
-- **Cambio sobre M02.** La rama daba el toque al centro más cercano. En `N3-P4-E3` Difícil, la punta de las llamas pasaba a contar como «Nube espesa». Ahora gana la zona más pequeña y el centro más cercano solo desempata zonas iguales. Las pruebas de contenido y de validación siguen esta regla.
-- **Conflictos.** En `GameFlow`, `GameProfile` asume también los diálogos vistos y su limpieza al activar el modo debug; los laboratorios se conservan. En la bitácora se mantienen las entradas de ambos lados.
-- **Problema sin conflicto.** Con una expedición no válida, activar el modo debug habría fallado por no haber avance cargado. Corregido y con prueba.
-- **Verificación.** Godot 4.8 en Windows: pasan las 29 escenas con ventana real y también sin ventana con `tools/run_qa.py`. En el paquete exportado con el preset PWA, los 150 ejercicios son válidos y crean su vista.
-- **GitHub Actions.** `.github/workflows/qa.yml` ejecuta las pruebas en cada push a `main`, `qa/**` y `fix/**`, y en cada pull request. No publica el juego.
-- **Omitida.** `exp/portada-animada-shader`: es una función nueva.
-- **Pendiente.** Probar en celulares reales. La versión publicada no incluye estos cambios.
-
-## 2026-12-23 · Publicación con los arreglos de QA
-
-- **Resultado.** El commit `d6d18ad` está publicado en https://ebv-2027.web.app. Incluye los arreglos M02–M04 y L02.
-- **Verificación.** La exportación (53,6 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas no se completaron al publicar; las 29 habían pasado al integrar los arreglos.
-- **Skill.** Por decisión de Allan, `/publicar` ya no ejecuta las pruebas del juego.
-- **Pendiente.** Probar en celulares reales, también la lectura del avance guardado con versiones anteriores. `DEBUG_OPTION` sigue en `true`.
-
-## 2026-12-24 · Nueve pruebas dinámicas en el laboratorio
-
-- **Resultado.** El laboratorio de trivias tiene la sección «Pruebas nuevas», con 17 ejemplos ficticios de los 9 formatos de `docs/PLAN_NUEVAS_PRUEBAS.md` y un interruptor «Modo con pistas». No se usan en los niveles ni cambian los 150 ejercicios.
-- **Arquitectura.** Cada formato es un recurso, una vista y una línea en `VIEW_SCENES`. Canasta y burbujas comparten `ArcadeExerciseView`; la linterna extiende «Encuentra en la escena». `TriviaRound.with_clues` pasa el modo a la vista, y `TriviaExerciseView.offers_help()` permite ofrecer ayuda sin dos errores. Memorama y agua tienen sus reglas aparte de la interfaz (`MemoryBoard`, `WaterPathBoard`).
-- **Decisiones que precisan el plan.** Canasta y burbujas esperan el primer toque, para poder leer antes la consigna. En la linterna, tocar en la oscuridad solo mueve la luz; el error es tocar algo iluminado que no es objetivo. En el memorama solo cuenta como error olvidar una pareja ya vista. En el agua no hay errores: la ayuda aparece tras 14 giros. Con pistas, sello, excavación, candado y agua señalan el paso tras 4 segundos sin avanzar.
-- **Recursos.** Se reutilizan tarjetas, escenas y la canasta provisional; lo demás se dibuja por código. Sin sonidos: el juego aún no tiene efectos.
-- **Verificación.** Godot 4.8 en Windows. Tres suites nuevas (`new_action`, `new_puzzle` y `new_mechanism_flow_test`) recorren los 9 formatos con toques y arrastres; capturas revisadas. En la regresión sin ventana pasaron 29 de 32: `who_is_flow_test` dependía del largo del catálogo y se corrigió; `choice_flow_test` y `what_would_you_do_flow_test` fallaron una vez al tocar justo después de un error y pasaron en 4 repeticiones cada una, igual que en `main`, sin causa confirmada. Sin probar en celular ni en la versión web.
-- **Pendiente.** Prueba de Allan en celular. Ver `docs/PENDIENTES.md`, sección 2.
-
-## 2026-12-24 · Rompecabezas: comprobar al final
-
-- **Resultado.** Por decisión de Allan, el rompecabezas acepta piezas equivocadas y se comprueba con «Listo» cuando el tablero está lleno. Las correctas quedan fijas y las demás se marcan para seguir cambiándolas. Colocar una pieza sobre otra las intercambia.
-- **Verificación.** Solo `new_puzzle_flow_test`, por indicación de Allan.
-
-## 2026-12-24 · Publicación con las pruebas dinámicas
-
-- **Resultado.** https://ebv-2027.web.app sirve la versión del commit `b2dc75d`: añade las 9 pruebas dinámicas en los laboratorios del modo debug. Los niveles no cambian.
-- **Verificación.** La exportación (53,7 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas del juego no se han pasado completas con este código.
-- **Pendiente.** Probar las pruebas dinámicas en celulares reales. `DEBUG_OPTION` sigue en `true`.
-
-## 2026-12-24 · Un solo banco de 75 ejercicios y modos Fácil y Reto
-
-- **Resultado.** Los niveles siguen la nueva `docs/Planificacion_Trivias_EBV_2026.md`: 75 ejercicios compartidos por los dos modos, con los 9 formatos dinámicos una vez en cada nivel. Reemplazan a los 150 anteriores, que quedan en el historial de git. Solo 5 rompecabezas (2×2 o 3×3) y 3 «Encuentra las diferencias» (3 o 5) tienen variante `_facil`/`_reto`. La Carta Sellada usa las mismas frases y el mismo mensaje en ambos modos.
-- **Modos.** «Difícil» se muestra como «Reto»; los identificadores y archivos de avance no cambian. `Difficulty.shows_guides()` activa en Fácil la lectura automática, la pista escrita, las señales de los formatos dinámicos y los símbolos de la carta. El avance guardado se conserva: un punto ya completado sigue así aunque sus ejercicios sean otros.
-- **Formatos.** «Candado antiguo» admite una frase con un espacio por rueda (`sentence`) que se completa al girar; en ruedas bajas muestra solo la palabra elegida. «Flujo de agua» admite nombre y dibujo de la meta (`goal_name`, `goal_image`). El memorama de 4 parejas de texto usa dos columnas. La pausa detiene el ejercicio con `process_mode`.
-- **Arreglo.** Tras un error, la vista podía tardar en aceptar toques si el equipo iba lento: esperaba un temporizador del árbol mientras el bloqueo usaba el reloj real. Ahora ambos usan el mismo reloj. Explica las fallas esporádicas de `choice_flow_test`; pasó 5 de 5 veces después del cambio.
-- **Recursos.** Tres metas nuevas en SVG (`assets/trivias/metas/`). El resto del arte ya existía. `semaforo_*.svg` de `assets/provisional/` queda sin uso.
-- **Verificación.** Godot 4.8 en Windows. En la regresión sin ventana pasaron 31 de 32 suites, con los 75 ejercicios resueltos mediante toques y arrastres en ambos modos; `sealed_letter_test` esperaba una frase antigua, se corrigió y pasa. Capturas de los niveles revisadas por muestreo. Sin probar en celular ni en la versión web.
-- **Pendiente.** Sin publicar. Dudas del guion y arte opcional en `docs/PENDIENTES.md`, secciones 1 y 4.
-
-## 2026-12-24 · Sofía y Mateo, y voces de los diálogos
-
-- **Resultado.** Por decisión de Allan, Emma pasa a llamarse **Sofía** y Lucca, **Mateo**, también en identificadores, archivos y carpetas (`sofia`, `mateo`). Las entradas anteriores de esta bitácora conservan los nombres antiguos. En ElevenLabs las voces siguen llamándose `Emma` (Sofía) y `Lucca` (Mateo).
-- **Guion.** En `n2_inicio`, Mateo dice ahora «¡Cuidado, no te mojes las botas como yo!»; antes decía lo contrario de lo que quería.
-- **Voces.** `tools/generar_voces.py` genera las líneas que falten a partir de los `.tres`, con `eleven_flash_v2_5` y volumen igualado. Allan aprobó las voces con la muestra de `intro_juego`; después se generaron las demás. Son 27 archivos `.ogg`, 1,6 MB en total, sin bucle.
-- **Verificación.** Los 27 nombres y textos coinciden con la tabla de `assets/audio/dialogues/README.md`. Pasan las 3 suites de diálogos con los audios importados. Sin probar en la versión web.
-- **Pendiente.** Que Allan escuche las 24 líneas nuevas. Confirmar la licencia del plan gratuito de ElevenLabs para el juego publicado.
-
-## 2026-12-24 · Correcciones del guion con la Reina-Valera 1960
-
-- **Resultado.** Por decisión de Allan, la versión de referencia es la Reina-Valera 1960. En el juego y en la planificación: `N3-P5-E1` usa solo palabras de Juan 14:15 y su pista ya no da la respuesta; `N5-P3-E2` cita Juan 6:35 con el texto exacto; `N1-P5-E2` separa el lema de la cita de Salmos 46:10; `N2-P1-E3` parafrasea Éxodo 25:22 sin comillas; `N5-P1-E1` cita solo «trigo de los cielos» (Salmos 78:24); en `N3-P4-E2` el agua baja de la cumbre al campamento.
-- **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
-- **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).
+- **Resultado.** Tema visual según `DESIGN.md`, plantilla común de los retos, desafíos con desbloqueo, guardado y repetición, portada, mapa general, vistas de zona, recompensas y cuaderno. Allan aprobó los prototipos HTML.
+- **Decisiones.** Sin botón «Reintentar»: tras un error se sigue jugando. «Cuenta y reparte» usa «−» y «+». El avance se guarda al pulsar «Continuar» y repetir un desafío no lo cambia.
+- **Superado.** La búsqueda del tesoro y el cofre de esta fase se reemplazaron el 21 por la Carta Sellada.
+
+## 2026-12-21 · Dos modos, Sellos de Valor y Carta Sellada
+
+- **Resultado.** Formatos «¿Qué harías tú?» y «Encuentra las diferencias»; «¿Quién es?» se amplía a objetos y lugares. Dos modos por edad con avance separado. Los sellos reemplazan a las pistas, y la carta, al cofre. La pista escrita pasa a ser opcional.
+- **Para nuevas diferencias.** En vertical, una ilustración 4:3 se ve a unas 280–320 unidades de ancho: los centros de las diferencias deben separarse cerca de un tercio del ancho o casi la mitad del alto, y conviene que sea apaisada.
+
+## 2026-12-22 · Pantallas auxiliares, contenido real y banco visual
+
+- **Resultado.** «Cómo jugar», «Opciones», pausa, avisos y lectura automática en Fácil. Primera carga del contenido real (150 retos, reemplazados el 24) y banco de 73 ilustraciones, completo el 23.
+- **Decisiones de Allan.** El selector de modo va en «Opciones», no en la portada. «Pareo» y «Elige todas» llevan solo texto.
+- **Criterios.** Desde la pausa no se cambia el modo. Un reto resuelto cuenta aunque se salga sin pulsar «Continuar». La posición de la respuesta correcta está repartida.
+- **Pruebas.** Las fallas esporádicas por toques perdidos se debían a temporizadores del árbol y a archivos de avance compartidos: cada prueba usa el suyo y espera con `FlowTestBase._wait()`.
+
+## 2026-12-23 · Exportación Web y PWA, y modo debug
+
+- **Resultado.** `tools/exportar_web.ps1` genera las dos versiones, y la PWA queda en https://ebv-2027.web.app (Allan eligió el identificador; `ebv-2026` estaba ocupado). El proyecto se llama «El Cofre de los Tesoros»; la carpeta de datos en Windows sigue siendo `EBV2026`. Los archivos se sirven con `no-cache`.
+- **Error corregido.** En el juego exportado, 140 de 150 retos llegaban vacíos por declarar listas empaquetadas con `[]`. El script de exportación se detiene si reaparece.
+- **Modo debug.** Abre todo, permite saltar retos y guarda aparte. Incluye los laboratorios, que la exportación lleva por ahora.
+
+## 2026-12-23 · Correcciones de la auditoría de QA
+
+- **Resultado.** Cerradas las 13 observaciones de la [auditoría](https://github.com/allanbts17/ebv-2026/blob/qa/audit/docs/AUDITORIA_QA_2026-12-23.md): el avance se valida al cargar (H03), nada se confirma sin guardar (H04), datos inválidos no abren un reto (M02–M04), `GameProfile` reúne ajustes y avance (L02), y `tools/run_qa.py` ejecuta las pruebas sin ventana (M06). M05 no aplicaba, porque «Pareo» y «Elige todas» son solo de texto.
+- **Cambio sobre M02.** Entre zonas solapadas gana la más pequeña, porque la punta de las llamas del Sinaí contaba como nube.
+- **Automatización.** `qa.yml` ejecuta las pruebas en `main`, `qa/**`, `fix/**` y pull requests. `/publicar` no las ejecuta, por decisión de Allan.
+
+## 2026-12-23 · Diálogos de Sofía y Mateo
+
+- **Resultado.** 12 escenas (27 líneas), una vez por modo, con sistema propio sin complementos externos. Voces y expresiones se conectan por el nombre del archivo.
+- **Decisiones de Allan.** Guion aprobado y disposición con los dos personajes a la vez. El 24 cambió los nombres de Emma y Lucca a **Sofía** y **Mateo**, y aprobó las voces de ElevenLabs, que allí conservan los nombres antiguos.
+- **Criterios.** Silenciar los sonidos también calla las voces. Si no se puede guardar que una escena se vio, no se interrumpe al niño.
+
+## 2026-12-24 · Nueve formatos dinámicos y un solo banco de 75 retos
+
+- **Resultado.** Canasta, burbujas, sello, linterna, excavación, memorama, candado, agua y rompecabezas, una vez en cada zona. Los dos modos comparten los 75 retos; solo 5 rompecabezas y 3 diferencias tienen variantes.
+- **Decisiones de Allan.** El rompecabezas acepta piezas equivocadas y se comprueba al final con «Listo».
+- **Criterios.** Canasta y burbujas esperan el primer toque, para leer antes la consigna. En la oscuridad, tocar solo mueve la luz. El agua ofrece ayuda tras 14 giros. En Fácil, sello, excavación, candado y agua señalan el paso tras 4 segundos sin avanzar.
+
+## 2026-12-24 · Correcciones bíblicas del guion
+
+- **Decisión de Allan.** La versión de referencia es la Reina-Valera 1960. Se corrigieron `N1-P5-E2`, `N2-P1-E3`, `N3-P4-E2`, `N3-P5-E1`, `N5-P1-E1` y `N5-P3-E2`, con los versículos cotejados en línea.
 
 ## 2026-12-24 · Tiempo, puntuación, estrellas y rangos
 
-- **Resultado.** Cada punto tiene un reloj de arena con los segundos que quedan. Si se agota, se repite ese punto con un 25 % más de tiempo. Cada ejercicio da puntos según los errores, la ayuda y la rapidez; hay estrellas por punto, mejor puntaje por modo, cinco rangos, la pantalla «Mis puntos» (desde el mapa) y «Jugar sin tiempo» en «Opciones». Las reglas completas están en el GDD, «Tiempo y puntuación».
-- **Decisiones de Allan.** Cambia la regla anterior de «sin límite de tiempo». Se repite el punto y no el nivel. El reloj muestra también el número. El acabado visual espera al estilo gráfico nuevo.
-- **Arquitectura.** Valores en `data/puntuacion/reglas.tres`; modelo en `scripts/scoring/`; `PointSession` corre el reloj. El archivo de avance pasa a la versión 6; los anteriores se leen igual y sus puntos completados quedan sin puntaje hasta repetirlos.
-- **Pantallas.** «Opciones» ya no lleva la brújula y el resumen final une las cifras en una fila, para caber sin desplazarse.
-- **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
-- **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
+- **Resultado.** Reloj por desafío, puntos, estrellas, cinco rangos, «Mis puntos» y «Jugar sin tiempo». El archivo de avance pasa a la versión 6 y lee los anteriores.
+- **Decisiones de Allan.** Al agotarse el tiempo se repite el desafío, no la zona, y el reloj muestra también el número. Tras jugarlo pidió acortar los tiempos: 135–215 s por desafío en Fácil y 90–150 s en Normal. Se recortó menos donde hay que leer mucho. Son estimaciones.
 
-## 2026-12-24 · Migración visual vectorial — etapa 1
+## 2026-12-24 · Rediseño vectorial, etapas 1 a 4
 
-- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
-- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
-- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
-- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+- **Resultado.** Bases de Mateo y Sofía, seis mapas, tarjetas, escenas, diferencias, montaje, metas, sellos, reloj, estrellas e interfaz con la nueva estética. Los guías aparecen en las zonas. Integrado en `main` por decisión de Allan.
+- **Decisiones de Allan.** Aprobó el acabado vectorial de detalle intermedio con el Oasis como referencia, sin cambiar el diseño de los niños. Pidió una geografía orgánica, sin mesetas simétricas ni senderos ondulados, y aceptó esa revisión de los mapas.
+- **Registro.** Procedencia y medidas en `docs/design/recursos-visuales.md`.
 
-## 2026-12-24 · Migración visual vectorial — etapa 2: mapas
+## 2026-12-24 · Expresiones y lip sync
 
-- **Resultado.** Rediseñados los cinco fondos restantes siguiendo el Oasis aprobado; los seis mapas mantienen WebP 756 × 1344 y las rutas originales de recursos. Se reajustaron las 25 coordenadas de punto, incluida la separación de los marcadores del Oasis; el mapa general conserva las alturas originales de sus cinco zonas. Sin modificar el contenido de los ejercicios o el flujo.
-- **Continuidad.** Se incorporan los cambios de la etapa 1 sobre el main actualizado (tiempo, puntuación, estrellas y rangos). La portada y sus recursos de branding siguen intactos.
-- **Verificación.** Godot 4.8 headless: importación de seis texturas y prueba aislada de geometría con `ImageBoard` e `ImageFitting` reales del repositorio, cinco controles con huella 164 × 175 por nivel, en tableros 720 × 1000, 720 × 920 y 1200 × 1000. Sin solapes ni anclas fuera del tablero en esas configuraciones. Los tres solapes iniciales se corrigieron. No equivale a una prueba de los botones reales ni a una regresión completa.
-- **Pendiente.** Allan debe revisar visualmente cada nuevo mapa en la pantalla real; comprobar los marcadores e interacciones definitivos con el juego completo. Continuar etapa 3 con objetos, iconografía y recursos de ejercicios. No publicar ni fusionar automáticamente.
-
-## 2026-12-24 · Ajuste visual de la etapa 2: topografía orgánica
-
-- **Solicitud de Allan.** Evitar mesetas simétricas, alturas uniformes y senderos con ondulaciones perfectas. Mantener la estética vectorial aprobada, con una geografía más natural.
-- **Resultado.** Se reemplazaron las ilustraciones del Valle de las Aguas, la Cumbre de Piedra y el mapa general. Terreno y cauce asimétricos, curvas y mesetas variadas. Se corrigió una discontinuidad del sendero del Valle y se recalibraron diez anclas; se conservan los demás fondos y las alturas del mapa general. No cambia la lógica de juego.
-- **Verificación.** Importación headless de los seis WebP (756 × 1344) y prueba aislada de 25 anclas con ImageBoard/controles de prueba en tres tamaños de tablero: 0 errores después de separar los puntos 4 y 5 de la Cumbre. La suite completa del commit anterior pasó; la nueva revisión requiere repetirla y aprobación visual del usuario.
-
-## 2026-12-24 · Etapa 3A: objetos e iconos
-
-- **Aprobación:** Allan aceptó la revisión orgánica de los mapas. La suite Godot QA de esa revisión terminó correctamente.
-- **Resultado:** 25 PNG: 6 iconos de aventura, 18 tarjetas de objetos (17 activas y una de reserva) y 1 canasta compartida por dos juegos. Se mantienen 24 rutas e importaciones; canasta definitiva PNG 4:3, ancla de fichas y boca de captura ajustadas. Las 18 tarjetas fuente ocupan un 94 % menos; no se ha medido el peso web.
-- **Verificación:** importación aislada y carga de 25 texturas, alfa en esquinas, dimensiones, geometría de boca y BasketTokens: 0 errores. Pendiente CI de esta revisión y prueba de escenas completas.
-- **Siguiente:** revisión de Allan, etapa 3B de escenas, retratos, diferencias y las piezas del Arca, sin cambiar respuestas o regiones inadvertidamente. Ver docs/design/objetos-vectoriales.md. No fusionar a main ni publicar automáticamente.
-
-## 2026-12-24 · Etapa 3B1: retratos, lugares y escenas
-
-- **Aprobación:** Allan indicó que revisó la PWA de las tres primeras etapas y autorizó seguir. No se modifica `main` ni Firebase.
-- **Resultado:** 18 tarjetas (7 retratos y 11 lugares/días) y 8 escenas (4 rompecabezas y 4 linternas) de apariencia vectorial moderada. Conservan rutas, proporción, contenido y ajustes de importación. Se ajustan rectángulos de objetivos del Arca iluminada y Sinaí; se conservan los demás.
-- **Verificación:** importación y carga aislada de las 26 texturas en Godot 4.8 con sus ajustes reales: 0 errores. Siguiente: revisión visual, diferencias y montaje con validación específica. Ver `docs/design/escenas-tarjetas-vectoriales.md`.
-
-## 2026-12-24 · Etapa 3B2: montaje, Arca y diferencias vectoriales
-
-- **Resultado:** 34 ilustraciones (20 montaje, 5 Arca, 9 diferencias) en rama de vista previa, seis recursos de diferencias recalibrados, nueve importaciones sin pérdida.
-- **Verificación local:** 34 texturas importadas correctamente en Godot 4.8; seis variantes con 3/5 zonas y cero píxeles fuera de sus zonas, incluso después de importar; superposiciones de montaje revisadas visualmente.
-- **Pendiente:** prueba de interacción completa en PWA y etapa 3C. [Registro](design/montaje-diferencias-vectoriales.md).
+- **Resultado.** Los rigs tienen parpadeo, seis expresiones y bocas por visemas sincronizadas con los 27 audios (`VoiceLipSync`, `lipsync.json`). Allan los aprobó en el laboratorio.
 
 ## 2026-12-24 · Publicación desde GitHub
 
-- **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
-- **Verificación.** En Windows, un clon limpio se importó, exportó la PWA y cargó en Chrome. Los workflows aún no se han ejecutado en GitHub.
-- **Pendiente.** Crear el secreto `FIREBASE_SERVICE_ACCOUNT` y hacer un primer push a `beta/…`.
+- **Resultado.** Un push a `beta/…` publica en una dirección temporal; uno a `release/…`, la oficial. No ejecutan pruebas, por decisión de Allan. Guía en `Exportacion_Web.md`.
 
-## 2026-12-24 · Migración visual vectorial — etapa 1
+## 2026-12-24 · Nombres nuevos y ajustes de los retos pedidos por Allan
 
-- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
-- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
-- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
-- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+- **Nombres.** Zona, desafío y reto en pantallas, diálogos y documentos; el modo de 10–14 años se llama «Normal». El código y el guardado no cambian.
+- **Retos.** Marcas discretas sin textos dentro de las opciones, óvalos en las búsquedas, piezas que se arrastran, un solo terreno de arena, tarjetas grandes en desorden, sello sin esperas y cierre automático, letra estable en el candado y agua con corriente. La «Linterna mágica» pasa a «Busca en la oscuridad». El árbol del agua queda por delante de las losetas y florece al llegarle la corriente.
+- **Recompensa.** «Desafío completado» muestra solo el logro, las estrellas y el puntaje.
+- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con «cinco desafíos».
+- **Laboratorio.** Juega con la misma `PointSession` que el juego y ofrece los 75 retos reales.
 
-## 2026-12-24 · Expresiones modulares vectoriales y lipsync (visemas y volumen)
+## 2026-12-25 · Portada y paisajes extendidos
 
-- **Resultado.** Los rigs de diálogo de Mateo y Sofía (`scenes/dialogue/mateo_rig.tscn` y `sofia_rig.tscn`) incorporan rostro modular sobre `ExplorerRig`, anclado al hueso `Head`, conservando la respiración, los gestos y la portada original intacta. Cada personaje cuenta con dos hojas SVG vectoriales:
-  - `ojos_expresiones.svg` (8 frames): parpadeo vectorial (recuperado para los nuevos diseños) + `alegre`, `asombro`, `carino`, `celebrando`, `risa` y `curiosidad` (Sofía) / `cansancio` (Mateo). En `alegre`, `asombro` y `carino` se conservan intactos los ojos de `base.webp` (mirada enfocada al jugador, un solo brillo natural y párpado original) y se cambian cejas con el grosor original y rubor; en `parpadeo` y `cansancio` bajan párpados rellenos del color de la piel.
-  - `bocas.svg` (9 frames): visemas tipo caricatura (`0` cerrada/M-B-P, `1` L/T/D/N/S, `2` A media, `3` A grande, `4` O, `5` U/W, `6` E/I, `7` F/V y `8` reposo especial).
-- **Lipsync.** `VoiceLipSync` (`scripts/dialogue/voice_lip_sync.gd`) admite dos modos: `CARTOON_VISEMES` (activo por defecto, leyendo `assets/audio/dialogues/lipsync.json` sincronizado con `get_playback_position()`) y `VOLUME` (pico en tiempo real del bus `Voice`). `tools/generar_lipsync.py` genera los timelines de visemas en español para los 27 audios `.ogg` usando `ffmpeg` (15 KB totales). `DialogueLab` incluye selector `Lipsync: Caricatura / Volumen` para compararlos en vivo.
-- **Verificación.** Allan revisó y aprobó las expresiones y el lipsync en `dialogue_lab.tscn`. Pasan las 3 suites de diálogo (`dialogue_flow_test`, `dialogue_script_test`, `dialogue_test`: 254 checks exitosos en Godot 4.8).
-- **Pendiente.** Comprobar reproducción y sincronización de lipsync en exportación Web/PWA y celular real.
+- **Resultado.** Portada con `logo-portada.webp`, los rigs de los diálogos y el lema en una cinta de pergamino. Los seis mapas tienen un paisaje lateral que se funde con el papel, sin modificar los originales. Prueba: `tests/ui/visual_polish_test`.
 
-## 2026-12-24 · Etapa 3C: metas, sellos y dinámicas
+## 2026-12-25 · Efectos, animaciones y sonido
 
-- **Resultado:** diez SVG originales (dos metas, cinco símbolos de valor, dos estados de estrella y marco de reloj), siete controles visuales ajustados. Los símbolos y metas conservan sus rutas, tamaños y significado; se conservan los estados, animaciones, reglas, datos, zonas táctiles y geometría del tablero.
-- **Verificación:** GitHub QA de etapa 3B2 terminó correctamente (`51642902189`). Godot 4.8: importación aislada de las diez texturas, dimensiones/alfa correctas; prueba de los controles reales con reloj, estrellas, sellos, losetas, manantial, candado y burbuja (0 fallos). Inspección de las diez imágenes rasterizadas por el motor. Pendiente regresión completa de esta revisión y revisión de las dinámicas en pantalla real.
-- **Publicación:** se incorporan los cambios de infraestructura de `main` (`3029a60`) al conjunto visual de 3B2. Allan solicitó una rama beta con pipeline, sin exportación manual. No publicar en `release/…` ni modificar la versión oficial. Siguiente: etapa 4, interfaz. [Registro](design/dinamicas-vectoriales.md).
+- **Resultado.** `JuiceFx` y `AudioManager`; animaciones en portada, mapas, diálogos, recompensas, carta y los 21 formatos; 35 efectos y música, con interruptor propio. Los efectos suenan 6 dB más bajo para no tapar las voces.
+- **Decisión de Allan.** «Menos movimiento» va en «Opciones».
+- **Verificación.** 37 de 37 suites, 4022 comprobaciones. Sin probar en celular.
 
-## 2026-12-24 · Etapa 4: interfaz vectorial
+## 2026-12-25 · Adaptación a pantallas, etapa 1
 
-- **Resultado:** 18 SVG originales (5 botones, 5 tarjetas, 3 medallones activos y 5 recursos del tema), tema nueve segmentos actualizado y ajustes de entrada, navegación, mapa, diálogos, trivia, recompensas, cuaderno y carta. Sofía y Mateo aparecen en los niveles únicamente si su rectángulo no invade los controles. Se conservan paleta, fuentes, textos, anclas, reglas, persistencia y recursos de branding.
-- **Verificación:** la regresión 3C terminó correctamente (`51649203513`). Godot 4.8: segundo ciclo de importación limpio; 18 texturas cargadas y examinadas, dimensiones de botones, tarjetas y medallas verificadas. Proyecto aislado: 5 mapas en 4 tamaños (40 posiciones de guías sin solape) y controles reales de cabecera, pie, feedback y recompensa; 0 fallos. Se amplía la prueba de flujo existente con comprobación de guías frente a medallones reales. Primera importación aislada mostró avisos de carga del tema antes de importar sus dependencias; al reiniciar importación ya no aparecen.
-- **Publicación:** nueva rama `beta/vectorial-etapa-4` mediante el pipeline de GitHub. Pendiente regresión completa de esta revisión y revisión visual por Allan en dispositivos. No publicar la oficial; etapa 5 para animaciones y pulido.
+- **Resultado.** Diálogos, avisos, pausa y velo cubren la ventana entera; la portada pierde el marco, porque dibujaba la silueta de un celular, y muestra un paisaje continuo.
+- **Verificación.** 38 de 38 suites, 4086 comprobaciones, con la nueva `tests/ui/responsive_test`. Sin probar en web ni celular.
 
-## 2026-12-24 · Rediseño vectorial y lip sync integrados en `main`
+## 2026-12-25 · Interfaz y mapas aprobados
 
-- **Resultado.** Por decisión de Allan, se fusionaron en `main` `art/vectorial-etapa-1` (expresiones y lip sync) y `qa/arte-vectorial-etapa-4` (acumulado de las etapas 2 a 4), y se creó `release/v1` para publicar la versión oficial desde GitHub. El único conflicto fue esta bitácora; se conservaron las entradas de ambos lados.
-- **Verificación.** Godot 4.8 en Linux: 34 de 34 suites, 3772 comprobaciones. La PWA exportada incluye `lipsync.json`, las bocas y los ojos, y carga en Chrome sin errores. Se revisaron capturas de diálogos, mapa y nivel 1.
-- **Nota.** El secreto `FIREBASE_SERVICE_ACCOUNT` ya está configurado: las publicaciones `beta/…` de hoy terminaron bien. `GameSettings.DEBUG_OPTION` sigue en `true`.
-- **Pendiente.** Revisar el lip sync y el rediseño en celulares reales.
+- **Decisión de Allan.** Aprobó los seis mapas y la interfaz vectorial: portada, selector de modo, «Opciones», botón de pausa, sellos y Carta Sellada.
 
-## 2026-12-24 · Tiempos más cortos
+## 2026-12-25 · Limpieza de la documentación
 
-- **Resultado.** Allan jugó y vio demasiado tiempo. Se recortaron los 21 formatos en `data/puntuacion/reglas.tres`: cada punto pasa de 240–360 s a 135–215 s en Fácil y de 135–240 s a 90–150 s en Reto. No cambian los puntos, las estrellas, los rangos ni el 25 % extra al repetir.
-- **Criterio.** Se recortó menos donde hay que leer mucho («¿Qué harías tú?», «Inspector con sello») y más donde sobraba, como canasta, burbujas y rompecabezas. Son estimaciones. El rompecabezas de Reto (3 × 3) baja a 55 s porque Fácil debe dar siempre más tiempo.
-- **Efecto.** El premio por rapidez se mide contra el tiempo del ejercicio, así que ahora exige más velocidad.
-- **Verificación.** Godot 4.8, headless en Windows: 34 de 34 suites, 3772 comprobaciones. Sin probar con niños ni en celular.
-
-## 2026-12-24 · Nuevos términos: «zona desafío» y «reto»
-
-- **Resultado.** Por decisión de Allan, «punto» pasa a «zona desafío», y «ejercicio» y «trivia» a «reto», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. «Nivel» sigue igual y «puntos» queda solo para el puntaje.
-- **Sin cambios.** Los nombres del código (`Point`, `Exercise`, `Trivia`), los archivos y las claves del avance guardado; tampoco las entradas anteriores de esta bitácora, el historial de `DESIGN.md` ni los prototipos HTML.
-- **Rótulos.** «Zona Desafío N» es más largo y se solapaba con el medallón vecino: la letra del título baja de 27 a 22 y el margen lateral de 14 a 8 (`PointMarker`).
-- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3801 comprobaciones. Se revisaron capturas del nivel, los avisos, «Cómo jugar» y la recompensa.
-- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, y su lip sync; los otros 25 clips no cambian. Falta escucharlas.
-- **Modo «Normal».** Por decisión de Allan, el modo de 10–14 años deja de llamarse «Reto» y pasa a «Normal». El identificador `senior` y su avance guardado no cambian. Las entradas anteriores conservan «Reto».
-
-## 2026-12-24 · El laboratorio juega como el juego
-
-- **Resultado.** El laboratorio de retos ya no usa una ronda aparte: cada reto se juega con la misma `PointSession`, con reloj, pausa, tiempo agotado, puntos, lectura automática y modo Fácil o Reto. Ofrece los 75 retos reales agrupados en sus 17 mecánicas, con los segundos de cada una, y conserva los ejemplos de práctica. Al terminar muestra tiempo usado, errores, puntos y estrellas, con «Repetir» y «Siguiente reto».
-- **Arquitectura.** `PointPause` (`scenes/point/point_pause.gd`) reúne la pausa, los ajustes de audio y el aviso de tiempo agotado, antes en `GameFlow`; lo usan el juego y el laboratorio. `LabExercise` presenta un reto suelto como un nivel de una zona desafío.
-- **Decisiones.** El modo y el reloj empiezan como en «Opciones», pero cambiarlos en el laboratorio no cambia el juego. Salir desde la pausa no pide confirmación. «Reiniciar» ya no borra la ayuda usada, igual que en el juego.
-- **Verificación.** Suite nueva `tests/lab/lab_game_test`; las del laboratorio salen por la pausa y juegan sin reloj, para que una prueba larga no agote la arena. Godot 4.8, headless en Windows: 35 de 35 suites, 3799 comprobaciones, junto con el renombrado de términos; tras los últimos cambios de texto se repitieron 11 suites. Capturas revisadas. Sin probar en web ni celular.
-
-## 2026-12-24 · Zonas, desafíos y retos, y ajustes de los retos pedidos por Allan
-
-- **Nombres.** Los cinco mapas son «zonas», los círculos «desafíos» y las actividades «retos», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. No cambian el código (`Level`, `Point`, `Exercise`, `Trivia`), los archivos ni el avance guardado. Con el rótulo más corto, su letra sube de 22 a 26.
-- **Desafío completado.** Solo el logro, las estrellas y el puntaje; «¡Continuar!» vuelve al mapa de la zona con el siguiente desafío disponible. Se eliminó `PointTrack`, que ya no se usaba.
-- **Marcas.** Las opciones cambian de color y muestran una insignia pequeña, sin textos dentro. Las búsquedas y las diferencias marcan con un óvalo (`OvalMark`). En «Cuenta y reparte» se conserva «faltan / sobran», porque informa.
-- **«¿Quién o qué es?».** Vista propia con tarjetas grandes en desorden (`CardScatter`), con un solape menor al 20 %.
-- **«Arma la escena».** Las piezas se arrastran: van al espacio más cercano (hasta 90 px) o regresan a la bandeja. Los espacios solo se señalan al pedir ayuda.
-- **«Inspector con sello».** Al acertar, la tarjeta siguiente aparece sin esperar la animación. El reto se cierra solo 1,6 s después de la última, para que se lea la explicación.
-- **«Busca en la oscuridad».** Nombre nuevo de «Linterna mágica»; los hallazgos se marcan solo con un círculo.
-- **«Excavación de arena».** Un solo terreno (`SandField`) con los objetos mezclados (`BuriedItem`), sin recuadros ni nombres. Los paisajes se recortan en círculo con `has_round_images`.
-- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3830 comprobaciones. Después se amplió 6 px el margen de la arena y se repitieron las tres suites afectadas. Capturas revisadas. Sin probar en web ni celular.
-- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, ya con «cinco desafíos», y su lip sync; los otros 25 clips no cambian. Son más lentas que las anteriores (10,5 s y 14,3 s; antes 9,6 s y 11,3 s). Pasan las 3 suites de diálogos, 254 comprobaciones.
-- **Pendiente.** Escuchar esas dos voces. Prueba de Allan en celular.
-
-## 2026-12-24 · Marcas discretas, candado estable y agua con corriente
-
-- **Marcas.** Los óvalos verde y rojo de diferencias, búsquedas y excavación (`OvalMark`) son finos y translúcidos; el azul de la ayuda sigue resaltando. «Arma la escena» queda sin marcas cuando todo está bien; si hay errores, sigue señalando qué piezas están bien y cuáles no.
-- **«Candado antiguo».** El texto se achicaba porque la explicación agranda el panel de abajo y las flechas tenían un alto fijo. Ahora se encogen las flechas (de 96 a 64 px como mínimo) y la letra depende solo del ancho.
-- **«Flujo de agua».** `WaterStream` dibuja el agua sobre las losetas con un shader (`water_flow.gdshader`) y gotas de partículas: avanza loseta por loseta, se seca donde se corta y la meta cobra vida cuando le llega. No usa imágenes. El acierto se sigue decidiendo al instante en `WaterPathBoard`.
-- **Verificación.** Godot 4.8 en Windows. Regresión sin ventana: 34 de 35 suites; falló `new_mechanism_flow_test` por falta de espera en una comprobación nueva. Corregida la prueba, esa suite pasa en ventana y tres veces sin ventana (61 comprobaciones). Capturas revisadas. Sin probar en web ni celular.
-- **Pendiente.** Arte opcional del manantial, el pozo de llegada y el árbol. Comprobar en celular la fluidez del agua.
-
-## 2026-12-24 · Árbol ilustrado en «Flujo de agua»
-
-- **Resultado.** El árbol ya no queda detrás de las losetas al florecer. La meta (árbol o dibujo) pasa de `PathEnds` a `PathGoal`, la última capa del tablero; no recibe toques, así que no estorba al girar losetas. Mide 120 × 130 y se separó 6 px más del pozo.
-- **Arte.** Cinco SVG originales (`assets/trivias/metas/arbol_*.svg`) sustituyen los círculos y las líneas: tronco con ramas, tres copas de hojas y una flor. Al llegar el agua, el tronco recupera el color, las copas brotan escalonadas y al final se abren las flores, en 1,2 s (antes 0,7 s).
-- **Verificación.** Godot 4.8 en Windows: pasan `new_mechanism_flow_test` y las cinco `contenido_nivel_*_test`. La de la zona 1 falló una vez con tres ventanas a la vez, desde un paso de «Busca en la oscuridad», y pasó entera al repetirla sola (331 comprobaciones); no se investigó la causa. Capturas revisadas en vertical y ventana ancha. Sin probar en web ni celular.
-- **Pendiente.** Visto bueno de Allan al árbol.
-
-## 2026-12-25 · Efectos y animaciones, etapa 1: base, portada y recompensas
-
-- **Resultado.** `JuiceFx` reúne los efectos de toque, entrada, sacudida, partículas y brillo, y `AudioManager` conecta sonidos y música por nombre. Los botones se hunden al tocarlos, las pantallas cambian con un velo breve, las tarjetas de selección aparecen en cadena, celebran el acierto y se sacuden al fallar. En «¡Desafío completado!» salen las estrellas una por una y cuenta el puntaje; en «¡Zona completada!» el sello cae y se estampa, después del diálogo si lo hay.
-- **Decisiones.** «Menos movimiento», aprobado por Allan, está en «Opciones». Para que todo quepa sin desplazarse, esa pantalla ya no lleva el rótulo «Juega a tu manera». Los ajustes al plan están en su sección 0.1.
-- **Verificación.** `tests/ui/juice_fx_test.tscn` y capturas a mitad de las animaciones.
-- **Pendiente.** No hay archivos de sonido todavía: las llamadas ya están puestas.
-
-## 2026-12-25 · Efectos y animaciones, etapas 2 a 5: mapas, diálogos, carta y los 21 formatos
-
-- **Mapas y zonas.** Los medallones entran en cadena, el siguiente respira, el que se acaba de desbloquear lo celebra y uno bloqueado se sacude al tocarlo. Cada zona tiene partículas propias muy tenues (`ZoneAmbience`).
-- **Diálogos.** Quien habla da un saltito, el texto hace pausas en los signos y el botón de avanzar late cuando toca.
-- **Recompensas y Carta Sellada.** El cuaderno, la zona desbloqueada, los cinco sellos, la carta y el resumen tienen su celebración. Si hay diálogo, espera a que termine.
-- **Retos.** Las fichas de orden y de reparto vuelan a su sitio, el pareo une las parejas con una línea, los óvalos se trazan, las piezas levantadas llevan sombra, las escenas terminadas reciben un barrido de luz, y burbujas, canasta, sello, candado, arena, linterna, memorama y agua tienen su propio efecto. Los vuelos solo desplazan el dibujo (`offset_transform`): el área táctil ya está en su sitio.
-- **Sonido.** Se conectaron los 35 efectos y las 3 pistas de música de `assets/audio/`. «Opciones» y «Ajustes de audio» añaden «Música», junto a «Sonidos», que sigue silenciando todo. Los efectos bajan 6 dB para no tapar las voces.
-- **Decisiones respetadas.** Sin textos nuevos al comprobar, óvalos finos, «Arma la escena» limpia al terminar, letra del candado estable y tarjeta siguiente del sello sin espera.
-- **Verificación.** Godot 4.8 en Windows, sin ventana: 37 de 37 suites, 4022 comprobaciones. Capturas revisadas a mitad de las animaciones en 11 formatos, mapas, carta y resumen. Sin escuchar el sonido ni probar en celular.
-- **Pendiente.** Escuchar el sonido en un dispositivo real, parpadeos y expresiones (Antigravity), y revisión de Allan en celular.
-
-## 2026-12-25 · Adaptación a pantallas, etapa 1: capas a todo el ancho
-
-- **Resultado.** Los diálogos, los avisos, la pausa y el velo entre pantallas cubren la ventana entera, también en los laboratorios; tocar los lados también avanza el diálogo. La portada pierde el marco y, en ventanas anchas, muestra un paisaje continuo. El polvo y el confeti llegan a los lados, y estos siguen a «Ajustes de audio».
-- **Arquitectura.** Esas capas salen de `Column`, que ya no recorta su contenido. `PaperBackdrop` pinta la portada completa con el paisaje extendido cuando hay lados.
-- **Verificación.** Godot 4.8 en Windows, sin ventana: 38 de 38 suites, 4086 comprobaciones, con la nueva `tests/ui/responsive_test`. Capturas revisadas en vertical, celular corto, tableta, portátil y ultraancha. Sin probar en web ni celular.
-- **Pendiente.** Revisión de Allan y sus decisiones sobre las etapas 2 y 3 de `docs/PLAN_RESPONSIVIDAD.md`.
+- **Resultado.** Se eliminaron los planes ya ejecutados (efectos, formatos dinámicos y diálogos), el informe de continuidad y el de QA; sus reglas vigentes pasaron a `CLAUDE.md`, el GDD y `DESIGN.md`. Los siete registros de arte quedaron en `docs/design/recursos-visuales.md`, y se corrigieron las contradicciones entre documentos.
