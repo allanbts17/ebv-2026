@@ -539,3 +539,10 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Decisiones respetadas.** Sin textos nuevos al comprobar, óvalos finos, «Arma la escena» limpia al terminar, letra del candado estable y tarjeta siguiente del sello sin espera.
 - **Verificación.** Godot 4.8 en Windows, sin ventana: 37 de 37 suites, 4022 comprobaciones. Capturas revisadas a mitad de las animaciones en 11 formatos, mapas, carta y resumen. Sin escuchar el sonido ni probar en celular.
 - **Pendiente.** Escuchar el sonido en un dispositivo real, parpadeos y expresiones (Antigravity), y revisión de Allan en celular.
+
+## 2026-12-25 · Adaptación a pantallas, etapa 1: capas a todo el ancho
+
+- **Resultado.** Los diálogos, los avisos, la pausa y el velo entre pantallas cubren la ventana entera, también en los laboratorios; tocar los lados también avanza el diálogo. La portada pierde el marco y, en ventanas anchas, muestra un paisaje continuo. El polvo y el confeti llegan a los lados, y estos siguen a «Ajustes de audio».
+- **Arquitectura.** Esas capas salen de `Column`, que ya no recorta su contenido. `PaperBackdrop` pinta la portada completa con el paisaje extendido cuando hay lados.
+- **Verificación.** Godot 4.8 en Windows, sin ventana: 38 de 38 suites, 4086 comprobaciones, con la nueva `tests/ui/responsive_test`. Capturas revisadas en vertical, celular corto, tableta, portátil y ultraancha. Sin probar en web ni celular.
+- **Pendiente.** Revisión de Allan y sus decisiones sobre las etapas 2 y 3 de `docs/PLAN_RESPONSIVIDAD.md`.

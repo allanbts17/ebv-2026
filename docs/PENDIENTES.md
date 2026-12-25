@@ -87,6 +87,9 @@ Migración por etapas según `DESIGN.md`.
 
 ## 5. Adaptación a pantallas
 
+Hallazgos y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
+
+- [x] Etapa 1: diálogos, avisos y pausa oscurecen toda la ventana; portada sin marco y con paisaje continuo (2026-12-25). Falta la revisión de Allan.
 - [ ] Celulares pequeños, normales y alargados, con muesca y barras del navegador.
 - [ ] Tableta en vertical y horizontal.
 - [ ] PC (1366×768, 1920×1080 y ultraancha): aprovechar el espacio lateral y evitar controles diminutos o estirados.

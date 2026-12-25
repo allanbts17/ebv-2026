@@ -227,14 +227,17 @@ static func burst_over(control: Control, color: Color = GOLD, amount: int = 14, 
 	burst(control, control.size / 2.0, color, amount, shape, control.size)
 
 
-## Lluvia de confeti desde el borde superior de `layer`.
+## Lluvia de confeti desde el borde superior de `layer`, a todo el ancho de la ventana. `amount` es
+## la cantidad para el ancho de `layer`; en ventanas anchas aumenta en proporción, hasta el triple.
 static func confetti_rain(layer: Control, amount: int = 42) -> void:
 	if reduce_motion or not layer.is_inside_tree():
 		return
-	var particles := _make_particles(Shape.CONFETTI, amount)
+	var width := maxf(layer.size.x, layer.get_viewport_rect().size.x)
+	var density := clampf(width / maxf(layer.size.x, 1.0), 1.0, 3.0)
+	var particles := _make_particles(Shape.CONFETTI, roundi(amount * density))
 	particles.position = Vector2(layer.size.x / 2.0, -20.0)
 	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	particles.emission_rect_extents = Vector2(layer.size.x / 2.0, 10.0)
+	particles.emission_rect_extents = Vector2(width / 2.0, 10.0)
 	particles.lifetime = 2.6
 	particles.explosiveness = 0.55
 	particles.direction = Vector2.DOWN

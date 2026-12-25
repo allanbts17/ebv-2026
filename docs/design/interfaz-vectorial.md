@@ -11,7 +11,7 @@
 | Retos | Paneles de consigna y escenario del tema, tarjetas de los cinco estados, símbolos redondos con borde y luz, panel de feedback con relieve. |
 | Recompensa, cuaderno, puntuación y Carta Sellada | Base de pantallas de papel más clara, tarjetas con relieve, bandeja y frases con estados explícitos, mismos sellos/estrellas de 3C. |
 | Diálogos y auxiliares | Nuevo panel de diálogo SVG 200 × 140 de nueve segmentos, reusado en avisos y estilo de diálogo predeterminado. Nombre del personaje mantiene su color dinámico. No cambia ritmo, audio, navegación ni acciones. |
-| Portada | Se conservan logo, arte, animación y disposición funcional; adopta nueva familia de botones, marco y acabado. |
+| Portada | Se conservan logo, arte, animación y disposición funcional; adopta nueva familia de botones y acabado. El marco se quitó el 2026-12-25 porque dibujaba la silueta de un celular en pantallas anchas. |
 
 Los 18 SVG son arte original vectorial realizado para el proyecto, no recursos descargados. Las rutas y archivos de importación anteriores permanecen; se añade únicamente el metadato del nuevo panel de diálogo. Sin cambios a datos de retos, reglas, controles de progreso, guardado o imágenes aprobadas.
 

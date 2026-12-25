@@ -73,6 +73,7 @@ func _update_landscape() -> void:
 	var extension: Texture2D
 	var shown := Rect2()
 	var bounds := Rect2()
+	var covers_core := false
 	if is_instance_valid(_board):
 		art = _board.texture
 		extension = _board.get_side_extension()
@@ -88,7 +89,9 @@ func _update_landscape() -> void:
 		_haze.texture = (_screen.get_node("Haze") as TextureRect).texture
 		_haze.position = Vector2.ZERO
 		_haze.size = size
-		_haze.visible = size.x > bounds.size.x + 1.0
+		covers_core = size.x > bounds.size.x + 1.0
+		_haze.visible = covers_core
+		(_screen as TitleScreen).set_external_landscape(covers_core)
 	else:
 		_landscape.hide()
 		return
@@ -108,6 +111,7 @@ func _update_landscape() -> void:
 	_landscape_material.set_shader_parameter("board_size", _landscape.size)
 	_landscape_material.set_shader_parameter("core_position", shown.position - global_position - _landscape.position)
 	_landscape_material.set_shader_parameter("core_size", shown.size)
+	_landscape_material.set_shader_parameter("covers_core", covers_core)
 	_landscape_material.set_shader_parameter("extension_ratio", float(extension.get_width()) / extension.get_height())
 	_landscape.show()
 

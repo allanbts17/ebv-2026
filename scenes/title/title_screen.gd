@@ -8,8 +8,13 @@ signal help_requested
 signal options_requested
 signal sound_toggled
 
+## Motas de polvo por cada ancho de columna: la portada las reparte por toda la ventana.
+const DUST_PER_COLUMN := 16
+const COLUMN_WIDTH := 720.0
 
+@onready var _base: ColorRect = %Base
 @onready var _scenery: TextureRect = %Scenery
+@onready var _haze: TextureRect = %Haze
 @onready var _dust: CPUParticles2D = %Dust
 @onready var _sound_button: Button = %SoundButton
 @onready var _play_button: Button = %PlayButton
@@ -23,6 +28,7 @@ func _ready() -> void:
 	_sound_button.pressed.connect(sound_toggled.emit)
 	_options_button.pressed.connect(options_requested.emit)
 	resized.connect(_layout_scenery)
+	get_viewport().size_changed.connect(_layout_scenery)
 	_layout_scenery()
 	var buttons: Array[Button] = [_play_button, _help_button, _options_button]
 	for button in buttons:
@@ -40,6 +46,13 @@ func set_sound_enabled(is_enabled: bool) -> void:
 	_sound_button.accessibility_name = _sound_button.tooltip_text
 
 
+## En ventanas anchas `PaperBackdrop` pinta el paisaje completo detrás de la portada, sin la unión
+## entre la columna y los lados.
+func set_external_landscape(enabled: bool) -> void:
+	for layer: Control in [_base, _scenery, _haze]:
+		layer.visible = not enabled
+
+
 ## El mapa ocupa todo el ancho, apoyado abajo y sin deformarse (background-size: 100% auto).
 func _layout_scenery() -> void:
 	var texture_size := _scenery.texture.get_size()
@@ -47,4 +60,8 @@ func _layout_scenery() -> void:
 	_scenery.position = Vector2(0, size.y - shown_height)
 	_scenery.size = Vector2(size.x, shown_height)
 	_dust.position = size / 2.0
-	_dust.emission_rect_extents = size / 2.0
+	var dust_width := maxf(size.x, get_viewport_rect().size.x)
+	_dust.emission_rect_extents = Vector2(dust_width, size.y) / 2.0
+	var amount := roundi(DUST_PER_COLUMN * dust_width / COLUMN_WIDTH)
+	if _dust.amount != amount:
+		_dust.amount = amount

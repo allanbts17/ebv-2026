@@ -85,6 +85,7 @@ func _ready() -> void:
 		levels = expedition.levels
 	_profile = GameProfile.new(settings_path, progress_path_format, levels)
 	_point_pause.setup(_profile, _dialog, _tap_shield, _screen_host)
+	_point_pause.shown_screen_changed.connect(%Letterbox.show_screen)
 	add_child(_point_pause)
 	show_title()
 	if not _expedition_valid:
@@ -391,7 +392,7 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 	_screen = screen
 	_screen_kind = kind
 	_screen_host.add_child(screen)
-	_column.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new() if kind in [Screen.MAP, Screen.LEVEL] else _paper_style)
+	_column.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new() if kind in [Screen.TITLE, Screen.MAP, Screen.LEVEL] else _paper_style)
 	%Letterbox.show_screen(screen)
 	_tap_shield.block_for()
 	if MUSIC.has(kind):

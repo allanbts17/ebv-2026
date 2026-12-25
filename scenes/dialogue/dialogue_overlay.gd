@@ -22,6 +22,9 @@ const PORTRAIT_INSET := 14.0
 ## Lo que la ventana tapa del borde inferior de los retratos.
 const PORTRAIT_OVERLAP := 26.0
 const NAME_INSET := 26.0
+## La capa cubre toda la ventana, pero «Saltar» se queda junto a la columna de juego.
+const COLUMN_WIDTH := 720.0
+const SKIP_MARGIN := 24.0
 
 ## Usado cuando ni la línea ni la escena tienen un estilo propio.
 @export var default_style: DialogueStyle
@@ -405,6 +408,8 @@ func _layout() -> void:
 	_right_portrait.size = portrait_size
 	_right_portrait.position = Vector2(box.end.x - PORTRAIT_INSET - portrait_size.x, portrait_top)
 	_name_plate.size = _name_plate.get_combined_minimum_size()
+	var column_end := (size.x + minf(size.x, COLUMN_WIDTH)) / 2.0
+	_skip_button.position.x = column_end - SKIP_MARGIN - _skip_button.size.x
 	var is_left := _sequence == null or _sequence.lines[_line_index].get_side() == DialogueCharacter.StageSide.LEFT
 	_name_plate.position = Vector2(
 			box.position.x + NAME_INSET if is_left else box.end.x - NAME_INSET - _name_plate.size.x,

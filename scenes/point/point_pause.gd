@@ -4,6 +4,9 @@ extends Node
 ## salida y el aviso de que se acabó la arena. Lo comparten el juego y el laboratorio, para que las
 ## retos se prueben igual que se juegan.
 
+## Cambió la pantalla que se ve: los ajustes de audio o, al cerrarlos, el desafío.
+signal shown_screen_changed(screen: Control)
+
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
 
 ## Texto del botón que sale del desafío y si antes se confirma.
@@ -45,6 +48,7 @@ func close_audio_settings() -> void:
 		_host.remove_child(_audio_settings)
 		_audio_settings.queue_free()
 		_audio_settings = null
+		shown_screen_changed.emit(_session)
 
 
 func _show_pause() -> void:
@@ -93,6 +97,7 @@ func _open_audio_settings() -> void:
 	_audio_settings.voice_toggled.connect(_toggle_voice)
 	_audio_settings.back_requested.connect(_return_to_pause)
 	_audio_settings.primary_pressed.connect(_return_to_pause)
+	shown_screen_changed.emit(_audio_settings)
 
 
 func _return_to_pause() -> void:
