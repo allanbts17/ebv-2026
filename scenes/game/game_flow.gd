@@ -52,6 +52,8 @@ var _level_index: int = -1
 var _point_index: int = -1
 
 @onready var _screen_host: Control = %ScreenHost
+@onready var _column: Panel = %Column
+@onready var _paper_style: StyleBox = _column.get_theme_stylebox(&"panel")
 @onready var _dialogue: DialogueOverlay = %DialogueOverlay
 @onready var _dialog: InfoDialog = %InfoDialog
 @onready var _tap_shield: TapShield = %TapShield
@@ -330,6 +332,8 @@ func _replace_screen(screen: Control, kind: Screen) -> void:
 	_screen = screen
 	_screen_kind = kind
 	_screen_host.add_child(screen)
+	_column.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new() if kind in [Screen.MAP, Screen.LEVEL] else _paper_style)
+	%Letterbox.show_screen(screen)
 	_tap_shield.block_for()
 
 

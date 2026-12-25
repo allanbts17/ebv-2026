@@ -74,6 +74,7 @@ func get_letter_panel() -> RewardPanel:
 func _add_summary(seals: int, level_count: int, is_complete: bool) -> void:
 	var summary := HBoxContainer.new()
 	summary.name = "Summary"
+	summary.alignment = BoxContainer.ALIGNMENT_CENTER
 	summary.add_theme_constant_override(&"separation", 18)
 	var book := TextureRect.new()
 	book.texture = BOOK_IMAGE

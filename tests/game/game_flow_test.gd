@@ -116,13 +116,13 @@ func _walk_title() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el juego empieza en la portada")
 	var logo := _find(&"Logo") as TitleLogoScript
 	_check(logo != null, "la portada usa la composición animada del logo")
-	_check(logo.get_title_art().texture.resource_path.ends_with("logo-titulo.webp"), "la portada muestra el título original")
-	_check(logo.get_ribbon_art().texture.resource_path.ends_with("logo-cinta.webp"), "la portada muestra la cinta del lema")
+	_check(logo.get_title_art().texture.resource_path.ends_with("logo-portada.webp"), "la portada muestra la marca adaptada")
+	_check((logo.get_ribbon_art().get_node("Tagline") as Label).text == "Una promesa de amor para ti", "la portada muestra el lema editable")
 	var boy := logo.get_boy()
 	var girl := logo.get_girl()
-	_check(boy.base_texture.resource_path.ends_with("explorador-nino-base.webp") and boy.get_bone_count() >= 6 and boy.is_animating(),
+	_check(boy.base_texture.resource_path.ends_with("personajes/mateo/base.webp") and boy.has_modular_face() and boy.get_bone_count() >= 6 and boy.is_animating(),
 		"el niño explorador se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
-	_check(girl.base_texture.resource_path.ends_with("exploradora-nina-base.webp") and girl.get_bone_count() >= 6 and girl.is_animating(),
+	_check(girl.base_texture.resource_path.ends_with("personajes/sofia/base.webp") and girl.has_modular_face() and girl.get_bone_count() >= 6 and girl.is_animating(),
 		"la niña exploradora se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
 	_check(not is_equal_approx(boy.get_animation_player().current_animation_position, girl.get_animation_player().current_animation_position),
 		"los dos exploradores están desfasados")
@@ -130,7 +130,7 @@ func _walk_title() -> void:
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada: «¡A explorar!»")
 	await _screenshot("juego_00_portada")
 
-	# Comprueba que los huesos se mueven realmente y que ambos recorren todos los estados de parpadeo (0..3).
+	# Comprueba que los huesos se mueven realmente y que ambos recorren todos los estados modulares de parpadeo (0..2).
 	var boy_head_start := boy.get_bone("Head").rotation
 	var girl_mag_start := girl.get_bone("Magnifier").rotation
 	var boy_seen := {}
@@ -147,7 +147,7 @@ func _walk_title() -> void:
 		boy.advance(0.035)
 		girl.advance(0.035)
 	_check(boy_moved and girl_moved, "los huesos Head (niño) y Magnifier (niña) se animan en tiempo real")
-	_check(boy_seen.size() == 4 and girl_seen.size() == 4, "ambos exploradores recorren los 4 estados de parpadeo (0..3)")
+	_check(boy_seen.size() == 3 and girl_seen.size() == 3, "ambos exploradores recorren los 3 estados modulares de parpadeo (0..2)")
 
 	# Captura un instante real del AnimationPlayer con gesto intermedio + niño cerrado (2) y niña semicerrada (1).
 	boy.get_animation_player().seek(1.1, true)
@@ -172,9 +172,11 @@ func _walk_title() -> void:
 
 func _check_title_logo_layout(logo: TitleLogoScript, context: String) -> void:
 	var shown := logo.get_shown_rect()
-	var expected_ratio := TitleLogoScript.REFERENCE_SIZE.x / TitleLogoScript.REFERENCE_SIZE.y
-	var actual_ratio := shown.size.x / maxf(shown.size.y, 1.0)
-	_check(absf(actual_ratio - expected_ratio) < 0.01, "%s: el logo conserva su proporción" % context)
+	var centered := shown.get_center().distance_to(logo.size * 0.5) < 1.0
+	var same_ratio := true
+	for rig: ExplorerRig in [logo.get_boy(), logo.get_girl()]:
+		same_ratio = same_ratio and absf(rig.size.x / rig.size.y - float(rig.base_texture.get_width()) / rig.base_texture.get_height()) < 0.01
+	_check(centered and same_ratio and logo.get_title_art().stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "%s: composición centrada y arte sin deformación" % context)
 	_check_inside_screen(logo.get_title_art(), "%s: título" % context)
 	_check_inside_screen(logo.get_boy(), "%s: explorador" % context)
 	_check_inside_screen(logo.get_girl(), "%s: exploradora" % context)
