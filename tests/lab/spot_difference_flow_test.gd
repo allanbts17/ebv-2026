@@ -65,7 +65,7 @@ func _walk_find_and_ignore_original() -> void:
 	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL and not _miss_mark().visible and _help().disabled, "tocar la original no cuenta como error")
 	await _click(_target(0))
 	_check(_target(0).state == S.FOUND and _progress() == "1 de 3 diferencias", "tocar una diferencia la marca y suma")
-	_check(_badge(_target(0)).visible and not _tag(_target(0)).visible, "la diferencia lleva ✓ sin una etiqueta que tape la ilustración")
+	_check(_target(0).get_child_count() == 0, "la diferencia se marca solo con su óvalo, sin texto ni símbolos")
 	await _click(_target(0))
 	_check(_progress() == "1 de 3 diferencias" and _help().disabled, "volver a tocarla conserva el progreso")
 	await _screenshot("diferencias_02_una")
@@ -85,7 +85,7 @@ func _walk_miss_and_help() -> void:
 	await _click_at(_image_point(SAME_IN_BOTH))
 	_check(not _help().disabled, "ofrece ayuda tras dos errores")
 	await _press_help()
-	_check(_target(2).state == S.HINTED and _tag(_target(2)).visible, "la ayuda señala la diferencia que falta")
+	_check(_target(2).state == S.HINTED, "la ayuda señala la diferencia que falta")
 	await _screenshot("diferencias_04_ayuda")
 	await _click(_target(2))
 	_check(_round().is_solved() and _progress() == "3 de 3 diferencias", "se resuelve al marcar todas")
@@ -234,11 +234,3 @@ func _all_targets_in(state: SceneTarget.State) -> bool:
 		if target.state != state:
 			return false
 	return true
-
-
-func _tag(marker: SceneTarget) -> Control:
-	return marker.find_child("Tag", true, false) as Control
-
-
-func _badge(marker: SceneTarget) -> Control:
-	return marker.find_child("Badge", true, false) as Control
