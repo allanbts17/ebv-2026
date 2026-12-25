@@ -29,6 +29,13 @@ func show_seals(expedition: ExpeditionData, progress: ExpeditionProgress) -> voi
 		add_child(_make_tile(level, is_earned))
 
 
+## Los sellos ganados aparecen uno por uno.
+func play_reveal(delay: float = 0.2) -> void:
+	for index in _earned.size():
+		if _earned[index]:
+			JuiceFx.pop_in(get_child(index).find_child("Seal", true, false) as Control, delay + index * 0.12, 0.34, 0.4)
+
+
 func get_earned() -> Array[bool]:
 	return _earned
 
@@ -50,10 +57,12 @@ static func _make_tile(level: LevelData, is_earned: bool) -> PanelContainer:
 	column.add_theme_constant_override(&"separation", 2)
 	tile.add_child(column)
 	var badge := SealBadge.new()
+	badge.name = "Seal"
 	badge.custom_minimum_size = Vector2(60, 60)
 	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	badge.show_seal(level, is_earned)
 	column.add_child(badge)
+	badge.owner = tile
 	if is_earned:
 		column.add_child(_make_icon(CHECK_ICON, Vector2(30, 30)))
 	else:

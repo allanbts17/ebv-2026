@@ -21,11 +21,21 @@ const SOFT_HALO_WIDTH := 5.0
 const SEGMENTS := 64
 ## Tramos del óvalo punteado: uno sí y uno no.
 const DASH_SEGMENTS := 2
+const DRAW_SECONDS := 0.26
 
 var kind: Kind = Kind.NONE:
 	set(value):
+		var is_new := value != kind
 		kind = value
+		if is_new:
+			_tween = trace(self, _set_progress, kind)
 		queue_redraw()
+var _progress: float = 1.0
+var _tween: Tween:
+	set(value):
+		if _tween != null:
+			_tween.kill()
+		_tween = value
 
 
 func _init() -> void:
@@ -33,16 +43,32 @@ func _init() -> void:
 
 
 func _draw() -> void:
-	draw_oval(self, Rect2(Vector2.ZERO, size), kind)
+	draw_oval(self, Rect2(Vector2.ZERO, size), kind, _progress)
+
+
+func _set_progress(value: float) -> void:
+	_progress = value
+	queue_redraw()
+
+
+## Traza el óvalo de principio a fin: llama a `set_progress` de 0 a 1. La ayuda aparece entera.
+static func trace(canvas: CanvasItem, set_progress: Callable, oval_kind: Kind) -> Tween:
+	if not canvas.is_inside_tree() or JuiceFx.reduce_motion or oval_kind not in [Kind.CORRECT, Kind.WRONG]:
+		set_progress.call(1.0)
+		return null
+	set_progress.call(0.0)
+	var tween := canvas.create_tween()
+	tween.tween_method(set_progress, 0.0, 1.0, DRAW_SECONDS)
+	return tween
 
 
 ## Un halo claro debajo distingue el óvalo sobre cualquier color de la ilustración.
-static func draw_oval(canvas: CanvasItem, oval: Rect2, oval_kind: Kind) -> void:
-	if oval_kind == Kind.NONE:
+static func draw_oval(canvas: CanvasItem, oval: Rect2, oval_kind: Kind, progress: float = 1.0) -> void:
+	if oval_kind == Kind.NONE or progress <= 0.0:
 		return
 	var points := PackedVector2Array()
 	for index in SEGMENTS + 1:
-		points.append(oval.get_center() + Vector2.from_angle(TAU * index / SEGMENTS) * oval.size / 2.0)
+		points.append(oval.get_center() + Vector2.from_angle(TAU * progress * index / SEGMENTS - PI / 2.0) * oval.size / 2.0)
 	if oval_kind != Kind.HINT:
 		_draw_line(canvas, points, oval_kind)
 		return

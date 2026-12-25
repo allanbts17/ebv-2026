@@ -98,6 +98,8 @@ func confirm() -> void:
 			TouchFx.shake(_wheels[index])
 	if is_open:
 		_mark_wheel(-1)
+		AudioManager.play_sfx(&"lock_open")
+		JuiceFx.shake(_body, 0.015)
 		create_tween().tween_property(_body, "opening", 1.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		TouchFx.burst(_stage, Vector2(_stage.size.x / 2.0, _body.position.y + LockBody.SHACKLE_HEIGHT), TouchFx.GOLD, 24)
 	answered.emit(is_open)

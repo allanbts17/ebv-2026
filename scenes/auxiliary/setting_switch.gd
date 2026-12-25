@@ -7,6 +7,9 @@ const SWITCH_SIZE := Vector2(124, 96)
 
 var is_on: bool = true:
 	set(value):
+		if value != is_on and is_inside_tree():
+			AudioManager.play_sfx(&"ui_switch")
+			JuiceFx.bounce(self, 0.1)
 		is_on = value
 		text = "Sí" if is_on else "No"
 		theme_type_variation = &"BlueButton" if is_on else &"NeutralButton"

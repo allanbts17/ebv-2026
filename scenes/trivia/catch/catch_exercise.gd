@@ -8,6 +8,8 @@ const BASKET_BOTTOM_GAP := 8.0
 ## Boca de la canasta, en fracciones de su dibujo.
 const MOUTH := Rect2(0.10, 0.46, 0.80, 0.16)
 const FOLLOW_SPEED := 14.0
+## Aciertos seguidos que ganan un destello extra.
+const STREAK_SPARKLE := 3
 
 var _target_x: float = 0.0
 
@@ -74,13 +76,21 @@ func _move_item(item: ArcadeItem, distance: float, _delta: float) -> void:
 func _catch(item: ArcadeItem) -> void:
 	if item.is_good:
 		_score_good(item)
-		TouchFx.bounce(_basket)
+		JuiceFx.squash(_basket, 0.14)
 		return
 	_score_bad(item, "¡Ese no!")
 	_remove_item(item)
 	TouchFx.shake(_basket)
 	_basket.modulate = Color("ff9d80")
 	_basket.create_tween().tween_property(_basket, "modulate", Color.WHITE, 0.6)
+
+
+func _play_good(at: Vector2) -> void:
+	super(at)
+	AudioManager.play_sfx(&"basket_catch")
+	if _streak >= STREAK_SPARKLE:
+		JuiceFx.ripple(_field, at, JuiceFx.GOLD, 110.0)
+		JuiceFx.burst(_field, at, JuiceFx.GOLD, 14)
 
 
 func _place_basket() -> void:

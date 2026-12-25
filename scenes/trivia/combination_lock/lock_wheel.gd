@@ -14,7 +14,7 @@ const FACE_HEIGHT := 84.0
 const FONT_SIZE := 34
 const GAP := 8.0
 const SWIPE_STEP := 54.0
-const TURN_SECONDS := 0.16
+const TURN_SECONDS := 0.22
 
 var options := PackedStringArray()
 var selected: int = 0
@@ -66,12 +66,13 @@ func get_down_button() -> Button:
 func turn(step: int) -> void:
 	if not is_enabled or state == State.CORRECT:
 		return
+	AudioManager.play_sfx(&"lock_click")
 	selected = posmod(selected + step, options.size())
 	if _tween != null:
 		_tween.kill()
 	_slide = step
 	_tween = create_tween()
-	_tween.tween_property(self, "_slide", 0.0, TURN_SECONDS).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "_slide", 0.0, TURN_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	turned.emit()
 
 

@@ -28,6 +28,7 @@ const META_SCALE := &"juice_scale"
 const META_ROTATION := &"juice_rotation"
 const META_REST_ROTATION := &"juice_rest_rotation"
 const META_FADE := &"juice_fade"
+const META_FLIGHT := &"juice_flight"
 const META_CENTERED := &"juice_centered"
 const META_PRESSED := &"juice_pressed"
 
@@ -112,10 +113,12 @@ static func fade_in(control: Control, delay: float = 0.0, duration: float = 0.2)
 
 
 ## Aparece creciendo. No mueve la posición, que dentro de un contenedor la decide él.
-static func pop_in(control: Control, delay: float = 0.0, duration: float = 0.28, from_scale: float = 0.82) -> void:
+static func pop_in(control: Control, delay: float = 0.0, duration: float = 0.28, from_scale: float = 0.82,
+		with_fade: bool = true) -> void:
 	if not control.is_inside_tree():
 		return
-	fade_in(control, delay, duration * 0.6)
+	if with_fade:
+		fade_in(control, delay, duration * 0.6)
 	if reduce_motion:
 		return
 	var tween := _start(control, META_SCALE)
@@ -124,9 +127,52 @@ static func pop_in(control: Control, delay: float = 0.0, duration: float = 0.28,
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-static func stagger_in(controls: Array, step: float = 0.05, delay: float = 0.0) -> void:
+## Sin `with_fade` no toca la opacidad: para los controles que la usan como estado.
+static func stagger_in(controls: Array, step: float = 0.05, delay: float = 0.0, with_fade: bool = true) -> void:
 	for index in controls.size():
-		pop_in(controls[index] as Control, delay + step * index)
+		pop_in(controls[index] as Control, delay + step * index, 0.28, 0.82, with_fade)
+
+
+## Llega volando en arco desde un punto de la pantalla. El control ya está en su sitio y se puede
+## tocar: solo se desplaza su dibujo.
+static func fly_from(control: Control, from_global: Vector2, duration: float = 0.24, arc: float = 28.0) -> void:
+	if reduce_motion or not control.is_inside_tree():
+		return
+	_stop(control, META_FLIGHT)
+	var offset := from_global - control.get_global_rect().get_center()
+	control.offset_transform_visual_only = true
+	control.offset_transform_enabled = true
+	control.z_index = EFFECT_Z
+	var move := func(part: float) -> void:
+		control.offset_transform_position = offset * (1.0 - part) + Vector2.UP * arc * sin(part * PI)
+	move.call(0.0)
+	var tween := control.create_tween()
+	control.set_meta(META_FLIGHT, tween)
+	tween.tween_method(move, 0.0, 1.0, duration).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func() -> void:
+		control.offset_transform_enabled = false
+		control.z_index = 0
+		squash(control))
+
+
+## Se aplasta y recupera su forma, como al recibir algo.
+static func squash(control: Control, strength: float = 0.1) -> void:
+	if reduce_motion or not control.is_inside_tree():
+		return
+	var tween := _start(control, META_SCALE)
+	control.scale = Vector2(1.0 + strength, 1.0 - strength)
+	tween.tween_property(control, ^"scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Ola de rebotes con destellos, en orden.
+static func wave(controls: Array, step: float = 0.08, strength: float = 0.1) -> void:
+	if reduce_motion or controls.is_empty():
+		return
+	var tween := (controls[0] as Control).create_tween()
+	for control: Control in controls:
+		tween.tween_callback(bounce.bind(control, strength))
+		tween.tween_callback(burst_over.bind(control, GOLD, 8))
+		tween.tween_interval(step)
 
 
 ## Cuenta de `from` a `to` en el texto de la etiqueta. `format` lleva un «%d».
@@ -230,28 +276,69 @@ static func ripple(layer: Control, at: Vector2, color: Color = GOLD, radius: flo
 	tween.tween_callback(ring.queue_free)
 
 
+## Línea fugaz que une dos controles. Va en `layer`, sobre ambos.
+static func link(layer: Control, first: Control, second: Control) -> void:
+	if reduce_motion or not layer.is_inside_tree():
+		return
+	var to_layer := layer.get_global_transform().affine_inverse()
+	var line := Line2D.new()
+	line.points = PackedVector2Array([to_layer * first.get_global_rect().get_center(), to_layer * second.get_global_rect().get_center()])
+	line.width = 10.0
+	line.default_color = GOLD
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	line.z_index = EFFECT_Z
+	layer.add_child(line)
+	var tween := line.create_tween().set_parallel()
+	tween.tween_property(line, ^"modulate:a", 0.0, 0.45)
+	tween.tween_property(line, ^"width", 1.0, 0.45)
+	tween.chain().tween_callback(line.queue_free)
+
+
+## Una sola franja de luz sobre una ilustración terminada. `area` va en coordenadas de `layer`.
+static func sweep(layer: Control, area: Rect2) -> void:
+	if reduce_motion or not layer.is_inside_tree():
+		return
+	var sheen := _make_sheen(0.0)
+	layer.add_child(sheen)
+	sheen.position = area.position
+	sheen.size = area.size
+	var tween := sheen.create_tween()
+	tween.tween_method(_set_sheen_progress.bind(sheen), 0.0, 1.0, 0.9)
+	tween.tween_callback(sheen.queue_free)
+
+
 ## Destello diagonal que cruza el botón cada cierto tiempo. Va en una capa encima: el fondo de los
 ## botones es una textura de nueve partes y un shader sobre él saldría deformado.
 static func add_sheen(button: BaseButton, face_bottom: float = 10.0, interval: float = 3.5) -> void:
 	if reduce_motion or not button.is_inside_tree():
 		return
+	var sheen := _make_sheen(28.0)
+	button.add_child(sheen)
+	sheen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sheen.offset_bottom = -face_bottom
+	sheen.hide()
+	var tween := sheen.create_tween().set_loops()
+	tween.tween_interval(interval)
+	tween.tween_callback(func() -> void: sheen.visible = not button.disabled)
+	tween.tween_method(_set_sheen_progress.bind(sheen), 0.0, 1.0, 0.8)
+	tween.tween_callback(sheen.hide)
+
+
+static func _make_sheen(corner_radius: float) -> ColorRect:
 	var sheen := ColorRect.new()
 	sheen.name = "Sheen"
 	sheen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var material := ShaderMaterial.new()
 	material.shader = SHEEN_SHADER
+	material.set_shader_parameter(&"corner_radius", corner_radius)
 	sheen.material = material
 	sheen.resized.connect(func() -> void: material.set_shader_parameter(&"rect_size", sheen.size))
-	button.add_child(sheen)
-	sheen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	sheen.offset_bottom = -face_bottom
-	material.set_shader_parameter(&"rect_size", sheen.size)
-	sheen.hide()
-	var tween := sheen.create_tween().set_loops()
-	tween.tween_interval(interval)
-	tween.tween_callback(func() -> void: sheen.visible = not button.disabled)
-	tween.tween_method(func(value: float) -> void: material.set_shader_parameter(&"progress", value), 0.0, 1.0, 0.8)
-	tween.tween_callback(sheen.hide)
+	return sheen
+
+
+static func _set_sheen_progress(value: float, sheen: ColorRect) -> void:
+	(sheen.material as ShaderMaterial).set_shader_parameter(&"progress", value)
 
 
 static func get_texture(shape: Shape) -> ImageTexture:

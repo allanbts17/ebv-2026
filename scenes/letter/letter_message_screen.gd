@@ -39,6 +39,13 @@ func show_message(expedition: ExpeditionData) -> void:
 
 ## Despliega la carta desde el doblez superior, al abrirla por primera vez.
 func play_unfold() -> void:
+	AudioManager.play_sfx(&"letter_unfold")
+	JuiceFx.stagger_in(_seals.get_children(), 0.1, 0.15)
+	JuiceFx.confetti_rain(self)
+	JuiceFx.add_sheen(_primary_button)
+	if JuiceFx.reduce_motion:
+		JuiceFx.fade_in(_card)
+		return
 	_card.scale.y = 0.05
 	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_card, ^"scale:y", 1.0, UNFOLD_SECONDS).from(0.05)

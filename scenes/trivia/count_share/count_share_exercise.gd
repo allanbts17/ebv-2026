@@ -34,6 +34,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_hinted_basket = CountBaskets.NONE
 	for basket_index in _data.get_basket_count():
 		_add_basket(basket_index)
+	JuiceFx.stagger_in(_baskets, 0.08)
 	_refresh()
 
 
@@ -76,6 +77,12 @@ func confirm() -> void:
 	_hinted_basket = CountBaskets.NONE
 	_is_solved = _data.is_distribution_correct(_state.get_counts())
 	_refresh()
+	if _is_solved:
+		JuiceFx.wave(_baskets, 0.08, 0.05)
+	else:
+		for basket_index in _baskets.size():
+			if _difference(basket_index) != 0:
+				JuiceFx.shake(_baskets[basket_index], 0.02)
 	answered.emit(_is_solved)
 
 
@@ -136,11 +143,25 @@ func _on_add_requested(basket_index: int) -> void:
 	var slot := _state.first_token_slot()
 	if slot != CountBaskets.NONE and _state.take(slot, basket_index):
 		_after_change()
+		_baskets[basket_index].play_change()
+		_fly_token(_pool_label.get_global_rect().get_center(), _baskets[basket_index].get_tokens_center())
 
 
 func _on_remove_requested(basket_index: int) -> void:
 	if _accepts_press("-%d" % basket_index) and _state.give_back(basket_index):
 		_after_change()
+		_baskets[basket_index].play_change()
+		_fly_token(_baskets[basket_index].get_tokens_center(), _pool_label.get_global_rect().get_center())
+
+
+func _fly_token(from: Vector2, to: Vector2) -> void:
+	if JuiceFx.reduce_motion:
+		return
+	var token := BasketTokens.make_token()
+	add_child(token)
+	token.global_position = to - token.size / 2.0
+	JuiceFx.fly_from(token, from, 0.26, 40.0)
+	token.create_tween().tween_callback(token.queue_free).set_delay(0.26)
 
 
 func _accepts_press(button_key: String) -> bool:

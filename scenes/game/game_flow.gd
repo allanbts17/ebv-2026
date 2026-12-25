@@ -58,6 +58,10 @@ var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
 var _point_pause := PointPause.new()
 var _veil_tween: Tween
+## Zonas abiertas y siguiente desafío de cada zona la última vez que se vieron, para celebrar lo que
+## se acaba de desbloquear. Se olvida al cambiar de avance.
+var _seen_open_levels: int = -1
+var _seen_next_points: Dictionary[int, int] = {}
 var _level_index: int = -1
 var _point_index: int = -1
 
@@ -150,6 +154,7 @@ func show_map() -> void:
 	map.letter_requested.connect(_on_letter_requested)
 	map.sound_toggled.connect(_toggle_sound)
 	_play_dialogue(DialogueCatalog.INTRO)
+	map.play_entrance(_take_unlocked_level())
 
 
 ## Abre la vista de una zona desbloqueada.
@@ -169,6 +174,7 @@ func show_level(level_index: int) -> void:
 	# Un avance anterior a los diálogos puede tener la zona ya completada: no se presenta de nuevo.
 	if not _profile.progress.is_level_completed(_current_level()):
 		_play_dialogue(DialogueCatalog.level_start_id(_current_level()))
+	view.play_entrance(_take_unlocked_point())
 
 
 ## Juega un desafío desbloqueado de la zona abierta.
@@ -197,7 +203,7 @@ func show_point_complete(result: PointResult = null) -> void:
 		next_step = PointCompleteScreen.NextStep.SEAL
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
 	screen.show_result(level, _point_index, _profile.progress, next_step, result)
-	screen.play_celebration()
+	_celebrate(screen)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
 	if next_step == PointCompleteScreen.NextStep.SEAL:
@@ -220,18 +226,16 @@ func show_level_complete() -> void:
 	else:
 		screen.primary_pressed.connect(show_level_unlocked.bind(_level_index + 1))
 	_play_dialogue(DialogueCatalog.level_end_id(_current_level()))
-	# Con Sofía y Mateo en pantalla no se vería: el sello se estampa cuando terminan de hablar.
 	if _dialogue.is_open():
 		screen.hold_stamp()
-		_dialogue.dialogue_finished.connect(screen.play_stamp.unbind(2), CONNECT_ONE_SHOT)
-	else:
-		screen.play_stamp()
+	_celebrate(screen)
 
 
 ## «¡Nueva zona!»: anuncia la zona que se acaba de desbloquear.
 func show_level_unlocked(level_index: int) -> void:
 	var screen := _open_reward(LEVEL_UNLOCKED_SCENE, Screen.LEVEL_UNLOCKED) as LevelUnlockedScreen
 	screen.show_unlocked(expedition, level_index, _profile.progress)
+	_celebrate(screen)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_level.bind(level_index))
@@ -283,12 +287,14 @@ func show_summary() -> void:
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_title)
 	_play_dialogue(DialogueCatalog.FINALE)
+	_celebrate(screen)
 
 
 ## «¡Los cinco sellos!»: la Carta Sellada se puede abrir.
 func show_seals_ready() -> void:
 	var screen := _open_reward(SEALS_READY_SCENE, Screen.SEALS_READY) as SealsReadyScreen
 	screen.show_seals(expedition, _profile.progress)
+	_celebrate(screen)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(_open_letter)
@@ -338,6 +344,37 @@ func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
 	screen.set_sound_enabled(_profile.settings.sound_enabled)
 	screen.sound_toggled.connect(_toggle_sound)
 	return screen
+
+
+## Con Sofía y Mateo en pantalla no se vería: la celebración espera a que terminen de hablar.
+func _celebrate(screen: RewardScreen) -> void:
+	if _dialogue.is_open():
+		_dialogue.dialogue_finished.connect(screen.play_celebration.unbind(2), CONNECT_ONE_SHOT)
+	else:
+		screen.play_celebration()
+
+
+## La zona abierta desde la última vez que se vio el mapa, o -1.
+func _take_unlocked_level() -> int:
+	var open_levels := 0
+	while open_levels < expedition.get_level_count() and _profile.progress.is_level_unlocked(expedition, open_levels):
+		open_levels += 1
+	var is_new := _seen_open_levels != -1 and open_levels > _seen_open_levels
+	_seen_open_levels = open_levels
+	return open_levels - 1 if is_new else -1
+
+
+## El desafío abierto desde la última vez que se vio la zona, o -1.
+func _take_unlocked_point() -> int:
+	var next_point := _profile.progress.get_next_point(_current_level())
+	var before: int = _seen_next_points.get(_level_index, next_point)
+	_seen_next_points[_level_index] = next_point
+	return next_point if next_point > before else -1
+
+
+func _forget_seen() -> void:
+	_seen_open_levels = -1
+	_seen_next_points.clear()
 
 
 func _replace_screen(screen: Control, kind: Screen) -> void:
@@ -443,12 +480,14 @@ func _toggle_reduce_motion(screen: OptionsScreen) -> void:
 ## otra vez todos los diálogos.
 func _toggle_debug(screen: OptionsScreen) -> void:
 	_profile.toggle_debug()
+	_forget_seen()
 	screen.set_debug_enabled(_profile.settings.debug_enabled)
 
 
 ## Cambia de dificultad: carga su avance, sin tocar el de la otra.
 func _on_difficulty_selected(difficulty: StringName) -> void:
 	_profile.select_difficulty(difficulty)
+	_forget_seen()
 
 
 ## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego. El de retos

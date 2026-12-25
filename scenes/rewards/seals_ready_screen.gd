@@ -29,6 +29,13 @@ func show_seals(expedition: ExpeditionData, progress: ExpeditionProgress) -> voi
 	_set_actions("Mi cuaderno", "¡Abrir la carta!")
 
 
+func play_celebration() -> void:
+	AudioManager.play_sfx(&"letter_unlock")
+	JuiceFx.confetti_rain(self)
+	_collection.play_reveal()
+	JuiceFx.add_sheen(_primary_button)
+
+
 func get_collection() -> SealCollection:
 	return _collection
 

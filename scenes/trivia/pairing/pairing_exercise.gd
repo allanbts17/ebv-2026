@@ -38,6 +38,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_left_items = _create_column(_left_column, _data.left_items, _identity_order())
 	_right_items = _create_column(_right_column, _data.right_items, _shuffled_order())
 	_refresh()
+	for column: VBoxContainer in [_left_column, _right_column]:
+		JuiceFx.stagger_in(column.get_children(), 0.06)
 
 
 func set_interactive(enabled: bool) -> void:
@@ -82,6 +84,7 @@ func _create_column(column: VBoxContainer, texts: PackedStringArray, order: Arra
 				item.make_compact(COMPACT_HEIGHT)
 		item.fit_height_to_content()
 		item.pressed.connect(_on_item_pressed.bind(item))
+		JuiceFx.attach_button_feel(item)
 		items[item_index] = item
 	return items
 
@@ -138,9 +141,12 @@ func _try_pair(first: PairingItem, second: PairingItem) -> void:
 	_selected = null
 	if not _data.is_correct_pair(left.item_index, right.item_index):
 		_wrong_items.assign([left, right])
+		for item in _wrong_items:
+			JuiceFx.shake(item, 0.03)
 		_finish_attempt(false)
 		return
 	_board.join(left.item_index, right.item_index)
+	_play_join(left, right)
 	if left.item_index == _hinted_pair:
 		_hinted_pair = PairingBoard.NONE
 	if _board.is_complete():
@@ -148,6 +154,14 @@ func _try_pair(first: PairingItem, second: PairingItem) -> void:
 	else:
 		_refresh()
 		interacted.emit()
+
+
+func _play_join(left: PairingItem, right: PairingItem) -> void:
+	AudioManager.play_sfx(&"pair_match")
+	JuiceFx.link(self, left, right)
+	for item: PairingItem in [left, right]:
+		JuiceFx.bounce(item, 0.06)
+		JuiceFx.burst_over(item, JuiceFx.GOLD, 10)
 
 
 func _finish_attempt(is_correct: bool) -> void:

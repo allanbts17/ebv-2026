@@ -79,6 +79,12 @@ func set_sound_enabled(is_enabled: bool) -> void:
 		ScreenSound.show_on_header(_header, is_enabled)
 
 
+## Animaciones de la recompensa. `GameFlow` la llama cuando la pantalla queda a la vista, tras el
+## diálogo si lo hay.
+func play_celebration() -> void:
+	pass
+
+
 func get_header() -> ScreenHeader:
 	return _header
 

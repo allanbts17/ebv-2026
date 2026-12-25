@@ -67,6 +67,14 @@ func play_sfx(id: StringName, pitch_jitter: float = 0.04, pitch: float = 1.0) ->
 	player.play()
 
 
+## Un efecto continuo, en bucle, para el reproductor de quien lo usa; nulo si aún no existe.
+func get_loop(id: StringName) -> AudioStream:
+	var stream := _load_stream(SFX_PATH % id)
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	return stream
+
+
 ## Cambia de pista bajando la anterior. Pedir la que ya suena no la reinicia.
 func play_music(id: StringName, fade_seconds: float = 0.8) -> void:
 	if id == _music_id:

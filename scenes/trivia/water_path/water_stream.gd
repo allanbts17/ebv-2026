@@ -57,6 +57,8 @@ var _spring := Vector2.ZERO
 var _goal := Vector2.ZERO
 var _bubbles := _make_drops(7, 0.7, 55.0)
 var _spray := _make_drops(16, 0.35, 90.0)
+## Suena mientras el agua avanza.
+var _sound := AudioStreamPlayer.new()
 var _splash := _make_drops(14, 0.55, 110.0)
 
 
@@ -69,6 +71,8 @@ func _init() -> void:
 	for drops: CPUParticles2D in [_bubbles, _spray, _splash]:
 		add_child(drops)
 	_bubbles.emitting = true
+	_sound.bus = &"SFX"
+	add_child(_sound)
 
 
 func show_board(board: WaterPathBoard) -> void:
@@ -169,6 +173,7 @@ func _process(delta: float) -> void:
 			_splash.emitting = true
 			goal_reached.emit()
 	_spray.emitting = head != null
+	_play_flow(head != null)
 	if head != null:
 		_spray.position = _head_point(head)
 	if head != null or not _drying.is_empty():
@@ -176,6 +181,21 @@ func _process(delta: float) -> void:
 	for reach in _drying:
 		reach.alpha -= delta / DRY_SECONDS
 	_drying = _drying.filter(func(reach: Reach) -> bool: return reach.alpha > 0.0)
+
+
+func _play_flow(is_flowing: bool) -> void:
+	if _sound.stream == null:
+		_sound.stream = AudioManager.get_loop(&"water_flow")
+	if _sound.stream != null and _sound.playing != is_flowing:
+		_sound.playing = is_flowing
+
+
+## La pausa detiene el reto con `process_mode`.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED:
+		_sound.stream_paused = true
+	elif what == NOTIFICATION_ENABLED:
+		_sound.stream_paused = false
 
 
 func _head_point(reach: Reach) -> Vector2:

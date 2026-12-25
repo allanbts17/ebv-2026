@@ -10,6 +10,8 @@ const FULL_BODY_HEIGHT := 2.0
 const LISTENER_COLOR := Color(0.62, 0.58, 0.55)
 const LISTENER_SCALE := 0.93
 const CHANGE_SECONDS := 0.18
+const HOP_HEIGHT := 14.0
+const HOP_SECONDS := 0.26
 
 var _character: DialogueCharacter
 var _expression: StringName
@@ -17,6 +19,9 @@ var _art: Control
 var _art_size := Vector2.ONE
 var _is_active: bool = true
 var _tween: Tween
+var _hop_tween: Tween
+## Posición del dibujo sin el salto.
+var _art_rest_y: float = 0.0
 
 
 func _init() -> void:
@@ -58,6 +63,8 @@ func show_character(character: DialogueCharacter, expression: StringName) -> voi
 
 ## Destaca a quien habla y atenúa a quien escucha.
 func set_active(is_active: bool, animate: bool = true) -> void:
+	if is_active and not _is_active and animate:
+		_hop()
 	_is_active = is_active
 	pivot_offset = Vector2(size.x / 2.0, size.y)
 	var target_color := Color.WHITE if is_active else LISTENER_COLOR
@@ -71,6 +78,17 @@ func set_active(is_active: bool, animate: bool = true) -> void:
 	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(self, ^"modulate", target_color, CHANGE_SECONDS)
 	_tween.tween_property(self, ^"scale", target_scale, CHANGE_SECONDS)
+
+
+## Salto pequeño de quien toma la palabra.
+func _hop() -> void:
+	if _art == null or JuiceFx.reduce_motion:
+		return
+	if _hop_tween != null:
+		_hop_tween.kill()
+	_hop_tween = _art.create_tween()
+	_hop_tween.tween_property(_art, ^"position:y", _art_rest_y - HOP_HEIGHT, HOP_SECONDS * 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_hop_tween.tween_property(_art, ^"position:y", _art_rest_y, HOP_SECONDS * 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 
 
 func is_active() -> bool:
@@ -119,4 +137,7 @@ func _layout_art() -> void:
 	var aspect := _art_size.x / _art_size.y
 	var height := size.x * FULL_BODY_HEIGHT if aspect <= FULL_BODY_MAX_ASPECT else minf(size.y, size.x / aspect)
 	_art.size = Vector2(height * aspect, height)
-	_art.position = Vector2((size.x - _art.size.x) / 2.0, maxf(0.0, size.y - height))
+	if _hop_tween != null:
+		_hop_tween.kill()
+	_art_rest_y = maxf(0.0, size.y - height)
+	_art.position = Vector2((size.x - _art.size.x) / 2.0, _art_rest_y)

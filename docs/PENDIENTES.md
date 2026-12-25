@@ -59,7 +59,8 @@ Van primero y en este orden. Se marca cada casilla al terminarla y probarla.
 - [ ] Probar la dirección en dos o tres pantallas completas de Godot y aprobar los cinco fondos nuevos.
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Aprobación de Allan: selector de dificultad, sellos, Carta Sellada, «Opciones», botón de pausa, icono y pantalla de carga.
-- [ ] Animaciones de celebración al acertar y al completar desafío, zona y carta; transiciones entre pantallas.
+- [x] Animaciones de celebración al acertar y al completar desafío, zona y carta; transiciones entre pantallas y efectos en los 21 formatos (2026-12-25). Ver `docs/PLAN_EFECTOS_Y_JUICE.md`.
+- [ ] Revisar en celular el ritmo de las animaciones y su fluidez.
 - [x] Registrar la dirección vectorial de detalle intermedio y la adaptación aprobada de Mateo y Sofía en `DESIGN.md` (24-12-2026).
 - [x] Etapa 4: migrar familia de componentes, cabeceras, botones, tarjetas, medallones, retos, recompensas, cuaderno, Carta Sellada, diálogos y auxiliares; guías decorativos sin invadir marcadores. [Registro](design/interfaz-vectorial.md).
 - [ ] Revisar la beta de etapa 4 en pantallas reales, especialmente mapa, retos, diálogo, Carta Sellada, opciones y accesibilidad. No se da por aprobada sin revisión de Allan.
@@ -120,12 +121,12 @@ Ver plan técnico completo en [`docs/PLAN_SISTEMA_DIALOGOS.md`](PLAN_SISTEMA_DIA
 
 ## 7. Música y efectos de sonido
 
-El juego no tiene archivos de audio.
+El juego no tiene música ni efectos. El código ya los pide por nombre (`AudioManager`): basta con poner los `.ogg` de la sección 7 de `docs/PLAN_EFECTOS_Y_JUICE.md` en `assets/audio/sfx/` y `assets/audio/music/`.
 
 - [ ] Elegir la música de fondo: portada y mapa, zonas y Carta Sellada; con licencia que permita publicarla.
-- [ ] Reproducción en bucle y cambio suave entre pantallas.
-- [ ] Bajar la música mientras se narra; callarla al pasar a segundo plano.
-- [ ] Efectos: toque, acierto, error amable, pista, desafío y zona completados, sello y carta.
+- [x] Reproducción en bucle y cambio suave entre pantallas (código listo; falta oírlo con archivos).
+- [x] Bajar la música mientras se narra; callarla al pasar a segundo plano (código listo; falta oírlo con archivos).
+- [ ] Archivos de los efectos: toque, acierto, error amable, pista, desafío y zona completados, sello y carta.
 - [ ] Controles separados en «Opciones» y pausa: música, efectos y narración, con volumen y silencio, guardados en `GameSettings`.
 - [ ] Iniciar el audio tras el primer toque, porque los navegadores lo bloquean antes.
 - [ ] Registrar autor, fuente y licencia de cada pista.
@@ -144,7 +145,7 @@ Ideas de Claude; no implementarlas hasta que Allan las apruebe.
 - **Prueba con niños:** 2 o 3 de cada rango de edad, observando dónde se atascan, antes del pulido final.
 - **Varios niños por dispositivo:** perfiles con nombre o dibujo; hoy el avance se separa solo por dificultad.
 - **Empezar de nuevo:** borrar el avance desde «Opciones», con confirmación, para pasar el dispositivo a otro niño.
-- **Accesibilidad:** texto más grande, menos movimiento y estados que no dependan solo del color.
+- **Accesibilidad:** texto más grande y estados que no dependan solo del color.
 - **Créditos:** equipo, música, ilustraciones, tipografías y licencias.
 - **Aviso de versión nueva:** hoy hay que abrir la PWA dos veces con internet para actualizarla.
 - **Guía para maestros:** una página con instalación, uso sin conexión y solución de problemas.

@@ -75,6 +75,15 @@ func show_expedition(expedition: ExpeditionData, progress: ExpeditionProgress) -
 	_letter_button.set_texts("Carta Sellada", detail)
 
 
+## Entrada de los medallones y, si se acaba de abrir una zona, su celebración.
+func play_entrance(unlocked_level: int = -1) -> void:
+	JuiceFx.stagger_in(_markers.map(func(marker: LevelMarker) -> Control: return marker.get_medal()), 0.06)
+	if _letter_button.look == FooterAction.Look.GOLD:
+		JuiceFx.add_sheen(_letter_button)
+	if unlocked_level != -1:
+		create_tween().tween_callback(_markers[unlocked_level].play_unlock).set_delay(0.6)
+
+
 func set_sound_enabled(is_enabled: bool) -> void:
 	_sound_enabled = is_enabled
 	if is_node_ready():

@@ -20,6 +20,9 @@ func _run() -> void:
 	await _check_overlapping_effects()
 	await _check_rest_rotation()
 	await _check_particles()
+	await _check_flights()
+	await _check_oval_trace()
+	await _check_seal_drop()
 	await _check_freed_parent()
 	await _check_counters()
 	await _check_seal_and_stars()
@@ -151,7 +154,70 @@ func _check_reduced_motion() -> void:
 	JuiceFx.reduce_motion = false
 
 
+## Los vuelos y las celebraciones no mueven el área táctil y no dejan nada atrás.
+func _check_flights() -> void:
+	var first := _make_button(Vector2(120, 100))
+	var second := _make_button(Vector2(120, 100))
+	second.position.x = 400.0
+	var place := second.get_global_rect()
+	JuiceFx.fly_from(second, first.get_global_rect().get_center())
+	_check(second.offset_transform_enabled and second.get_global_rect().is_equal_approx(place),
+		"una ficha que llega volando ya ocupa su sitio")
+	await _wait(0.08)
+	var presses := [0]
+	second.pressed.connect(func() -> void: presses[0] += 1)
+	await _click_at(place.get_center())
+	_check(presses[0] == 1, "se puede tocar en pleno vuelo")
+	await _wait(0.7)
+	_check(not second.offset_transform_enabled and second.z_index == 0 and second.scale.is_equal_approx(Vector2.ONE),
+		"al llegar queda como antes")
+	var before := _host.get_child_count()
+	JuiceFx.link(_host, first, second)
+	JuiceFx.sweep(_host, Rect2(0, 0, 200, 200))
+	JuiceFx.wave([first, second])
+	_check(_host.get_child_count() == before + 2, "la línea y el barrido se añaden")
+	await _wait(1.4)
+	_check(_host.get_child_count() == before, "la línea y el barrido se borran solos")
+	_check(first.scale.is_equal_approx(Vector2.ONE) and second.scale.is_equal_approx(Vector2.ONE), "la ola termina en reposo")
+	first.free()
+	second.free()
+
+
+func _check_oval_trace() -> void:
+	var mark := OvalMark.new()
+	mark.size = Vector2(100, 80)
+	_host.add_child(mark)
+	mark.kind = OvalMark.Kind.CORRECT
+	_check(mark._progress < 1.0, "el óvalo empieza a trazarse")
+	await _wait(OvalMark.DRAW_SECONDS + 0.1)
+	_check(is_equal_approx(mark._progress, 1.0), "el óvalo queda completo")
+	mark.kind = OvalMark.Kind.WRONG
+	mark.kind = OvalMark.Kind.HINT
+	_check(is_equal_approx(mark._progress, 1.0), "la ayuda aparece entera")
+	mark.free()
+
+
+## El sello cae ampliado, pero su medida no cambia.
+func _check_seal_drop() -> void:
+	var screen := LevelCompleteScreen.new()
+	screen._seal = SealBadge.new()
+	screen._seal.size = Vector2(230, 230)
+	_host.add_child(screen._seal)
+	var place := screen._seal.get_global_rect()
+	JuiceFx.reduce_motion = true
+	screen.play_celebration()
+	_check(is_equal_approx(screen._seal.modulate.a, 1.0), "con «Menos movimiento» el sello aparece puesto")
+	JuiceFx.reduce_motion = false
+	screen._seal.offset_transform_visual_only = true
+	screen._seal.offset_transform_scale = Vector2.ONE * 2.2
+	screen._seal.offset_transform_enabled = true
+	_check(screen._seal.get_global_rect().is_equal_approx(place), "la escala visual no cambia la medida del sello")
+	screen._seal.free()
+	screen.free()
+
+
 func _check_audio() -> void:
+	_check(AudioManager.get_loop(&"no_existe") == null, "un sonido continuo que aún no existe es nulo")
 	for bus: StringName in [&"Voice", &"Music", &"SFX"]:
 		_check(AudioServer.get_bus_index(bus) > 0, "existe el bus %s" % bus)
 	AudioManager.play_sfx(&"no_existe")

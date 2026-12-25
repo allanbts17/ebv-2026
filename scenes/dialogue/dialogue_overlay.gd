@@ -11,6 +11,9 @@ signal dialogue_finished(sequence_id: StringName, was_skipped: bool)
 ## Tras cada toque atendido se ignoran los demás un instante, para no saltarse una línea.
 const INPUT_GUARD_SECONDS := 0.25
 const FADE_SECONDS := 0.18
+## Respiro al escribir tras el final de una oración.
+const SENTENCE_PAUSE_SECONDS := 0.12
+const SENTENCE_ENDS := ".!?…"
 const NEXT_TEXT := "Siguiente"
 const LISTEN_TEXT := "Repetir"
 const SPEAKING_TEXT := "Hablando…"
@@ -37,6 +40,7 @@ var _style: DialogueStyle
 var _voice: AudioStream
 var _typed_chars: float = 0.0
 var _is_typing: bool = false
+var _typing_pause: float = 0.0
 var _ignore_input_until_msec: int = 0
 var _fade: Tween
 var _lip_sync := VoiceLipSync.new()
@@ -64,6 +68,8 @@ func _ready() -> void:
 	_skip_button.pressed.connect(_on_skip_pressed)
 	_listen_button.pressed.connect(_play_voice)
 	_voice_player.finished.connect(_on_voice_finished)
+	for button: Button in [_next_button, _skip_button, _listen_button]:
+		JuiceFx.attach_button_feel(button)
 	for control: Control in [self, _box, _name_plate]:
 		control.resized.connect(_layout)
 	# El texto conoce su alto un instante después de cambiar; la ventana debe seguirlo.
@@ -73,7 +79,7 @@ func _ready() -> void:
 ## Escribe el texto poco a poco y mueve la boca de quien habla al ritmo del audio.
 func _process(delta: float) -> void:
 	if _is_typing:
-		_typed_chars += delta * _style.typewriter_chars_per_sec
+		_type(delta)
 		if int(_typed_chars) >= _text_label.get_total_character_count():
 			_complete_text()
 		else:
@@ -83,6 +89,20 @@ func _process(delta: float) -> void:
 		get_speaker_portrait().set_mouth_frame(mouth_frame)
 	elif not _is_typing:
 		set_process(false)
+
+
+func _type(delta: float) -> void:
+	if _typing_pause > 0.0:
+		_typing_pause -= delta
+		return
+	var before := int(_typed_chars)
+	_typed_chars += delta * _style.typewriter_chars_per_sec
+	var text := _text_label.get_parsed_text()
+	for index in range(before, mini(int(_typed_chars), text.length() - 1)):
+		if SENTENCE_ENDS.contains(text[index]) and text[index + 1] == " ":
+			_typed_chars = index + 1.0
+			_typing_pause = SENTENCE_PAUSE_SECONDS
+			return
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -217,6 +237,8 @@ func _show_line(line_index: int) -> void:
 	_show_speaker(line, not is_first)
 	_text_label.text = line.text
 	_typed_chars = 0.0
+	_typing_pause = 0.0
+	JuiceFx.stop_pulse(_next_button)
 	_is_typing = _style.typewriter_chars_per_sec > 0.0
 	_text_label.visible_characters = 0 if _is_typing else -1
 	_next_button.text = _sequence.closing_text if line_index == _sequence.lines.size() - 1 else NEXT_TEXT
@@ -255,6 +277,8 @@ func _show_speaker(line: DialogueLine, animate: bool) -> void:
 func _complete_text() -> void:
 	_is_typing = false
 	_text_label.visible_characters = -1
+	# El texto está completo: invita a seguir.
+	JuiceFx.pulse(_next_button, 0.03)
 	_sync_process_state()
 
 

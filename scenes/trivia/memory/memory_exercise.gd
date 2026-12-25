@@ -95,6 +95,7 @@ func _on_card_pressed(slot: int) -> void:
 	var result := _board.flip(slot)
 	if result == MemoryBoard.Flip.IGNORED:
 		return
+	AudioManager.play_sfx(&"card_flip")
 	_cards[slot].turn(true)
 	match result:
 		MemoryBoard.Flip.FIRST:
@@ -111,11 +112,12 @@ func _on_card_pressed(slot: int) -> void:
 
 
 func _show_match(slot: int) -> void:
+	AudioManager.play_sfx(&"pair_match")
 	for matched: int in [slot, _board.get_partner(slot)]:
 		var card := _cards[matched]
 		card.is_matched = true
 		HintOutline.mark(card, false)
-		TouchFx.burst(_stage, card.position + card.size / 2.0)
+		card.play_match()
 	_refresh_progress()
 	if _board.is_complete():
 		answered.emit(true)

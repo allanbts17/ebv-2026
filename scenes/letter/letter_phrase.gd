@@ -64,6 +64,7 @@ func _init() -> void:
 	_outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_outline.draw.connect(_draw_outline)
 	add_child(_outline)
+	JuiceFx.attach_button_feel(self)
 
 
 func setup(phrase: String, level: LevelData, index: int, shows_guide: bool) -> void:
@@ -105,9 +106,20 @@ func show_mark(new_mark: Mark) -> void:
 
 ## El sello se rompe sobre la frase: entra grande y se asienta.
 func play_solved() -> void:
+	AudioManager.play_sfx(&"seal_stamp")
+	JuiceFx.burst_over(self)
+	JuiceFx.ripple(_badge, _badge.size / 2.0)
+	if JuiceFx.reduce_motion:
+		return
 	_badge.scale = Vector2.ONE * 1.6
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_badge, ^"scale", Vector2.ONE, 0.45)
+
+
+## La carta se completó: la frase brilla en su turno.
+func play_glow() -> void:
+	JuiceFx.bounce(self, 0.04)
+	JuiceFx.burst_over(self, JuiceFx.GOLD, 16)
 
 
 func get_phrase_text() -> String:

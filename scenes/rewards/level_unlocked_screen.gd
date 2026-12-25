@@ -39,6 +39,15 @@ func show_unlocked(expedition: ExpeditionData, level_index: int, progress: Exped
 	_set_actions("Mi cuaderno", "¡Explorar zona!")
 
 
+func play_celebration() -> void:
+	AudioManager.play_sfx(&"zone_unlock")
+	var card := _preview.get_parent() as Control
+	JuiceFx.pop_in(card, 0.0, 0.4, 0.7)
+	JuiceFx.burst_over(card, JuiceFx.GOLD, 28)
+	_collection.play_reveal()
+	JuiceFx.add_sheen(_primary_button)
+
+
 func get_preview() -> RoundedImage:
 	return _preview
 

@@ -21,8 +21,26 @@ const FILLED_EDGE := Color("22551f")
 		queue_redraw()
 @export_range(0, 8) var found: int = 0:
 	set(value):
+		if value > found and is_inside_tree() and not Engine.is_editor_hint() and not JuiceFx.reduce_motion:
+			_play_growth()
 		found = value
 		queue_redraw()
+
+## Tamaño del último círculo encontrado mientras aparece.
+var _growth: float = 1.0
+var _tween: Tween
+
+
+func _play_growth() -> void:
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_method(_set_growth, 1.3, 1.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _set_growth(value: float) -> void:
+	_growth = value
+	queue_redraw()
 
 
 func _get_minimum_size() -> Vector2:
@@ -30,9 +48,11 @@ func _get_minimum_size() -> Vector2:
 
 
 func _draw() -> void:
-	var radius := SIDE / 2.0
 	for index in total:
+		var radius := SIDE / 2.0
 		var center := Vector2(index * (SIDE + GAP) + radius, size.y / 2.0)
+		if index == found - 1:
+			radius *= _growth
 		var is_found := index < found
 		draw_circle(center, radius, FILLED_EDGE if is_found else EMPTY_EDGE)
 		draw_circle(center, radius - 3.0, FILLED_FILL if is_found else EMPTY_FILL)

@@ -38,6 +38,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_hinted_card = NO_CARD
 	for option_index in _data.options.size():
 		_add_card(option_index)
+	JuiceFx.stagger_in(_cards, 0.05)
 	_refresh()
 
 

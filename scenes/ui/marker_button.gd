@@ -38,10 +38,26 @@ func _init() -> void:
 	_status_label = _make_label(0)
 	button_down.connect(_set_sunk.bind(true))
 	button_up.connect(_set_sunk.bind(false))
+	pressed.connect(_on_pressed)
+	JuiceFx.attach_button_feel(self)
 
 
 func get_medal() -> MedalBadge:
 	return _medal
+
+
+## Celebra que esta zona o desafío se acaba de desbloquear.
+func play_unlock() -> void:
+	AudioManager.play_sfx(&"zone_unlock")
+	JuiceFx.bounce(_medal, 0.3)
+	JuiceFx.ripple(_medal, _medal.size / 2.0, JuiceFx.GOLD, 90.0, 0.6)
+	JuiceFx.burst(_medal, _medal.size / 2.0, JuiceFx.GOLD, 22)
+
+
+func _on_pressed() -> void:
+	if _medal.look == MedalBadge.Look.LOCKED:
+		AudioManager.play_sfx(&"ui_locked")
+		JuiceFx.shake(_medal)
 
 
 func get_title_text() -> String:

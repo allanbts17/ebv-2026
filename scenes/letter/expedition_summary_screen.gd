@@ -13,6 +13,7 @@ const LOGO_SIZE := Vector2(300, 250)
 
 var _stats: Array[Label] = []
 var _themes: Array[String] = []
+var _theme_rows: VBoxContainer
 
 
 func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> void:
@@ -50,7 +51,14 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 		rows.add_child(_make_theme_row(level, progress.is_level_completed(level)))
 		_themes.append(level.theme)
 	themes_panel.add_body(rows)
+	_theme_rows = rows
 	_set_actions("Mi cuaderno", "Volver al inicio")
+
+
+func play_celebration() -> void:
+	AudioManager.play_sfx(&"expedition_complete")
+	JuiceFx.confetti_rain(self, 60)
+	JuiceFx.stagger_in(_theme_rows.get_children(), 0.1, 0.2)
 
 
 ## Textos de las cifras («5 / 5», «4200 puntos»).

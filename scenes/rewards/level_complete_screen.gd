@@ -37,27 +37,32 @@ func show_level(expedition: ExpeditionData, level_index: int, progress: Expediti
 	_set_actions("Mi cuaderno", "¡Abrir la carta!" if is_last else "¡Continuar!")
 
 
-## Esconde el sello mientras hablan Sofía y Mateo; `play_stamp()` lo muestra.
+## Esconde el sello mientras hablan Sofía y Mateo; `play_celebration()` lo muestra.
 func hold_stamp() -> void:
 	if not JuiceFx.reduce_motion:
 		_seal.modulate.a = 0.0
 
 
 ## El sello cae y queda estampado.
-func play_stamp() -> void:
+func play_celebration() -> void:
 	_seal.modulate.a = 1.0
 	if JuiceFx.reduce_motion:
 		AudioManager.play_sfx(&"seal_stamp")
 		return
-	_seal.scale = Vector2.ONE * 2.2
+	# Solo cambia el dibujo: el sello conserva su sitio y su medida.
+	_seal.offset_transform_visual_only = true
+	_seal.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	_seal.offset_transform_scale = Vector2.ONE * 2.2
+	_seal.offset_transform_enabled = true
 	_seal.modulate.a = 0.0
 	var tween := _seal.create_tween()
-	tween.tween_property(_seal, ^"scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tween.tween_property(_seal, ^"offset_transform_scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	tween.parallel().tween_property(_seal, ^"modulate:a", 1.0, 0.16)
 	tween.tween_callback(_on_stamped)
 
 
 func _on_stamped() -> void:
+	_seal.offset_transform_enabled = false
 	AudioManager.play_sfx(&"seal_stamp")
 	JuiceFx.shake(_content, 0.008)
 	JuiceFx.bounce(_seal, 0.08)

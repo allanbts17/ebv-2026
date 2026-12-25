@@ -90,6 +90,7 @@ func _on_target_pressed(target: SceneTarget) -> void:
 		return
 	_miss_fraction = null
 	_progress.mark_found(target.target_index)
+	_play_found(target)
 	if target.target_index == _hinted_target:
 		_hinted_target = SceneSearchProgress.NONE
 	if _progress.is_complete():
@@ -108,7 +109,13 @@ func _on_image_gui_input(event: InputEvent) -> void:
 	if not _is_interactive or not shown.has_point(press.position):
 		return
 	_miss_fraction = ImageFitting.point_to_fraction(press.position, shown)
+	JuiceFx.ripple(_target_layer, press.position, Color(1, 1, 1, 0.45), 48.0)
 	_finish_attempt(false)
+
+
+func _play_found(target: SceneTarget) -> void:
+	AudioManager.play_sfx(&"discovery_found")
+	JuiceFx.burst(_target_layer, target.position + target.get_oval_rect().get_center())
 
 
 func _finish_attempt(is_correct: bool) -> void:

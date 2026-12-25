@@ -55,7 +55,15 @@ func turn(face_up: bool) -> void:
 	_tween = create_tween()
 	_tween.tween_property(self, "scale", Vector2(0.02, 1.0), FLIP_SECONDS)
 	_tween.tween_callback(_show_face.bind(face_up))
-	_tween.tween_property(self, "scale", Vector2.ONE, FLIP_SECONDS)
+	_tween.tween_property(self, "scale", Vector2.ONE, FLIP_SECONDS * 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Celebra la pareja cuando termina el giro.
+func play_match() -> void:
+	var tween := create_tween()
+	tween.tween_interval(FLIP_SECONDS * 2.4)
+	tween.tween_callback(JuiceFx.bounce.bind(self, 0.1))
+	tween.tween_callback(JuiceFx.burst_over.bind(self))
 
 
 func _show_face(face_up: bool) -> void:

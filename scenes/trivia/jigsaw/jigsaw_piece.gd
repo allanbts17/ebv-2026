@@ -18,6 +18,12 @@ var tray_slot: int = 0
 ## Movimiento en curso; se detiene al agarrar la pieza.
 var motion: Tween
 
+## En la mano: lleva sombra.
+var is_lifted: bool = false:
+	set(value):
+		is_lifted = value
+		queue_redraw()
+
 var _image: Texture2D
 var _region := Rect2()
 
@@ -37,6 +43,8 @@ func stop_motion() -> void:
 
 func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
+	if is_lifted:
+		draw_rect(Rect2(Vector2(7, 11), size), Color(0.2, 0.12, 0.05, 0.28))
 	draw_texture_rect_region(_image, rect, _region)
 	if state == State.LOCKED:
 		return

@@ -40,6 +40,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	_slot_boxes = _create_boxes(_slot_row, item_count, _get_slot_size(), _on_slot_pressed, true)
 	_tile_boxes = _create_boxes(_tray, item_count, _get_tile_size(), _on_tile_pressed, false)
 	_refresh()
+	JuiceFx.stagger_in(_tile_boxes, 0.04, 0.0, false)
 
 
 func set_interactive(enabled: bool) -> void:
@@ -84,6 +85,11 @@ func confirm() -> void:
 		_slots.lock(slot_index)
 	_wrong_slots = _select_wrong_slots(correct_by_slot)
 	_refresh()
+	if correct_by_slot.has(false):
+		for slot_index in _wrong_slots:
+			JuiceFx.shake(_slot_boxes[slot_index], 0.05)
+	else:
+		JuiceFx.wave(_slot_boxes)
 	answered.emit(not correct_by_slot.has(false))
 
 
@@ -157,6 +163,7 @@ func _create_boxes(parent: Container, count: int, box_size: Vector2, on_pressed:
 		parent.add_child(box)
 		box.setup(box_size, _get_font_size(), are_slots, _uses_title_font())
 		box.pressed.connect(on_pressed.bind(index))
+		JuiceFx.attach_button_feel(box)
 		boxes.append(box)
 	return boxes
 
@@ -199,6 +206,7 @@ func _on_tile_pressed(tile_index: int) -> void:
 	if _hinted_slot != OrderSlots.EMPTY and _slots.tile_at(_hinted_slot) != OrderSlots.EMPTY:
 		_clear_hint()
 	_refresh()
+	_fly_to_slot(tile_index)
 	interacted.emit()
 
 
@@ -207,9 +215,18 @@ func _on_slot_pressed(slot_index: int) -> void:
 		return
 	_is_checked = false
 	_wrong_slots.clear()
+	var tile_index := _slots.tile_at(slot_index)
 	_slots.remove(slot_index)
 	_refresh()
+	JuiceFx.fly_from(_tile_boxes[tile_index], _slot_boxes[slot_index].get_global_rect().get_center())
 	interacted.emit()
+
+
+func _fly_to_slot(tile_index: int) -> void:
+	AudioManager.play_sfx(&"piece_snap")
+	for slot_index in _slots.get_slot_count():
+		if _slots.tile_at(slot_index) == tile_index:
+			JuiceFx.fly_from(_slot_boxes[slot_index], _tile_boxes[tile_index].get_global_rect().get_center())
 
 
 func _item_in(slot_index: int) -> int:
