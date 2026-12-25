@@ -16,7 +16,7 @@ var _data: StoryOrderExerciseData
 
 
 func get_help_message() -> String:
-	return "Toca la viñeta marcada para ponerla en la casilla «aquí». Luego completa la historia y pulsa «Listo»."
+	return "Toca la viñeta amarilla para ponerla en la casilla amarilla. Luego completa la historia y pulsa «Listo»."
 
 
 func get_intro_message() -> String:

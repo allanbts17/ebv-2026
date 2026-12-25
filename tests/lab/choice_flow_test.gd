@@ -69,7 +69,7 @@ func _run() -> void:
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible(), "vuelve al catálogo")
-	_check(_label_text("StatusLabel").contains("sin ayuda"), "registra que el reinicio borró la ayuda")
+	_check(_label_text("StatusLabel").contains("con ayuda"), "reiniciar no borra la ayuda usada, como en el juego")
 	await _click(_sample_list().get_child(0))
 	_check(_is_catalog_visible(), "el catálogo ignora un toque inmediato tras volver")
 	await _screenshot("06_catalogo_resultado")
@@ -84,7 +84,7 @@ func _run() -> void:
 	_check(center_offset < 1.0, "centra la columna en ventana ancha")
 	_check_round_fits("ronda ancha")
 	await _screenshot("07_ventana_ancha")
-	await _click(_back())
+	await _leave()
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 	get_window().size = PORTRAIT_SIZE
 	await _frames(6)
@@ -122,6 +122,7 @@ func _check_long_texts() -> void:
 func _check_long_exercise(data: ChoiceExerciseData, context: String, capture: String) -> void:
 	var wrong_index := 0 if data.correct_index != 0 else 1
 	get_window().size = PORTRAIT_SIZE
+	await _dismiss_result()
 	_lab.open_sample(data)
 	await _frames(6)
 	_check_long_layout("%s en vertical" % context)
@@ -139,7 +140,7 @@ func _check_long_exercise(data: ChoiceExerciseData, context: String, capture: St
 	await _frames(6)
 	_check_long_layout("%s en ancho" % context)
 	await _screenshot("%s_ancho" % capture)
-	await _click(_back())
+	await _leave()
 	get_window().size = PORTRAIT_SIZE
 	await _frames(4)
 

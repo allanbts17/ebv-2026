@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/explorer_rig.gd" id="1_rig"]
+[ext_resource type="Texture2D" path="res://assets/personajes/sofia/base.webp" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/personajes/sofia/ojos_expresiones.svg" id="3_expr"]
+[ext_resource type="Texture2D" path="res://assets/personajes/sofia/bocas.svg" id="4_mouth"]
+
+[node name="SofiaRig" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_rig")
+rig_kind = 1
+base_texture = ExtResource("2_base")
+expression_sheet = ExtResource("3_expr")
+expression_patch_rect = Rect2(98, 56, 108, 60)
+mouth_sheet = ExtResource("4_mouth")
+mouth_patch_rect = Rect2(115, 122, 72, 36)

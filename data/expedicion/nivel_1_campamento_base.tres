@@ -3,78 +3,49 @@
 [ext_resource type="Script" path="res://scripts/progress/level_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/progress/point_data.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/trivia/trivia_exercise_data.gd" id="3"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e1_facil.tres" id="4"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e2_facil.tres" id="5"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e3_facil.tres" id="6"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e1_facil.tres" id="7"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e2_facil.tres" id="8"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e3_facil.tres" id="9"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e1_facil.tres" id="10"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e1.tres" id="4"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e2.tres" id="5"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e3.tres" id="6"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e1.tres" id="7"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e2.tres" id="8"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e3.tres" id="9"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e1.tres" id="10"]
 [ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e2_facil.tres" id="11"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e3_facil.tres" id="12"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e1_facil.tres" id="13"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e2_facil.tres" id="14"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e3_facil.tres" id="15"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e1_facil.tres" id="16"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e2_facil.tres" id="17"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e3_facil.tres" id="18"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e1_dificil.tres" id="19"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e2_dificil.tres" id="20"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p1_e3_dificil.tres" id="21"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e1_dificil.tres" id="22"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e2_dificil.tres" id="23"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p2_e3_dificil.tres" id="24"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e1_dificil.tres" id="25"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e2_dificil.tres" id="26"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e3_dificil.tres" id="27"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e1_dificil.tres" id="28"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e2_dificil.tres" id="29"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e3_dificil.tres" id="30"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e1_dificil.tres" id="31"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e2_dificil.tres" id="32"]
-[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e3_dificil.tres" id="33"]
-[ext_resource type="Texture2D" path="res://assets/mapa/mapa-campamento-base.webp" id="34"]
-[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_alas.svg" id="35"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e2_reto.tres" id="12"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e3_facil.tres" id="13"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p3_e3_reto.tres" id="14"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e1.tres" id="15"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e2.tres" id="16"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p4_e3.tres" id="17"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e1.tres" id="18"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e2.tres" id="19"]
+[ext_resource type="Resource" path="res://data/expedicion/nivel_1/n1_p5_e3.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/mapa/mapa-campamento-base.webp" id="21"]
+[ext_resource type="Texture2D" path="res://assets/theme/icons/clue_alas.svg" id="22"]
 
-[sub_resource type="Resource" id="Facil_1"]
+[sub_resource type="Resource" id="Punto_1"]
 script = ExtResource("2")
 exercises = Array[ExtResource("3")]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
 
-[sub_resource type="Resource" id="Facil_2"]
+[sub_resource type="Resource" id="Punto_2"]
 script = ExtResource("2")
 exercises = Array[ExtResource("3")]([ExtResource("7"), ExtResource("8"), ExtResource("9")])
 
-[sub_resource type="Resource" id="Facil_3"]
+[sub_resource type="Resource" id="Punto_3_facil"]
 script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("10"), ExtResource("11"), ExtResource("12")])
+exercises = Array[ExtResource("3")]([ExtResource("10"), ExtResource("11"), ExtResource("13")])
 
-[sub_resource type="Resource" id="Facil_4"]
+[sub_resource type="Resource" id="Punto_3_reto"]
 script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("13"), ExtResource("14"), ExtResource("15")])
+exercises = Array[ExtResource("3")]([ExtResource("10"), ExtResource("12"), ExtResource("14")])
 
-[sub_resource type="Resource" id="Facil_5"]
+[sub_resource type="Resource" id="Punto_4"]
 script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("16"), ExtResource("17"), ExtResource("18")])
+exercises = Array[ExtResource("3")]([ExtResource("15"), ExtResource("16"), ExtResource("17")])
 
-[sub_resource type="Resource" id="Dificil_1"]
+[sub_resource type="Resource" id="Punto_5"]
 script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("19"), ExtResource("20"), ExtResource("21")])
-
-[sub_resource type="Resource" id="Dificil_2"]
-script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("22"), ExtResource("23"), ExtResource("24")])
-
-[sub_resource type="Resource" id="Dificil_3"]
-script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("25"), ExtResource("26"), ExtResource("27")])
-
-[sub_resource type="Resource" id="Dificil_4"]
-script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("28"), ExtResource("29"), ExtResource("30")])
-
-[sub_resource type="Resource" id="Dificil_5"]
-script = ExtResource("2")
-exercises = Array[ExtResource("3")]([ExtResource("31"), ExtResource("32"), ExtResource("33")])
+exercises = Array[ExtResource("3")]([ExtResource("18"), ExtResource("19"), ExtResource("20")])
 
 [resource]
 script = ExtResource("1")
@@ -82,9 +53,9 @@ id = &"campamento_base"
 number = 1
 title = "El Campamento Base"
 theme = "Reverencia"
-points = Array[ExtResource("2")]([SubResource("Facil_1"), SubResource("Facil_2"), SubResource("Facil_3"), SubResource("Facil_4"), SubResource("Facil_5")])
-senior_points = Array[ExtResource("2")]([SubResource("Dificil_1"), SubResource("Dificil_2"), SubResource("Dificil_3"), SubResource("Dificil_4"), SubResource("Dificil_5")])
-background = ExtResource("34")
-point_positions = PackedVector2Array(0.54, 0.89, 0.59, 0.68, 0.26, 0.57, 0.75, 0.39, 0.34, 0.23)
+points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_facil"), SubResource("Punto_4"), SubResource("Punto_5")])
+senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3_reto"), SubResource("Punto_4"), SubResource("Punto_5")])
+background = ExtResource("21")
+point_positions = PackedVector2Array(0.58, 0.9, 0.42, 0.7, 0.45, 0.5, 0.77, 0.39, 0.3, 0.23)
 seal_name = "Reverencia"
-seal_icon = ExtResource("35")
+seal_icon = ExtResource("22")

@@ -83,7 +83,7 @@ func set_centered(is_centered: bool) -> void:
 	_text_label.horizontal_alignment = alignment
 
 
-## Añade un control debajo de la fila (avance de puntos, colección).
+## Añade un control debajo de la fila (avance de desafíos, colección).
 func add_body(control: Control, after_texts: bool = true) -> void:
 	_layout.add_child(control)
 	if not after_texts:
@@ -111,7 +111,7 @@ func set_look(look: Look) -> void:
 	box.set_content_margin_all(20)
 	box.content_margin_top = 16
 	box.content_margin_bottom = 18
-	box.shadow_color = Color(0.72, 0.58, 0.38, 0.29)
+	box.shadow_color = Color(colors.edge, 0.45)
 	box.shadow_size = 1
 	box.shadow_offset = Vector2(0, 5)
 	add_theme_stylebox_override(&"panel", box)
@@ -141,3 +141,4 @@ static func _make_label(font: Font, font_size: int) -> Label:
 	label.add_theme_font_size_override(&"font_size", font_size)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
+

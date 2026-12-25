@@ -1,41 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/trivia/scene_search/scene_target.gd" id="1_target"]
-[ext_resource type="Script" path="res://scenes/ui/state_badge.gd" id="2_badge"]
-[ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="3_baloo700"]
 
 [node name="SceneTarget" type="Button"]
 focus_mode = 0
 script = ExtResource("1_target")
-
-[node name="Badge" type="Control" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 52.0
-offset_bottom = 52.0
-mouse_filter = 2
-script = ExtResource("2_badge")
-outlined = true
-
-[node name="Tag" type="PanelContainer" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = 6.0
-grow_horizontal = 2
-mouse_filter = 2
-
-[node name="StatusText" type="Label" parent="Tag"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_baloo700")
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1

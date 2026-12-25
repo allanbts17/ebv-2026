@@ -19,7 +19,7 @@ var _message_text: Label
 var _listen_button: FooterAction
 
 
-func show_message(expedition: ExpeditionData, difficulty: StringName) -> void:
+func show_message(expedition: ExpeditionData) -> void:
 	_set_heading("Expedición final", "¡Carta abierta!", "Volver al mapa")
 	_content.add_theme_constant_override(&"separation", 18)
 	_seals = HBoxContainer.new()
@@ -32,7 +32,7 @@ func show_message(expedition: ExpeditionData, difficulty: StringName) -> void:
 		badge.show_seal(level)
 		_seals.add_child(badge)
 	_content.add_child(_seals)
-	_card = _make_message_card(expedition.letter.message_title, expedition.letter.get_message_for(difficulty))
+	_card = _make_message_card(expedition.letter.message_title, expedition.letter.message)
 	_content.add_child(_card)
 	_set_actions("Mi cuaderno", "¡Terminar!")
 

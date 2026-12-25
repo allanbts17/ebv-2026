@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52"><!-- Botón de ícono de los prototipos (.icon-btn): crema con borde y relieve. --><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#FFF9E9"/><stop offset="1" stop-color="#F5DFB9"/></linearGradient></defs><rect x="1" y="4" width="46" height="47" rx="14" fill="#9E7546"/><rect x="1" y="1" width="46" height="46" rx="14" fill="url(#g)" stroke="#B78B52" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52">
+<rect x="1" y="5" width="46" height="46" rx="14" fill="#A77A42"/>
+<rect x="1" y="1" width="46" height="46" rx="14" fill="#FFF7E3" stroke="#B78B52" stroke-width="2"/>
+<path d="M3 29Q3 45 16 45H32Q45 45 45 29V34Q45 46 32 46H16Q3 46 3 34Z" fill="#EAD2A6"/>
+<path d="M7 15Q7 7 16 7H32Q41 7 41 15" fill="none" stroke="#FFFEF5" stroke-width="2" stroke-linecap="round"/>
+</svg>

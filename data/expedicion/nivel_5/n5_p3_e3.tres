@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BubbleExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/bubble_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Dios siempre provee", "Buscarlo cada día", "Agradecer la comida", "Compartir con otros", "Descansar en sábado")
+bad_items = PackedStringArray("Desperdiciar comida", "Vivir sin orar", "Guardar rencor", "Quejarse siempre")
+target_count = 4
+speed = 165.0
+prompt = "Revienta 4 burbujas con enseñanzas verdaderas que nos deja el maná."
+hint = "Toca las enseñanzas de confianza diaria, gratitud y generosidad."
+explanation = "¡Muy bien! Dios nos da lo necesario cada día para que vivamos agradecidos y compartamos con otros."

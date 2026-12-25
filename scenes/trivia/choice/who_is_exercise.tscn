@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/trivia/choice/who_is_exercise.gd" id="1_who"]
+[ext_resource type="Script" path="res://scenes/trivia/choice/card_scatter.gd" id="2_scatter"]
+
+[node name="WhoIsExercise" type="MarginContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_who")
+
+[node name="Cards" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_scatter")

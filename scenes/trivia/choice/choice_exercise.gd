@@ -1,10 +1,10 @@
 class_name ChoiceExerciseView
 extends TriviaExerciseView
-## «Escoge la mejor opción» y «¿Quién o qué es?»: muestra las tarjetas y comprueba la elección al tocar.
-## Con texto, las tarjetas van en columna con su letra (A, B, C); con dibujos o retratos, en una
+## «Escoge la mejor opción»: muestra las tarjetas y comprueba la elección al tocar.
+## Con texto, las tarjetas van en columna con su letra (A, B, C); con dibujos, en una
 ## fila. Tras un error, la marca se quita al tocar otra tarjeta.
-## La extienden «Completa la frase» (FillBlankExerciseView) y «¿Qué harías tú?»
-## (WhatWouldYouDoExerciseView). La escena debe tener el nodo único %Cards.
+## La extienden «¿Quién o qué es?» (WhoIsExerciseView), «Completa la frase» (FillBlankExerciseView) y
+## «¿Qué harías tú?» (WhatWouldYouDoExerciseView). La escena debe tener el nodo único %Cards.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const LETTERS := "ABCDEF"
@@ -16,14 +16,15 @@ const CAPTION_SIZE := 27
 var _data: ChoiceExerciseData
 var _cards: Array[ChoiceCard] = []
 
-@onready var _card_box: BoxContainer = %Cards
+@onready var _card_box: Control = %Cards
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as ChoiceExerciseData
 	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	_remove_cards()
-	_card_box.vertical = not _uses_row()
+	if _card_box is BoxContainer:
+		(_card_box as BoxContainer).vertical = not _uses_row()
 	for option_index in _data.options.size():
 		_add_card(option_index)
 
@@ -45,8 +46,6 @@ func reveal_help() -> void:
 
 
 func get_intro_message() -> String:
-	if _data is WhoIsExerciseData:
-		return "Toca la imagen que corresponde a la descripción."
 	if _data.has_images():
 		return "Toca el dibujo con la mejor respuesta."
 	return "Elige la mejor respuesta."
@@ -88,12 +87,17 @@ func _add_card(option_index: int) -> void:
 	var card := CARD_SCENE.instantiate() as ChoiceCard
 	_card_box.add_child(card)
 	card.setup(_data.options[option_index], _data.get_option_image(option_index), _letter_for(option_index))
-	if _card_min_height() > 0.0:
-		card.custom_minimum_size.y = _card_min_height()
 	card.set_text_size(_text_size())
-	card.fit_height_to_content()
+	_prepare_card(card)
 	card.pressed.connect(_on_card_pressed.bind(option_index))
 	_cards.append(card)
+
+
+## Tamaño de la tarjeta recién creada.
+func _prepare_card(card: ChoiceCard) -> void:
+	if _card_min_height() > 0.0:
+		card.custom_minimum_size.y = _card_min_height()
+	card.fit_height_to_content()
 
 
 func _remove_cards() -> void:

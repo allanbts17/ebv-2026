@@ -14,6 +14,7 @@ func _run() -> void:
 	await _walk_keyboard()
 	await _walk_voice()
 	await _walk_expressions()
+	await _walk_modular_face_and_lipsync()
 	await _walk_layouts()
 	_run_finished = true
 
@@ -24,8 +25,8 @@ func _walk_typing_and_advance() -> void:
 	await _wait(0.35)
 	var partial := _overlay.get_text_label().visible_characters
 	_check(partial > 0 and partial < _overlay.get_text_label().get_total_character_count(), "se escribe poco a poco")
-	_check(_overlay.get_speaker_name() == "Emma" and _overlay.get_speaker_portrait().is_active()
-		and not _overlay.get_listener_portrait().is_active() and _overlay.get_listener_portrait().visible, "habla Emma y Lucca escucha")
+	_check(_overlay.get_speaker_name() == "Sofía" and _overlay.get_speaker_portrait().is_active()
+		and not _overlay.get_listener_portrait().is_active() and _overlay.get_listener_portrait().visible, "habla Sofía y Mateo escucha")
 	await _check_line("mientras se escribe")
 	var height := _overlay.get_box().size.y
 	await _screenshot("dialogo_01_escribiendo")
@@ -33,7 +34,7 @@ func _walk_typing_and_advance() -> void:
 	_check(not _overlay.is_typing() and _overlay.get_line_index() == 0, "el primer toque completa el texto")
 	_check(is_equal_approx(_overlay.get_box().size.y, height) and height < 480.0, "la ventana mide lo mismo mientras se escribe y al completarse (%d)" % height)
 	await _tap()
-	_check(_overlay.get_line_index() == 1 and _overlay.get_speaker_name() == "Lucca", "el siguiente pasa a Lucca")
+	_check(_overlay.get_line_index() == 1 and _overlay.get_speaker_name() == "Mateo", "el siguiente pasa a Mateo")
 	_check(_overlay.get_next_button().text == DialogueOverlay.NEXT_TEXT, "el botón dice «Siguiente»")
 	await _tap()
 	await _ready_for_tap()
@@ -121,9 +122,9 @@ func _walk_voice() -> void:
 
 
 func _walk_expressions() -> void:
-	var emma := _scene(&"intro_juego").lines[0].speaker
-	_check(emma.get_portrait(&"no_dibujada") == emma.default_portrait, "sin dibujo de la expresión se usa la figura base")
-	var actor := emma.duplicate() as DialogueCharacter
+	var sofia := _scene(&"intro_juego").lines[0].speaker
+	_check(sofia.get_portrait(&"no_dibujada") == sofia.default_portrait, "sin dibujo de la expresión se usa la figura base")
+	var actor := sofia.duplicate() as DialogueCharacter
 	var drawing := GradientTexture2D.new()
 	drawing.width = 200
 	drawing.height = 200
@@ -148,16 +149,41 @@ func _walk_expressions() -> void:
 	_overlay.stop()
 
 
+func _walk_modular_face_and_lipsync() -> void:
+	_lab.open_scene(_scene(&"n3_inicio"))
+	var mateo_rig := _overlay.get_speaker_portrait().get_rig()
+	_check(mateo_rig != null and mateo_rig.has_modular_face(), "Mateo tiene rostro modular en diálogo")
+	_check(mateo_rig != null and mateo_rig.get_expression() == &"cansancio", "Mateo adopta la expresión cansancio del guion")
+	await _tap()
+	await _tap()
+	var sofia_rig := _overlay.get_speaker_portrait().get_rig()
+	_check(sofia_rig != null and sofia_rig.has_modular_face(), "Sofía tiene rostro modular en diálogo")
+	_check(sofia_rig != null and sofia_rig.get_expression() == &"alegre", "Sofía adopta la expresión alegre del guion")
+	var lipsync := VoiceLipSync.new()
+	_check(lipsync.update_from_db(-60.0, 0.1) == 0, "lipsync mantiene boca cerrada en silencio")
+	_check(lipsync.update_from_db(-8.0, 0.2) == 3, "lipsync abre la boca al máximo con voz fuerte")
+	_check(lipsync.sample_from_bus(0.016, false) == -1, "lipsync vuelve a reposo cuando deja de hablar")
+	lipsync.set_clip("intro_juego_01_sofia")
+	_check(lipsync.has_viseme_cues(), "lipsync carga los visemas precalculados de Sofía")
+	var seen_o := false
+	for step in 80:
+		if lipsync.sample(0.05, true, step * 0.05) == 4:
+			seen_o = true
+			break
+	_check(seen_o, "el modo caricatura usa el visema O en el diálogo de Sofía")
+	_overlay.stop()
+
+
 func _walk_layouts() -> void:
 	for layout: Layout in [Layout.ABOVE_BOX, Layout.FLOATING_SIDE, Layout.INSIDE_LEFT_RIGHT]:
 		_lab.set_portrait_layout(layout)
 		_lab.open_scene(_scene(&"n1_inicio"))
 		await _tap()
-		await _check_line("disposición %d, Lucca" % layout)
+		await _check_line("disposición %d, Mateo" % layout)
 		await _screenshot("dialogo_02_disposicion_%d_a" % layout)
 		await _tap()
 		await _tap()
-		await _check_line("disposición %d, Emma" % layout)
+		await _check_line("disposición %d, Sofía" % layout)
 		_check(_overlay.get_listener_portrait().visible == (layout == Layout.ABOVE_BOX) or layout == Layout.INSIDE_LEFT_RIGHT,
 			"disposición %d: muestra a quien corresponde" % layout)
 		await _screenshot("dialogo_02_disposicion_%d_b" % layout)

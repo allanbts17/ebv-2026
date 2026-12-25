@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpotDifferenceExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/spot_difference_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_angel_original.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/diferencias/dif_angel_dificil_5.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+original_image = ExtResource("2")
+scene_image = ExtResource("3")
+target_names = PackedStringArray("Viento junto a las nubes", "Listón a la espalda", "Cuello de la túnica", "Franjas de las mangas", "Anillos de la trompeta")
+target_areas = Array[Rect2]([Rect2(0, 0.2905093, 0.3038194, 0.2106481), Rect2(0.0677083, 0.5104167, 0.4383681, 0.1678241), Rect2(0.4644097, 0.3333333, 0.1128472, 0.15625), Rect2(0.5338542, 0.4456019, 0.1822917, 0.2083333), Rect2(0.7595486, 0.3993056, 0.0651042, 0.1041667)])
+prompt = "Observa con atención y toca las diferencias en la ilustración del ángel que adora a Dios."
+hint = "Revisa con calma la túnica del ángel, su trompeta y lo que hay detrás de él."
+explanation = "¡Buen ojo de explorador! En el cielo los ángeles adoran a Dios diciendo: «¡Santo, Santo, Santo!» (Isaías 6:3)."

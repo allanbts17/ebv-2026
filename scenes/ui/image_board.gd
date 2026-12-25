@@ -8,6 +8,12 @@ extends Container
 const META_ANCHOR := &"board_anchor"
 const META_PIVOT := &"board_pivot"
 const META_WIDTH := &"board_width"
+const SOFIA: Texture2D = preload("res://assets/personajes/sofia/base.webp")
+const MATEO: Texture2D = preload("res://assets/personajes/mateo/base.webp")
+const FRAME_COLOR := Color("c49b5c")
+
+@export var map_frame: bool = false
+@export var show_guides: bool = false
 
 @export var texture: Texture2D:
 	set(value):
@@ -48,7 +54,18 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	if texture != null:
-		draw_texture_rect(texture, get_shown_rect(), false)
+		var shown := get_shown_rect()
+		if map_frame:
+			draw_rect(shown.grow(3.0).intersection(Rect2(Vector2.ZERO, size)), FRAME_COLOR)
+		draw_texture_rect(texture, shown, false)
+		if map_frame:
+			draw_rect(shown, FRAME_COLOR, false, 2.0, true)
+		if show_guides:
+			var guides := get_guide_rects()
+			for index in guides.size():
+				var area: Rect2 = guides[index]
+				if area.has_area():
+					draw_texture_rect(SOFIA if index == 0 else MATEO, area, false)
 
 
 func _layout_children() -> void:
@@ -57,10 +74,52 @@ func _layout_children() -> void:
 		var child := node as Control
 		if child == null or not child.visible or not child.has_meta(META_ANCHOR):
 			continue
-		var child_size := child.get_combined_minimum_size()
-		var width_fraction: float = child.get_meta(META_WIDTH, 0.0)
-		if width_fraction > 0.0:
-			child_size.x = maxf(child_size.x, shown.size.x * width_fraction)
-		var anchor_point := ImageFitting.fraction_to_point(child.get_meta(META_ANCHOR), shown)
-		var pivot: Vector2 = child.get_meta(META_PIVOT, Vector2(0.5, 0.5))
-		fit_child_in_rect(child, Rect2(anchor_point - child_size * pivot, child_size))
+		fit_child_in_rect(child, _anchored_rect(child, shown))
+	queue_redraw()
+
+
+func _anchored_rect(child: Control, shown: Rect2) -> Rect2:
+	var child_size := child.get_combined_minimum_size()
+	var width_fraction: float = child.get_meta(META_WIDTH, 0.0)
+	if width_fraction > 0.0:
+		child_size.x = maxf(child_size.x, shown.size.x * width_fraction)
+	var anchor_point := ImageFitting.fraction_to_point(child.get_meta(META_ANCHOR), shown)
+	var pivot: Vector2 = child.get_meta(META_PIVOT, Vector2(0.5, 0.5))
+	return Rect2(anchor_point - child_size * pivot, child_size)
+
+
+## Guías puramente decorativos: nunca ocupan una zona de toque. En un tablero
+## estrecho se reducen o se omiten; se conserva exactamente la geometría del mapa.
+func get_guide_rects() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	var shown := get_shown_rect()
+	var bounds := Rect2(Vector2.ZERO, size).grow(-8.0)
+	var occupied: Array[Rect2] = []
+	for node in get_children():
+		var child := node as Control
+		if child != null and child.visible and child.has_meta(META_ANCHOR):
+			occupied.append(_anchored_rect(child, shown).grow(8.0))
+	for index in 2:
+		var portrait: Texture2D = SOFIA if index == 0 else MATEO
+		var area := Rect2()
+		for factor: float in [1.0, 0.85, 0.70]:
+			var height := minf(shown.size.y * 0.25, 270.0) * factor
+			if height < 100.0 or not bounds.has_area():
+				continue
+			var width := height * portrait.get_width() / portrait.get_height()
+			var x := bounds.position.x if index == 0 else bounds.end.x - width
+			var candidate := Rect2(x, minf(shown.end.y, bounds.end.y) - height, width, height)
+			if not bounds.encloses(candidate):
+				continue
+			var blocked := false
+			for hitbox in occupied:
+				if hitbox.intersects(candidate):
+					blocked = true
+					break
+			if not blocked:
+				area = candidate
+				occupied.append(area.grow(8.0))
+				break
+		result.append(area)
+	return result
+

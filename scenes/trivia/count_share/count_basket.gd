@@ -11,9 +11,9 @@ enum State { NORMAL, CORRECT, WRONG, HINTED }
 
 const STATE_LOOKS := {
 	State.NORMAL: {"colors": {}, "status": ""},
-	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "bien"},
-	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "revisa"},
-	State.HINTED: {"colors": TriviaPalette.HELP, "status": "aquí"},
+	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": ""},
+	State.WRONG: {"colors": TriviaPalette.ERROR, "status": ""},
+	State.HINTED: {"colors": TriviaPalette.HELP, "status": ""},
 }
 const PANEL_MARGIN := 16.0
 const SCENE_STYLE := &"ScenePanel"

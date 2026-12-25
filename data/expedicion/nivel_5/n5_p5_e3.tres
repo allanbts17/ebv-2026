@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="SceneBuildExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/scene_build_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/base_arca_abierta.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_candelabro.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_tablas_juntas.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_vara_florecida.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/trivias/arma/pieza_vasija_mana_llena.png" id="6"]
+
+[sub_resource type="AtlasTexture" id="Recorte_1"]
+atlas = ExtResource("2")
+region = Rect2(0, 69, 1152, 605)
+
+[sub_resource type="AtlasTexture" id="Recorte_2"]
+atlas = ExtResource("3")
+region = Rect2(78, 52, 356, 420)
+
+[sub_resource type="AtlasTexture" id="Recorte_3"]
+atlas = ExtResource("4")
+region = Rect2(45, 57, 422, 399)
+
+[sub_resource type="AtlasTexture" id="Recorte_4"]
+atlas = ExtResource("5")
+region = Rect2(41, 39, 430, 435)
+
+[sub_resource type="AtlasTexture" id="Recorte_5"]
+atlas = ExtResource("6")
+region = Rect2(90, 78, 332, 370)
+
+[resource]
+script = ExtResource("1")
+base_image = SubResource("Recorte_1")
+piece_names = PackedStringArray("Candelabro", "Tablas de la Ley", "Vara de Aarón", "Vasija de maná")
+piece_images = Array[Texture2D]([SubResource("Recorte_2"), SubResource("Recorte_3"), SubResource("Recorte_4"), SubResource("Recorte_5")])
+piece_kinds = PackedStringArray("candelabro", "tablas_de_la_ley", "vara_de_aarón", "vasija_de_maná")
+slot_areas = Array[Rect2]([Rect2(0.29, 0.2714, 0.13, 0.3057), Rect2(0.43, 0.1714, 0.2, 0.2857), Rect2(0.63, 0.0714, 0.16, 0.3043)])
+slot_kinds = PackedStringArray("vasija_de_maná", "tablas_de_la_ley", "vara_de_aarón")
+prompt = "Completa el interior del Arca del Pacto colocando los 3 tesoros sagrados (Tablas de la Ley, Vara florecida y Vasija de Maná) y deja fuera el distractor."
+hint = "Dentro del cofre sagrado solo se guardaban las Tablas, la Vara de Aarón y la Vasija de Maná."
+explanation = "¡Misión cumplida, Explorador! Reuniste los 5 Sellos de Valor en tu cuaderno. ¡Es hora de abrir la Carta Sellada y descubrir el mensaje final!"

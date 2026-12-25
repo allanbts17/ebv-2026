@@ -56,7 +56,7 @@ func set_state(new_state: State, stamp_text: String = "") -> void:
 		_stamp.position = (size - _stamp.size) / 2.0
 		_stamp.rotation = STAMP_ANGLE
 		_stamp.scale = Vector2.ONE * 1.7
-		_stamp.create_tween().tween_property(_stamp, "scale", Vector2.ONE, 0.18).set_ease(Tween.EASE_IN)
+		_stamp.create_tween().tween_property(_stamp, "scale", Vector2.ONE, 0.1).set_ease(Tween.EASE_IN)
 	queue_redraw()
 
 

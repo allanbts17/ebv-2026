@@ -2,7 +2,7 @@ class_name PairingExerciseView
 extends TriviaExerciseView
 ## «Pareo» (GDD §5): el niño toca una tarjeta de cada grupo. Cada combinación se comprueba al
 ## formarla: las parejas correctas quedan unidas y una equivocada cuenta como error, se suelta en
-## el acto y queda marcada hasta el siguiente toque. El ejercicio se resuelve al unir todas.
+## el acto y queda marcada hasta el siguiente toque. El reto se resuelve al unir todas.
 
 const ITEM_SCENE: PackedScene = preload("res://scenes/trivia/pairing/pairing_item.tscn")
 ## Con algún texto más largo que esto, todas las tarjetas usan la letra pequeña.

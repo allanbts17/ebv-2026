@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Orar en silencio", "Escuchar la Biblia", "Cuidar el templo", "Cantar con amor", "Mirar a Jesús")
+bad_items = PackedStringArray("Jugar celular", "Gritar en culto", "Cuchichear", "Correr adentro", "Reír en oración")
+target_count = 5
+speed = 165.0
+prompt = "¡Desafío «Mirar al Centro»! Atrapa 5 actitudes de reverencia y esquiva las distracciones."
+hint = "Atrapa las actitudes tranquilas y respetuosas; si atrapas una distracción pierdes un acierto."
+explanation = "¡Excelente concentración! La reverencia no es solo callar afuera, sino enfocar el corazón en Dios."

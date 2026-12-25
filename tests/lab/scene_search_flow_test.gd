@@ -20,7 +20,6 @@ func _run() -> void:
 	_check(_view() != null and _round().get_title() == "Encuentra en la escena", "abre «Encuentra en la escena» desde el catálogo")
 	_check(_progress() == "0 de 2 encontrados", "muestra el contador en 0")
 	_check(_targets().size() == 2 and _all_targets_in(S.HIDDEN), "los objetivos empiezan sin marca")
-	_check(not _tag(_target(0)).visible, "una zona sin encontrar no muestra etiqueta")
 	_check_image_fit()
 	_check_targets_over_image()
 	await _screenshot("encuentra_01_inicio")
@@ -54,6 +53,14 @@ func _check_image_fit() -> void:
 	_check(shown.get_center().distance_to(stage / 2.0) < 1.0, "la ilustración queda centrada en el escenario")
 
 
+## Solo un óvalo ajustado al objetivo: ni texto ni símbolos encima de la ilustración.
+func _check_clean_mark(marker: SceneTarget, what: String) -> void:
+	_check(marker.get_child_count() == 0, "%s se marca sin texto ni símbolos" % what)
+	var oval := marker.get_oval_rect()
+	_check(oval.size.is_equal_approx(marker._own_area.size * SceneTarget.OVAL_SCALE)
+			and (marker.position + oval.get_center()).distance_to(marker._own_area.get_center()) < 1.0, "%s lleva un óvalo ajustado" % what)
+
+
 func _check_targets_over_image() -> void:
 	var shown := _view().get_shown_image_rect()
 	var aligned := true
@@ -66,9 +73,9 @@ func _check_targets_over_image() -> void:
 func _walk_find_and_repeat() -> void:
 	await _click(_target(0))
 	_check(_target(0).state == S.FOUND, "tocar un objetivo lo marca como encontrado")
-	_check(_tag(_target(0)).visible and _label_in(_target(0)) == "Hallazgo: lámpara", "el objetivo encontrado muestra su nombre")
+	_check_clean_mark(_target(0), "el objetivo encontrado")
 	_check(_progress() == "1 de 2 encontrados", "el contador avanza")
-	_check(not _round().is_solved() and _feedback_state() == TriviaFeedback.State.NEUTRAL, "un objetivo encontrado no termina el ejercicio")
+	_check(not _round().is_solved() and _feedback_state() == TriviaFeedback.State.NEUTRAL, "un objetivo encontrado no termina el reto")
 	await _click(_target(0))
 	_check(_progress() == "1 de 2 encontrados" and _help().disabled, "volver a tocar uno encontrado conserva el progreso")
 	await _screenshot("encuentra_02_uno_encontrado")
@@ -83,7 +90,8 @@ func _walk_miss() -> void:
 	await _click_at(_image_point(EMPTY_SKY))
 	_check(_feedback_state() == TriviaFeedback.State.WRONG and _feedback().get_message().contains(_sample(LANTERN_SAMPLE).hint),
 			"tocar otra parte de la imagen muestra la pista")
-	_check(_miss_mark().visible and _label_in(_miss_mark()) == "Aquí no", "marca dónde se tocó")
+	_check(_miss_mark().visible, "marca dónde se tocó")
+	_check_clean_mark(_miss_mark(), "el error")
 	_check(_miss_mark().get_global_rect().has_point(_image_point(EMPTY_SKY)), "la marca queda donde se tocó")
 	_check(_target(0).state == S.FOUND and _progress() == "1 de 2 encontrados", "el error no borra lo encontrado")
 	_check(_help().disabled, "no ofrece ayuda tras un solo error")
@@ -96,7 +104,7 @@ func _walk_retry_and_help() -> void:
 	_check(_miss_mark().get_global_rect().has_point(_image_point(EMPTY_SAND)), "el segundo error mueve la marca")
 	_check(not _help().disabled, "ofrece ayuda tras dos errores")
 	await _press_help()
-	_check(_target(1).state == S.HINTED and _label_in(_target(1)) == "Toca aquí", "la ayuda señala el siguiente objetivo")
+	_check(_target(1).state == S.HINTED, "la ayuda señala el siguiente objetivo")
 	_check(not _miss_mark().visible, "la ayuda quita la marca de error")
 	await _screenshot("encuentra_04_ayuda")
 	await _click(_target(1))
@@ -109,7 +117,7 @@ func _walk_retry_and_help() -> void:
 	_check(not _miss_mark().visible and _feedback().get_message() == _sample(LANTERN_SAMPLE).explanation, "tras acertar, la imagen ignora los toques")
 
 
-## Tras un error, el siguiente toque en un objetivo quita la marca «Aquí no».
+## Tras un error, el siguiente toque en un objetivo quita la marca roja.
 func _walk_miss_then_target() -> void:
 	await _click(_restart_button())
 	await _click_at(_image_point(EMPTY_SKY))
@@ -136,7 +144,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 ## Objetivos muy pequeños en una imagen vertical: zonas cómodas y diseño con el panel de error.
@@ -158,7 +166,7 @@ func _walk_small_targets_layout() -> void:
 	var mark_center := _miss_mark().get_global_rect().get_center()
 	_check(mark_center.distance_to(_image_point(Vector2(0.85, 0.08))) < 1.0, "la marca de error sigue el cambio de tamaño de la imagen")
 	await _screenshot("encuentra_06_vertical_error")
-	await _click(_back())
+	await _leave()
 
 
 ## Ilustración aprobada del Arca con los dos querubines como objetivos (datos de prueba).
@@ -172,9 +180,9 @@ func _walk_arca_sample() -> void:
 	_check(_feedback_state() == TriviaFeedback.State.WRONG, "tocar la caja del Arca no es un querubín")
 	await _click(_target(0))
 	await _click(_target(1))
-	_check(_round().is_solved() and _label_in(_target(1)) == "Hallazgo: Querubín derecho", "encuentra los dos querubines")
+	_check(_round().is_solved(), "encuentra los dos querubines")
 	await _screenshot("encuentra_08_arca")
-	await _click(_back())
+	await _leave()
 
 
 func _check_data_and_helpers() -> void:
@@ -265,11 +273,3 @@ func _all_targets_in(state: SceneTarget.State) -> bool:
 		if target.state != state:
 			return false
 	return true
-
-
-func _tag(marker: SceneTarget) -> Control:
-	return marker.find_child("Tag", true, false) as Control
-
-
-func _label_in(marker: SceneTarget) -> String:
-	return (marker.find_child("StatusText", true, false) as Label).text

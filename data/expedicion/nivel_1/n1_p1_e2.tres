@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CombinationLockExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/combination_lock_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheels = Array[PackedStringArray]([PackedStringArray("El Atrio", "El Lugar Santo", "El Desierto"), PackedStringArray("El Atrio", "El Lugar Santo", "La Entrada"), PackedStringArray("El Altar", "El Lavacro", "El Lugar Santísimo")])
+solution_indices = PackedInt32Array(0, 1, 2)
+prompt = "Alinea las 3 ruedas en orden para abrir el recorrido del Santuario desde afuera hasta adentro."
+hint = "Primero se entra por el patio abierto (Atrio) y al final está el lugar detrás de la gran cortina."
+explanation = "¡Candado abierto! Cada parte del Santuario mostraba cómo Dios nos limpia y nos acerca a Su presencia."

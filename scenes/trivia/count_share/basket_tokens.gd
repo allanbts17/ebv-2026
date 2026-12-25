@@ -12,8 +12,8 @@ const SMALL_TOKEN_SIZE := Vector2(24, 21)
 const FILL := Color("fff8de")
 const EDGE := Color("cc9d55")
 const SHADOW := Color("af7c3e")
-## Proporción del dibujo de la canasta (viewBox 120×88 de canasta-prueba.svg).
-const ART_ASPECT := 120.0 / 88.0
+## Proporción del PNG definitivo (720 × 540), compartido con Atrapa en la canasta.
+const ART_ASPECT := 720.0 / 540.0
 ## Zona de las fichas en fracciones del dibujo: la boca de la canasta, un poco por encima.
 const AREA := Rect2(0.2, 0.24, 0.6, 0.36)
 

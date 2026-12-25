@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LanternSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/lantern_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_monte_sinai.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Nube espesa", "Fuego", "Barrera")
+target_areas = Array[Rect2]([Rect2(0.04, 0.015, 0.92, 0.15), Rect2(0.39, 0.17, 0.23, 0.23), Rect2(0.01, 0.75, 0.98, 0.10)])
+light_radius = 0.18
+prompt = "Entre la nube oscura del Monte Sinaí, mueve la luz para alumbrar y tocar: la nube espesa, el fuego y la barrera al pie del monte."
+hint = "Explora desde la cumbre del monte hasta la base donde esperaba el pueblo."
+explanation = "¡Excelente exploración! Todo el monte reveló la santidad y grandeza del Legislador del universo."

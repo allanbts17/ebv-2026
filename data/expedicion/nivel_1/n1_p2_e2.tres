@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_tunica_lino.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_cinturon_lino.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mitra.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+first_texts = PackedStringArray("Túnica blanca", "Cinturón de lino", "Mitra blanca")
+second_texts = PackedStringArray("Bondad y humildad", "Firmeza y obediencia", "Pensamientos puros")
+first_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Voltea las cartas y une cada prenda sencilla de Aarón con su significado espiritual."
+hint = "La túnica blanca refleja humildad, el cinturón firmeza y la mitra pureza mental."
+explanation = "¡Gran memoria! Aarón entraba con ropas sencillas porque representaba a Jesús, nuestro verdadero Sumo Sacerdote."

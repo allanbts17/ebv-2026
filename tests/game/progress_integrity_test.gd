@@ -37,11 +37,11 @@ func _check_corrupt_progress() -> void:
 		file.close()
 		var loaded := store.load_progress(REAL_EXPEDITION.levels)
 		_check(loaded.difficulty == difficulty, "%s: conserva la dificultad" % difficulty)
-		_check(loaded.is_point_completed(level, 0), "%s: conserva el punto anterior válido" % difficulty)
+		_check(loaded.is_point_completed(level, 0), "%s: conserva el desafío anterior válido" % difficulty)
 		_check(loaded.get_start_exercise(level, 1) == 0 and loaded.get_completed_exercises(level, 1) == 0,
 			"%s: done=999 no bloquea la reanudación" % difficulty)
 		_check(loaded.to_dict().size() == 1 and not loaded.is_point_unlocked(level, 2)
-			and not loaded.is_level_unlocked(REAL_EXPEDITION, 1), "%s: descarta puntos inválidos o fuera de secuencia" % difficulty)
+			and not loaded.is_level_unlocked(REAL_EXPEDITION, 1), "%s: descarta desafíos inválidos o fuera de secuencia" % difficulty)
 		_check(loaded.get_delivered_seals().is_empty() and not loaded.is_letter_opened(),
 			"%s: descarta sellos y carta no ganados" % difficulty)
 		_check(loaded.record_exercise(level, 1, 0), "%s: se puede continuar tras reparar" % difficulty)
@@ -92,15 +92,15 @@ func _walk_write_failure() -> void:
 	_game.show_level(0)
 	_game.open_point(0)
 	await _solve_and_continue()
-	_check(_saved().get_completed_exercises(_level(0), 0) == 1, "primer ejercicio persistido")
+	_check(_saved().get_completed_exercises(_level(0), 0) == 1, "primer reto persistido")
 	var saved_text := FileAccess.get_file_as_string(_store().path)
 	_block_save()
 	await _solve_and_continue()
 	_check(_dialog().is_open() and _dialog().get_title() == "No se pudo guardar", "H04: aviso explícito de guardado")
-	_game._show_pause()
+	_game._point_pause._show_pause()
 	_check(_dialog().get_title() == "No se pudo guardar", "la pausa no sustituye el aviso de guardado")
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT and _session().get_exercise_index() == 1
-		and _round().is_solved(), "H04: mantiene el ejercicio resuelto, sin avanzar")
+		and _round().is_solved(), "H04: mantiene el reto resuelto, sin avanzar")
 	_check(_game.get_progress().get_completed_exercises(_level(0), 0) == 1
 		and FileAccess.get_file_as_string(_store().path) == saved_text,
 		"H04: no cambia el progreso en memoria ni el archivo válido")
@@ -119,16 +119,16 @@ func _walk_exit_failure() -> void:
 	_block_save()
 	await _leave_point()
 	_check(_dialog().is_open() and _game.get_screen_kind() == GameFlow.Screen.POINT
-		and not _saved().is_point_completed(_level(0), 0), "salir con acierto sin guardar no completa el punto")
+		and not _saved().is_point_completed(_level(0), 0), "salir con acierto sin guardar no completa el desafío")
 	await _choose(1)
 	_check(not _dialog().is_open() and _round().is_solved(), "puede seguir en la misma ronda")
 	_unblock_save()
 	await _leave_point()
 	await _frames()
 	_check(_game.get_screen_kind() == GameFlow.Screen.POINT_DONE and _saved().is_point_completed(_level(0), 0),
-		"salida confirmada tras reparar completa y guarda el punto")
+		"salida confirmada tras reparar completa y guarda el desafío")
 	await _reopen_game()
-	_check(_game.get_progress().is_point_completed(_level(0), 0), "al reabrir se conserva el punto reparado")
+	_check(_game.get_progress().is_point_completed(_level(0), 0), "al reabrir se conserva el desafío reparado")
 
 
 func _walk_seal_failure() -> void:

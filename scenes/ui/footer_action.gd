@@ -1,6 +1,6 @@
 class_name FooterAction
 extends Button
-## Botón grande del pie de las pantallas de mapa y nivel: ícono opcional con insignia (candado),
+## Botón grande del pie de las pantallas de mapa y zona: ícono opcional con insignia (candado),
 ## título y una línea de detalle («Mi cuaderno · 0 de 5 sellos»). El fondo es una variación de
 ## botón del Theme; el color del texto sigue la regla de contraste de DESIGN.md §3.
 
@@ -17,6 +17,8 @@ const TITLE_FONT_DISPLAY: FontFile = preload("res://assets/ui/fonts/lilita-one-4
 const DETAIL_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const MIN_HEIGHT := 96.0
 const ICON_SIZE := Vector2(60, 60)
+const COMPACT_ICON_SIZE := Vector2(46, 46)
+const COMPACT_PADDING := 18.0
 const BADGE_SIZE := Vector2(30, 30)
 ## Relieve inferior del botón (margen inferior de su textura) y hundimiento al pulsar, como en
 ## los estilos del Theme.
@@ -26,6 +28,7 @@ const CONTENT_PADDING := 28.0
 
 var look: Look = Look.NEUTRAL
 
+var _padding: float = CONTENT_PADDING
 var _row: HBoxContainer
 var _icon_holder: Control
 var _icon_rect: TextureRect
@@ -102,6 +105,16 @@ func set_look(new_look: Look) -> void:
 		label.add_theme_color_override(&"font_color", TEXT_COLORS[look])
 
 
+## Ícono y letra más pequeños, para tres acciones en el mismo pie.
+func set_compact() -> void:
+	_padding = COMPACT_PADDING
+	_icon_holder.custom_minimum_size = COMPACT_ICON_SIZE
+	_row.add_theme_constant_override(&"separation", 6)
+	_title_label.add_theme_font_size_override(&"font_size", 22)
+	_detail_label.add_theme_font_size_override(&"font_size", 19)
+	_fit_to_content()
+
+
 func get_title() -> String:
 	return _title_label.text
 
@@ -117,7 +130,7 @@ func has_badge() -> bool:
 ## Button calcula su tamaño mínimo por su texto y no consulta `_get_minimum_size()`, así que
 ## el tamaño de la fila se copia al mínimo propio.
 func _fit_to_content() -> void:
-	var content := _row.get_combined_minimum_size() + Vector2(CONTENT_PADDING, FACE_BOTTOM)
+	var content := _row.get_combined_minimum_size() + Vector2(_padding, FACE_BOTTOM)
 	custom_minimum_size = Vector2(content.x, maxf(content.y, MIN_HEIGHT))
 
 

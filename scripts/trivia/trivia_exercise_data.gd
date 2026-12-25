@@ -1,13 +1,13 @@
 class_name TriviaExerciseData
 extends Resource
-## Datos comunes de cualquier ejercicio de trivia: consigna, pista y explicación del acierto.
+## Datos comunes de cualquier reto: consigna, pista y explicación del acierto.
 ## Cada formato añade su solución en una subclase.
 
 ## Registro único de formatos: solo los recursos con una vista registrada son jugables.
 ## Las escenas se cargan al pedirlas; las exportaciones incluyen todos los recursos del juego.
 const VIEW_SCENES := {
 	"choice_exercise_data.gd": "choice/choice_exercise.tscn",
-	"who_is_exercise_data.gd": "choice/choice_exercise.tscn",
+	"who_is_exercise_data.gd": "choice/who_is_exercise.tscn",
 	"fill_blank_exercise_data.gd": "fill_blank/fill_blank_exercise.tscn",
 	"what_would_you_do_exercise_data.gd": "what_would_you_do/what_would_you_do_exercise.tscn",
 	"pairing_exercise_data.gd": "pairing/pairing_exercise.tscn",
@@ -37,7 +37,7 @@ const VIEW_SCENES := {
 
 
 func get_format_name() -> String:
-	return "Ejercicio"
+	return "Reto"
 
 
 func is_valid() -> bool:

@@ -1,7 +1,7 @@
 class_name NotebookRow
 extends Button
 ## Un Sello de Valor en el cuaderno (recompensas.html, `.journal-row`): el sello, su nombre y el
-## nivel, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
+## zona, y a la derecha ✓ si ya se tiene o un candado si falta. Toda la fila se
 ## puede tocar.
 
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
@@ -102,4 +102,8 @@ static func _make_style(fill: Color) -> StyleBoxFlat:
 	style.border_color = Color("d8bb8a")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(18)
+	style.shadow_color = Color("b7956044")
+	style.shadow_size = 1
+	style.shadow_offset = Vector2(0, 3)
 	return style
+

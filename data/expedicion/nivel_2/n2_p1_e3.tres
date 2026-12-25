@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LanternSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/lantern_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_arca_iluminada.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Propiciatorio", "Luz de Dios")
+target_areas = Array[Rect2]([Rect2(0.21, 0.51, 0.58, 0.10), Rect2(0.38, 0.13, 0.24, 0.33)])
+light_radius = 0.18
+prompt = "Mueve la luz dentro del Lugar Santísimo para alumbrar y tocar el Propiciatorio y el resplandor de Dios entre los querubines."
+hint = "Apunta la luz justo a la tapa del Arca y al espacio entre las alas."
+explanation = "¡Los descubriste! Dios prometió encontrarse con su pueblo y hablarle desde el Propiciatorio (Éxodo 25:22)."

@@ -3,7 +3,7 @@ extends TriviaExerciseView
 ## «Elige todas las que encajan»: tocar una tarjeta la marca o la desmarca y «Listo» (en el pie
 ## común) comprueba la selección. Tras un error, el panel dice cuántas tarjetas faltan o sobran, sin señalar cuáles,
 ## y la selección se conserva para corregirla. La ayuda resuelve el siguiente paso: señala una
-## tarjeta que sobra («Quita esta») o, si no sobra ninguna, una que falta («Elige esta»).
+## tarjeta que sobra o, si no sobra ninguna, una que falta; el panel dice qué hacer con ella.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const CARD_HEIGHT := 112.0
@@ -175,9 +175,9 @@ func _show_card(option_index: int) -> void:
 	var is_selected := _selected.has(option_index)
 	card.disabled = not _is_interactive
 	if _is_solved and is_selected:
-		card.set_state(ChoiceCard.State.CORRECT, "Encaja")
+		card.set_state(ChoiceCard.State.CORRECT)
 	elif option_index == _hinted_card:
-		card.set_state(ChoiceCard.State.HINTED, "Quita esta" if is_selected else "Elige esta")
+		card.set_state(ChoiceCard.State.HINTED)
 	elif is_selected:
 		card.set_state(ChoiceCard.State.SELECTED)
 	else:

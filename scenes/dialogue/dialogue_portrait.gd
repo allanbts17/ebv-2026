@@ -36,6 +36,7 @@ func show_character(character: DialogueCharacter, expression: StringName) -> voi
 	_character = character
 	_expression = expression
 	if keeps_rig:
+		_apply_rig_expression(expression)
 		return
 	if _art != null:
 		remove_child(_art)
@@ -51,6 +52,7 @@ func show_character(character: DialogueCharacter, expression: StringName) -> voi
 		_art = image
 		_art_size = image.texture.get_size()
 	add_child(_art)
+	_apply_rig_expression(expression)
 	_layout_art()
 
 
@@ -91,6 +93,23 @@ func is_animated() -> bool:
 ## El dibujo visible, o nulo con la figura animada.
 func get_texture() -> Texture2D:
 	return (_art as TextureRect).texture if _art is TextureRect else null
+
+
+func get_rig() -> ExplorerRig:
+	return _art as ExplorerRig
+
+
+## Ajusta la boca del rig para lipsync (`0..6`), o `-1` para reposo de la expresión.
+func set_mouth_frame(frame: int) -> void:
+	var rig := get_rig()
+	if rig != null:
+		rig.set_mouth_frame(frame)
+
+
+func _apply_rig_expression(expression: StringName) -> void:
+	var rig := get_rig()
+	if rig != null:
+		rig.set_expression(expression)
 
 
 func _layout_art() -> void:

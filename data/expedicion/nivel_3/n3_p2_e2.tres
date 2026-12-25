@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BubbleExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/bubble_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Solo un Dios", "No a imágenes", "Respetar su nombre", "Guardar el sábado")
+bad_items = PackedStringArray("Honrar padres", "No robar", "No mentir", "No envidiar")
+target_count = 4
+speed = 160.0
+prompt = "Revienta 4 burbujas que pertenecen a la Primera Tabla (cómo amar y respetar a Dios)."
+hint = "Busca los cuatro mandamientos que tratan directamente de nuestra adoración a Dios."
+explanation = "¡Muy bien! Los primeros cuatro mandamientos protegen nuestra relación de amor con Dios."

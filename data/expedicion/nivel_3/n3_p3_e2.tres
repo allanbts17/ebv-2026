@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_label = "Luz verde · Obedece"
+right_label = "Luz roja · No obedece"
+cards = PackedStringArray("Devolver un lápiz que encontraste en el salón", "Decir una mentira para cubrir a un amigo", "Dejar tu juego para ayudar a mamá con alegría", "Elegir actividades que honren a Dios en sábado", "Usar el nombre de Dios como broma", "Tocar una figura buscando «tener suerte»")
+card_sides = PackedInt32Array(0, 1, 0, 0, 1, 1)
+prompt = "¡Semáforo de decisiones! Sella cada situación con «Luz verde · Obedece» o «Luz roja · No obedece»."
+hint = "Recuerda: obedecer es vivir con amor y respeto hacia Dios y hacia los demás."
+explanation = "¡Excelente semáforo! Así como las reglas en los deportes protegen la vida, la Ley de Dios nos ayuda a vivir en paz."

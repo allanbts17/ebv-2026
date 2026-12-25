@@ -28,7 +28,7 @@ func _run() -> void:
 		await _frames(6)
 		_check_layout("ejemplo %d en ancho" % sample_index)
 		await _screenshot("que_harias_08_ancho_%d" % sample_index)
-		await _click(_back())
+		await _leave()
 	get_window().size = PORTRAIT_SIZE
 	_run_finished = true
 
@@ -77,7 +77,7 @@ func _walk_two_actions() -> void:
 	await _screenshot("que_harias_01_inicio")
 
 	await _click(cards[0])
-	_check(cards[0].state == S.WRONG and _status(cards[0]) == WhatWouldYouDoExerciseView.WRONG_STATUS, "marca la acción equivocada")
+	_check(cards[0].state == S.WRONG, "marca la acción equivocada")
 	_check(_feedback_state() == TriviaFeedback.State.WRONG and _feedback().get_message() == TriviaFeedback.ENCOURAGEMENT,
 			"sin pista, el error muestra solo el ánimo")
 	_check(_help().disabled and _primary().disabled, "un error no da ayuda ni deja continuar")
@@ -91,7 +91,7 @@ func _walk_two_actions() -> void:
 	_check(cards[0].state == S.NORMAL and cards[correct].state == S.HINTED, "la ayuda señala la buena acción")
 	await _screenshot("que_harias_03_ayuda")
 	await _click(cards[correct])
-	_check(cards[correct].state == S.CORRECT and _status(cards[correct]) == WhatWouldYouDoExerciseView.CORRECT_STATUS, "marca la buena decisión")
+	_check(cards[correct].state == S.CORRECT, "marca la buena decisión")
 	_check(_feedback().get_message() == sample.explanation and not _primary().disabled, "muestra la explicación y habilita «Continuar»")
 	_check_layout("dos acciones con acierto")
 	await _screenshot("que_harias_04_acierto")
@@ -121,7 +121,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _walk_three_actions() -> void:
@@ -165,6 +165,7 @@ func _check_longest_texts() -> void:
 
 func _check_long_exercise(data: WhatWouldYouDoExerciseData, context: String, capture: String) -> void:
 	_sample_shown = data
+	await _dismiss_result()
 	_lab.open_sample(data)
 	await _frames(6)
 	_check_layout(context)
@@ -176,7 +177,7 @@ func _check_long_exercise(data: WhatWouldYouDoExerciseData, context: String, cap
 	_check(_round().is_solved(), "%s: se resuelve" % context)
 	_check_layout("%s, con acierto" % context)
 	await _screenshot(capture)
-	await _click(_back())
+	await _leave()
 
 
 # --- Ayudantes ---------------------------------------------------------------
@@ -217,7 +218,3 @@ func _open_sample(sample_index: int) -> void:
 
 func _situation() -> TextureRect:
 	return _view().find_child("SituationImage", true, false) as TextureRect
-
-
-func _status(card: ChoiceCard) -> String:
-	return (card.find_child("StatusText", true, false) as Label).text

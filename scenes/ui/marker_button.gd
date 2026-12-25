@@ -1,7 +1,7 @@
 class_name MarkerButton
 extends Button
-## Base de los botones que se superponen a una ilustración (niveles del mapa y puntos de un
-## nivel): sin fondo propio, con el contenido como hijos y un hundimiento breve al pulsar. Las
+## Base de los botones que se superponen a una ilustración (zonas del mapa y desafíos de un
+## zona): sin fondo propio, con el contenido como hijos y un hundimiento breve al pulsar. Las
 ## subclases arman el contenido en `_content` con un medallón y un rótulo.
 
 ## Rótulo de cada estado, de los prototipos mapa.html y nivel-1.html (.sign y .point-label).
@@ -96,7 +96,7 @@ func _make_sign_style(colors: Dictionary) -> StyleBoxFlat:
 	style.set_corner_radius_all(18)
 	style.shadow_color = colors.shadow
 	style.shadow_size = 1
-	style.shadow_offset = Vector2(0, 4)
+	style.shadow_offset = Vector2(0, 3)
 	style.content_margin_left = 14
 	style.content_margin_right = 14
 	style.content_margin_top = 6
@@ -108,3 +108,4 @@ func _set_sunk(is_sunk: bool) -> void:
 	var offset := PRESS_OFFSET if is_sunk else 0.0
 	_content.offset_top = offset
 	_content.offset_bottom = offset
+

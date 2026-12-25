@@ -1,5 +1,5 @@
 extends Button
-## «Saltar» del modo debug: da por resuelto el ejercicio y pasa al siguiente. Va dentro de una
+## «Saltar» del modo debug: da por resuelto el reto y pasa al siguiente. Va dentro de una
 ## `PointSession`; en PC también responde a la tecla N.
 
 

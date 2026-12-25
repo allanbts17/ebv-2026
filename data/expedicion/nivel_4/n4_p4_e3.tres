@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+first_texts = PackedStringArray("En casa", "En la escuela", "En la iglesia")
+second_texts = PackedStringArray("Ayudar a ordenar y obedecer", "Explicar con paciencia a un amigo", "Cantar y ayudar con alegría")
+prompt = "Voltea las cartas y une cada lugar con una forma concreta de servir allí."
+hint = "Relaciona cada actividad diaria con el lugar donde sucede."
+explanation = "¡Genial! En cualquier lugar donde estés puedes florecer sirviendo como la vara de Aarón."

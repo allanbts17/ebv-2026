@@ -1,7 +1,7 @@
 class_name LevelUnlockedScreen
 extends RewardScreen
-## «¡Nuevo nivel!» (recompensas.html, siguiente nivel desbloqueado): la ilustración del nivel que
-## se abre, los sellos reunidos y la colección. Pie: «Mi cuaderno» y «¡Explorar nivel!».
+## «¡Nueva zona!» (recompensas.html, siguiente zona desbloqueada): la ilustración de la zona que
+## se abre, los sellos reunidos y la colección. Pie: «Mi cuaderno» y «¡Explorar zona!».
 
 const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
 const BADGE_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
@@ -16,7 +16,7 @@ var _collection: SealCollection
 
 func show_unlocked(expedition: ExpeditionData, level_index: int, progress: ExpeditionProgress) -> void:
 	var level := expedition.get_level(level_index)
-	_set_heading("Sello guardado", "¡Nuevo nivel!", "Volver al mapa")
+	_set_heading("Sello guardado", "¡Nueva zona!", "Volver al mapa")
 	_add_hero(null, "¡Tu aventura continúa!", "Ahora puedes explorar %s." % level.title)
 
 	_preview = RoundedImage.new()
@@ -25,18 +25,18 @@ func show_unlocked(expedition: ExpeditionData, level_index: int, progress: Exped
 	_preview.corner_radius = 32.0
 	_preview.border_width = 0.0
 	_preview.bottom_shade = Color("513616b0")
-	_preview.add_child(_make_badge("Nivel %d disponible" % level.number))
+	_preview.add_child(_make_badge("Zona %d disponible" % level.number))
 	_add_card(_preview, CARD_HEIGHT)
 
 	var seals := progress.count_seals(expedition)
 	_add_panel(RewardPanel.Look.GREEN, "%d de %d sellos" % [seals, expedition.get_level_count()],
 			"Tu sello quedó guardado.", BOOK_IMAGE, true)
 	var collection_panel := _add_panel(RewardPanel.Look.PAPER, "",
-			"Completa el siguiente nivel para ganar otro sello.")
+			"Completa la siguiente zona para ganar otro sello.")
 	_collection = SealCollection.new()
 	_collection.show_seals(expedition, progress)
 	collection_panel.add_body(_collection, false)
-	_set_actions("Mi cuaderno", "¡Explorar nivel!")
+	_set_actions("Mi cuaderno", "¡Explorar zona!")
 
 
 func get_preview() -> RoundedImage:

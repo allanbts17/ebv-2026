@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Penumbra de «Linterna mágica»: un círculo de luz suave y, con pistas, un brillo tenue.
+// Penumbra de «Busca en la oscuridad»: un círculo de luz suave y, con pistas, un brillo tenue.
 // Las posiciones van en píxeles del rectángulo.
 
 uniform vec2 rect_size = vec2(1.0);

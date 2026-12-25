@@ -2,13 +2,15 @@
 
 > Documento de trabajo para diseñar, priorizar e implementar nuevas mecánicas jugables que reemplacen o complementen los formatos más estáticos del juego actual.
 
+> **Cambios posteriores (2026-12-24).** Este plan conserva el diseño original. Hoy la «Linterna o Lupa mágica» se llama «Busca en la oscuridad», la excavación usa un solo terreno de arena en vez de montículos y el Inspector con sello termina solo. Las reglas vigentes están en el GDD.
+
 ## Principios comunes para todas las pruebas
 
 - **Misma arquitectura:** cada prueba nueva es un recurso `*ExerciseData` en `scripts/trivia/`, una vista que hereda de `TriviaExerciseView` en `scenes/trivia/` y una línea en `TriviaExerciseData.VIEW_SCENES`. Así conserva intactos `TriviaRound`, el mapa, los Sellos de Valor, los diálogos y el guardado.
 - **Castigo justo y divertido (sin *Game Over* definitivo):** en las pruebas de acción, equivocarse tiene consecuencia real (por ejemplo, restar 1 acierto al contador, mínimo 0) para dar emoción y evitar que el niño toque o atrape todo al azar, pero siempre puede recuperarse sin reiniciar la pantalla ni quedar bloqueado.
 - **Táctil primero (540×960 vertical y 1280×720 ancho):** controles con un solo dedo, zonas táctiles grandes (≥ 96 px) y sin requerir precisión milimétrica.
 - **Soporte de pistas para pequeños:** en lugar de duplicar todo el contenido en dos dificultades, cada prueba puede ofrecer apoyos visuales o de ritmo en modo con pistas (destellos, velocidad menor o guía inicial) y ocultarlos en modo sin pistas.
-- **Pruebas en el laboratorio primero:** cada formato se valida con ejemplos `lab_*.tres` en `scenes/lab/trivia_lab.tscn` antes de llevarlo a los niveles reales.
+- **Pruebas en el laboratorio primero:** cada formato se valida con ejemplos `lab_*.tres` en `scenes/lab/trivia_lab.tscn` antes de llevarlo a las zonas reales.
 
 ---
 
@@ -45,7 +47,7 @@
   - Termina al clasificar toda la pila.
 - **Ayuda / Modo con pistas:** Resalta en dorado el sello correcto para la tarjeta actual.
 - **Datos del recurso (`.tres`):** `left_label`, `right_label`, `cards` (texto e imagen opcional) y `card_sides` (izquierda o derecha).
-- **Reutilización:** Aprovecha las 36 tarjetas ya ilustradas en `assets/trivias/tarjetas/` y reemplaza muy bien varios ejercicios de *Elige todas las que encajan* y *Escoge*.
+- **Reutilización:** Aprovecha las 36 tarjetas ya ilustradas en `assets/trivias/tarjetas/` y reemplaza muy bien varios retos de *Elige todas las que encajan* y *Escoge*.
 
 ---
 
@@ -54,7 +56,7 @@
 
 - **Cómo se juega:**
   - Se muestra una ilustración (ej. el interior del Santuario o un campamento) cubierta por una capa oscura o penumbra.
-  - Al tocar y arrastrar el dedo, se mueve un **círculo de luz** (la lámpara o lupa de Emma) que revela lo que hay debajo.
+  - Al tocar y arrastrar el dedo, se mueve un **círculo de luz** (la lámpara o lupa de Sofía) que revela lo que hay debajo.
   - Cuando el niño ilumina uno de los objetos escondidos de la consigna, lo toca para marcarlo (o lo mantiene iluminado 0,6 s para descubrirlo automáticamente).
 - **Acierto y error:**
   - Igual que *Encuentra en la escena*: contador de hallazgos («Encontrados: 1 de 3»). Al encontrar el último, se ilumina toda la escena completa como recompensa visual.
@@ -122,10 +124,10 @@
   - El camino conectado desde el inicio se ilumina en tiempo real (agua azul o luz dorada), dando retroalimentación visual inmediata sin necesidad de texto.
   - Al llegar el flujo a la meta, la prueba se completa automáticamente con celebración.
 - **Ayuda / Modo con pistas:** Destaca y gira/señala una loseta del camino solución que aún está mal orientada.
-- **Aplicación espiritual en los niveles:**
-  - **Nivel 2 (El Valle de las Aguas — Perdón):** el rencor o las piedras bloquean el cauce; girar los canales abre el paso para que el «agua limpia» del perdón llegue del manantial al corazón/valle.
-  - **Nivel 4 (El Oasis Escondido — Servicio):** llevar agua fresca desde el pozo hasta un árbol seco o una comunidad del oasis para que florezca (como la Vara de Aarón).
-  - **Nivel 1 o 5 (El Santuario — Reverencia / Confianza):** conectar el camino o la luz desde el Atrio hasta el Lugar Santísimo pasando por los pasos correctos.
+- **Aplicación espiritual en las zonas:**
+  - **Zona 2 (El Valle de las Aguas — Perdón):** el rencor o las piedras bloquean el cauce; girar los canales abre el paso para que el «agua limpia» del perdón llegue del manantial al corazón/valle.
+  - **Zona 4 (El Oasis Escondido — Servicio):** llevar agua fresca desde el pozo hasta un árbol seco o una comunidad del oasis para que florezca (como la Vara de Aarón).
+  - **Zona 1 o 5 (El Santuario — Reverencia / Confianza):** conectar el camino o la luz desde el Atrio hasta el Lugar Santísimo pasando por los pasos correctos.
 - **Datos del recurso (`.tres`):** `grid_size` (4×4), tipos de loseta, rotaciones iniciales y casillas fijas de inicio/meta. Fácil de validar con búsqueda en anchura (BFS) en pruebas automáticas.
 
 ---
@@ -149,7 +151,7 @@
 *Tipo: Construcción visual · Esfuerzo: Bajo–Medio · Prioridad: Alta*
 
 - **Cómo se juega:**
-  - Una ilustración completa (por ejemplo, el Arca, las Tablas de la Ley o una escena del nivel) se divide automáticamente en una cuadrícula de **2×2 (4 piezas)**, **3×2 (6 piezas)** o **3×3 (9 piezas)**.
+  - Una ilustración completa (por ejemplo, el Arca, las Tablas de la Ley o una escena de la zona) se divide automáticamente en una cuadrícula de **2×2 (4 piezas)**, **3×2 (6 piezas)** o **3×3 (9 piezas)**.
   - Arriba se muestra el marco del tablero y abajo la bandeja con las piezas mezcladas.
   - El niño arma la imagen tocando una pieza y luego la casilla donde va (o arrastrándola con encaje magnético). Si coloca una pieza en un espacio ocupado, se intercambian.
 - **Acierto y error:**
@@ -164,7 +166,7 @@
 ---
 
 ### Bonus opcionales (puro arcade de descanso)
-Para evaluar más adelante si se quiere un respiro de pura destreza en algún nivel:
+Para evaluar más adelante si se quiere un respiro de pura destreza en alguna zona:
 - **Apilador de piedras (*Stack* mini):** Un bloque oscila horizontalmente arriba; tocar en el momento justo para apilar 6 piedras y formar un altar/torre.
 - **Pesca con gancho (*Gold Miner* mini):** Un gancho oscila como péndulo; tocar para lanzarlo y recoger 3 objetos enterrados evitando piedras pesadas.
 
@@ -191,4 +193,4 @@ Para ver resultados divertidos rápido y validar en el celular antes de hacer ca
 
 ## Decisiones pendientes antes de empezar a programar
 - [x] ~~Elegir las 2 o 3 primeras pruebas~~: las 9 están en el laboratorio desde el 2026-12-24, sección «Pruebas nuevas». Falta probarlas y pulirlas; de la excavación solo está la variante A.
-- [ ] Confirmar si la **dificultad** pasará a ser un selector de **«Con pistas / Sin pistas»** (unificando el banco en 75 ejercicios más variados) antes o después de probar los primeros prototipos.
+- [x] ~~Confirmar si la **dificultad** pasa a ser «Con pistas / Sin pistas»~~: sí, como modos Fácil y Normal sobre un banco de 75 retos, integrado en las zonas el 2026-12-24.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BubbleExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/bubble_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Es un regalo", "Jesús ya pagó", "Dios nos ama", "Nueva oportunidad", "Cubre con gracia")
+bad_items = PackedStringArray("Se compra con oro", "Borra la Ley", "Solo para perfectos", "Dios se aleja")
+target_count = 4
+speed = 160.0
+prompt = "Revienta 4 burbujas con verdades sobre el perdón de Dios (¡cuidado con las ideas falsas!)."
+hint = "El perdón es un regalo que Jesús ya pagó en la cruz; Dios no borra Su Ley, la cubre con misericordia."
+explanation = "¡Muy bien! El perdón no se compra ni se gana por ser perfectos: es un don de Dios por medio de Jesús."

@@ -1,7 +1,7 @@
 class_name LevelCompleteScreen
 extends RewardScreen
-## «¡Nivel completado!» (composición de recompensas.html, pista guardada): entrega el Sello de
-## Valor del nivel, ya guardado en el cuaderno. Pie: «Mi cuaderno» y «¡Continuar!», o «¡Abrir la
+## «¡Zona completada!» (composición de recompensas.html, pista guardada): entrega el Sello de
+## Valor de la zona, ya guardado en el cuaderno. Pie: «Mi cuaderno» y «¡Continuar!», o «¡Abrir la
 ## carta!» con los cinco sellos.
 
 const SEAL_SIZE := 230.0
@@ -11,7 +11,7 @@ var _seal: SealBadge
 
 func show_level(expedition: ExpeditionData, level_index: int, progress: ExpeditionProgress) -> void:
 	var level := expedition.get_level(level_index)
-	_set_heading(level.get_caption(), "¡Nivel completado!", "Volver al nivel")
+	_set_heading(level.get_caption(), "¡Zona completada!", "Volver a la zona")
 	var art := CelebrationArt.new()
 	art.custom_minimum_size = Vector2(380, 310)
 	_seal = SealBadge.new()
@@ -32,7 +32,7 @@ func show_level(expedition: ExpeditionData, level_index: int, progress: Expediti
 	var detail := "Los cinco sellos abren la Carta Sellada."
 	if not is_last and level_index + 1 < expedition.get_level_count():
 		detail = "Se desbloqueó %s." % expedition.get_level(level_index + 1).title
-	_add_panel(RewardPanel.Look.GREEN, "%d de %d puntos" % [level.get_point_count(), level.get_point_count()],
+	_add_panel(RewardPanel.Look.GREEN, "%d de %d desafíos" % [level.get_point_count(), level.get_point_count()],
 			detail, null, true)
 	_set_actions("Mi cuaderno", "¡Abrir la carta!" if is_last else "¡Continuar!")
 

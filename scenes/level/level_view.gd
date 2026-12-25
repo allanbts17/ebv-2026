@@ -1,8 +1,8 @@
 class_name LevelView
 extends VBoxContainer
-## Vista ampliada de un nivel (nivel-1.html y principales.html): cabecera con nivel, tema y
-## avance de puntos; la ilustración completa con un medallón por punto; y un pie con el sello
-## del nivel y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver sello!»).
+## Vista ampliada de una zona (nivel-1.html y principales.html): cabecera con zona, tema y
+## avance de desafíos; la ilustración completa con un medallón por desafío; y un pie con el sello
+## de la zona y la acción principal («¡A explorar!», «¡Continuar!» o «¡Ver sello!»).
 
 signal back_requested
 signal point_requested(point_index: int)
@@ -43,9 +43,10 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	var point_count := level.get_point_count()
 	var completed := progress.count_completed_points(level)
 	_header.set_texts(level.get_caption(), level.title)
-	_header.set_progress("%d de %d puntos" % [completed, point_count], completed, point_count)
+	_header.set_progress("%d de %d desafíos" % [completed, point_count], completed, point_count)
 	for point_index in point_count:
-		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index))
+		_markers[point_index].show_point(point_index, progress.get_point_state(level, point_index),
+				progress.get_point_stars(level, point_index))
 	_next_point = progress.get_next_point(level)
 	_show_seal(_next_point == -1)
 	_show_play_action(progress)
@@ -100,15 +101,15 @@ func _rebuild_markers() -> void:
 func _show_seal(is_available: bool) -> void:
 	_seal_button.set_look(FooterAction.Look.GREEN if is_available else FooterAction.Look.NEUTRAL)
 	_seal_button.set_icon_texture(_level.seal_icon, null if is_available else PADLOCK_ICON)
-	_seal_button.set_texts("Sello del nivel", "Disponible" if is_available else "Bloqueado")
+	_seal_button.set_texts("Sello de la zona", "Disponible" if is_available else "Bloqueado")
 
 
 func _show_play_action(progress: ExpeditionProgress) -> void:
 	if _next_point == -1:
-		_play_button.set_texts("¡Ver sello!", "Nivel completado")
+		_play_button.set_texts("¡Ver sello!", "Zona completada")
 		return
 	var in_progress := progress.get_point_state(_level, _next_point) == ExpeditionProgress.PointState.IN_PROGRESS
-	_play_button.set_texts("¡Continuar!" if in_progress else "¡A explorar!", "Punto %d" % (_next_point + 1))
+	_play_button.set_texts("¡Continuar!" if in_progress else "¡A explorar!", "Desafío %d" % (_next_point + 1))
 
 
 func _on_play_pressed() -> void:

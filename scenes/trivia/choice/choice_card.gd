@@ -2,17 +2,18 @@ class_name ChoiceCard
 extends Button
 ## Tarjeta táctil de los formatos de selección («Escoge la mejor opción», «¿Quién o qué es?»,
 ## «Completa la frase» y «Elige todas las que encajan»). Usa la tarjeta SVG aprobada de cada
-## estado, una marca (✓, !) y un texto breve de estado: el color nunca es la única señal.
+## estado y una marca en la esquina (✓, !): el color nunca es la única señal. No lleva texto de estado,
+## que movería el de la opción; el panel de respuesta explica qué pasó.
 
 enum State { NORMAL, WRONG, CORRECT, HINTED, SELECTED }
 
 const STATE_LOOKS := {
-	State.NORMAL: {"colors": TriviaPalette.NEUTRAL, "status": "", "badge": -1},
-	State.WRONG: {"colors": TriviaPalette.ERROR, "status": "No es esta", "badge": StateBadge.Kind.WRONG},
-	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "status": "¡Esta es!", "badge": StateBadge.Kind.CORRECT},
-	State.HINTED: {"colors": TriviaPalette.HELP, "status": "Toca esta tarjeta", "badge": StateBadge.Kind.HELP},
+	State.NORMAL: {"colors": TriviaPalette.NEUTRAL, "badge": -1},
+	State.WRONG: {"colors": TriviaPalette.ERROR, "badge": StateBadge.Kind.WRONG},
+	State.CORRECT: {"colors": TriviaPalette.SUCCESS, "badge": StateBadge.Kind.CORRECT},
+	State.HINTED: {"colors": TriviaPalette.HELP, "badge": StateBadge.Kind.HELP},
 	## Marcada en una selección múltiple, a la espera de «Listo».
-	State.SELECTED: {"colors": TriviaPalette.SELECTED, "status": "Elegida", "badge": StateBadge.Kind.SELECTED},
+	State.SELECTED: {"colors": TriviaPalette.SELECTED, "badge": StateBadge.Kind.SELECTED},
 }
 ## Recuadro de la letra (A, B, C) de los prototipos (.choice-letter).
 const LETTER_LOOKS := {
@@ -21,9 +22,10 @@ const LETTER_LOOKS := {
 	State.WRONG: {"fill": Color("b3452b"), "border": Color("80301d"), "text": Color.WHITE},
 }
 
-## Altura de una tarjeta con retrato: imagen, nombre y estado.
+## Altura de una tarjeta con retrato: imagen y nombre.
 const PORTRAIT_CARD_HEIGHT := 300.0
 const BADGE_GAP := 4.0
+const PICTURE_MARGIN := 10.0
 
 var state: State = State.NORMAL
 
@@ -32,7 +34,6 @@ var state: State = State.NORMAL
 @onready var _letter_label: Label = %LetterText
 @onready var _portrait: TextureRect = %PortraitImage
 @onready var _option_label: Label = %OptionText
-@onready var _status_label: Label = %StatusText
 @onready var _badge: StateBadge = %Badge
 
 
@@ -48,7 +49,6 @@ func setup(option_text: String, image: Texture2D = null, letter: String = "") ->
 	_letter_box.visible = not letter.is_empty()
 	var alignment := HORIZONTAL_ALIGNMENT_LEFT if not letter.is_empty() else HORIZONTAL_ALIGNMENT_CENTER
 	_option_label.horizontal_alignment = alignment
-	_status_label.horizontal_alignment = alignment
 	set_state(State.NORMAL)
 
 
@@ -56,7 +56,16 @@ func set_text_size(font_size: int) -> void:
 	_option_label.add_theme_font_size_override("font_size", font_size)
 
 
-## Para textos largos: la tarjeta crece hasta que quepan el texto y su estado, sin bajar de su
+## Tarjeta de tamaño libre en la que manda el dibujo: ocupa todo lo que deja el nombre.
+func make_picture_card() -> void:
+	custom_minimum_size = Vector2.ZERO
+	_portrait.custom_minimum_size = Vector2.ZERO
+	_content.offset_left = PICTURE_MARGIN
+	_content.offset_top = PICTURE_MARGIN
+	_content.offset_right = -PICTURE_MARGIN
+
+
+## Para textos largos: la tarjeta crece hasta que quepa el texto, sin bajar de su
 ## altura actual. Con letra, el texto deja libre la esquina de la marca.
 func fit_height_to_content() -> void:
 	if _letter_box.visible:
@@ -69,17 +78,12 @@ func fit_height_to_content() -> void:
 	fit.call()
 
 
-## `status` reemplaza el texto por defecto del estado, como «Quita esta» en una ayuda.
-func set_state(new_state: State, status: String = "") -> void:
+func set_state(new_state: State) -> void:
 	state = new_state
 	var look: Dictionary = STATE_LOOKS[new_state]
 	var colors: Dictionary = look.colors
 	TriviaPalette.apply_look(self, colors)
-	for label: Label in [_option_label, _status_label]:
-		label.add_theme_color_override("font_color", colors.text)
-	var status_text: String = status if not status.is_empty() else look.status
-	_status_label.text = status_text
-	_status_label.visible = not status_text.is_empty()
+	_option_label.add_theme_color_override("font_color", colors.text)
 	_badge.visible = look.badge != -1
 	if _badge.visible:
 		_badge.kind = look.badge

@@ -1,7 +1,7 @@
 class_name SceneSearchExerciseView
 extends TriviaExerciseView
 ## «Encuentra en la escena» (GDD §1): el niño toca objetivos dentro de una ilustración. Cada
-## objetivo encontrado queda marcado y el contador avanza; tocarlo de nuevo conserva el progreso.
+## objetivo encontrado queda rodeado por un óvalo y el contador avanza; tocarlo de nuevo conserva el progreso.
 ## Tocar otra parte de la imagen es un error: se marca el lugar y se muestra la pista; la marca
 ## se quita al siguiente toque y lo encontrado se conserva. Se resuelve al encontrar todos.
 ## «Encuentra las diferencias» la extiende (SpotDifferenceExerciseView).
@@ -9,7 +9,7 @@ extends TriviaExerciseView
 const TARGET_SCENE: PackedScene = preload("res://scenes/trivia/scene_search/scene_target.tscn")
 ## Lado mínimo de una zona táctil, aunque el objetivo se vea pequeño.
 const MIN_TOUCH_SIZE := Vector2(96.0, 96.0)
-const MISS_MARK_SIZE := Vector2(72.0, 72.0)
+const MISS_MARK_SIZE := Vector2(56.0, 56.0)
 
 var _data: SceneSearchExerciseData
 var _progress: SceneSearchProgress
@@ -69,7 +69,7 @@ func reveal_help() -> void:
 
 
 func get_help_message() -> String:
-	return "La zona con contorno azul es un objetivo. Tócala para encontrarlo."
+	return "El óvalo azul rodea un objetivo. Tócalo para encontrarlo."
 
 
 func get_intro_message() -> String:
@@ -122,7 +122,7 @@ func _finish_attempt(is_correct: bool) -> void:
 func _create_marker(target_index: int, target_name: String) -> SceneTarget:
 	var marker := TARGET_SCENE.instantiate() as SceneTarget
 	_target_layer.add_child(marker)
-	marker.setup(target_index, target_name, _shows_found_names())
+	marker.setup(target_index, target_name)
 	return marker
 
 
@@ -149,11 +149,6 @@ func _progress_text() -> String:
 	return "%d de %d encontrados" % [_progress.found_count(), _progress.total()]
 
 
-## Si cada objetivo encontrado muestra su nombre además del ✓.
-func _shows_found_names() -> bool:
-	return true
-
-
 func _target_state(target_index: int) -> SceneTarget.State:
 	if _progress.is_found(target_index):
 		return SceneTarget.State.FOUND
@@ -176,7 +171,9 @@ func _layout() -> void:
 		target.set_touch_areas(area, areas)
 	if _miss_fraction != null:
 		var center := ImageFitting.fraction_to_point(_miss_fraction, shown)
-		_place(_miss_mark, Rect2(center - MISS_MARK_SIZE / 2.0, MISS_MARK_SIZE))
+		var miss_area := Rect2(center - MISS_MARK_SIZE / 2.0, MISS_MARK_SIZE)
+		_place(_miss_mark, miss_area)
+		_miss_mark.set_touch_areas(miss_area, [])
 	_target_layer.move_child(_miss_mark, -1)
 
 

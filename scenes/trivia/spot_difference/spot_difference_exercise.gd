@@ -22,7 +22,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 
 
 func get_help_message() -> String:
-	return "La zona con contorno azul es una diferencia. Tócala para marcarla."
+	return "El óvalo azul rodea una diferencia. Tócala para marcarla."
 
 
 func get_intro_message() -> String:
@@ -35,11 +35,6 @@ func is_side_by_side() -> bool:
 
 func _progress_text() -> String:
 	return "%d de %d diferencias" % [_progress.found_count(), _progress.total()]
-
-
-## Con cinco diferencias cercanas, las etiquetas taparían lo que falta por comparar.
-func _shows_found_names() -> bool:
-	return false
 
 
 ## Una sobre otra sobra ancho y falta alto: el rótulo pasa a un lado de la ilustración.

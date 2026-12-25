@@ -1,31 +1,41 @@
 class_name TriviaRound
 extends VBoxContainer
-## Presenta un ejercicio con la plantilla aprobada: cabecera (volver, nivel y punto, formato,
-## avance y reiniciar), consigna con audio opcional, ejercicio, panel de respuesta y pie con
+## Presenta un reto con la plantilla aprobada: cabecera (volver, zona y desafío, formato,
+## avance y reiniciar), consigna con audio opcional, reto, panel de respuesta y pie con
 ## «Ver ayuda» y la acción principal. Aplica las reglas comunes del GDD:
 ## - Un error muestra la pista y el niño sigue jugando, sin botón de reintento.
 ## - Tras dos errores se habilita «Ver ayuda», que resuelve el siguiente paso.
 ## - Los formatos de varios toques se comprueban con «Listo»; tras el acierto, la misma acción
-##   pasa a «Continuar» y avisa `completed` una sola vez.
-## - «Reiniciar» vuelve a empezar el ejercicio.
+##   pasa a «Continuar» y avisa `completed` una sola vez. Algunos formatos avanzan solos.
+## - «Reiniciar» vuelve a empezar el reto.
 
 signal completed(used_help: bool)
 signal back_requested
+## Cada error y cada «Ver ayuda», para el puntaje. «Reiniciar» no los deshace.
+signal mistake_made
+signal help_used
 
 ## Tras cambiar la acción principal (o tras un error), los toques se ignoran este tiempo: así el
 ## segundo toque de un doble toque no pulsa un botón que acaba de cambiar ni cuenta dos errores.
 const INPUT_GUARD_SECONDS := 0.35
-## Una consigna larga usa letra más pequeña para dejar sitio al ejercicio: desde cuántos
+## En los formatos que avanzan solos, cuánto se ve la explicación.
+const AUTO_FINISH_SECONDS := 1.6
+## Una consigna larga usa letra más pequeña para dejar sitio al reto: desde cuántos
 ## caracteres y con qué tamaño, de más larga a más corta.
 const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
+## La voz tarda un poco en empezar, y si se quedara colgada no debe detener el reloj para siempre.
+const NARRATION_START_MSEC := 1000
+const NARRATION_MAX_MSEC := 20000
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PAUSE_ICON: Texture2D = preload("res://assets/theme/icons/pause.svg")
 const RESET_ICON: Texture2D = preload("res://assets/theme/icons/reset.svg")
 
-## Si está activo, lee la consigna automáticamente al empezar el ejercicio.
+## Si está activo, lee la consigna automáticamente al empezar el reto.
 var auto_narrate: bool = false
 ## «Modo con pistas» de los formatos que lo ofrecen. Asignar antes de `start()`.
 var with_clues: bool = false
+## Muestra la pista escrita (`hint`) tras un error. Sin ella queda qué revisar o un mensaje de ánimo.
+var shows_hint: bool = true
 
 var _data: TriviaExerciseData
 var _view: TriviaExerciseView
@@ -34,8 +44,12 @@ var _used_help: bool = false
 var _is_solved: bool = false
 var _has_completed: bool = false
 var _actions_changed_msec: int = -100000
+## Lectura automática de la consigna en curso.
+var _is_narrating: bool = false
+var _narration_msec: int = 0
 ## Invalida las esperas pendientes al reiniciar.
 var _generation: int = 0
+var _finish_tween: Tween
 var _caption: String = ""
 var _exercise_index: int = 0
 var _exercise_total: int = 1
@@ -51,7 +65,7 @@ var _exercise_total: int = 1
 
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver")
-	_header.set_right_action(RESET_ICON, "Reiniciar ejercicio")
+	_header.set_right_action(RESET_ICON, "Reiniciar reto")
 	_header.left_pressed.connect(back_requested.emit)
 	_header.right_pressed.connect(restart)
 	_help_button.pressed.connect(_on_help_pressed)
@@ -60,7 +74,7 @@ func _ready() -> void:
 	refresh_voice()
 
 
-## `caption` ubica el ejercicio («Nivel 1 · Punto 1»); `exercise_index` empieza en 0.
+## `caption` ubica el reto («Zona 1 · Desafío 1»); `exercise_index` empieza en 0.
 ## Llamar antes de `start()`.
 func set_context(caption: String, exercise_index: int, exercise_total: int) -> void:
 	_caption = caption
@@ -73,6 +87,10 @@ func show_pause_action() -> void:
 	_header.set_left_action(PAUSE_ICON, "Pausa")
 
 
+func show_clock(clock: SandClock) -> void:
+	_header.add_status(clock)
+
+
 ## Con la lectura en voz alta desactivada no se ofrece escuchar la consigna.
 func refresh_voice() -> void:
 	_audio_button.visible = _view != null and PromptNarrator.is_enabled
@@ -80,9 +98,9 @@ func refresh_voice() -> void:
 
 func start(data: TriviaExerciseData) -> void:
 	_data = data
-	_header.set_texts(_caption, data.get_format_name() if data != null else "Ejercicio")
+	_header.set_texts(_caption, data.get_format_name() if data != null else "Reto")
 	var number := _exercise_index + 1
-	_header.set_progress("Ejercicio %d de %d" % [number, _exercise_total], number, _exercise_total)
+	_header.set_progress("Reto %d de %d" % [number, _exercise_total], number, _exercise_total)
 	var view := TriviaViewFactory.create_view(data)
 	_replace_view(view)
 	if view == null:
@@ -90,23 +108,25 @@ func start(data: TriviaExerciseData) -> void:
 		_generation += 1
 		_is_solved = false
 		_has_completed = false
-		_show_prompt("Este ejercicio no está disponible.")
-		_feedback.show_neutral("Vuelve al punto o avisa a un adulto. Tu avance se conserva.")
+		_show_prompt("Este reto no está disponible.")
+		_feedback.show_neutral("Vuelve al desafío o avisa a un adulto. Tu avance se conserva.")
 		_audio_button.hide()
 		_primary_button.disabled = true
 		_help_button.disabled = true
-		push_warning("Ejercicio inválido o sin vista registrada.")
+		push_warning("Reto inválido o sin vista registrada.")
 		return
 	refresh_voice()
 	_show_prompt(data.prompt)
 	restart()
 	if auto_narrate:
-		PromptNarrator.speak(_prompt_label.text)
+		_is_narrating = PromptNarrator.speak(_prompt_label.text)
+		_narration_msec = Time.get_ticks_msec()
 
 
 func restart() -> void:
 	if _view == null:
 		return
+	_stop_auto_finish()
 	_generation += 1
 	_attempts.reset()
 	_used_help = false
@@ -132,6 +152,19 @@ func get_title() -> String:
 
 func is_solved() -> bool:
 	return _is_solved
+
+
+func is_playable() -> bool:
+	return _view != null
+
+
+## Se está leyendo la consigna al empezar: el tiempo aún no corre. Escucharla otra vez con el botón
+## no lo detiene.
+func is_narrating() -> bool:
+	if _is_narrating:
+		var msec := Time.get_ticks_msec() - _narration_msec
+		_is_narrating = msec < NARRATION_START_MSEC or (msec < NARRATION_MAX_MSEC and PromptNarrator.is_speaking())
+	return _is_narrating
 
 
 ## Falso durante el instante que sigue a un cambio de la acción principal o a un error.
@@ -168,9 +201,15 @@ func _on_answered(is_correct: bool) -> void:
 		_is_solved = true
 		_view.set_interactive(false)
 		_feedback.show_success(_data.explanation)
+		if _view.finishes_by_itself():
+			# Ligado a la ronda: la pausa también lo detiene.
+			_finish_tween = create_tween()
+			_finish_tween.tween_interval(AUTO_FINISH_SECONDS)
+			_finish_tween.tween_callback(_finish)
 	else:
 		_attempts.register_failure()
-		_feedback.show_error(_data.hint, _view.get_error_detail())
+		mistake_made.emit()
+		_feedback.show_error(_data.hint if shows_hint else "", _view.get_error_detail())
 		_resume_after_guard()
 	_refresh_actions()
 
@@ -180,7 +219,9 @@ func _on_answered(is_correct: bool) -> void:
 func _resume_after_guard() -> void:
 	_view.set_interactive(false)
 	var generation := _generation
-	await get_tree().create_timer(INPUT_GUARD_SECONDS).timeout
+	# El mismo reloj que `is_accepting_input()`: un temporizador se retrasa si el equipo va lento.
+	while is_inside_tree() and generation == _generation and not is_accepting_input():
+		await get_tree().process_frame
 	if generation == _generation and not _is_solved and is_instance_valid(_view):
 		_view.set_interactive(true)
 		_refresh_actions()
@@ -196,6 +237,7 @@ func _on_help_pressed() -> void:
 	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
 	_used_help = true
+	help_used.emit()
 	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
 	_refresh_actions()
@@ -205,11 +247,24 @@ func _on_primary_pressed() -> void:
 	if _view == null or not is_accepting_input() or _has_completed:
 		return
 	if _is_solved:
-		_has_completed = true
-		_refresh_actions()
-		completed.emit(_used_help)
+		_finish()
 	elif _view.needs_confirmation() and _view.is_ready_to_confirm():
 		_view.confirm()
+
+
+func _finish() -> void:
+	_stop_auto_finish()
+	if _has_completed:
+		return
+	_has_completed = true
+	_refresh_actions()
+	completed.emit(_used_help)
+
+
+func _stop_auto_finish() -> void:
+	if _finish_tween != null:
+		_finish_tween.kill()
+		_finish_tween = null
 
 
 func _on_audio_pressed() -> void:

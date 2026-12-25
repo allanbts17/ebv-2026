@@ -1,6 +1,6 @@
 class_name LanternSearchExerciseData
 extends SceneSearchExerciseData
-## «Linterna mágica»: «Encuentra en la escena» a oscuras; solo se ve lo que alumbra la lámpara.
+## «Busca en la oscuridad»: «Encuentra en la escena» a oscuras; solo se ve lo que alumbra la lámpara.
 
 ## Radio de la luz, en fracción del ancho de la ilustración.
 @export_range(0.08, 0.4) var light_radius: float = 0.17
@@ -8,7 +8,7 @@ extends SceneSearchExerciseData
 
 
 func get_format_name() -> String:
-	return "Linterna mágica"
+	return "Busca en la oscuridad"
 
 
 func is_valid() -> bool:

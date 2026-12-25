@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/catch_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+good_items = PackedStringArray("Decir verdad", "Honrar padres", "Guardar sábado", "Devolver lo ajeno", "Responder con calma", "Agradecer")
+bad_items = PackedStringArray("Robar algo", "Envidiar", "Gritar enojado", "Mentir", "Hacer chismes")
+target_count = 5
+speed = 170.0
+prompt = "Atrapa 5 acciones que reflejan la Ley de amor de Dios y esquiva las actitudes que lastiman."
+hint = "Atrapa solo las acciones que cuidan a Dios y al prójimo; las malas restan un acierto."
+explanation = "¡Muy bien! «La Ley de Dios es amor en acción. Yo quiero vivirla cada día»."

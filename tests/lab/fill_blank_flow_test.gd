@@ -75,7 +75,7 @@ func _walk_restart_and_double_taps() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _check_two_words_and_fit() -> void:
@@ -94,7 +94,7 @@ func _check_two_words_and_fit() -> void:
 	_check_round_fits("«Completa» ancho")
 	await _screenshot("completa_06_ventana_ancha")
 	get_window().size = PORTRAIT_SIZE
-	await _click(_back())
+	await _leave()
 
 
 func _check_data() -> void:

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LanternSearchExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/lantern_search_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_doce_varas.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene_image = ExtResource("2")
+target_names = PackedStringArray("Vara de Aarón")
+target_areas = Array[Rect2]([Rect2(0.595, 0.3, 0.105, 0.59)])
+light_radius = 0.16
+prompt = "Es de madrugada dentro del Tabernáculo. Mueve la lámpara entre las varas secas para encontrar y tocar la única vara elegida por Dios."
+hint = "Busca con la luz la única rama que tiene hojas verdes y flores rosadas."
+explanation = "¡La encontraste! Solo la vara de Aarón reverdeció porque Dios bendice a quienes lo sirven con fidelidad."

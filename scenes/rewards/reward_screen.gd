@@ -78,7 +78,7 @@ func get_panels() -> Array[RewardPanel]:
 	return panels
 
 
-## «cinco» para la expedición de cinco niveles, como en los prototipos; si no, la cifra.
+## «cinco» para la expedición de cinco zonas, como en los prototipos; si no, la cifra.
 static func _count_word(count: int) -> String:
 	return "cinco" if count == 5 else str(count)
 

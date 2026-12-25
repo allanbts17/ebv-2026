@@ -1,23 +1,23 @@
 class_name ExpeditionData
 extends Resource
-## La expedición completa: los niveles en orden y el mapa general que los reúne. Completar un
-## nivel desbloquea el siguiente (GDD, «Reglas comunes»).
+## La expedición completa: las zonas en orden y el mapa general que las reúne. Completar una
+## zona desbloquea la siguiente (GDD, «Reglas comunes»).
 
 @export var levels: Array[LevelData] = []
 
 @export_group("Mapa general")
 ## Ilustración del mapa general. Se muestra completa, sin deformarla.
 @export var map_background: Texture2D
-## Altura del centro del botón de cada nivel, en fracciones del mapa visible (de 0 a 1), en el
+## Altura del centro del botón de cada zona, en fracciones del mapa visible (de 0 a 1), en el
 ## orden de `levels`. Los botones alternan de lado empezando por la derecha del camino.
 @export var map_heights: PackedFloat32Array = PackedFloat32Array()
 
 @export_group("Desenlace")
-## La Carta Sellada que se abre con los sellos de todos los niveles.
+## La Carta Sellada que se abre con los sellos de todas las zonas.
 @export var letter: SealedLetterData
 
 @export_group("Diálogos")
-## Escenas de Emma y Lucca. Opcional: sin ellas el recorrido es el mismo.
+## Escenas de Sofía y Mateo. Opcional: sin ellas el recorrido es el mismo.
 @export var dialogues: DialogueCatalog
 
 

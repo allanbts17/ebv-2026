@@ -1,7 +1,7 @@
 @tool
 class_name StepProgress
 extends Control
-## Segmentos de avance de las cabeceras («Ejercicio 2 de 3», «2 de 5 puntos»). Es solo un
+## Segmentos de avance de las cabeceras («Reto 2 de 3», «2 de 5 desafíos»). Es solo un
 ## refuerzo visual: el texto que lo acompaña dice el avance con palabras.
 
 @export_range(0, 10) var total: int = 3:
@@ -53,3 +53,9 @@ func _draw() -> void:
 		box.set_border_width_all(int(EDGE_WIDTH))
 		box.set_corner_radius_all(int(segment_size.y / 2.0))
 		draw_style_box(box, rect)
+		if is_filled:
+			var start := rect.position + Vector2(6.0, 4.0)
+			var end := Vector2(rect.end.x - 6.0, start.y)
+			if end.x > start.x:
+				draw_line(start, end, Color.WHITE.lerp(filled_fill, 0.72), 2.0, true)
+

@@ -2,21 +2,21 @@
 
 Este archivo y `docs/BITACORA.md` son la versión vigente. El `CLAUDE.md` de la raíz solo lo importa para que Claude Code lo cargue al iniciar.
 
-Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco niveles (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada nivel contiene 5 puntos y cada punto combina 3 ejercicios de trivia, con **dos dificultades por rango de edad** (Fácil 5–9 años y Difícil 10–14 años). Completar un nivel entrega un **Sello de Valor** para el cuaderno. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final (no se abre un cofre físico al final). En la interfaz usa «nivel», «punto» y «ejercicio».
+Juego infantil de la Escuela Bíblica de Vacaciones 2026. Los niños son arqueólogos en una expedición de época bíblica que recorre cinco zonas (**El Campamento Base**, **El Valle de las Aguas**, **La Cumbre de Piedra**, **El Oasis Escondido** y **El Santuario**). Cada zona contiene 5 desafíos y cada desafío combina 3 retos. Hay un solo banco de 75 retos y **dos modos por rango de edad** (Fácil, con pistas, 5–9 años; Normal, sin pistas, 10–14 años). Completar una zona entrega un **Sello de Valor** para el cuaderno. Al reunir los cinco sellos, el jugador desbloquea una **Carta Sellada** que revela el mensaje final (no se abre un cofre físico al final). En la interfaz y la documentación usa «zona» (cada uno de los 5 mapas), «desafío» (cada círculo del mapa) y «reto» (cada actividad), nunca «nivel», «zona desafío», «punto», «ejercicio» ni «trivia»; «puntos» es solo el puntaje. En el código, los archivos y el guardado se conservan `Level` (zona), `Point` (desafío), `Exercise` y `Trivia` (reto). En la bitácora, las entradas anteriores al 2026-12-24 usan los nombres viejos. Los modos son «Fácil» y «Normal».
 
 ## Dónde trabajar y qué leer
 
-Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 150 ejercicios (Fácil y Difícil) y los textos de la Carta Sellada. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
+Antes de crear o modificar la interfaz, lee [`DESIGN.md`](../DESIGN.md) y el [índice de prototipos HTML aprobados](design/prototypes/README.md). `DESIGN.md` rige las decisiones visuales; el GDD rige las mecánicas y el flujo; y `docs/Planificacion_Trivias_EBV_2026.md` contiene el guion completo de los 75 retos y los textos de la Carta Sellada. No confundas los prototipos HTML con una implementación de Godot: los controles de revisión y datos ficticios no deben formar parte de la UI final.
 
 Trabaja desde la raíz del checkout del repositorio `ebv-2026`, donde está `project.godot`. En la PC original es `D:\Documentos\Godot_Proyects\Custom_Games\ebv-2026`. En una sesión remota usa siempre las rutas relativas del checkout y no presupongas acceso a OneDrive.
 
 | Recurso | Ruta | Uso |
 |---|---|---|
 | Copia del GDD en el repositorio | `docs/El cofre del tesoro - Reglas de trivia.md` | Reglas oficiales del juego: formatos, dificultades, zonas y desenlace. |
-| Planificación completa de trivias | `docs/Planificacion_Trivias_EBV_2026.md` | Guion de los 150 ejercicios y textos de la Carta Sellada. |
+| Planificación completa de los retos | `docs/Planificacion_Trivias_EBV_2026.md` | Guion de los 75 retos y textos de la Carta Sellada. |
 | Informe de continuidad | `docs/Informe de continuidad EBV 2026.md` | Resumen del proyecto para retomar sesiones. |
 | Pendientes | `docs/PENDIENTES.md` | Lo que falta, en orden de trabajo. |
-| Guion de diálogos | `docs/GUION_DIALOGOS.md` | Textos de Emma y Lucca. |
+| Guion de diálogos | `docs/GUION_DIALOGOS.md` | Textos de Sofía y Mateo. |
 | Plan del sistema de diálogos | `docs/PLAN_SISTEMA_DIALOGOS.md` | Especificación original del sistema, ya implementado. |
 | Bitácora | `docs/BITACORA.md` | Hitos, decisiones y pruebas. |
 | Proyecto Godot | Raíz del checkout (`project.godot`) | Código, escenas, pruebas y recursos. |
@@ -29,7 +29,8 @@ Usa el skill instalado `alexmeckes/godot-claude-skills` si está disponible en t
 ## Gráficos y uso en Godot
 
 - Los recursos de `assets/ui/`, `assets/arca/` y `assets/branding/` están aprobados para producción.
-- **`assets/mapa/`:** contiene los 6 mapas en WebP, temporales y pendientes de actualizar. Mantén las escenas desacopladas de los archivos de imagen.
+- **`assets/mapa/`:** seis mapas WebP. los seis fondos están migrados a la estética vectorial de detalle intermedio en la rama de revisión. Oasis Escondido es el piloto aprobado; la aprobación visual individual del resto está pendiente. Ver `docs/design/mapas-vectoriales.md`. Consulta las etapas de `DESIGN.md` antes de cambiar recursos. Mantén escenas desacopladas de imágenes.
+- **Personajes:** conservar `assets/branding/` y la portada original. Usar `assets/personajes/{mateo,sofia}/base.webp` en diálogos; sus rigs mantienen respiración y gestos, y requieren nuevos parches vectoriales para el parpadeo.
 - Muestra siempre los fondos conservando su proporción y calcula las áreas táctiles sobre el rectángulo visible de la imagen tras escalarla.
 
 ## Estado y próximo trabajo
@@ -38,12 +39,13 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 
 ## Reglas técnicas vigentes
 
-- **Dificultad:** identificadores y textos en `Difficulty`; `ExpeditionProgress.difficulty` dice qué ejercicios cuenta. El avance se guarda separado por dificultad. `senior_points` debe tener tantos puntos como `points`. El selector va en «Opciones», nunca en la portada.
-- **Contenido:** los 150 ejercicios están en `data/expedicion/` (ver su README). `tests/content/` los prueba; `tests/game/` usa `data/expedicion_prueba/`.
-- **Formatos:** se registran en `TriviaExerciseData.VIEW_SCENES`; sin registro, el ejercicio no es válido. «Pareo» y «Elige todas las que encajan» llevan solo texto. `hint` puede quedar vacío.
-- **Pruebas dinámicas:** 9 formatos nuevos, solo en el laboratorio (`TriviaLab.new_samples`, plan en `docs/PLAN_NUEVAS_PRUEBAS.md`). No usarlos en los niveles sin aprobación de Allan. Los apoyos del «modo con pistas» dependen de `TriviaExerciseView.with_clues`, no de los datos.
+- **Modos Fácil y Normal:** identificadores y textos en `Difficulty`; `Difficulty.shows_guides()` decide los apoyos (lectura automática, pista escrita, señales, símbolos de la carta). El avance se guarda separado por modo. `senior_points` repite los retos de `points`, salvo los 8 con variante `_facil`/`_reto` (rompecabezas y diferencias), y debe tener tantos desafíos como `points`. El selector va en «Opciones», nunca en la portada.
+- **Contenido:** los 75 retos están en `data/expedicion/` (ver su README). `tests/content/` los prueba; `tests/game/` usa `data/expedicion_prueba/`.
+- **Formatos:** se registran en `TriviaExerciseData.VIEW_SCENES`; sin registro, el reto no es válido. «Pareo» y «Elige todas las que encajan» llevan solo texto. `hint` puede quedar vacío. Al comprobar, las opciones cambian solo de color y gancho, sin textos que empujen el contenido; el mensaje va en el panel de abajo. Las búsquedas marcan con `OvalMark`. Un formato que termina solo devuelve `true` en `finishes_by_itself()`. En «Excavación», `has_round_images` recorta en círculo las ilustraciones con fondo propio.
+- **Pruebas dinámicas:** los 9 formatos nuevos aparecen una vez en cada zona. Sus apoyos dependen de `TriviaExerciseView.with_clues` (activo en Fácil), no de los datos. La pausa detiene el reto con `process_mode`. Ejemplos en el laboratorio (`TriviaLab.new_samples`) y diseño en `docs/PLAN_NUEVAS_PRUEBAS.md`.
 - **Carta Sellada:** textos en `data/carta/carta_sellada.tres`, reglas en `scripts/letter/`, pantallas en `scenes/letter/`.
-- **Pausa y avisos:** `GameFlow` abre la pausa encima del punto, sin cerrarlo. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
+- **Pausa y avisos:** `PointPause` abre la pausa encima del desafío, sin cerrarlo; lo comparten `GameFlow` y el laboratorio. El laboratorio juega con `PointSession`: no le des una ronda propia. Los avisos con varias acciones usan `InfoDialog.open_choices()`.
+- **Tiempo y puntaje:** reglas en `data/puntuacion/reglas.tres` (`ScoringRules`), que debe tener el tiempo de cada formato nuevo; código en `scripts/scoring/`. `PointSession` lleva el intento (`PointRun`) y el avance guarda los puntajes (`ScoreBook`). `SandClock` y `StarRow` son dibujos provisionales. El puntaje nunca bloquea zonas, sellos ni carta.
 - **Diálogos:** código en `scripts/dialogue/` y `scenes/dialogue/`, textos en `data/dialogos/`. Voces y expresiones se conectan solas por su nombre. Si cambia un texto, actualiza el guion y el `.tres`.
 - **Exportar y publicar:** `tools/exportar_web.ps1` o `/publicar`. Ver [`docs/Exportacion_Web.md`](Exportacion_Web.md).
 - **Pruebas:** máximo tres ventanas a la vez. En pruebas nuevas, espera con `FlowTestBase._wait()`, no con `create_timer()`.
@@ -53,6 +55,6 @@ El juego está completo y publicado en https://ebv-2027.web.app. Lo que falta, e
 - Usa Godot 4.8, GDScript tipado, 2D y renderizador Compatibility. Diseña para retrato en móvil y centra el área de juego en ventana ancha.
 - Aplica POO y SOLID: la escena maneja la interacción, el `Resource` guarda los datos, el controlador gestiona la secuencia y el progreso, y la comunicación usa señales tipadas.
 - En los `Resource`, inicializa las listas empaquetadas con `PackedStringArray()` / `PackedInt32Array()`, nunca con `[]`: en el editor funciona, pero en el juego exportado llegan vacías.
-- Prueba cada trivia nueva por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
-- Para revisar cualquier ejercicio sin desbloquearlo, activa «Modo debug» en «Opciones». Solo aparece con `GameSettings.DEBUG_OPTION`; ponlo en `false` antes de compartir el juego. Con él activado, «Opciones» ofrece también «Laboratorios» (`scenes/debug/labs_screen.gd`): trivias y diálogos.
+- Prueba cada reto nuevo por su entrada normal: acierto, error (con y sin pista), reintento, ayuda tras 2 errores, reinicio y protección contra doble toque.
+- Para revisar cualquier reto sin desbloquearlo, activa «Modo debug» en «Opciones». Solo aparece con `GameSettings.DEBUG_OPTION`; ponlo en `false` antes de compartir el juego. Con él activado, «Opciones» ofrece también «Laboratorios» (`scenes/debug/labs_screen.gd`): retos y diálogos.
 - Actualiza `docs/BITACORA.md` al cerrar cada hito.

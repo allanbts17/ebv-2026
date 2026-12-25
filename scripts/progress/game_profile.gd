@@ -1,7 +1,7 @@
 class_name GameProfile
 extends RefCounted
 ## Preferencias y avance de la partida en curso. No conoce pantallas ni diálogos.
-## Mantiene la misma identidad de ExpeditionProgress mientras se guardan ejercicios/sellos/carta.
+## Mantiene la misma identidad de ExpeditionProgress mientras se guardan retos/sellos/carta.
 
 var settings: GameSettings
 var progress: ExpeditionProgress
@@ -25,6 +25,11 @@ func toggle_sound() -> void:
 
 func toggle_voice() -> void:
 	settings.voice_enabled = not settings.voice_enabled
+	_apply_and_save()
+
+
+func toggle_timer() -> void:
+	settings.timer_enabled = not settings.timer_enabled
 	_apply_and_save()
 
 

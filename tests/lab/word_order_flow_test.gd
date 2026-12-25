@@ -68,7 +68,7 @@ func _walk_first_error() -> void:
 
 func _walk_retry_and_help() -> void:
 	await _click(_slot(0))
-	_check(_slot(0).state == S.EMPTY and _slot(1).state == S.FILLED, "tocar una casilla «revisa» la devuelve y quita las marcas")
+	_check(_slot(0).state == S.EMPTY and _slot(1).state == S.FILLED, "tocar una casilla en rojo la devuelve y quita las marcas")
 	_check(_feedback_state() == TriviaFeedback.State.NEUTRAL, "el panel vuelve a la instrucción")
 	await _click(_slot(1))
 	_check(_slot(2).state == S.CORRECT and _slot(3).state == S.CORRECT, "conserva fijas las letras bien colocadas")
@@ -125,7 +125,7 @@ func _walk_restart_and_continue() -> void:
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
 	_check(_is_catalog_visible(), "vuelve al catálogo")
-	_check(_label_text("StatusLabel").contains("sin ayuda"), "registra que el reinicio borró la ayuda")
+	_check(_label_text("StatusLabel").contains("con ayuda"), "reiniciar no borra la ayuda usada, como en el juego")
 
 
 func _walk_layout() -> void:
@@ -140,6 +140,7 @@ func _walk_layout() -> void:
 	var longest := WordOrderExerciseData.new()
 	longest.prompt = "[Prueba] Palabra de ocho letras."
 	longest.word = "LINTERNA"
+	await _dismiss_result()
 	_lab.open_sample(longest)
 	await _frames()
 	var slot_row := _view().find_child("SlotRow", true, false) as Control
@@ -149,7 +150,7 @@ func _walk_layout() -> void:
 	await _frames(6)
 	_check_round_fits("«Ordena la palabra» ancho")
 	await _screenshot("ordena_08_ventana_ancha")
-	await _click(_back())
+	await _leave()
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 

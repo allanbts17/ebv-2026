@@ -10,7 +10,7 @@ func _run() -> void:
 		"M03: la fábrica no crea recursos base ni nulos")
 	var point := PointData.new()
 	point.exercises = [base]
-	_check(not point.is_valid(), "M03: un punto con ejercicios inválidos no es válido")
+	_check(not point.is_valid(), "M03: un desafío con retos inválidos no es válido")
 
 	var choice := ChoiceExerciseData.new()
 	choice.prompt = "Elige"

@@ -66,7 +66,25 @@ func _walk_lock() -> void:
 	await _screenshot("nueva_32_candado_abierto")
 	await _check_solved("candado")
 	await _open_new("candado_santuario")
+	_check_wheel_text()
 	await _screenshot("nueva_33_candado_tres")
+	_check(not (_view() as CombinationLockExerciseView)._sentence_panel.visible, "sin frase no se muestra su recuadro")
+	var data := _round()._data.duplicate() as CombinationLockExerciseData
+	data.sentence = "Primero ___ y luego ___."
+	_check(not data.is_valid(), "candado: la frase necesita un espacio por rueda")
+	data.sentence = "Primero ___, luego ___ y al final ___."
+	_check(data.is_valid(), "candado: acepta una frase con sus tres espacios")
+
+
+## Con el alto mínimo del candado el texto conserva su tamaño y cabe en la rueda.
+func _check_wheel_text() -> void:
+	var wheel := (_view() as CombinationLockExerciseView).get_wheels()[2]
+	var before := wheel.get_font_size("Lugar Santísimo")
+	var full_size := wheel.size
+	wheel.size.y = 240.0
+	_check(wheel.get_font_size("Lugar Santísimo") == before and wheel._window.size.y >= LockWheel.FACE_HEIGHT - 4.0
+			and wheel.get_down_button().size.y >= LockWheel.MIN_ARROW_HEIGHT, "con poco alto se encogen las flechas, no el texto")
+	wheel.size = full_size
 
 
 func _turn_to_solution(index: int) -> void:
@@ -83,36 +101,57 @@ func _walk_excavation() -> void:
 	await _open_new("excava_arca")
 	var view := _view() as ExcavationExerciseView
 	await _screenshot("nueva_34_excavacion")
-	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
-	_check(not _round().is_solved() and not view.get_mounds()[1].is_excavated(), "tocar un montículo cubierto no responde")
+	_check(view.find_children("*", "SandField", true, false).size() == 1 and view.find_children("*", "Label", true, false).is_empty(),
+			"un solo terreno de arena, sin nombres")
+	_check_buried_layout(view, "tres objetos")
+	await _click_at(_item_center(1))
+	_check(not _round().is_solved() and not view.get_items()[1].is_excavated, "tocar la arena sobre un objeto no responde")
 	await _dig(0)
-	_check(view.get_mounds()[0].is_excavated() and not _is_wrong() and not _round().is_solved(), "frotar desentierra sin responder")
-	await _dig(2, 0.55)
+	_check(view.get_items()[0].is_excavated and not _is_wrong() and not _round().is_solved(), "frotar desentierra sin responder")
+	_check(not view.get_items()[1].is_excavated, "los demás siguen enterrados")
+	await _dig(2, 0.45)
 	await _screenshot("nueva_35_excavacion_medias")
-	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
-	_check(_is_wrong(), "elegir el equivocado es un error")
+	await _click_at(_item_center(0))
+	_check(_is_wrong() and view.get_items()[0].mark.kind == OvalMark.Kind.WRONG, "elegir el equivocado es un error")
 	await _screenshot("nueva_36_excavacion_error")
 	await _wait_round_guard()
-	await _click_at(_at(view.get_mounds()[0], view.get_mounds()[0].size / 2.0))
+	await _click_at(_item_center(0))
 	await _press_help()
-	_check(HintOutline.is_marked(view.get_mounds()[1]), "la ayuda señala el montículo correcto")
+	_check(view.get_items()[1].mark.kind == OvalMark.Kind.HINT, "la ayuda señala dónde está el correcto")
 	await _wait_round_guard()
 	await _dig(1)
-	await _click_at(_at(view.get_mounds()[1], view.get_mounds()[1].size / 2.0))
+	await _click_at(_item_center(1))
 	await _wait(0.4)
 	await _screenshot("nueva_37_excavacion_final")
 	await _check_solved("excavación")
 	await _open_new("excava_luz")
+	_check_buried_layout(_view() as ExcavationExerciseView, "cuatro objetos")
 	await _screenshot("nueva_38_excavacion_cuatro")
 
 
+## Los objetos caben en el terreno y ninguno cae encima de otro.
+func _check_buried_layout(view: ExcavationExerciseView, context: String) -> void:
+	var stage := Rect2(Vector2.ZERO, (view.find_child("Stage", true, false) as Control).size)
+	var is_good := true
+	for item in view.get_items():
+		is_good = is_good and stage.encloses(item.get_rect())
+		for other in view.get_items():
+			is_good = is_good and (other == item or not item.get_rect().grow(-6.0).intersects(other.get_rect().grow(-6.0)))
+	_check(is_good, "%s: caben en el terreno sin taparse" % context)
+
+
+func _item_center(index: int) -> Vector2:
+	var item := (_view() as ExcavationExerciseView).get_items()[index]
+	return _at(item, item.size / 2.0)
+
+
 func _dig(index: int, part: float = 1.0) -> void:
-	var mound := (_view() as ExcavationExerciseView).get_mounds()[index]
+	var item := (_view() as ExcavationExerciseView).get_items()[index]
 	var points: Array[Vector2] = []
 	for row in 5:
-		var y := mound.size.y * part * (0.1 + row * 0.17)
-		points.append(_at(mound, Vector2(12.0 if row % 2 == 0 else mound.size.x - 12.0, y)))
-		points.append(_at(mound, Vector2(mound.size.x - 12.0 if row % 2 == 0 else 12.0, y)))
+		var y := item.size.y * part * (0.1 + row * 0.2)
+		points.append(_at(item, Vector2(12.0 if row % 2 == 0 else item.size.x - 12.0, y)))
+		points.append(_at(item, Vector2(item.size.x - 12.0 if row % 2 == 0 else 12.0, y)))
 	await _drag(points, 4)
 	await _wait(0.4)
 
@@ -125,6 +164,8 @@ func _walk_water() -> void:
 	var board := view.get_board()
 	await _screenshot("nueva_39_agua")
 	_check(board.get_wet_cells() == [0], "el agua empieza en la primera loseta")
+	await _wait(0.4)
+	_check(view._stream.is_settled() and view._stream.has_reached(0), "el agua llena la primera loseta")
 	await _click(view._tiles[6])
 	_check(view._turn_count == 0, "la roca no gira")
 	for i in WaterPathExerciseView.TURNS_BEFORE_HELP:
@@ -139,7 +180,17 @@ func _walk_water() -> void:
 			await _wait(0.3)
 			await _screenshot("nueva_40_agua_a_medias")
 		guard -= 1
-	await _wait(0.9)
+	_check(not view._stream.is_settled() and is_zero_approx(view._goal.bloom), "el agua avanza hasta la meta, no aparece de golpe")
+	await _wait(0.12)
+	await _screenshot("nueva_40b_agua_avanza")
+	_check(view._goal.get_index() > view._tile_layer.get_index() and view._goal.get_index() > view._stream.get_index(), "la meta va por delante de las losetas y del agua")
+	var frames := 600
+	while view._goal.bloom < 0.5 and frames > 0:
+		await get_tree().process_frame
+		frames -= 1
+	await _screenshot("nueva_40c_agua_florece")
+	await _wait(PathGoal.BLOOM_SECONDS)
+	_check(view._stream.is_settled() and view._goal.bloom > 0.95, "al llegar el agua, la meta cobra vida")
 	await _screenshot("nueva_41_agua_final")
 	await _check_solved("agua")
 	await _open_new("agua_corta")

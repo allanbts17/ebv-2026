@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
-[ext_resource type="Resource" path="res://data/dialogos/emma.tres" id="3"]
-[ext_resource type="Resource" path="res://data/dialogos/lucca.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogos/sofia.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogos/mateo.tres" id="4"]
 
 [sub_resource type="Resource" id="linea_01"]
 script = ExtResource("2")
@@ -15,7 +15,7 @@ text = "¡Guau! Por fin llegamos al Santuario… ¡se siente súper emocionante!
 script = ExtResource("2")
 speaker = ExtResource("3")
 expression = &"alegre"
-text = "Este es el último tramo de nuestra expedición. Si resolvemos estos cinco puntos, ganaremos el Sello de la [b]Confianza[/b] y podremos abrir la Carta Sellada. ¡Tú puedes!"
+text = "Este es el último tramo de nuestra expedición. Si completamos estos cinco desafíos, ganaremos el Sello de la [b]Confianza[/b] y podremos abrir la Carta Sellada. ¡Tú puedes!"
 
 [resource]
 script = ExtResource("1")

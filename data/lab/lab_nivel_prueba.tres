@@ -26,5 +26,5 @@ exercises = Array[ExtResource("3_exercise")]([ExtResource("9_tienda"), ExtResour
 script = ExtResource("1_level")
 id = &"lab_prueba"
 number = 1
-title = "[Prueba] Nivel de práctica"
+title = "[Prueba] Zona de práctica"
 points = Array[ExtResource("2_point")]([SubResource("Point_1"), SubResource("Point_2"), SubResource("Point_3")])

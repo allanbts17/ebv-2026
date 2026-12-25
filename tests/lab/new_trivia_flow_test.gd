@@ -6,9 +6,10 @@ extends LabFlowTest
 
 func _open_new(sample_name: String, with_clues: bool = false) -> void:
 	if _round() != null:
-		await _click(_back())
+		await _leave()
+	await _dismiss_result()
 	await _wait(TriviaLab.TAP_GUARD_SECONDS)
-	var clues := _lab.get_clues_switch()
+	var clues := _lab.get_easy_switch()
 	if clues.is_on != with_clues:
 		await _show_in_catalog(clues)
 		await _click(clues)
@@ -18,6 +19,7 @@ func _open_new(sample_name: String, with_clues: bool = false) -> void:
 	await _click(button)
 	_check(_round() != null and _view() != null, "abre «%s»%s" % [sample_name, " con pistas" if with_clues else ""])
 	_round().completed.connect(func(_used_help: bool) -> void: _completed_count += 1)
+	await _wait_shields()
 	_check_round_fits(sample_name)
 
 

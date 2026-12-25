@@ -65,19 +65,28 @@ func get_neighbor(cell: int, side: int) -> int:
 ## Losetas con agua, en el orden en que les llega.
 func get_wet_cells() -> Array[int]:
 	var wet: Array[int] = []
+	wet.assign(get_flow().keys())
+	return wet
+
+
+## Recorrido del agua: loseta → lado por el que le entra, en el orden en que les llega.
+func get_flow() -> Dictionary[int, int]:
+	var flow: Dictionary[int, int] = {}
 	if get_openings(start_cell) & TOP == 0:
-		return wet
-	wet.append(start_cell)
+		return flow
+	flow[start_cell] = TOP
+	var wet: Array[int] = [start_cell]
 	var next := 0
 	while next < wet.size():
 		var cell := wet[next]
 		next += 1
 		for side in SIDES:
 			var neighbor := get_neighbor(cell, side)
-			if get_openings(cell) & side != 0 and neighbor != -1 and not wet.has(neighbor) \
+			if get_openings(cell) & side != 0 and neighbor != -1 and not flow.has(neighbor) \
 					and get_openings(neighbor) & opposite(side) != 0:
+				flow[neighbor] = opposite(side)
 				wet.append(neighbor)
-	return wet
+	return flow
 
 
 func is_solved() -> bool:

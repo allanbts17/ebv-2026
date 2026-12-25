@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="80" height="80"><!-- Símbolo del Sello de Valor: rama florida (El Oasis Escondido). Del prototipo recompensas.html. --><path d="M7 32 32 5" stroke="#946333" stroke-width="4" stroke-linecap="round"/><path d="M13 25Q1 25 5 10q13 1 8 15ZM22 17q-4-13 8-14 3 9-8 14" fill="#70A85A" stroke="#397D32" stroke-width="1"/><g fill="#fff4da" stroke="#B67D62"><circle cx="32" cy="7" r="5"/><circle cx="25" cy="18" r="5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M14 68Q31 44 60 15" stroke="#946035" stroke-width="7" fill="none"/>
+ <path d="M24 54Q6 47 11 29Q28 32 24 54ZM37 40Q29 18 45 11Q52 26 37 40ZM40 42Q57 35 65 49Q47 58 40 42Z" fill="#79a75c" stroke="#4c794a" stroke-width="2.5"/>
+ <g fill="#fff1d6" stroke="#b57e62" stroke-width="2.5"><path d="M58 9Q63 3 67 10Q75 9 73 17Q78 23 70 26Q68 34 61 28Q53 32 54 23Q46 18 53 14Z"/><path d="M43 30Q48 25 52 31Q59 29 60 35Q66 40 59 44Q58 51 51 47Q43 52 42 44Q35 41 40 36Z"/></g>
+ <g fill="#dfaa50"><circle cx="63" cy="19" r="4"/><circle cx="50" cy="40" r="3.6"/></g>
+</g></svg>

@@ -1,24 +1,25 @@
 class_name LevelData
 extends Resource
-## Un nivel de la expedición con sus puntos en el orden del recorrido y, si se muestra en el
-## juego, su escenario: la ilustración ampliada y dónde va el medallón de cada punto.
+## Una zona de la expedición con sus desafíos en el orden del recorrido y, si se muestra en el
+## juego, su escenario: la ilustración ampliada y dónde va el medallón de cada desafío.
 
-## Identifica el nivel en el archivo de progreso. No cambiarlo después de publicar el juego.
+## Identifica la zona en el archivo de progreso. No cambiarlo después de publicar el juego.
 @export var id: StringName = &""
-## Número visible («Nivel 1»).
+## Número visible («Zona 1»).
 @export var number: int = 1
 @export var title: String = ""
-## Tema de la lección («Reverencia»), en la cabecera de la vista del nivel.
+## Tema de la lección («Reverencia»), en la cabecera de la vista de la zona.
 @export var theme: String = ""
-## Los puntos del recorrido en Fácil (5–9 años).
+## Los desafíos del recorrido.
 @export var points: Array[PointData] = []
-## Los mismos puntos del mapa con los ejercicios de Difícil (10–14 años). Vacío = usa `points`.
+## Los mismos desafíos para «Normal», que comparten los retos salvo los que cambian un parámetro
+## (piezas del rompecabezas, número de diferencias). Vacío = usa `points`.
 @export var senior_points: Array[PointData] = []
 
 @export_group("Escenario")
-## Ilustración ampliada del nivel. Se muestra completa, sin deformarla.
+## Ilustración ampliada de la zona. Se muestra completa, sin deformarla.
 @export var background: Texture2D
-## Centro del medallón de cada punto, en fracciones de la ilustración visible (de 0 a 1), en el
+## Centro del medallón de cada desafío, en fracciones de la ilustración visible (de 0 a 1), en el
 ## orden de `points`.
 @export var point_positions: PackedVector2Array = PackedVector2Array()
 
@@ -41,14 +42,14 @@ func get_point_for(point_index: int, difficulty: StringName) -> PointData:
 	return get_points_for(difficulty)[point_index]
 
 
-## «Nivel 1 · Punto 2», con `point_index` desde 0.
+## «Zona 1 · Desafío 2», con `point_index` desde 0.
 func get_point_caption(point_index: int) -> String:
-	return "Nivel %d · Punto %d" % [number, point_index + 1]
+	return "Zona %d · Desafío %d" % [number, point_index + 1]
 
 
-## «NIVEL 1 · REVERENCIA», o solo «NIVEL 1» sin tema.
+## «ZONA 1 · REVERENCIA», o solo «ZONA 1» sin tema.
 func get_caption() -> String:
-	var caption := "Nivel %d" % number
+	var caption := "Zona %d" % number
 	if not theme.is_empty():
 		caption += " · " + theme
 	return caption.to_upper()

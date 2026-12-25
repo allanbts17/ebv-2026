@@ -118,7 +118,7 @@ func _walk_restart_and_continue() -> void:
 	_double_click(_primary())
 	await _frames()
 	_check(_completed_count == 1, "«Continuar» avanza una sola vez (avances: %d)" % _completed_count)
-	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("sin ayuda"), "vuelve al catálogo sin ayuda registrada")
+	_check(_is_catalog_visible() and _label_text("StatusLabel").contains("con ayuda"), "vuelve al catálogo; reiniciar no borra la ayuda usada")
 
 
 func _walk_layout() -> void:
@@ -133,7 +133,7 @@ func _walk_layout() -> void:
 	await _frames(6)
 	_check_round_fits("«Ordena la historia» ancho")
 	await _screenshot("historia_06_ventana_ancha")
-	await _click(_back())
+	await _leave()
 	get_window().size = PORTRAIT_SIZE
 	_check(_is_catalog_visible(), "«Volver» regresa al catálogo")
 

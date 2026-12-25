@@ -1,5 +1,5 @@
 extends DialogueTestBase
-## El guion completo de Emma y Lucca: los datos de las 12 escenas y que cada línea quepa en vertical,
+## El guion completo de Sofía y Mateo: los datos de las 12 escenas y que cada línea quepa en vertical,
 ## en un celular alargado y en ancho.
 ## Ejecutar: godot --path . res://tests/lab/dialogue_script_test.tscn
 
@@ -30,7 +30,7 @@ func _check_data() -> void:
 			"%s: texto sin marcas del guion" % sequence.id)
 	_check(total == LINE_COUNT, "suman %d líneas" % LINE_COUNT)
 	_check(catalog.get_sequence(&"no_existe") == null, "una escena que no existe devuelve nulo")
-	_check(_scene(&"intro_juego").get_voice_path(0) == "res://assets/audio/dialogues/intro_juego_01_emma.ogg", "nombre acordado de las voces")
+	_check(_scene(&"intro_juego").get_voice_path(0) == "res://assets/audio/dialogues/intro_juego_01_sofia.ogg", "nombre acordado de las voces")
 	_check(not DialogueSequence.new().is_valid(), "una escena vacía no es válida")
 	var repeated := DialogueCatalog.new()
 	repeated.default_style = DialogueStyle.new()

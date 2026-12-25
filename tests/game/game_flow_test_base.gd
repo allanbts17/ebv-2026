@@ -5,7 +5,7 @@ extends FlowTestBase
 ## comprobaciones de composición.
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game/game.tscn")
-## Datos ficticios y cortos: los ejercicios reales se prueban en `tests/content/`.
+## Datos ficticios y cortos: los retos reales se prueban en `tests/content/`.
 const TEST_EXPEDITION: ExpeditionData = preload("res://data/expedicion_prueba/expedicion_prueba.tres")
 const Look := MedalBadge.Look
 ## Un marcador debe ser cómodo de tocar (DESIGN.md §6, holgado en unidades lógicas).
@@ -61,6 +61,16 @@ func _check_level_layout(view: LevelView, context: String) -> void:
 	_check(comfortable, "%s: los medallones son cómodos de tocar" % context)
 	_check(_none_overlap(view.get_markers()), "%s: los medallones no se tocan" % context)
 	_check(_art_keeps_ratio(board), "%s: la ilustración conserva su proporción" % context)
+	var guide_count := 0
+	var guides_clear := true
+	for area: Rect2 in board.get_guide_rects():
+		if not area.has_area():
+			continue
+		guide_count += 1
+		guides_clear = guides_clear and Rect2(Vector2.ZERO, board.size).encloses(area)
+		for marker: PointMarker in view.get_markers():
+			guides_clear = guides_clear and not area.intersects(marker.get_rect())
+	_check(board.show_guides and guide_count > 0 and guides_clear, "%s: los guías quedan fuera de los controles táctiles" % context)
 	_check_header_and_footer(view, context)
 
 
@@ -76,9 +86,9 @@ func _check_map_layout(context: String) -> void:
 		var edge_x := rect.position.x if level_index % 2 == 0 else rect.end.x
 		placed = placed and absf(edge_x - anchor.x) < 1.0 and absf(rect.get_center().y - anchor.y) < 1.0
 		inside = inside and shown.encloses(rect) and rect.size.y >= MIN_TOUCH
-	_check(placed, "%s: los niveles quedan a la altura aprobada y alternan de lado" % context)
-	_check(inside, "%s: los niveles caben en el mapa visible y son cómodos de tocar" % context)
-	_check(_none_overlap(map.get_markers()), "%s: los niveles no se tocan" % context)
+	_check(placed, "%s: las zonas quedan a la altura aprobada y alternan de lado" % context)
+	_check(inside, "%s: las zonas caben en el mapa visible y son cómodos de tocar" % context)
+	_check(_none_overlap(map.get_markers()), "%s: las zonas no se tocan" % context)
 	_check(_art_keeps_ratio(board), "%s: el mapa conserva su proporción" % context)
 	_check_header_and_footer(map, context)
 
@@ -129,7 +139,7 @@ func _open_game() -> void:
 	await _frames()
 
 
-## Los mismos niveles sin las escenas de Emma y Lucca, que se prueban en `dialogue_test`.
+## Las mismas zonas sin las escenas de Sofía y Mateo, que se prueban en `dialogue_test`.
 func _without_dialogues(source: ExpeditionData) -> ExpeditionData:
 	var copy := source.duplicate() as ExpeditionData
 	copy.dialogues = null
@@ -144,7 +154,7 @@ func _reopen_game() -> void:
 
 
 ## Espera lo que esperaría un niño: que pase el instante tras cambiar de pantalla o de
-## ejercicio y que la ronda acepte toques.
+## reto y que la ronda acepte toques.
 func _click(target: Control) -> void:
 	await _wait_shield()
 	await super(target)
@@ -177,14 +187,14 @@ func _choose(choice_index: int) -> void:
 	await _click(_dialog().get_choice_buttons()[choice_index])
 
 
-## Pausa → «Volver al nivel» → confirmar.
+## Pausa → «Volver a la zona» → confirmar.
 func _leave_point() -> void:
 	await _click(_header_back())
 	await _choose(2)
 	await _choose(1)
 
 
-## Resuelve el ejercicio actual por su entrada normal y pulsa «Continuar».
+## Resuelve el reto actual por su entrada normal y pulsa «Continuar».
 func _solve_and_continue() -> void:
 	await _solve()
 	await _click(_find(&"PrimaryButton") as Control)
@@ -284,3 +294,4 @@ func _session_exercise() -> TriviaExerciseData:
 
 func _header_back() -> Control:
 	return _game.get_screen().find_child("LeftButton", true, false) as Control
+

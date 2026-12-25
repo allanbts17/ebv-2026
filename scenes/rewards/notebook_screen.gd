@@ -1,7 +1,7 @@
 class_name NotebookScreen
 extends RewardScreen
 ## «Mi cuaderno» (recompensas.html, cuaderno con 0, 2 y 5 pistas): cuántos sellos hay, una fila
-## por nivel con su sello (tenue y con candado si falta) y el estado de la Carta Sellada. Tocar
+## por zona con su sello (tenue y con candado si falta) y el estado de la Carta Sellada. Tocar
 ## una fila avisa `seal_selected` para mostrar el sello o explicar cómo ganarlo. Pie: «Mapa» y
 ## «Abrir la carta», que solo se activa con todos los sellos; abierta la carta, «Ver mensaje».
 

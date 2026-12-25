@@ -154,14 +154,16 @@ func _refresh_progress() -> void:
 	_progress_label.text = "Parejas: %d de %d" % [_board.matched_pairs(), _board.pair_count]
 
 
-## Dos filas: 3 × 2 o 4 × 2.
+## Dos filas: 3 × 2 o 4 × 2. Ocho cartas de solo texto van en dos columnas, más anchas para leerlas.
 func _layout() -> void:
 	if _cards.is_empty():
 		return
-	var columns := _board.pair_count
-	var card_size := Vector2((_stage.size.x - GAP * (columns - 1)) / columns, (_stage.size.y - GAP) / 2.0)
+	var is_text_only := _data.first_images.is_empty() and _data.second_images.is_empty()
+	var columns := 2 if is_text_only and _board.pair_count == 4 else _board.pair_count
+	var rows := _cards.size() / columns
+	var card_size := Vector2((_stage.size.x - GAP * (columns - 1)) / columns, (_stage.size.y - GAP * (rows - 1)) / rows)
 	card_size.y = minf(card_size.y, card_size.x * 1.7)
-	var top := (_stage.size.y - card_size.y * 2.0 - GAP) / 2.0
+	var top := (_stage.size.y - card_size.y * rows - GAP * (rows - 1)) / 2.0
 	for card in _cards:
 		card.size = card_size
 		card.position = Vector2(card.slot % columns * (card_size.x + GAP), top + card.slot / columns * (card_size.y + GAP))

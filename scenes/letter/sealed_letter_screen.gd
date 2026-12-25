@@ -29,7 +29,8 @@ var _last_press_target: Object
 var _last_press_msec: int = -PRESS_GUARD_MSEC
 
 
-func show_letter(expedition: ExpeditionData, difficulty: StringName) -> void:
+## `with_guides`: cada espacio muestra el contorno del símbolo de su sello.
+func show_letter(expedition: ExpeditionData, with_guides: bool) -> void:
 	var data := expedition.letter
 	_letter = SealedLetter.new(expedition.get_level_count())
 	_tray_order = data.tray_order
@@ -39,12 +40,11 @@ func show_letter(expedition: ExpeditionData, difficulty: StringName) -> void:
 	var phrase_box := VBoxContainer.new()
 	phrase_box.name = "Phrases"
 	phrase_box.add_theme_constant_override(&"separation", 10)
-	var phrases := data.get_phrases_for(difficulty)
 	for index in expedition.get_level_count():
 		var level := expedition.get_level(index)
 		_seal_names.append(level.seal_name)
 		var phrase := LetterPhrase.new()
-		phrase.setup(phrases[index], level, index, data.shows_symbol_guide(difficulty))
+		phrase.setup(data.phrases[index], level, index, with_guides)
 		phrase.pressed.connect(_on_phrase_pressed.bind(index))
 		phrase_box.add_child(phrase)
 		_phrases.append(phrase)
@@ -72,7 +72,7 @@ func get_letter() -> SealedLetter:
 	return _letter
 
 
-## La frase del nivel `index`.
+## La frase de la zona `index`.
 func get_phrase(index: int) -> LetterPhrase:
 	return _phrases[index]
 
@@ -81,7 +81,7 @@ func get_phrases() -> Array[LetterPhrase]:
 	return _phrases
 
 
-## El sello del nivel `seal` en la bandeja.
+## El sello de la zona `seal` en la bandeja.
 func get_token(seal: int) -> SealToken:
 	return _tokens[_tray_order.find(seal)]
 

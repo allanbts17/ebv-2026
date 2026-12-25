@@ -1,6 +1,6 @@
 class_name TriviaPalette
 extends RefCounted
-## Estados de las tarjetas y paneles de trivia con los colores aprobados (UiPalette).
+## Estados de las tarjetas y paneles de los retos con los colores aprobados (UiPalette).
 ## Cada estado lleva su propio texto o ícono en la escena que lo usa; el color solo lo refuerza.
 ## Cada look tiene `fill`, `border`, `text` y `card` (el SVG aprobado de la tarjeta).
 

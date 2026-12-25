@@ -14,3 +14,5 @@ Prototipos HTML para consulta de diseño, **no escenas de Godot**. Abrir los arc
 | [auxiliares.html](auxiliares.html) | Seis pantallas auxiliares aprobadas |
 
 Los selectores de revisión, datos de ejemplo y estados simulados no forman parte de la interfaz final. Las pruebas HTML no certifican la implementación, persistencia ni exportación en Godot. Consultar [DESIGN.md](../../../DESIGN.md) para decisiones, colores, tipografías y criterios técnicos. Mantener los recursos existentes y sus licencias.
+
+Los prototipos conservan los términos de cuando se aprobaron. Hoy «punto» se llama «zona desafío», y «ejercicio» o «trivia», «reto».

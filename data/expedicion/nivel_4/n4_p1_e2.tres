@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_soldado.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_rey_terrenal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_aaron.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Un soldado", "Un rey terrenal", "Aarón")
+correct_index = 2
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Mi nombre estaba escrito en la vara de la tribu de Leví, y aprendí que el verdadero líder no busca poder sino servir con humildad. ¿Quién soy?"
+hint = "Era el Sumo Sacerdote elegido por Dios para servir en el Tabernáculo."
+explanation = "¡Exacto! Dios no escoge a los más famosos ni fuertes, sino a quienes están dispuestos a servir con humildad."

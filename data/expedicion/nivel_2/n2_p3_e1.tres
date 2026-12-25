@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExcavationExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/excavation_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_gafas_perdon.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_brujula.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_lupa.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+item_names = PackedStringArray("Las Gafas del Perdón", "La brújula", "La lupa")
+correct_index = 0
+item_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "En clase comparamos a Jesús con un objeto que protege nuestros ojos del brillo del sol para acercarnos a Dios sin miedo. ¡Desentiérralo!"
+hint = "Es el accesorio que se coloca delante de los ojos para ver la luz sin dañarse."
+explanation = "¡Muy bien! Así como las gafas protegen del sol, Jesús es nuestro Intercesor que nos presenta confiadamente ante el Padre."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExcavationExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/excavation_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_mana.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_piedra_desierto.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/objeto_tortas_cebada.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+item_names = PackedStringArray("El Maná", "Una piedra del desierto", "Tortas de cebada")
+correct_index = 0
+item_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Aparta la arena del desierto para desenterrar el alimento blanco y dulce con sabor a miel que cayó del cielo durante 40 años."
+hint = "Parecían hojuelas blancas y redondas como escarcha sobre el suelo."
+explanation = "¡Lo encontraste! El salmista lo llamó «trigo de los cielos» (Salmos 78:24)."

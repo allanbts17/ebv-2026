@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_moises.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_aaron.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/retrato_pastor.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Moisés", "Aarón", "Un pastor común")
+correct_index = 0
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Subí al Monte Sinaí y recibí en mis manos las dos Tablas de piedra escritas por el dedo de Dios. ¿Quién soy?"
+hint = "Fue el líder que guió al pueblo de Israel desde Egipto hasta el Monte Sinaí."
+explanation = "¡Exacto! Moisés recibió las Tablas para recordar que la palabra «Mandamiento» en hebreo significa «orden de alguien importante»."

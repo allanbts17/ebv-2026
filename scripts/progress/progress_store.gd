@@ -5,10 +5,10 @@ extends RefCounted
 
 ## Un archivo por dificultad: «progreso_junior.json» y «progreso_senior.json».
 const GAME_PATH_FORMAT := "user://progreso_%s.json"
-## La versión 5 añade los diálogos vistos («seen_dialogues»). La 4 guarda los sellos entregados («delivered_seals») y la carta abierta
+## La versión 6 añade los puntajes («scores»). La 5 añade los diálogos vistos («seen_dialogues»). La 4 guarda los sellos entregados («delivered_seals») y la carta abierta
 ## («letter_opened»), que reemplazan a las pistas y al tesoro del desenlace provisional. Un
 ## archivo sin esas claves se lee igual: los sellos ganados quedan por entregar y la carta por abrir.
-const FORMAT_VERSION := 5
+const FORMAT_VERSION := 6
 
 var path: String
 var difficulty: StringName
@@ -24,7 +24,7 @@ static func for_difficulty(file_difficulty: StringName, path_format: String = GA
 	return ProgressStore.new(path_format % file_difficulty, file_difficulty)
 
 
-## Sin archivo o con JSON ilegible empieza vacío; con los niveles se conserva solo
+## Sin archivo o con JSON ilegible empieza vacío; con las zonas se conserva solo
 ## la cadena válida de progreso y se descartan las entradas incoherentes.
 func load_progress(levels: Array[LevelData] = []) -> ExpeditionProgress:
 	var progress := _read_progress()
@@ -47,7 +47,8 @@ func _read_progress() -> ExpeditionProgress:
 	var letter_opened: Variant = parsed.get("letter_opened", false)
 	var seen_dialogues: Variant = parsed.get("seen_dialogues", [])
 	return ExpeditionProgress.from_dict(parsed["points"], delivered if delivered is Array else [],
-			letter_opened is bool and letter_opened, seen_dialogues if seen_dialogues is Array else [])
+			letter_opened is bool and letter_opened, seen_dialogues if seen_dialogues is Array else [],
+			parsed.get("scores"))
 
 
 ## Escribe primero en el mismo directorio y reemplaza el archivo solo cuando termina la
@@ -64,6 +65,7 @@ func save(progress: ExpeditionProgress) -> bool:
 		"delivered_seals": Array(progress.get_delivered_seals()),
 		"letter_opened": progress.is_letter_opened(),
 		"seen_dialogues": Array(progress.get_seen_dialogues()),
+		"scores": progress.scores.to_dict(),
 	}
 	var serialized := JSON.stringify(data, "\t")
 	file.store_string(serialized)

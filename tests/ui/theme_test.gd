@@ -82,11 +82,11 @@ func _check_card_boxes() -> void:
 
 
 func _check_header() -> void:
-	_header.set_texts("Nivel 1 · Punto 1", "Encuentra en la escena")
-	_header.set_progress("Ejercicio 1 de 3", 1, 3)
-	_header.set_right_action(preload("res://assets/theme/icons/reset.svg"), "Reiniciar ejercicio")
+	_header.set_texts("Zona 1 · Desafío 1", "Encuentra en la escena")
+	_header.set_progress("Reto 1 de 3", 1, 3)
+	_header.set_right_action(preload("res://assets/theme/icons/reset.svg"), "Reiniciar reto")
 	await _frames()
-	_check(_header.get_title() == "Encuentra en la escena" and _header.get_caption() == "Nivel 1 · Punto 1",
+	_check(_header.get_title() == "Encuentra en la escena" and _header.get_caption() == "Zona 1 · Desafío 1",
 			"la cabecera muestra subtítulo y título")
 	_check(_header.get_steps().total == 3 and _header.get_steps().filled == 1, "la cabecera muestra los segmentos")
 	var left := _header.find_child("LeftButton") as Button
@@ -98,7 +98,7 @@ func _check_header() -> void:
 	_header.set_progress("")
 	await _frames()
 	_check(not (_header.find_child("ProgressRow") as Control).visible, "sin texto de avance se oculta la línea")
-	_header.set_progress("Ejercicio 2 de 3", 2, 3)
+	_header.set_progress("Reto 2 de 3", 2, 3)
 	_header.set_left_action(null, "")
 	await _frames()
 	_check(left.disabled and left.mouse_filter == Control.MOUSE_FILTER_IGNORE, "sin ícono el botón no responde")

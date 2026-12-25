@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WhoIsExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/who_is_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_casa_comun.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_santuario.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/trivias/tarjetas/lugar_lugar_santisimo.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Una casa común", "El Santuario", "El Lugar Santísimo")
+correct_index = 1
+option_images = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+prompt = "Es la tienda sagrada que Dios pidió construir como imagen del cielo para habitar en medio de su pueblo. ¿Qué es?"
+hint = "Era todo el tabernáculo completo donde el pueblo se acercaba a adorar a Dios."
+explanation = "¡Muy bien! El Santuario era una imagen del Santuario celestial que mostraba cuánto desea Dios estar cerca de nosotros."

@@ -1,12 +1,14 @@
 class_name WaterPathExerciseView
 extends ClueExerciseView
-## «Flujo de agua»: girar losetas hasta que el agua llegue al árbol. No hay errores: el agua
+## «Flujo de agua»: girar losetas hasta que el agua llegue a la meta. No hay errores: el agua
 ## muestra al instante hasta dónde llega. Tras varios giros sin resolverlo se ofrece ayuda.
 
 const TURNS_BEFORE_HELP := 14
 const TOP_SPACE := 74.0
 const BOTTOM_SPACE := 86.0
 const MAX_TILE := 150.0
+## Del centro del pozo a la base de la meta.
+const GOAL_OFFSET := Vector2(80, 34)
 
 var _data: WaterPathExerciseData
 var _board: WaterPathBoard
@@ -15,20 +17,25 @@ var _tiles: Array[PathTile] = []
 var _total_turns: Array[int] = []
 var _turn_count: int = 0
 var _hinted_cell: int = -1
+var _bloom_tween: Tween
 
 @onready var _stage: Control = %Stage
 @onready var _ends: PathEnds = %Ends
+@onready var _tile_layer: Control = %Tiles
+@onready var _stream: WaterStream = %Stream
+@onready var _goal: PathGoal = %Goal
 
 
 func _ready() -> void:
 	_stage.resized.connect(_layout)
+	_stream.goal_reached.connect(_on_goal_reached)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
 	_data = data as WaterPathExerciseData
 	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	for tile in _tiles:
-		_stage.remove_child(tile)
+		_tile_layer.remove_child(tile)
 		tile.queue_free()
 	_tiles.clear()
 	_total_turns.clear()
@@ -37,14 +44,17 @@ func show_exercise(data: TriviaExerciseData) -> void:
 		var tile := PathTile.new(_board.tiles[cell], _board.rotations[cell])
 		tile.accessibility_name = "Loseta %d" % (cell + 1)
 		tile.pressed.connect(_on_tile_pressed.bind(cell))
-		_stage.add_child(tile)
+		_tile_layer.add_child(tile)
 		_tiles.append(tile)
 		_total_turns.append(_board.rotations[cell])
 	_turn_count = 0
 	_hinted_cell = -1
-	_ends.bloom = 0.0
+	if _bloom_tween != null:
+		_bloom_tween.kill()
+	_goal.bloom = 0.0
+	_goal.image = _data.goal_image
 	_restart_clue_wait()
-	_refresh_water()
+	_stream.show_board(_board)
 	_layout()
 
 
@@ -65,7 +75,7 @@ func get_help_message() -> String:
 
 
 func get_intro_message() -> String:
-	return "Toca una loseta para girarla y guía el agua hasta el árbol."
+	return "Toca una loseta para girarla y guía el agua hasta %s." % _data.goal_name
 
 
 func get_board() -> WaterPathBoard:
@@ -82,11 +92,9 @@ func _on_tile_pressed(cell: int) -> void:
 	_turn_count += 1
 	_total_turns[cell] += 1
 	_tiles[cell].turn(_total_turns[cell])
-	_refresh_water()
+	_stream.refresh(cell)
 	if _board.is_solved():
 		_mark_cell(-1)
-		create_tween().tween_property(_ends, "bloom", 1.0, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		TouchFx.burst(_stage, _ends.tree, PathTile.WATER, 20)
 		answered.emit(true)
 		return
 	if _hinted_cell != -1 and _board.next_wrong_cell() != _hinted_cell:
@@ -95,11 +103,9 @@ func _on_tile_pressed(cell: int) -> void:
 	interacted.emit()
 
 
-func _refresh_water() -> void:
-	var wet := _board.get_wet_cells()
-	for cell in _tiles.size():
-		if _tiles[cell].is_wet != wet.has(cell):
-			_tiles[cell].is_wet = wet.has(cell)
+func _on_goal_reached() -> void:
+	_bloom_tween = create_tween()
+	_bloom_tween.tween_property(_goal, "bloom", 1.0, PathGoal.BLOOM_SECONDS)
 
 
 func _mark_cell(marked: int) -> void:
@@ -121,5 +127,10 @@ func _layout() -> void:
 		_tiles[cell].size = Vector2.ONE * side
 		_tiles[cell].position = origin + Vector2(cell % _board.columns, cell / _board.columns) * side
 	_ends.spring = origin + Vector2((_data.start_column + 0.5) * side, -34.0)
-	_ends.tree = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
+	_ends.goal = origin + Vector2((_data.goal_column + 0.5) * side, grid.y + 40.0)
+	_ends.tile_side = side
 	_ends.queue_redraw()
+	# En la última columna la meta va a la izquierda para no salirse del área.
+	var goal_side := -1.0 if _data.goal_column == _data.columns - 1 else 1.0
+	_goal.base = _ends.goal + GOAL_OFFSET * Vector2(goal_side, 1.0)
+	_stream.place(origin, side, _ends.spring + Vector2(0, -6), _ends.goal)

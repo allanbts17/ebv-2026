@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="80" height="80"><!-- Símbolo del Sello de Valor: canasta (El Santuario). Del prototipo recompensas.html. --><path d="M8 17Q8 3 20 3t12 14M3 15q0 19 17 19t17-19Z" fill="#D9A661" stroke="#8B5A2E" stroke-width="2"/><ellipse cx="20" cy="15" rx="17" ry="5" fill="#F1D197" stroke="#8B5A2E" stroke-width="2"/><path d="M7 23q13 5 26 0M9 28q11 5 22 0" stroke="#8B5A2E" fill="none" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<g stroke="#89552d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 33Q10 63 26 68H54Q70 63 72 33Z" fill="#d8a05b"/>
+ <path d="M56 36Q55 60 48 68H54Q70 63 72 33Z" fill="#b97a3e" stroke="none"/>
+ <ellipse cx="40" cy="33" rx="32" ry="9" fill="#efca88"/>
+ <ellipse cx="40" cy="33" rx="24" ry="5" fill="#8e6037" stroke="none"/>
+ <path d="M19 31Q18 11 40 11T61 31" fill="none" stroke-width="7"/>
+ <path d="M19 30Q20 15 40 15T59 30" fill="none" stroke="#edc786" stroke-width="2.5"/>
+ <path d="M12 46Q40 55 68 46M16 56Q40 64 63 56M26 43l3 24m11-23v24m13-25-4 25" fill="none" stroke="#aa7038" stroke-width="2.3"/>
+ <path d="M14 39Q40 46 66 39" stroke="#f4d897" fill="none"/>
+</g></svg>

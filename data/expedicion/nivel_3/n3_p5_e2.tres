@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WordOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/word_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+word = "RESPETO"
+prompt = "Ordena las letras para formar uno de los dos valores principales que nos enseñan las Tablas de la Ley."
+hint = "Empieza con R y termina con O; va siempre junto al amor."
+explanation = "¡Lo lograste! Los Diez Mandamientos nos enseñan a vivir en amor y respeto eternos."

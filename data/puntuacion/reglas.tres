@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ScoringRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/scoring_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+points_no_mistakes = 100
+points_one_mistake = 70
+points_more_mistakes = 50
+points_with_help = 30
+max_time_bonus = 50
+full_bonus_ratio = 0.3
+two_stars_average = 70
+three_stars_average = 100
+rank_names = PackedStringArray("Ayudante de campo", "Explorador", "Descubridor", "Arqueólogo", "Gran Arqueólogo")
+rank_scores = PackedInt32Array(0, 1500, 3000, 4500, 6500)
+format_seconds = Dictionary[String, Vector2i]({
+"choice_exercise_data.gd": Vector2i(40, 25),
+"who_is_exercise_data.gd": Vector2i(40, 25),
+"fill_blank_exercise_data.gd": Vector2i(40, 25),
+"what_would_you_do_exercise_data.gd": Vector2i(45, 30),
+"pairing_exercise_data.gd": Vector2i(55, 35),
+"word_order_exercise_data.gd": Vector2i(55, 35),
+"story_order_exercise_data.gd": Vector2i(70, 45),
+"scene_search_exercise_data.gd": Vector2i(50, 35),
+"spot_difference_exercise_data.gd": Vector2i(70, 50),
+"scene_build_exercise_data.gd": Vector2i(70, 50),
+"select_all_exercise_data.gd": Vector2i(55, 35),
+"count_share_exercise_data.gd": Vector2i(60, 40),
+"catch_exercise_data.gd": Vector2i(45, 30),
+"bubble_exercise_data.gd": Vector2i(45, 30),
+"stamp_sort_exercise_data.gd": Vector2i(60, 40),
+"lantern_search_exercise_data.gd": Vector2i(55, 40),
+"excavation_exercise_data.gd": Vector2i(45, 30),
+"memory_exercise_data.gd": Vector2i(75, 50),
+"combination_lock_exercise_data.gd": Vector2i(60, 40),
+"water_path_exercise_data.gd": Vector2i(70, 45),
+"jigsaw_exercise_data.gd": Vector2i(60, 55)
+})
+default_seconds = Vector2i(55, 35)
+extra_time_per_retry = 0.25
+warning_seconds = 15.0

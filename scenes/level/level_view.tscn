@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/ui/footer_action.gd" id="4_action"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_region"]
-bg_color = Color(0.9412, 0.7961, 0.5412, 1)
+bg_color = Color(0.9412, 0.8157, 0.5804, 1)
 
 [node name="LevelView" type="VBoxContainer"]
 anchors_preset = 15
@@ -31,6 +31,8 @@ unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
 script = ExtResource("3_board")
+map_frame = true
+show_guides = true
 
 [node name="Footer" type="PanelContainer" parent="."]
 layout_mode = 2
@@ -52,3 +54,4 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("4_action")
+

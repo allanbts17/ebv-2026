@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Me río bajito mientras finjo que oro", "Me pongo a ver el juego en su celular", "Cierro mis ojos, guardo silencio y enfoco mi atención en Dios")
+correct_index = 2
+prompt = "Empieza la oración en la iglesia, pero un amigo te hace gestos para que te rías y te muestra un juego en su celular. ¿Qué harías tú?"
+hint = "Recuerda lo que hacen los querubines: mantienen su mirada en Dios sin distraerse."
+explanation = "¡Gran decisión! Guardar silencio y orar con respeto es una forma hermosa de adorar al Señor."

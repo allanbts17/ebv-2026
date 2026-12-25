@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="ChoiceExerciseData" format=3]
+[gd_resource type="Resource" script_class="JigsawExerciseData" format=3]
 
-[ext_resource type="Script" path="res://scripts/trivia/choice_exercise_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/trivia/jigsaw_exercise_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trivias/escenas/escena_vara_signos_vida.png" id="2"]
 
 [resource]
 script = ExtResource("1")
-options = PackedStringArray("Solo a los más fuertes y rápidos", "A quienes están dispuestos a ayudar con humildad")
-correct_index = 1
-prompt = "¿A quién escoge Dios para servirle?"
-explanation = "¡Correcto! Dios no busca a los más famosos ni fuertes, sino a los que tienen un corazón dispuesto."
+puzzle_image = ExtResource("2")
+columns = 2
+rows = 2
+prompt = "Arma la ilustración de la vara de Aarón florecida al amanecer."
+hint = "Une primero el tallo principal y la luz del amanecer detrás."
+explanation = "¡Hermoso resultado! Cuando respondemos al llamado de Dios, nuestra vida florece."

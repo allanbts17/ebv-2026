@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoryExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/memory_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+first_texts = PackedStringArray("Ayudar a papá y mamá", "Devolver algo encontrado", "Decir siempre la verdad", "Agradecer sin envidiar")
+second_texts = PackedStringArray("Honra a tus padres", "No hurtarás", "No mentirás", "No codiciarás")
+prompt = "Voltea las cartas y une cada acción cotidiana con el mandamiento que enseña."
+hint = "Devolver lo que no es tuyo es respetar lo ajeno; agradecer evita la envidia."
+explanation = "¡Genial! Los mandamientos son un cerco de amor protector que nos guía en casa, en la escuela y en la iglesia."

@@ -1,0 +1,36 @@
+# Cada push a beta/** publica esa rama en una dirección temporal de Firebase, sin tocar la oficial.
+name: Publicar beta (enlace temporal)
+on:
+  push:
+    branches: ['beta/**']
+permissions:
+  contents: read
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/exportar-pwa
+      - name: Publicar en la dirección temporal
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase.json
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT (ver docs/Exportacion_Web.md)."
+            exit 1
+          fi
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          # beta/Mapa nuevo → beta-mapa-nuevo: cada rama conserva su propia dirección.
+          channel=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-30 | sed 's/-*$//')
+          npx --yes firebase-tools@15.20.0 hosting:channel:deploy "$channel" \
+            --expires 7d --project ebv-2027 --non-interactive --json > "$RUNNER_TEMP/deploy.json" \
+            || { cat "$RUNNER_TEMP/deploy.json"; exit 1; }
+          url=$(jq -er '.result[].url' "$RUNNER_TEMP/deploy.json")
+          echo "$url"
+          echo "### Enlace temporal (caduca en 7 días): $url" >> "$GITHUB_STEP_SUMMARY"

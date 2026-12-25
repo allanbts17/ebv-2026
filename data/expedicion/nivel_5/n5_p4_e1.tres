@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WhatWouldYouDoExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/what_would_you_do_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+options = PackedStringArray("Comparto con alegría parte de mi merienda agradeciendo lo que Dios me dio", "Me escondo para comer solo sin que me vea", "Tiro lo que me sobra a la basura")
+correct_index = 0
+prompt = "En la escuela notas que un compañero no trajo merienda y tiene hambre, y tú tienes comida suficiente. ¿Qué harías tú?"
+hint = "Recibir las bendiciones de Dios con gratitud nos impulsa a no desperdiciar y a compartir."
+explanation = "¡Hermoso gesto! Compartir lo que recibimos demuestra confianza en que Dios siempre provee."

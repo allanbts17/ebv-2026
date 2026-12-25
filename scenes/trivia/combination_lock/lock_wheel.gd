@@ -8,6 +8,10 @@ signal turned
 enum State { NORMAL, CORRECT, WRONG }
 
 const ARROW_HEIGHT := 96.0
+## Si falta alto se encogen las flechas, nunca el texto.
+const MIN_ARROW_HEIGHT := 64.0
+const FACE_HEIGHT := 84.0
+const FONT_SIZE := 34
 const GAP := 8.0
 const SWIPE_STEP := 54.0
 const TURN_SECONDS := 0.16
@@ -97,12 +101,13 @@ func _on_window_gui_input(event: InputEvent) -> void:
 
 
 func _layout() -> void:
-	_up.size = Vector2(size.x, ARROW_HEIGHT)
+	var arrow_height := clampf((size.y - GAP * 2.0 - FACE_HEIGHT) / 2.0, MIN_ARROW_HEIGHT, ARROW_HEIGHT)
+	_up.size = Vector2(size.x, arrow_height)
 	_up.position = Vector2.ZERO
 	_down.size = _up.size
-	_down.position = Vector2(0.0, size.y - ARROW_HEIGHT)
-	_window.position = Vector2(0.0, ARROW_HEIGHT + GAP)
-	_window.size = Vector2(size.x, maxf(size.y - (ARROW_HEIGHT + GAP) * 2.0, 0.0))
+	_down.position = Vector2(0.0, size.y - arrow_height)
+	_window.position = Vector2(0.0, arrow_height + GAP)
+	_window.size = Vector2(size.x, maxf(size.y - (arrow_height + GAP) * 2.0, 0.0))
 	_window.queue_redraw()
 
 
@@ -123,9 +128,11 @@ func _draw_window() -> void:
 	elif state == State.WRONG:
 		look = UiPalette.CARDS.wrong
 	var area := Rect2(Vector2.ZERO, _window.size)
-	var row := area.size.y / 3.0
+	# Las vecinas se ven solo si caben enteras a los lados de la elegida.
+	var spare := (area.size.y - FACE_HEIGHT) / 2.0
+	var row := (FACE_HEIGHT + spare) / 2.0 if spare >= _tallest_text() else area.size.y
 	_window.draw_style_box(TriviaPalette.make_box(Color("e3c791"), Color("79552b")), area)
-	var face := Rect2(4.0, row, area.size.x - 8.0, row)
+	var face := Rect2(4.0, (area.size.y - FACE_HEIGHT) / 2.0, area.size.x - 8.0, FACE_HEIGHT)
 	var face_box := TriviaPalette.make_box(look.fill, look.edge)
 	face_box.set_border_width_all(5)
 	_window.draw_style_box(face_box, face)
@@ -135,13 +142,29 @@ func _draw_window() -> void:
 			continue
 		var is_center := absf(offset + _slide) < 0.5
 		var color := Color(look.text, 1.0) if is_center else Color(UiPalette.INK, 0.5)
-		_draw_option(options[posmod(selected + offset, options.size())], center_y, row, color)
+		_draw_option(options[posmod(selected + offset, options.size())], center_y, color)
 
 
-func _draw_option(text: String, center_y: float, row: float, color: Color) -> void:
+## Tamaño de letra de una opción: depende del ancho, no del alto de la rueda, que cambia con el panel
+## de abajo.
+func get_font_size(text: String) -> int:
+	return ArcadeItem.fit_font_size(text, Vector2(_window.size.x - 20.0, FACE_HEIGHT - 12.0), FONT_SIZE)
+
+
+func _text_height(text: String) -> float:
+	return ArcadeItem.FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, _window.size.x - 20.0, get_font_size(text)).y
+
+
+func _tallest_text() -> float:
+	var tallest := 0.0
+	for option in options:
+		tallest = maxf(tallest, _text_height(option))
+	return tallest
+
+
+func _draw_option(text: String, center_y: float, color: Color) -> void:
 	var font := ArcadeItem.FONT
 	var width := _window.size.x - 20.0
-	var font_size := ArcadeItem.fit_font_size(text, Vector2(width, row - 12.0), 34)
-	var lines := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width, font_size)
-	var baseline := center_y - lines.y / 2.0 + font.get_ascent(font_size)
+	var font_size := get_font_size(text)
+	var baseline := center_y - _text_height(text) / 2.0 + font.get_ascent(font_size)
 	_window.draw_multiline_string(font, Vector2(10.0, baseline), text, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, -1, color)

@@ -1,19 +1,19 @@
 class_name GameFlow
 extends Control
-## Recorrido del juego: portada → mapa general → vista de nivel → punto → «¡Punto completado!»,
-## y al completar un nivel la entrega de su Sello de Valor → «¡Nuevo nivel!» o, con todos los
+## Recorrido del juego: portada → mapa general → vista de zona → desafío → «¡Desafío completado!»,
+## y al completar una zona la entrega de su Sello de Valor → «¡Nueva zona!» o, con todos los
 ## sellos, «¡Los cinco sellos!». Con ellos, la Carta Sellada → su mensaje → «¡Expedición
 ## completada!»; abierta la carta, su mensaje se vuelve a ver desde el cuaderno y el mapa. El
 ## cuaderno se abre desde el mapa y desde las recompensas.
 ## GameProfile gestiona los ajustes y el avance separado por dificultad y modo debug.
-## PointSession confirma cada ejercicio; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
+## PointSession confirma cada reto; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
-## del punto, que conserva el ejercicio como estaba. Las escenas de Emma y Lucca aparecen una vez
+## del desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
 ## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
 	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
-	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS,
+	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS, SCORE,
 	LABS, LAB,
 }
 
@@ -31,6 +31,7 @@ const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_s
 const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
 const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
+const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
 const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
 const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
 const PADLOCK_IMAGE: Texture2D = preload("res://assets/ui/rewards/padlock.png")
@@ -46,8 +47,7 @@ var _expedition_valid: bool = false
 var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
-## «Ajustes de audio» sobre el punto en pausa, o nulo.
-var _audio_settings: OptionsScreen
+var _point_pause := PointPause.new()
 var _level_index: int = -1
 var _point_index: int = -1
 
@@ -67,13 +67,15 @@ func _ready() -> void:
 	if _expedition_valid:
 		levels = expedition.levels
 	_profile = GameProfile.new(settings_path, progress_path_format, levels)
+	_point_pause.setup(_profile, _dialog, _tap_shield, _screen_host)
+	add_child(_point_pause)
 	show_title()
 	if not _expedition_valid:
 		_show_content_error()
 
 
 func _show_content_error() -> void:
-	_dialog.open("Expedición no disponible", "No se pudieron cargar los ejercicios. Avisa a un adulto. Tu avance se conserva.", "Entendido")
+	_dialog.open("Expedición no disponible", "No se pudieron cargar los retos. Avisa a un adulto. Tu avance se conserva.", "Entendido")
 
 
 func show_title() -> void:
@@ -103,6 +105,7 @@ func show_options() -> void:
 	screen.show_options(_profile.settings, true)
 	screen.difficulty_selected.connect(_on_difficulty_selected)
 	screen.voice_toggled.connect(_toggle_voice.bind(screen))
+	screen.timer_toggled.connect(_toggle_timer.bind(screen))
 	screen.debug_toggled.connect(_toggle_debug.bind(screen))
 	screen.secondary_pressed.connect(show_labs)
 	screen.back_requested.connect(show_title)
@@ -129,12 +132,13 @@ func show_map() -> void:
 	map.back_requested.connect(show_title)
 	map.level_requested.connect(_on_level_requested)
 	map.notebook_requested.connect(show_notebook)
+	map.score_requested.connect(show_score)
 	map.letter_requested.connect(_on_letter_requested)
 	map.sound_toggled.connect(_toggle_sound)
 	_play_dialogue(DialogueCatalog.INTRO)
 
 
-## Abre la vista de un nivel desbloqueado.
+## Abre la vista de una zona desbloqueada.
 func show_level(level_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
@@ -148,12 +152,12 @@ func show_level(level_index: int) -> void:
 	view.point_requested.connect(_on_point_requested)
 	view.seal_requested.connect(_on_seal_requested)
 	view.sound_toggled.connect(_toggle_sound)
-	# Un avance anterior a los diálogos puede tener el nivel ya completado: no se presenta de nuevo.
+	# Un avance anterior a los diálogos puede tener la zona ya completada: no se presenta de nuevo.
 	if not _profile.progress.is_level_completed(_current_level()):
 		_play_dialogue(DialogueCatalog.level_start_id(_current_level()))
 
 
-## Juega un punto desbloqueado del nivel abierto.
+## Juega un desafío desbloqueado de la zona abierta.
 func open_point(point_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
@@ -161,38 +165,33 @@ func open_point(point_index: int) -> void:
 	_point_index = point_index
 	var session := SESSION_SCENE.instantiate() as PointSession
 	_replace_screen(session, Screen.POINT)
-	session.pause_enabled = true
-	session.save_dialog = _dialog
-	session.pause_requested.connect(_show_pause)
-	session.point_completed.connect(show_point_complete.unbind(1))
+	session.timer_enabled = _profile.settings.timer_enabled
+	_point_pause.watch(session)
+	session.point_completed.connect(_on_point_completed.unbind(1))
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _profile.progress, _profile.store)
 	if ExpeditionProgress.unlock_all:
 		session.add_child(DEBUG_SKIP_SCENE.instantiate())
 
 
-## «¡Punto completado!» tras el último ejercicio del punto abierto, también al repetirlo.
-func show_point_complete() -> void:
+## «¡Desafío completado!» tras el último reto del desafío abierto, también al repetirlo.
+## Sin `result` no muestra el puntaje.
+func show_point_complete(result: PointResult = null) -> void:
 	var level := _current_level()
 	var next_step := PointCompleteScreen.NextStep.LEVEL
 	if _profile.progress.is_seal_pending(level):
 		next_step = PointCompleteScreen.NextStep.SEAL
-	elif _profile.progress.get_next_point(level) != -1:
-		next_step = PointCompleteScreen.NextStep.NEXT_POINT
 	var screen := _open_reward(POINT_DONE_SCENE, Screen.POINT_DONE) as PointCompleteScreen
-	screen.show_result(level, _point_index, _profile.progress, next_step)
+	screen.show_result(level, _point_index, _profile.progress, next_step, result)
 	screen.back_requested.connect(show_level.bind(_level_index))
 	screen.secondary_pressed.connect(show_level.bind(_level_index))
-	match next_step:
-		PointCompleteScreen.NextStep.SEAL:
-			screen.primary_pressed.connect(show_level_complete)
-		PointCompleteScreen.NextStep.NEXT_POINT:
-			screen.primary_pressed.connect(open_point.bind(_profile.progress.get_next_point(level)))
-		PointCompleteScreen.NextStep.LEVEL:
-			screen.primary_pressed.connect(show_level.bind(_level_index))
+	if next_step == PointCompleteScreen.NextStep.SEAL:
+		screen.primary_pressed.connect(show_level_complete)
+	else:
+		screen.primary_pressed.connect(show_level.bind(_level_index))
 
 
-## «¡Nivel completado!»: entrega el sello del nivel abierto y guarda que ya se entregó.
+## «¡Zona completada!»: entrega el sello de la zona abierta y guarda que ya se entregó.
 func show_level_complete() -> void:
 	if not _profile.deliver_seal(_current_level()):
 		ProgressSaveDialog.open(_dialog, show_level_complete, "Volver")
@@ -208,7 +207,7 @@ func show_level_complete() -> void:
 	_play_dialogue(DialogueCatalog.level_end_id(_current_level()))
 
 
-## «¡Nuevo nivel!»: anuncia el nivel que se acaba de desbloquear.
+## «¡Nueva zona!»: anuncia la zona que se acaba de desbloquear.
 func show_level_unlocked(level_index: int) -> void:
 	var screen := _open_reward(LEVEL_UNLOCKED_SCENE, Screen.LEVEL_UNLOCKED) as LevelUnlockedScreen
 	screen.show_unlocked(expedition, level_index, _profile.progress)
@@ -226,10 +225,19 @@ func show_notebook() -> void:
 	screen.seal_selected.connect(_show_seal_details)
 
 
+## «Mis puntos», desde el mapa.
+func show_score() -> void:
+	var screen := _open_reward(SCORE_SCENE, Screen.SCORE) as ScoreScreen
+	screen.show_score(expedition, _profile.progress)
+	screen.back_requested.connect(show_map)
+	screen.secondary_pressed.connect(show_notebook)
+	screen.primary_pressed.connect(show_map)
+
+
 ## La Carta Sellada: colocar cada sello en su frase.
 func show_sealed_letter() -> void:
 	var screen := _open_reward(LETTER_SCENE, Screen.SEALED_LETTER) as SealedLetterScreen
-	screen.show_letter(expedition, _profile.progress.difficulty)
+	screen.show_letter(expedition, Difficulty.shows_guides(_profile.progress.difficulty))
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.letter_unlocked.connect(_on_letter_unlocked)
@@ -239,7 +247,7 @@ func show_sealed_letter() -> void:
 ## La carta desplegada con el mensaje final.
 func show_letter_message() -> void:
 	var screen := _open_reward(MESSAGE_SCENE, Screen.LETTER_MESSAGE) as LetterMessageScreen
-	screen.show_message(expedition, _profile.progress.difficulty)
+	screen.show_message(expedition)
 	screen.back_requested.connect(show_map)
 	screen.secondary_pressed.connect(show_notebook)
 	screen.primary_pressed.connect(show_summary)
@@ -281,7 +289,7 @@ func get_settings() -> GameSettings:
 	return _profile.settings
 
 
-## La ventana de los diálogos de Emma y Lucca.
+## La ventana de los diálogos de Sofía y Mateo.
 func get_dialogue() -> DialogueOverlay:
 	return _dialogue
 
@@ -292,7 +300,7 @@ func get_dialog() -> InfoDialog:
 
 ## «Ajustes de audio» abiertos desde la pausa, o nulo.
 func get_audio_settings() -> OptionsScreen:
-	return _audio_settings
+	return _point_pause.get_audio_settings()
 
 
 func get_tap_shield() -> TapShield:
@@ -314,7 +322,7 @@ func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
 func _replace_screen(screen: Control, kind: Screen) -> void:
 	_dialog.dismiss()
 	_dialogue.stop()
-	_close_audio_settings()
+	_point_pause.close_audio_settings()
 	PromptNarrator.stop()
 	if _screen != null:
 		_screen_host.remove_child(_screen)
@@ -331,7 +339,7 @@ func _on_level_requested(level_index: int) -> void:
 		return
 	var previous := expedition.get_level(level_index - 1)
 	_dialog.open(expedition.get_level(level_index).title,
-			"Completa el nivel %d para desbloquear esta zona." % previous.number, "Volver al mapa", PADLOCK_IMAGE)
+			"Completa la zona %d para desbloquear esta zona." % previous.number, "Volver al mapa", PADLOCK_IMAGE)
 
 
 func _on_point_requested(point_index: int) -> void:
@@ -345,6 +353,10 @@ func _on_point_requested(point_index: int) -> void:
 			PointDialogs.open_replay(_dialog, point_index, open_point.bind(point_index))
 		_:
 			open_point(point_index)
+
+
+func _on_point_completed() -> void:
+	show_point_complete((_screen as PointSession).get_result())
 
 
 # --- Diálogos -------------------------------------------------------------------
@@ -367,54 +379,11 @@ func _on_dialogue_finished(sequence_id: StringName, _was_skipped: bool) -> void:
 	_profile.mark_dialogue_seen(sequence_id)
 
 
-# --- Pausa ----------------------------------------------------------------------
-
-func _show_pause() -> void:
-	# No sustituir un aviso modal activo (por ejemplo, un guardado fallido).
-	if _dialog.is_open():
-		return
-	PromptNarrator.stop()
-	PointDialogs.open_pause(_dialog, _screen as PointSession, Callable(), _open_audio_settings, _confirm_exit)
-
-
-func _confirm_exit() -> void:
-	var session := _screen as PointSession
-	PointDialogs.open_exit(_dialog, session.is_replay(), Callable(), session.leave)
-
-
-## Encima del punto, sin cerrarlo: al volver sigue la misma pausa y el mismo ejercicio.
-func _open_audio_settings() -> void:
-	_audio_settings = OPTIONS_SCENE.instantiate() as OptionsScreen
-	_screen_host.add_child(_audio_settings)
-	_audio_settings.show_options(_profile.settings, false)
-	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
-	_audio_settings.sound_toggled.connect(_toggle_sound)
-	_audio_settings.voice_toggled.connect(_toggle_voice.bind(_audio_settings))
-	_audio_settings.back_requested.connect(_return_to_pause)
-	_audio_settings.primary_pressed.connect(_return_to_pause)
-
-
-func _return_to_pause() -> void:
-	_close_audio_settings()
-	(_screen as PointSession).get_round().refresh_voice()
-	_tap_shield.block_for()
-	_show_pause()
-
-
-func _close_audio_settings() -> void:
-	if _audio_settings != null:
-		_screen_host.remove_child(_audio_settings)
-		_audio_settings.queue_free()
-		_audio_settings = null
-
-
 # --- Ajustes --------------------------------------------------------------------
 
 
 func _toggle_sound() -> void:
 	_profile.toggle_sound()
-	if _audio_settings != null:
-		_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	if _screen.has_method(&"set_sound_enabled"):
 		_screen.call(&"set_sound_enabled", _profile.settings.sound_enabled)
 
@@ -422,6 +391,11 @@ func _toggle_sound() -> void:
 func _toggle_voice(screen: OptionsScreen) -> void:
 	_profile.toggle_voice()
 	screen.set_voice_enabled(_profile.settings.voice_enabled)
+
+
+func _toggle_timer(screen: OptionsScreen) -> void:
+	_profile.toggle_timer()
+	screen.set_timer_enabled(_profile.settings.timer_enabled)
 
 
 ## El modo debug tiene su propio avance, para no mezclarlo con el del niño. Al activarlo se pueden ver
@@ -436,10 +410,12 @@ func _on_difficulty_selected(difficulty: StringName) -> void:
 	_profile.select_difficulty(difficulty)
 
 
-## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego.
+## Cada laboratorio ofrece `can_exit` y la señal `exit_requested` para volver al juego. El de retos
+## usa además los ajustes del juego (`profile`).
 func _open_lab(scene_path: String) -> void:
 	var lab := (load(scene_path) as PackedScene).instantiate() as Control
 	lab.set(&"can_exit", true)
+	lab.set(&"profile", _profile)
 	lab.connect(&"exit_requested", show_labs)
 	_replace_screen(lab, Screen.LAB)
 
@@ -501,12 +477,12 @@ func _read_message_aloud() -> void:
 				"Entendido", SCROLL_IMAGE)
 		return
 	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.get_message_for(_profile.progress.difficulty)]):
+	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message]):
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
 
 
-## «Sello del nivel» y «¡Ver sello!» de la vista del nivel: sin completar el nivel explica qué
+## «Sello de la zona» y «¡Ver sello!» de la vista de la zona: sin completar la zona explica qué
 ## falta; con el sello sin entregar, lo entrega; ya entregado, lo muestra.
 func _on_seal_requested() -> void:
 	var level := _current_level()
@@ -515,12 +491,12 @@ func _on_seal_requested() -> void:
 	elif _profile.progress.has_seal(level):
 		_show_seal_details(_level_index)
 	else:
-		_dialog.open("Sello del nivel",
-				"Completa los %d puntos para ganar el sello de %s." % [level.get_point_count(), level.title],
-				"Volver al nivel", PADLOCK_IMAGE)
+		_dialog.open("Sello de la zona",
+				"Completa los %d desafíos para ganar el sello de %s." % [level.get_point_count(), level.title],
+				"Volver a la zona", PADLOCK_IMAGE)
 
 
-## El sello de un nivel, o cómo conseguirlo si aún falta.
+## El sello de una zona, o cómo conseguirlo si aún falta.
 func _show_seal_details(level_index: int) -> void:
 	var level := expedition.get_level(level_index)
 	if not _profile.progress.has_seal(level):

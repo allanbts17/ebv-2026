@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_label = "Regla real"
+right_label = "Falso"
+cards = PackedStringArray("El sábado caía el triple de maná", "Se podía guardar un mes entero en cajas", "Si lo guardaban de lunes a martes se dañaba", "Solo cayó durante una semana", "Si lo dejaban al salir el sol se derretía", "El viernes recogían doble y no se dañaba el sábado")
+card_sides = PackedInt32Array(1, 1, 0, 1, 0, 0)
+prompt = "Revisa las reglas bíblicas del maná (Éxodo 16) y sella si cada frase es «Regla real» o «Falso»."
+hint = "Dios daba lo exacto para cada día y preparaba doble porción el viernes para el descanso sabático."
+explanation = "¡Excelente! El alimento espiritual de ayer no sustituye el de hoy: necesitamos buscar a Dios cada mañana."

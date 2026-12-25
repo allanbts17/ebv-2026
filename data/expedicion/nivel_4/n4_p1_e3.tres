@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryOrderExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/story_order_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+captions = PackedStringArray("El pueblo duda de quién debe servir", "Se colocan 12 varas secas frente al Arca", "Al amanecer la vara de Aarón brota, florece y da almendras", "Dios manda guardar la vara como señal en el Arca")
+prompt = "Ordena los 4 momentos de la historia de la vara de Aarón (Números 17)."
+hint = "Empieza con las dudas del pueblo y termina con el lugar donde se guardó la vara."
+explanation = "¡Muy bien! Dios respondió a las dudas no con gritos, sino con un hermoso milagro de vida."

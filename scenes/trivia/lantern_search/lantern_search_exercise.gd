@@ -1,6 +1,6 @@
 class_name LanternSearchExerciseView
 extends SceneSearchExerciseView
-## «Linterna mágica»: arrastrar mueve la luz; mantener un objetivo alumbrado un momento, o tocarlo
+## «Busca en la oscuridad»: arrastrar mueve la luz; mantener un objetivo alumbrado un momento, o tocarlo
 ## cuando ya se ve, lo descubre. Un toque en la oscuridad solo lleva la lámpara hasta allí: cuenta
 ## como error únicamente tocar algo ya iluminado que no es un objetivo.
 
@@ -40,7 +40,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 
 
 func get_help_message() -> String:
-	return "Lleva la luz a la zona con contorno azul para descubrirla."
+	return "Lleva la luz hasta el óvalo azul para descubrir lo que hay."
 
 
 func get_intro_message() -> String:

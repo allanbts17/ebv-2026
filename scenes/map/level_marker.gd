@@ -1,15 +1,15 @@
 class_name LevelMarker
 extends MarkerButton
-## Botón de un nivel en el mapa general: medallón junto a la zona y rótulo con el nombre y el
-## estado («Nivel 1 · Disponible»). Alterna de lado para no tapar el camino (mapa.html).
+## Botón de una zona en el mapa general: medallón junto a la zona y rótulo con el nombre y el
+## estado («Zona 1 · Disponible»). Alterna de lado para no tapar el camino (mapa.html).
 
 const MEDAL_SIZE := Vector2(84, 102)
 const TITLE_SIZE := 27
 const STATUS_SIZE := 21
 const STATE_NAMES: Dictionary[ExpeditionProgress.LevelState, String] = {
-	ExpeditionProgress.LevelState.LOCKED: "Bloqueado",
+	ExpeditionProgress.LevelState.LOCKED: "Bloqueada",
 	ExpeditionProgress.LevelState.AVAILABLE: "Disponible",
-	ExpeditionProgress.LevelState.COMPLETED: "Completado",
+	ExpeditionProgress.LevelState.COMPLETED: "Completada",
 }
 const LOOKS: Dictionary[ExpeditionProgress.LevelState, MedalBadge.Look] = {
 	ExpeditionProgress.LevelState.LOCKED: MedalBadge.Look.LOCKED,
@@ -53,7 +53,7 @@ func _init(medal_first: bool = true) -> void:
 
 func show_level(level: LevelData, state: ExpeditionProgress.LevelState) -> void:
 	_state = state
-	_show(LOOKS[state], level.number, level.title, "Nivel %d · %s" % [level.number, STATE_NAMES[state]], _sign)
+	_show(LOOKS[state], level.number, level.title, "Zona %d · %s" % [level.number, STATE_NAMES[state]], _sign)
 
 
 func get_state() -> ExpeditionProgress.LevelState:

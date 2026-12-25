@@ -1,13 +1,13 @@
 class_name SceneBuildExerciseView
 extends TriviaExerciseView
-## «Arma la escena» (GDD §2): el niño toca una pieza de la bandeja y luego su lugar sobre la
-## ilustración. Tocar una pieza colocada la devuelve a la bandeja ya elegida, así que el
-## siguiente toque en un lugar la mueve; si no se toca ningún lugar, se queda en la bandeja.
-## Poner una pieza en un lugar ocupado devuelve la anterior. «Listo» (en el pie común) comprueba
-## cuando todos los lugares tienen pieza; las bien puestas quedan fijas y las demás conservan la
-## marca «revisa» hasta el siguiente toque. La ayuda resuelve el siguiente paso: devuelve las
-## piezas no fijas, señala un lugar libre y una pieza que encaja en él. Las piezas que no van en la
-## escena (distractores) se quedan en la bandeja.
+## «Arma la escena» (GDD §2): el niño arrastra cada pieza de la bandeja a la ilustración. Al soltarla
+## queda en el lugar más cercano; si cae lejos de todos, regresa a la bandeja. Una pieza colocada se
+## puede arrastrar a otro lugar o sacarla de la escena, y ponerla sobre otra devuelve la anterior a la
+## bandeja. «Listo» (en el pie común) comprueba cuando todos los lugares tienen pieza; las bien puestas
+## quedan fijas y las demás se marcan en rojo hasta el siguiente toque. Con todo bien, la escena queda
+## limpia, sin marcas. La ayuda resuelve el siguiente
+## paso: devuelve las piezas no fijas, señala un lugar libre y una pieza que encaja en él. Las piezas
+## que no van en la escena (distractores) se quedan en la bandeja.
 
 const TILE_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const SLOT_SCENE: PackedScene = preload("res://scenes/trivia/scene_build/build_slot.tscn")
@@ -19,22 +19,24 @@ const TILE_FONT_SIZE := 20
 ## Lado mínimo de una zona táctil, aunque la pieza se vea pequeña.
 const MIN_TOUCH_SIZE := Vector2(96.0, 96.0)
 const NONE := OrderSlots.EMPTY
-## Tras colocar una pieza, tocar el mismo lugar no la retira durante este tiempo: así el segundo
-## toque de un doble toque no deshace la colocación.
-const REMOVE_GUARD_MSEC := 300
+## Hasta qué distancia del borde de un lugar se acepta una pieza soltada fuera de él.
+const SNAP_DISTANCE := 90.0
+const RETURN_SECONDS := 0.18
 
 var _data: SceneBuildExerciseData
 ## Las fichas de la bandeja se indexan como las piezas de los datos.
 var _slots: OrderSlots
 var _slot_buttons: Array[BuildSlot] = []
 var _tiles: Array[OrderBox] = []
-var _selected_piece: int = NONE
+## Pieza en la mano; NONE si no se arrastra ninguna.
+var _dragged_piece: int = NONE
 var _is_interactive: bool = false
 var _is_checked: bool = false
 var _hinted_slot: int = NONE
 var _hinted_piece: int = NONE
-var _last_placed_slot: int = NONE
-var _last_placed_msec: int = 0
+## Dibujo de la pieza que sigue al dedo, por encima de todo.
+var _floating := TextureRect.new()
+var _floating_tween: Tween
 
 @onready var _stage: Control = %Stage
 @onready var _base_image: TextureRect = %BaseImage
@@ -45,6 +47,12 @@ var _last_placed_msec: int = 0
 
 func _ready() -> void:
 	_stage.resized.connect(_layout)
+	_floating.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_floating.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_floating.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_floating.top_level = true
+	_floating.hide()
+	add_child(_floating)
 
 
 func show_exercise(data: TriviaExerciseData) -> void:
@@ -52,7 +60,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	assert(_data != null and _data.is_valid(), "Datos de «Arma la escena» no válidos.")
 	_remove_children()
 	_slots = OrderSlots.new(_data.get_slot_count())
-	_selected_piece = NONE
+	_stop_dragging()
 	_is_checked = false
 	_clear_hint()
 	_base_image.texture = _data.base_image
@@ -65,11 +73,11 @@ func show_exercise(data: TriviaExerciseData) -> void:
 
 func set_interactive(enabled: bool) -> void:
 	_is_interactive = enabled
-	_selected_piece = NONE
+	_stop_dragging()
 	_refresh()
 
 
-## Quita las marcas «revisa»; las piezas se quedan donde están.
+## Quita las marcas de error; las piezas se quedan donde están.
 func clear_marks() -> void:
 	_is_checked = false
 	_refresh()
@@ -77,7 +85,7 @@ func clear_marks() -> void:
 
 func reveal_help() -> void:
 	_slots.clear_unlocked()
-	_selected_piece = NONE
+	_stop_dragging()
 	_clear_hint()
 	clear_marks()
 	_hinted_slot = _slots.first_empty_slot()
@@ -87,11 +95,11 @@ func reveal_help() -> void:
 
 
 func get_help_message() -> String:
-	return "Toca la pieza marcada «toca» y luego el lugar marcado «aquí». Después completa los demás lugares y pulsa «Listo»."
+	return "Arrastra la pieza amarilla hasta el contorno azul. Después coloca las demás y pulsa «Listo»."
 
 
 func get_intro_message() -> String:
-	return "Toca una pieza y luego el lugar donde va."
+	return "Arrastra cada pieza hasta su lugar en la escena."
 
 
 func needs_confirmation() -> bool:
@@ -107,7 +115,6 @@ func confirm() -> void:
 		return
 	_is_interactive = false
 	_is_checked = true
-	_selected_piece = NONE
 	var all_correct := true
 	for slot_index in _slots.get_slot_count():
 		if _data.fits(_slots.tile_at(slot_index), slot_index):
@@ -129,39 +136,115 @@ func get_shown_base_rect() -> Rect2:
 
 # --- Interacción ---------------------------------------------------------------
 
-func _on_tile_pressed(piece_index: int) -> void:
-	if not _is_interactive or _slots.is_tile_placed(piece_index):
-		return
-	_is_checked = false
-	_selected_piece = piece_index
-	_refresh()
-	interacted.emit()
+func _on_tile_gui_input(event: InputEvent, piece_index: int) -> void:
+	if _is_press(event) and _dragged_piece == NONE and _is_interactive and not _slots.is_tile_placed(piece_index):
+		_start_dragging(piece_index, _global_point(event, _tiles[piece_index]))
+	else:
+		_continue_dragging(event, _tiles[piece_index])
 
 
-func _on_slot_pressed(slot_index: int) -> void:
-	if not _is_interactive or _slots.is_locked(slot_index):
-		return
-	_is_checked = false
-	if _selected_piece != NONE:
-		_place_selected(slot_index)
-	elif _slots.tile_at(slot_index) != NONE and not _was_just_placed(slot_index):
-		_selected_piece = _slots.tile_at(slot_index)
+func _on_slot_gui_input(event: InputEvent, slot_index: int) -> void:
+	var piece := _slots.tile_at(slot_index)
+	if _is_press(event) and _dragged_piece == NONE and _is_interactive and piece != NONE and not _slots.is_locked(slot_index):
 		_slots.remove(slot_index)
+		_start_dragging(piece, _global_point(event, _slot_buttons[slot_index]))
+	else:
+		_continue_dragging(event, _slot_buttons[slot_index])
+
+
+func _is_press(event: InputEvent) -> bool:
+	var button := event as InputEventMouseButton
+	return button != null and button.pressed and button.button_index == MOUSE_BUTTON_LEFT
+
+
+## La pieza ya tiene en la mano el tamaño que tendrá en la escena.
+func _start_dragging(piece_index: int, at: Vector2) -> void:
+	_is_checked = false
+	_dragged_piece = piece_index
+	if _floating_tween != null:
+		_floating_tween.kill()
+	_floating.texture = _data.piece_images[piece_index]
+	_floating.size = _shown_piece_size(piece_index)
+	_floating.show()
+	_move_floating(at)
 	_refresh()
 	interacted.emit()
 
 
-func _place_selected(slot_index: int) -> void:
-	_slots.place_at(_selected_piece, slot_index)
-	_selected_piece = NONE
-	_last_placed_slot = slot_index
-	_last_placed_msec = Time.get_ticks_msec()
-	if _hinted_slot != NONE and _slots.tile_at(_hinted_slot) != NONE:
-		_clear_hint()
+## El control donde empezó el toque recibe también el movimiento y el final, aunque el dedo salga de él.
+func _continue_dragging(event: InputEvent, source: Control) -> void:
+	if _dragged_piece == NONE:
+		return
+	if event is InputEventMouseMotion:
+		_move_floating(_global_point(event, source))
+		return
+	var button := event as InputEventMouseButton
+	if button != null and not button.pressed and button.button_index == MOUSE_BUTTON_LEFT:
+		var at := _global_point(event, source)
+		_move_floating(at)
+		_drop(at)
 
 
-func _was_just_placed(slot_index: int) -> bool:
-	return slot_index == _last_placed_slot and Time.get_ticks_msec() - _last_placed_msec < REMOVE_GUARD_MSEC
+func _global_point(event: InputEvent, source: Control) -> Vector2:
+	return source.get_global_transform() * (event as InputEventMouse).position
+
+
+func _move_floating(at: Vector2) -> void:
+	_floating.global_position = at - _floating.size / 2.0
+
+
+func _drop(at: Vector2) -> void:
+	var piece := _dragged_piece
+	var slot_index := _nearest_slot(_stage.get_global_transform().affine_inverse() * at)
+	_dragged_piece = NONE
+	if slot_index == NONE:
+		_return_floating(_tiles[piece])
+	else:
+		_floating.hide()
+		_slots.place_at(piece, slot_index)
+		if _hinted_slot != NONE and _slots.tile_at(_hinted_slot) != NONE:
+			_clear_hint()
+	_refresh()
+	interacted.emit()
+
+
+## El lugar sin pieza fija más cercano al punto, o NONE si todos quedan lejos. Dentro de varios a la
+## vez, el de centro más cercano.
+func _nearest_slot(point: Vector2) -> int:
+	var base_rect := get_shown_base_rect()
+	var nearest := NONE
+	var nearest_distance := Vector2.INF
+	for slot_index in _slots.get_slot_count():
+		if _slots.is_locked(slot_index):
+			continue
+		var area := ImageFitting.to_shown(_data.slot_areas[slot_index], base_rect)
+		var distance := Vector2(point.distance_to(point.clamp(area.position, area.end)), point.distance_to(area.get_center()))
+		if distance.x <= SNAP_DISTANCE and distance < nearest_distance:
+			nearest = slot_index
+			nearest_distance = distance
+	return nearest
+
+
+func _return_floating(tile: OrderBox) -> void:
+	_floating_tween = create_tween()
+	_floating_tween.tween_property(_floating, "global_position",
+			tile.get_global_rect().get_center() - _floating.size / 2.0, RETURN_SECONDS).set_ease(Tween.EASE_OUT)
+	_floating_tween.tween_callback(_floating.hide)
+
+
+## Suelta la pieza sin colocarla: sigue en la bandeja.
+func _stop_dragging() -> void:
+	_dragged_piece = NONE
+	_floating.hide()
+
+
+func _shown_piece_size(piece_index: int) -> Vector2:
+	var area := _data.slot_areas[0]
+	for slot_index in _data.get_slot_count():
+		if _data.fits(piece_index, slot_index):
+			area = _data.slot_areas[slot_index]
+			break
+	return ImageFitting.to_shown(area, get_shown_base_rect()).size
 
 
 func _free_piece_for(slot_index: int) -> int:
@@ -182,7 +265,7 @@ func _create_slot(index: int) -> BuildSlot:
 	var slot := SLOT_SCENE.instantiate() as BuildSlot
 	_slot_layer.add_child(slot)
 	slot.setup(index)
-	slot.pressed.connect(_on_slot_pressed.bind(index))
+	slot.gui_input.connect(_on_slot_gui_input.bind(index))
 	return slot
 
 
@@ -190,7 +273,7 @@ func _create_tile(index: int) -> OrderBox:
 	var tile := TILE_SCENE.instantiate() as OrderBox
 	_tray.add_child(tile)
 	tile.setup(TILE_SIZE if _data.get_piece_count() <= MAX_WIDE_TILES else NARROW_TILE_SIZE, TILE_FONT_SIZE)
-	tile.pressed.connect(_on_tile_pressed.bind(index))
+	tile.gui_input.connect(_on_tile_gui_input.bind(index))
 	return tile
 
 
@@ -226,16 +309,25 @@ func _show_slot(slot: BuildSlot) -> void:
 	var piece := _slots.tile_at(slot.slot_index)
 	var is_locked := _slots.is_locked(slot.slot_index)
 	slot.disabled = not _is_interactive or is_locked
+	# Un lugar vacío no responde: las piezas se sueltan encima. Durante un arrastre no se toca, porque
+	# el lugar del que salió la pieza sigue recibiendo el movimiento.
+	if _dragged_piece == NONE:
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE if piece == NONE else Control.MOUSE_FILTER_STOP
 	if piece == NONE:
-		var empty_state := BuildSlot.State.TARGETABLE if _selected_piece != NONE else BuildSlot.State.EMPTY
-		slot.show_state(BuildSlot.State.HINTED if slot.slot_index == _hinted_slot else empty_state)
+		slot.show_state(BuildSlot.State.HINTED if slot.slot_index == _hinted_slot else BuildSlot.State.EMPTY)
 		return
 	var state := BuildSlot.State.FILLED
-	if is_locked:
+	if _is_solved():
+		state = BuildSlot.State.FILLED
+	elif is_locked:
 		state = BuildSlot.State.CORRECT
 	elif _is_checked:
 		state = BuildSlot.State.WRONG
 	slot.show_state(state, _data.piece_images[piece])
+
+
+func _is_solved() -> bool:
+	return range(_slots.get_slot_count()).all(_slots.is_locked)
 
 
 func _show_tile(piece_index: int) -> void:
@@ -244,12 +336,10 @@ func _show_tile(piece_index: int) -> void:
 	tile.disabled = not _is_interactive or is_placed
 	var name_text := _data.piece_names[piece_index]
 	var image := _data.piece_images[piece_index]
-	if is_placed:
+	if is_placed or piece_index == _dragged_piece:
 		tile.show_state(OrderBox.State.USED, name_text, image)
-	elif piece_index == _selected_piece:
-		tile.show_state(OrderBox.State.SELECTED, name_text, image)
 	elif piece_index == _hinted_piece:
-		tile.show_state(OrderBox.State.HINTED, name_text, image, "toca")
+		tile.show_state(OrderBox.State.HINTED, name_text, image)
 	else:
 		tile.show_state(OrderBox.State.FILLED, name_text, image)
 

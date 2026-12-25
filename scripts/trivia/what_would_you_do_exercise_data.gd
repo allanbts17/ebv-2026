@@ -1,7 +1,7 @@
 class_name WhatWouldYouDoExerciseData
 extends ChoiceExerciseData
 ## «¿Qué harías tú?» (GDD §11): la consigna cuenta una situación cotidiana y cada opción es una
-## acción; una sola refleja el valor del nivel. Comparte reglas con «Escoge la mejor opción» y
+## acción; una sola refleja el valor de la zona. Comparte reglas con «Escoge la mejor opción» y
 ## añade la viñeta de la situación. Casi nunca lleva pista (`hint` vacío).
 
 ## Opcional: dibujo de la situación. Vacío = solo la consigna.

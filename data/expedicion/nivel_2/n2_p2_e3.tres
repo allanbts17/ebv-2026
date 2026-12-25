@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WaterPathExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/water_path_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tiles = PackedInt32Array(0, 1, 2, 2, 2, 1, 0, 1, 2, 2, 1, 2, 1, 2, 2, 2)
+rotations = PackedInt32Array(0, 1, 0, 2, 3, 1, 0, 3, 2, 1, 0, 1, 2, 1, 2, 0)
+start_column = 1
+goal_column = 2
+goal_name = "el árbol del valle"
+prompt = "El rencor bloquea el cauce del valle. Gira los canales para que el agua limpia del perdón llegue desde el manantial hasta el final."
+hint = "Conecta el agua desde la entrada superior rodeando las piedras hasta llegar abajo."
+explanation = "¡El agua limpia ya corre! Cuando pedimos y ofrecemos perdón, dejamos fluir la paz de Dios en nuestro corazón."

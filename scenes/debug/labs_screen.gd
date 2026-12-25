@@ -8,12 +8,12 @@ signal lab_requested(scene_path: String)
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const LABS: Array[Dictionary] = [
 	{
-		"title": "Trivias", "path": "res://scenes/lab/trivia_lab.tscn",
-		"text": "Las 9 pruebas nuevas, los 12 formatos y un nivel de práctica, con datos ficticios.",
+		"title": "Retos", "path": "res://scenes/lab/trivia_lab.tscn",
+		"text": "Los 75 retos por mecánica y ejemplos de práctica, con reloj, pausa y puntos.",
 	},
 	{
 		"title": "Diálogos", "path": "res://scenes/lab/dialogue_lab.tscn",
-		"text": "Las 12 escenas de Emma y Lucca, todas las veces que quieras.",
+		"text": "Las 12 escenas de Sofía y Mateo, todas las veces que quieras.",
 	},
 ]
 
@@ -31,7 +31,7 @@ func show_labs() -> void:
 	compass.custom_minimum_size = Vector2(150, 150)
 	compass.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	compass.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_add_hero(compass, "Zona de pruebas", "Nada de lo que hagas aquí cambia el avance del juego.")
+	_add_hero(compass, "Área de pruebas", "Nada de lo que hagas aquí cambia el avance del juego.")
 	for lab in LABS:
 		var button := Button.new()
 		button.text = "Abrir"
@@ -43,7 +43,7 @@ func show_labs() -> void:
 		button.pressed.connect(lab_requested.emit.bind(lab["path"]))
 		_add_panel(RewardPanel.Look.PAPER, lab["title"], lab["text"]).add_action(button)
 		_buttons.append(button)
-	_add_panel(RewardPanel.Look.BLUE, "Ejercicios reales", "Con el modo debug, el mapa abre los 150 y «Saltar» pasa al siguiente.")
+	_add_panel(RewardPanel.Look.BLUE, "Retos reales", "Con el modo debug, el mapa abre los 75 y «Saltar» pasa al siguiente.")
 	_secondary_button.visible = false
 	_set_actions("", "Listo")
 

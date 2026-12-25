@@ -2,6 +2,8 @@
 
 Una entrada por hito. Anota el resultado, la verificación, las decisiones que afecten al siguiente paso y el trabajo pendiente.
 
+> **Nombres.** Desde «Zonas, desafíos y retos» (última entrada del 2026-12-24), cada mapa es una **zona** y cada círculo, un **desafío**. Las entradas anteriores los llaman «nivel» y «punto» o «zona desafío».
+
 ## 2026-12-10 · GDD y gráficos de prototipo disponibles
 
 - **Resultado.** El GDD describe la expedición, diez tipos de trivia y el mapa de cinco zonas. Hay fondos del mapa y del nivel 1, una ilustración del Arca y cuatro piezas independientes.
@@ -354,3 +356,168 @@ Se sincronizó `main` con la etapa de diseño aprobada (`DESIGN.md`, prototipos 
 - **Resultado.** https://ebv-2027.web.app sirve la versión del commit `b2dc75d`: añade las 9 pruebas dinámicas en los laboratorios del modo debug. Los niveles no cambian.
 - **Verificación.** La exportación (53,7 MB) carga sin errores en un navegador oculto y los 15 archivos publicados coinciden con los locales. Las pruebas del juego no se han pasado completas con este código.
 - **Pendiente.** Probar las pruebas dinámicas en celulares reales. `DEBUG_OPTION` sigue en `true`.
+
+## 2026-12-24 · Un solo banco de 75 ejercicios y modos Fácil y Reto
+
+- **Resultado.** Los niveles siguen la nueva `docs/Planificacion_Trivias_EBV_2026.md`: 75 ejercicios compartidos por los dos modos, con los 9 formatos dinámicos una vez en cada nivel. Reemplazan a los 150 anteriores, que quedan en el historial de git. Solo 5 rompecabezas (2×2 o 3×3) y 3 «Encuentra las diferencias» (3 o 5) tienen variante `_facil`/`_reto`. La Carta Sellada usa las mismas frases y el mismo mensaje en ambos modos.
+- **Modos.** «Difícil» se muestra como «Reto»; los identificadores y archivos de avance no cambian. `Difficulty.shows_guides()` activa en Fácil la lectura automática, la pista escrita, las señales de los formatos dinámicos y los símbolos de la carta. El avance guardado se conserva: un punto ya completado sigue así aunque sus ejercicios sean otros.
+- **Formatos.** «Candado antiguo» admite una frase con un espacio por rueda (`sentence`) que se completa al girar; en ruedas bajas muestra solo la palabra elegida. «Flujo de agua» admite nombre y dibujo de la meta (`goal_name`, `goal_image`). El memorama de 4 parejas de texto usa dos columnas. La pausa detiene el ejercicio con `process_mode`.
+- **Arreglo.** Tras un error, la vista podía tardar en aceptar toques si el equipo iba lento: esperaba un temporizador del árbol mientras el bloqueo usaba el reloj real. Ahora ambos usan el mismo reloj. Explica las fallas esporádicas de `choice_flow_test`; pasó 5 de 5 veces después del cambio.
+- **Recursos.** Tres metas nuevas en SVG (`assets/trivias/metas/`). El resto del arte ya existía. `semaforo_*.svg` de `assets/provisional/` queda sin uso.
+- **Verificación.** Godot 4.8 en Windows. En la regresión sin ventana pasaron 31 de 32 suites, con los 75 ejercicios resueltos mediante toques y arrastres en ambos modos; `sealed_letter_test` esperaba una frase antigua, se corrigió y pasa. Capturas de los niveles revisadas por muestreo. Sin probar en celular ni en la versión web.
+- **Pendiente.** Sin publicar. Dudas del guion y arte opcional en `docs/PENDIENTES.md`, secciones 1 y 4.
+
+## 2026-12-24 · Sofía y Mateo, y voces de los diálogos
+
+- **Resultado.** Por decisión de Allan, Emma pasa a llamarse **Sofía** y Lucca, **Mateo**, también en identificadores, archivos y carpetas (`sofia`, `mateo`). Las entradas anteriores de esta bitácora conservan los nombres antiguos. En ElevenLabs las voces siguen llamándose `Emma` (Sofía) y `Lucca` (Mateo).
+- **Guion.** En `n2_inicio`, Mateo dice ahora «¡Cuidado, no te mojes las botas como yo!»; antes decía lo contrario de lo que quería.
+- **Voces.** `tools/generar_voces.py` genera las líneas que falten a partir de los `.tres`, con `eleven_flash_v2_5` y volumen igualado. Allan aprobó las voces con la muestra de `intro_juego`; después se generaron las demás. Son 27 archivos `.ogg`, 1,6 MB en total, sin bucle.
+- **Verificación.** Los 27 nombres y textos coinciden con la tabla de `assets/audio/dialogues/README.md`. Pasan las 3 suites de diálogos con los audios importados. Sin probar en la versión web.
+- **Pendiente.** Que Allan escuche las 24 líneas nuevas. Confirmar la licencia del plan gratuito de ElevenLabs para el juego publicado.
+
+## 2026-12-24 · Correcciones del guion con la Reina-Valera 1960
+
+- **Resultado.** Por decisión de Allan, la versión de referencia es la Reina-Valera 1960. En el juego y en la planificación: `N3-P5-E1` usa solo palabras de Juan 14:15 y su pista ya no da la respuesta; `N5-P3-E2` cita Juan 6:35 con el texto exacto; `N1-P5-E2` separa el lema de la cita de Salmos 46:10; `N2-P1-E3` parafrasea Éxodo 25:22 sin comillas; `N5-P1-E1` cita solo «trigo de los cielos» (Salmos 78:24); en `N3-P4-E2` el agua baja de la cumbre al campamento.
+- **Recursos.** Se quitó `meta_cumbre.svg`, que quedó sin uso.
+- **Verificación.** Versículos cotejados en línea. Pasan las pruebas de contenido de los niveles 1, 2, 3 y 5, y se revisaron capturas de cuatro de los cinco ejercicios (falta `N1-P5-E2`).
+
+## 2026-12-24 · Tiempo, puntuación, estrellas y rangos
+
+- **Resultado.** Cada punto tiene un reloj de arena con los segundos que quedan. Si se agota, se repite ese punto con un 25 % más de tiempo. Cada ejercicio da puntos según los errores, la ayuda y la rapidez; hay estrellas por punto, mejor puntaje por modo, cinco rangos, la pantalla «Mis puntos» (desde el mapa) y «Jugar sin tiempo» en «Opciones». Las reglas completas están en el GDD, «Tiempo y puntuación».
+- **Decisiones de Allan.** Cambia la regla anterior de «sin límite de tiempo». Se repite el punto y no el nivel. El reloj muestra también el número. El acabado visual espera al estilo gráfico nuevo.
+- **Arquitectura.** Valores en `data/puntuacion/reglas.tres`; modelo en `scripts/scoring/`; `PointSession` corre el reloj. El archivo de avance pasa a la versión 6; los anteriores se leen igual y sus puntos completados quedan sin puntaje hasta repetirlos.
+- **Pantallas.** «Opciones» ya no lleva la brújula y el resumen final une las cifras en una fila, para caber sin desplazarse.
+- **Verificación.** Godot 4.8 en Windows: suite completa sin ventana y capturas de las pantallas nuevas revisadas. Pruebas nuevas: `score_test` y `score_screens_test`.
+- **Pendiente.** Los segundos de cada formato son estimaciones: falta ajustarlos en celular y con niños. Sin probar en la versión web y sin publicar.
+
+## 2026-12-24 · Migración visual vectorial — etapa 1
+
+- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
+- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
+- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
+- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+
+## 2026-12-24 · Migración visual vectorial — etapa 2: mapas
+
+- **Resultado.** Rediseñados los cinco fondos restantes siguiendo el Oasis aprobado; los seis mapas mantienen WebP 756 × 1344 y las rutas originales de recursos. Se reajustaron las 25 coordenadas de punto, incluida la separación de los marcadores del Oasis; el mapa general conserva las alturas originales de sus cinco zonas. Sin modificar el contenido de los ejercicios o el flujo.
+- **Continuidad.** Se incorporan los cambios de la etapa 1 sobre el main actualizado (tiempo, puntuación, estrellas y rangos). La portada y sus recursos de branding siguen intactos.
+- **Verificación.** Godot 4.8 headless: importación de seis texturas y prueba aislada de geometría con `ImageBoard` e `ImageFitting` reales del repositorio, cinco controles con huella 164 × 175 por nivel, en tableros 720 × 1000, 720 × 920 y 1200 × 1000. Sin solapes ni anclas fuera del tablero en esas configuraciones. Los tres solapes iniciales se corrigieron. No equivale a una prueba de los botones reales ni a una regresión completa.
+- **Pendiente.** Allan debe revisar visualmente cada nuevo mapa en la pantalla real; comprobar los marcadores e interacciones definitivos con el juego completo. Continuar etapa 3 con objetos, iconografía y recursos de ejercicios. No publicar ni fusionar automáticamente.
+
+## 2026-12-24 · Ajuste visual de la etapa 2: topografía orgánica
+
+- **Solicitud de Allan.** Evitar mesetas simétricas, alturas uniformes y senderos con ondulaciones perfectas. Mantener la estética vectorial aprobada, con una geografía más natural.
+- **Resultado.** Se reemplazaron las ilustraciones del Valle de las Aguas, la Cumbre de Piedra y el mapa general. Terreno y cauce asimétricos, curvas y mesetas variadas. Se corrigió una discontinuidad del sendero del Valle y se recalibraron diez anclas; se conservan los demás fondos y las alturas del mapa general. No cambia la lógica de juego.
+- **Verificación.** Importación headless de los seis WebP (756 × 1344) y prueba aislada de 25 anclas con ImageBoard/controles de prueba en tres tamaños de tablero: 0 errores después de separar los puntos 4 y 5 de la Cumbre. La suite completa del commit anterior pasó; la nueva revisión requiere repetirla y aprobación visual del usuario.
+
+## 2026-12-24 · Etapa 3A: objetos e iconos
+
+- **Aprobación:** Allan aceptó la revisión orgánica de los mapas. La suite Godot QA de esa revisión terminó correctamente.
+- **Resultado:** 25 PNG: 6 iconos de aventura, 18 tarjetas de objetos (17 activas y una de reserva) y 1 canasta compartida por dos juegos. Se mantienen 24 rutas e importaciones; canasta definitiva PNG 4:3, ancla de fichas y boca de captura ajustadas. Las 18 tarjetas fuente ocupan un 94 % menos; no se ha medido el peso web.
+- **Verificación:** importación aislada y carga de 25 texturas, alfa en esquinas, dimensiones, geometría de boca y BasketTokens: 0 errores. Pendiente CI de esta revisión y prueba de escenas completas.
+- **Siguiente:** revisión de Allan, etapa 3B de escenas, retratos, diferencias y las piezas del Arca, sin cambiar respuestas o regiones inadvertidamente. Ver docs/design/objetos-vectoriales.md. No fusionar a main ni publicar automáticamente.
+
+## 2026-12-24 · Etapa 3B1: retratos, lugares y escenas
+
+- **Aprobación:** Allan indicó que revisó la PWA de las tres primeras etapas y autorizó seguir. No se modifica `main` ni Firebase.
+- **Resultado:** 18 tarjetas (7 retratos y 11 lugares/días) y 8 escenas (4 rompecabezas y 4 linternas) de apariencia vectorial moderada. Conservan rutas, proporción, contenido y ajustes de importación. Se ajustan rectángulos de objetivos del Arca iluminada y Sinaí; se conservan los demás.
+- **Verificación:** importación y carga aislada de las 26 texturas en Godot 4.8 con sus ajustes reales: 0 errores. Siguiente: revisión visual, diferencias y montaje con validación específica. Ver `docs/design/escenas-tarjetas-vectoriales.md`.
+
+## 2026-12-24 · Etapa 3B2: montaje, Arca y diferencias vectoriales
+
+- **Resultado:** 34 ilustraciones (20 montaje, 5 Arca, 9 diferencias) en rama de vista previa, seis recursos de diferencias recalibrados, nueve importaciones sin pérdida.
+- **Verificación local:** 34 texturas importadas correctamente en Godot 4.8; seis variantes con 3/5 zonas y cero píxeles fuera de sus zonas, incluso después de importar; superposiciones de montaje revisadas visualmente.
+- **Pendiente:** prueba de interacción completa en PWA y etapa 3C. [Registro](design/montaje-diferencias-vectoriales.md).
+
+## 2026-12-24 · Publicación desde GitHub
+
+- **Resultado.** Un push a `beta/…` publica la rama en una dirección temporal de Firebase (7 días); uno a `release/…` reemplaza la oficial. Los workflows comparten `.github/actions/exportar-pwa`. No ejecutan pruebas, por decisión de Allan.
+- **Verificación.** En Windows, un clon limpio se importó, exportó la PWA y cargó en Chrome. Los workflows aún no se han ejecutado en GitHub.
+- **Pendiente.** Crear el secreto `FIREBASE_SERVICE_ACCOUNT` y hacer un primer push a `beta/…`.
+
+## 2026-12-24 · Migración visual vectorial — etapa 1
+
+- **Decisión de Allan.** Aprobó el acabado vectorial de detalle intermedio con los dos exploradores adaptados sin cambiar su diseño. Referencia: `docs/design/prototypes/oasis-vectorial-aprobado.webp`. `DESIGN.md` v0.11 define las cinco etapas.
+- **Recursos.** Mateo y Sofía usan bases WebP transparentes separadas en diálogos; la portada y sus dibujos originales permanecen intactos. Oasis Escondido sustituye su fondo WebP en la misma ruta y resolución y recalibra las cinco posiciones de los medallones; no se modifican ejercicios ni reglas.
+- **Verificación.** Godot 4.8, importación y prueba headless aislada de ambas escenas de rig: tamaño, alfa e idle activos; mapa 756 × 1344 cargado correctamente. No equivale a la regresión del juego completo ni a una revisión visual en el dispositivo.
+- **Pendiente.** Verificar deformación y alineación en pantalla real; las bases de diálogo no usan el antiguo parche de parpadeo (evita mezclar acabados); crear parches nuevos. La portada conserva el suyo. Siguiente etapa: cinco mapas restantes, uno por revisión, luego objetos y UI. No publicar ni fusionar a main sin revisión.
+
+## 2026-12-24 · Expresiones modulares vectoriales y lipsync (visemas y volumen)
+
+- **Resultado.** Los rigs de diálogo de Mateo y Sofía (`scenes/dialogue/mateo_rig.tscn` y `sofia_rig.tscn`) incorporan rostro modular sobre `ExplorerRig`, anclado al hueso `Head`, conservando la respiración, los gestos y la portada original intacta. Cada personaje cuenta con dos hojas SVG vectoriales:
+  - `ojos_expresiones.svg` (8 frames): parpadeo vectorial (recuperado para los nuevos diseños) + `alegre`, `asombro`, `carino`, `celebrando`, `risa` y `curiosidad` (Sofía) / `cansancio` (Mateo). En `alegre`, `asombro` y `carino` se conservan intactos los ojos de `base.webp` (mirada enfocada al jugador, un solo brillo natural y párpado original) y se cambian cejas con el grosor original y rubor; en `parpadeo` y `cansancio` bajan párpados rellenos del color de la piel.
+  - `bocas.svg` (9 frames): visemas tipo caricatura (`0` cerrada/M-B-P, `1` L/T/D/N/S, `2` A media, `3` A grande, `4` O, `5` U/W, `6` E/I, `7` F/V y `8` reposo especial).
+- **Lipsync.** `VoiceLipSync` (`scripts/dialogue/voice_lip_sync.gd`) admite dos modos: `CARTOON_VISEMES` (activo por defecto, leyendo `assets/audio/dialogues/lipsync.json` sincronizado con `get_playback_position()`) y `VOLUME` (pico en tiempo real del bus `Voice`). `tools/generar_lipsync.py` genera los timelines de visemas en español para los 27 audios `.ogg` usando `ffmpeg` (15 KB totales). `DialogueLab` incluye selector `Lipsync: Caricatura / Volumen` para compararlos en vivo.
+- **Verificación.** Allan revisó y aprobó las expresiones y el lipsync en `dialogue_lab.tscn`. Pasan las 3 suites de diálogo (`dialogue_flow_test`, `dialogue_script_test`, `dialogue_test`: 254 checks exitosos en Godot 4.8).
+- **Pendiente.** Comprobar reproducción y sincronización de lipsync en exportación Web/PWA y celular real.
+
+## 2026-12-24 · Etapa 3C: metas, sellos y dinámicas
+
+- **Resultado:** diez SVG originales (dos metas, cinco símbolos de valor, dos estados de estrella y marco de reloj), siete controles visuales ajustados. Los símbolos y metas conservan sus rutas, tamaños y significado; se conservan los estados, animaciones, reglas, datos, zonas táctiles y geometría del tablero.
+- **Verificación:** GitHub QA de etapa 3B2 terminó correctamente (`51642902189`). Godot 4.8: importación aislada de las diez texturas, dimensiones/alfa correctas; prueba de los controles reales con reloj, estrellas, sellos, losetas, manantial, candado y burbuja (0 fallos). Inspección de las diez imágenes rasterizadas por el motor. Pendiente regresión completa de esta revisión y revisión de las dinámicas en pantalla real.
+- **Publicación:** se incorporan los cambios de infraestructura de `main` (`3029a60`) al conjunto visual de 3B2. Allan solicitó una rama beta con pipeline, sin exportación manual. No publicar en `release/…` ni modificar la versión oficial. Siguiente: etapa 4, interfaz. [Registro](design/dinamicas-vectoriales.md).
+
+## 2026-12-24 · Etapa 4: interfaz vectorial
+
+- **Resultado:** 18 SVG originales (5 botones, 5 tarjetas, 3 medallones activos y 5 recursos del tema), tema nueve segmentos actualizado y ajustes de entrada, navegación, mapa, diálogos, trivia, recompensas, cuaderno y carta. Sofía y Mateo aparecen en los niveles únicamente si su rectángulo no invade los controles. Se conservan paleta, fuentes, textos, anclas, reglas, persistencia y recursos de branding.
+- **Verificación:** la regresión 3C terminó correctamente (`51649203513`). Godot 4.8: segundo ciclo de importación limpio; 18 texturas cargadas y examinadas, dimensiones de botones, tarjetas y medallas verificadas. Proyecto aislado: 5 mapas en 4 tamaños (40 posiciones de guías sin solape) y controles reales de cabecera, pie, feedback y recompensa; 0 fallos. Se amplía la prueba de flujo existente con comprobación de guías frente a medallones reales. Primera importación aislada mostró avisos de carga del tema antes de importar sus dependencias; al reiniciar importación ya no aparecen.
+- **Publicación:** nueva rama `beta/vectorial-etapa-4` mediante el pipeline de GitHub. Pendiente regresión completa de esta revisión y revisión visual por Allan en dispositivos. No publicar la oficial; etapa 5 para animaciones y pulido.
+
+## 2026-12-24 · Rediseño vectorial y lip sync integrados en `main`
+
+- **Resultado.** Por decisión de Allan, se fusionaron en `main` `art/vectorial-etapa-1` (expresiones y lip sync) y `qa/arte-vectorial-etapa-4` (acumulado de las etapas 2 a 4), y se creó `release/v1` para publicar la versión oficial desde GitHub. El único conflicto fue esta bitácora; se conservaron las entradas de ambos lados.
+- **Verificación.** Godot 4.8 en Linux: 34 de 34 suites, 3772 comprobaciones. La PWA exportada incluye `lipsync.json`, las bocas y los ojos, y carga en Chrome sin errores. Se revisaron capturas de diálogos, mapa y nivel 1.
+- **Nota.** El secreto `FIREBASE_SERVICE_ACCOUNT` ya está configurado: las publicaciones `beta/…` de hoy terminaron bien. `GameSettings.DEBUG_OPTION` sigue en `true`.
+- **Pendiente.** Revisar el lip sync y el rediseño en celulares reales.
+
+## 2026-12-24 · Tiempos más cortos
+
+- **Resultado.** Allan jugó y vio demasiado tiempo. Se recortaron los 21 formatos en `data/puntuacion/reglas.tres`: cada punto pasa de 240–360 s a 135–215 s en Fácil y de 135–240 s a 90–150 s en Reto. No cambian los puntos, las estrellas, los rangos ni el 25 % extra al repetir.
+- **Criterio.** Se recortó menos donde hay que leer mucho («¿Qué harías tú?», «Inspector con sello») y más donde sobraba, como canasta, burbujas y rompecabezas. Son estimaciones. El rompecabezas de Reto (3 × 3) baja a 55 s porque Fácil debe dar siempre más tiempo.
+- **Efecto.** El premio por rapidez se mide contra el tiempo del ejercicio, así que ahora exige más velocidad.
+- **Verificación.** Godot 4.8, headless en Windows: 34 de 34 suites, 3772 comprobaciones. Sin probar con niños ni en celular.
+
+## 2026-12-24 · Nuevos términos: «zona desafío» y «reto»
+
+- **Resultado.** Por decisión de Allan, «punto» pasa a «zona desafío», y «ejercicio» y «trivia» a «reto», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. «Nivel» sigue igual y «puntos» queda solo para el puntaje.
+- **Sin cambios.** Los nombres del código (`Point`, `Exercise`, `Trivia`), los archivos y las claves del avance guardado; tampoco las entradas anteriores de esta bitácora, el historial de `DESIGN.md` ni los prototipos HTML.
+- **Rótulos.** «Zona Desafío N» es más largo y se solapaba con el medallón vecino: la letra del título baja de 27 a 22 y el margen lateral de 14 a 8 (`PointMarker`).
+- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3801 comprobaciones. Se revisaron capturas del nivel, los avisos, «Cómo jugar» y la recompensa.
+- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, y su lip sync; los otros 25 clips no cambian. Falta escucharlas.
+- **Modo «Normal».** Por decisión de Allan, el modo de 10–14 años deja de llamarse «Reto» y pasa a «Normal». El identificador `senior` y su avance guardado no cambian. Las entradas anteriores conservan «Reto».
+
+## 2026-12-24 · El laboratorio juega como el juego
+
+- **Resultado.** El laboratorio de retos ya no usa una ronda aparte: cada reto se juega con la misma `PointSession`, con reloj, pausa, tiempo agotado, puntos, lectura automática y modo Fácil o Reto. Ofrece los 75 retos reales agrupados en sus 17 mecánicas, con los segundos de cada una, y conserva los ejemplos de práctica. Al terminar muestra tiempo usado, errores, puntos y estrellas, con «Repetir» y «Siguiente reto».
+- **Arquitectura.** `PointPause` (`scenes/point/point_pause.gd`) reúne la pausa, los ajustes de audio y el aviso de tiempo agotado, antes en `GameFlow`; lo usan el juego y el laboratorio. `LabExercise` presenta un reto suelto como un nivel de una zona desafío.
+- **Decisiones.** El modo y el reloj empiezan como en «Opciones», pero cambiarlos en el laboratorio no cambia el juego. Salir desde la pausa no pide confirmación. «Reiniciar» ya no borra la ayuda usada, igual que en el juego.
+- **Verificación.** Suite nueva `tests/lab/lab_game_test`; las del laboratorio salen por la pausa y juegan sin reloj, para que una prueba larga no agote la arena. Godot 4.8, headless en Windows: 35 de 35 suites, 3799 comprobaciones, junto con el renombrado de términos; tras los últimos cambios de texto se repitieron 11 suites. Capturas revisadas. Sin probar en web ni celular.
+
+## 2026-12-24 · Zonas, desafíos y retos, y ajustes de los retos pedidos por Allan
+
+- **Nombres.** Los cinco mapas son «zonas», los círculos «desafíos» y las actividades «retos», en pantallas, diálogos, comentarios, pruebas y documentos vigentes. No cambian el código (`Level`, `Point`, `Exercise`, `Trivia`), los archivos ni el avance guardado. Con el rótulo más corto, su letra sube de 22 a 26.
+- **Desafío completado.** Solo el logro, las estrellas y el puntaje; «¡Continuar!» vuelve al mapa de la zona con el siguiente desafío disponible. Se eliminó `PointTrack`, que ya no se usaba.
+- **Marcas.** Las opciones cambian de color y muestran una insignia pequeña, sin textos dentro. Las búsquedas y las diferencias marcan con un óvalo (`OvalMark`). En «Cuenta y reparte» se conserva «faltan / sobran», porque informa.
+- **«¿Quién o qué es?».** Vista propia con tarjetas grandes en desorden (`CardScatter`), con un solape menor al 20 %.
+- **«Arma la escena».** Las piezas se arrastran: van al espacio más cercano (hasta 90 px) o regresan a la bandeja. Los espacios solo se señalan al pedir ayuda.
+- **«Inspector con sello».** Al acertar, la tarjeta siguiente aparece sin esperar la animación. El reto se cierra solo 1,6 s después de la última, para que se lea la explicación.
+- **«Busca en la oscuridad».** Nombre nuevo de «Linterna mágica»; los hallazgos se marcan solo con un círculo.
+- **«Excavación de arena».** Un solo terreno (`SandField`) con los objetos mezclados (`BuriedItem`), sin recuadros ni nombres. Los paisajes se recortan en círculo con `has_round_images`.
+- **Verificación.** Godot 4.8 en Windows: 35 de 35 suites, 3830 comprobaciones. Después se amplió 6 px el margen de la arena y se repitieron las tres suites afectadas. Capturas revisadas. Sin probar en web ni celular.
+- **Voces.** Regeneradas `n1_inicio_02_sofia` y `n5_inicio_02_sofia` con ElevenLabs, ya con «cinco desafíos», y su lip sync; los otros 25 clips no cambian. Son más lentas que las anteriores (10,5 s y 14,3 s; antes 9,6 s y 11,3 s). Pasan las 3 suites de diálogos, 254 comprobaciones.
+- **Pendiente.** Escuchar esas dos voces. Prueba de Allan en celular.
+
+## 2026-12-24 · Marcas discretas, candado estable y agua con corriente
+
+- **Marcas.** Los óvalos verde y rojo de diferencias, búsquedas y excavación (`OvalMark`) son finos y translúcidos; el azul de la ayuda sigue resaltando. «Arma la escena» queda sin marcas cuando todo está bien; si hay errores, sigue señalando qué piezas están bien y cuáles no.
+- **«Candado antiguo».** El texto se achicaba porque la explicación agranda el panel de abajo y las flechas tenían un alto fijo. Ahora se encogen las flechas (de 96 a 64 px como mínimo) y la letra depende solo del ancho.
+- **«Flujo de agua».** `WaterStream` dibuja el agua sobre las losetas con un shader (`water_flow.gdshader`) y gotas de partículas: avanza loseta por loseta, se seca donde se corta y la meta cobra vida cuando le llega. No usa imágenes. El acierto se sigue decidiendo al instante en `WaterPathBoard`.
+- **Verificación.** Godot 4.8 en Windows. Regresión sin ventana: 34 de 35 suites; falló `new_mechanism_flow_test` por falta de espera en una comprobación nueva. Corregida la prueba, esa suite pasa en ventana y tres veces sin ventana (61 comprobaciones). Capturas revisadas. Sin probar en web ni celular.
+- **Pendiente.** Arte opcional del manantial, el pozo de llegada y el árbol. Comprobar en celular la fluidez del agua.
+
+## 2026-12-24 · Árbol ilustrado en «Flujo de agua»
+
+- **Resultado.** El árbol ya no queda detrás de las losetas al florecer. La meta (árbol o dibujo) pasa de `PathEnds` a `PathGoal`, la última capa del tablero; no recibe toques, así que no estorba al girar losetas. Mide 120 × 130 y se separó 6 px más del pozo.
+- **Arte.** Cinco SVG originales (`assets/trivias/metas/arbol_*.svg`) sustituyen los círculos y las líneas: tronco con ramas, tres copas de hojas y una flor. Al llegar el agua, el tronco recupera el color, las copas brotan escalonadas y al final se abren las flores, en 1,2 s (antes 0,7 s).
+- **Verificación.** Godot 4.8 en Windows: pasan `new_mechanism_flow_test` y las cinco `contenido_nivel_*_test`. La de la zona 1 falló una vez con tres ventanas a la vez, desde un paso de «Busca en la oscuridad», y pasó entera al repetirla sola (331 comprobaciones); no se investigó la causa. Capturas revisadas en vertical y ventana ancha. Sin probar en web ni celular.
+- **Pendiente.** Visto bueno de Allan al árbol.

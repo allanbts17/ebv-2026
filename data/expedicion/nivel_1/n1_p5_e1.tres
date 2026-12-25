@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StampSortExerciseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/trivia/stamp_sort_exercise_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+left_label = "Muestra reverencia"
+right_label = "Distrae del culto"
+cards = PackedStringArray("Entrar al templo con calma", "Hablar y reír durante la oración", "Usar videojuegos en medio del culto", "Cuidar y abrir la Biblia con respeto", "Correr entre las bancas", "Escuchar la historia con atención")
+card_sides = PackedInt32Array(0, 1, 1, 0, 1, 0)
+prompt = "Clasifica cada tarjeta estampando si «Muestra reverencia» o «Distrae del culto»."
+hint = "Piensa si cada acción ayuda a escuchar la voz de Dios o genera ruido y distracción."
+explanation = "¡Sello aprobado! Donde hay reverencia, allí habita Dios."

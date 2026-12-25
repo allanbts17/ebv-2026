@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scenes/ui/footer_action.gd" id="3_action"]
 
 [sub_resource type="Gradient" id="Gradient_paper"]
-colors = PackedColorArray(1, 0.9647, 0.8667, 1, 0.9647, 0.851, 0.6314, 1)
+colors = PackedColorArray(1, 0.9686, 0.902, 1, 0.9608, 0.8863, 0.7333, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_paper"]
 gradient = SubResource("Gradient_paper")
@@ -74,3 +74,4 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.55
 script = ExtResource("3_action")
+
