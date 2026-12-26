@@ -90,6 +90,48 @@ func _check_disabled_touch() -> void:
 	_check(not quiet.offset_transform_enabled, "un botón sin aviso de bloqueo queda quieto al tocarlo")
 	quiet.free()
 
+	var round_view := (preload("res://scenes/trivia/trivia_round.tscn") as PackedScene).instantiate() as TriviaRound
+	round_view.size = Vector2(720, 1280)
+	_host.add_child(round_view)
+	await _frames()
+	for label_name: String in ["HelpButton", "PrimaryButton"]:
+		var btn := round_view.find_child(label_name) as Button
+		_check(btn != null and btn.disabled, "TriviaRound.%s empieza deshabilitado" % label_name)
+		var pt := btn.get_global_rect().get_center()
+		_push_mouse_motion_at(pt)
+		_push_mouse_button_at(pt, true)
+		await _wait(0.03)
+		_check(btn.offset_transform_enabled, "TriviaRound.%s responde al tocarlo deshabilitado" % label_name)
+		_push_mouse_button_at(pt, false)
+		await _wait(0.35)
+		_check(not btn.offset_transform_enabled, "TriviaRound.%s vuelve a reposo" % label_name)
+	round_view.free()
+
+	# También dentro de PointSession con un reto real cargado.
+	var level := load("res://data/expedicion_prueba/nivel_1_patio.tres") as LevelData
+	var session := (preload("res://scenes/point/point_session.tscn") as PackedScene).instantiate() as PointSession
+	_host.add_child(session)
+	session.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	session.start(level, 0, ExpeditionProgress.new(), null)
+	await _wait(0.5)
+	var active_round := session.get_round()
+	for label_name: String in ["HelpButton", "PrimaryButton"]:
+		var btn := active_round.find_child(label_name) as Button
+		_check(btn != null and btn.disabled, "PointSession.%s deshabilitado con reto real" % label_name)
+		var prev_player := AudioManager._next_player
+		var pt := btn.get_global_rect().get_center()
+		_push_mouse_motion_at(pt)
+		_push_mouse_button_at(pt, true)
+		await _wait(0.03)
+		var played := AudioManager._sfx_players[prev_player].stream
+		_check(btn.offset_transform_enabled, "PointSession.%s responde al tocarlo deshabilitado" % label_name)
+		_check(played != null and played.resource_path.ends_with("ui_locked.ogg"),
+			"PointSession.%s reproduce ui_locked al tocarlo deshabilitado" % label_name)
+		_push_mouse_button_at(pt, false)
+		await _wait(0.35)
+	session.queue_free()
+	await _frames()
+
 
 func _check_overlapping_effects() -> void:
 	var button := _make_button(Vector2(200, 100))
