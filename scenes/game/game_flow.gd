@@ -695,7 +695,7 @@ func _read_message_aloud() -> void:
 				"Entendido", SCROLL_IMAGE)
 		return
 	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message]):
+	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id)):
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
 
