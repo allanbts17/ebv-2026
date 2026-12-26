@@ -49,7 +49,7 @@
 2. **Sofía** *(alegre)*: «¡Y mira estas rocas antiguas! En La Cumbre de Piedra vamos a descubrir las pistas del **Amor y Respeto**. ¡Tú lideras la expedición!»
 
 ### Al terminar la zona (`n3_fin`)
-1. **Mateo** *(celebrando)*: «¡Wuju! ¡Ya tenemos el Sello de **Amor y Respeto**! ¡Pasamos la mitad del mapa!»
+1. **Mateo** *(celebrando)*: «¡Genial! ¡Ya tenemos el Sello de **Amor y Respeto**! ¡Pasamos la mitad del mapa!»
 2. **Sofía** *(emocionada)*: «¡Increíble trabajo! Mira a lo lejos, entre aquellas palmeras… ¡creo que encontramos El Oasis Escondido!»
 
 ---
