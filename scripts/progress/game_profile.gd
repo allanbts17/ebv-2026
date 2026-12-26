@@ -14,12 +14,25 @@ func _init(settings_path: String, path_format: String, levels: Array[LevelData])
 	_path_format = path_format
 	_levels = levels
 	settings = GameSettings.load_from(settings_path)
+	if not settings.setup_done and not FileAccess.file_exists(settings_path) and _has_saved_progress():
+		# Jugó antes de que hubiera configuración inicial y nunca cambió un ajuste.
+		settings.setup_done = true
 	settings.apply()
 	reload_progress()
 
 
+func finish_setup() -> void:
+	settings.setup_done = true
+	_apply_and_save()
+
+
 func toggle_sound() -> void:
 	settings.sound_enabled = not settings.sound_enabled
+	_apply_and_save()
+
+
+func toggle_music() -> void:
+	settings.music_enabled = not settings.music_enabled
 	_apply_and_save()
 
 
@@ -30,6 +43,11 @@ func toggle_voice() -> void:
 
 func toggle_timer() -> void:
 	settings.timer_enabled = not settings.timer_enabled
+	_apply_and_save()
+
+
+func toggle_reduce_motion() -> void:
+	settings.reduce_motion = not settings.reduce_motion
 	_apply_and_save()
 
 
@@ -59,13 +77,52 @@ func _apply_and_save() -> void:
 func reload_progress() -> void:
 	if _levels.is_empty():
 		return
+	store = _store_for(settings.difficulty)
+	progress = _load_from(store)
+
+
+## Desafíos completados en un modo, aunque no sea el elegido.
+func count_completed_points(difficulty: StringName) -> int:
+	if _levels.is_empty():
+		return 0
+	var saved := progress if difficulty == settings.difficulty else _load_from(_store_for(difficulty))
+	var count := 0
+	for level in _levels:
+		count += saved.count_completed_points(level)
+	return count
+
+
+## Borra todo el avance de un modo: desafíos, puntajes, sellos, carta y diálogos vistos. El otro modo y
+## los ajustes no cambian; con el modo debug borra solo el avance de debug. Guarda un avance vacío en
+## lugar de quitar el archivo, para confirmarlo igual que cualquier guardado. Devuelve falso si falla,
+## y entonces todo sigue como estaba.
+func reset_progress(difficulty: StringName) -> bool:
+	if _levels.is_empty():
+		return false
+	var blank := ExpeditionProgress.new()
+	blank.difficulty = difficulty
+	if difficulty == settings.difficulty:
+		return store.commit(progress, blank)
+	return _store_for(difficulty).save(blank)
+
+
+func _store_for(difficulty: StringName) -> ProgressStore:
 	var path_format := _path_format
-	var levels_to_check := _levels
 	if ExpeditionProgress.unlock_all:
 		path_format = path_format.replace("user://", "user://debug_")
+	return ProgressStore.for_difficulty(difficulty, path_format)
+
+
+func _load_from(source: ProgressStore) -> ExpeditionProgress:
+	var levels_to_check := _levels
+	if ExpeditionProgress.unlock_all:
 		levels_to_check = []
-	store = ProgressStore.for_difficulty(settings.difficulty, path_format)
-	progress = store.load_progress(levels_to_check)
+	return source.load_progress(levels_to_check)
+
+
+func _has_saved_progress() -> bool:
+	return not _levels.is_empty() and Difficulty.ALL.any(func(difficulty: StringName) -> bool:
+		return FileAccess.file_exists(ProgressStore.for_difficulty(difficulty, _path_format).path))
 
 
 ## Devuelve falso únicamente si había que guardar y el guardado falló.

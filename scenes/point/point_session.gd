@@ -4,8 +4,8 @@ extends Control
 ## presenta un `TriviaRound`. El avance se registra y se guarda al pulsar «Continuar» tras
 ## resolver cada reto o al confirmar la salida con un reto resuelto.
 ## Si falla el guardado, permanece en la misma ronda. Repetir no modifica el progreso, solo puede
-## mejorar el puntaje. `PointRun` lleva el tiempo y los puntos: el reloj corre mientras se juega y se
-## detiene al leer la consigna, tras acertar y en la pausa. Si se acaba, el desafío vuelve a empezar.
+## mejorar el puntaje. `PointRun` lleva el tiempo y los puntos: el reloj de cada reto empieza al
+## terminar la lectura de la consigna o con el primer toque, y se detiene tras acertar y en la pausa. Si se acaba, el desafío vuelve a empezar.
 
 ## Se resolvió el último reto. `was_replay` indica que el desafío ya estaba completado.
 signal point_completed(was_replay: bool)
@@ -13,6 +13,8 @@ signal point_completed(was_replay: bool)
 signal exit_requested
 ## El botón de pausa, solo con `pause_enabled`.
 signal pause_requested
+## El botón de bocina en la cabecera del reto.
+signal audio_settings_requested
 ## Se acabó la arena. El desafío ya quedó reiniciado; `retry()` lo muestra desde el principio.
 signal time_expired
 
@@ -40,6 +42,8 @@ var _rules: ScoringRules = ScoringRules.load_default()
 var _run: PointRun
 var _result: PointResult
 var _clock: SandClock
+var _sound_enabled: bool = true
+var _audio_action_enabled: bool = false
 
 @onready var _round_host: Container = %RoundHost
 @onready var _tap_shield: TapShield = %TapShield
@@ -104,6 +108,19 @@ func get_run() -> PointRun:
 ## El puntaje del desafío terminado; nulo antes.
 func get_result() -> PointResult:
 	return _result
+
+
+## Activa el icono de ajustes de audio en la cabecera del reto.
+func enable_audio_action(is_enabled: bool) -> void:
+	_audio_action_enabled = true
+	set_sound_enabled(is_enabled)
+
+
+## Actualiza el icono de ajustes de audio si está habilitado.
+func set_sound_enabled(is_enabled: bool) -> void:
+	_sound_enabled = is_enabled
+	if _audio_action_enabled and _round != null:
+		_round.set_sound_enabled(is_enabled)
 
 
 ## Nulo si se juega sin tiempo.
@@ -175,7 +192,7 @@ func _save_run() -> void:
 
 func _is_clock_running() -> bool:
 	return _run != null and _round != null and not _is_finished and not _transition_pending \
-			and _round.is_playable() and not _round.is_solved() and not _round.is_narrating() \
+			and _round.is_playable() and not _round.is_solved() and _round.has_started() \
 			and not (save_dialog != null and save_dialog.is_open())
 
 
@@ -236,10 +253,13 @@ func _show_exercise(exercise_index: int) -> void:
 		_round.back_requested.connect(pause_requested.emit, CONNECT_DEFERRED)
 	else:
 		_round.back_requested.connect(leave, CONNECT_DEFERRED)
+	if _audio_action_enabled:
+		_round.set_sound_enabled(_sound_enabled)
+		_round.audio_settings_requested.connect(audio_settings_requested.emit, CONNECT_DEFERRED)
 	_round.set_context(_level.get_point_caption(_point_index), exercise_index, get_exercise_count())
-	# Los dos modos comparten los retos: «Fácil» añade lectura automática, pista y apoyos.
+	# Los dos modos comparten los retos y la lectura automática; «Fácil» añade pista y apoyos.
 	var is_easy := Difficulty.shows_guides(_progress.difficulty)
-	_round.auto_narrate = is_easy
+	_round.auto_narrate = true
 	_round.with_clues = is_easy
 	_round.shows_hint = is_easy
 	_round.start(_point().get_exercise(exercise_index))

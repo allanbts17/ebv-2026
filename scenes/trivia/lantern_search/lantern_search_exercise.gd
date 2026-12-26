@@ -31,6 +31,8 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	if _fade != null:
 		_fade.kill()
 	_darkness.modulate.a = 1.0
+	_set_opening(0.0)
+	(_darkness.material as ShaderMaterial).set_shader_parameter("breath", 0.0 if JuiceFx.reduce_motion else 0.02)
 	_ring.modulate.a = 1.0
 	super(data)
 	for target in _targets:
@@ -113,14 +115,20 @@ func _end_press(at: Vector2) -> void:
 func _discover(target_index: int) -> void:
 	_dwell = 0.0
 	_dwell_target = SceneSearchProgress.NONE
-	TouchFx.burst(_target_layer, _target_area(target_index).get_center())
+	JuiceFx.ripple(_target_layer, _target_area(target_index).get_center(), JuiceFx.GOLD, 80.0, 0.5)
 	_on_target_pressed(_targets[target_index])
 	_update_light()
 	if _progress.is_complete():
 		_is_pressing = false
 		_fade = create_tween().set_parallel()
+		_fade.tween_method(_set_opening, 0.0, 1.0, FADE_SECONDS)
 		_fade.tween_property(_darkness, "modulate:a", 0.0, FADE_SECONDS)
 		_fade.tween_property(_ring, "modulate:a", 0.0, FADE_SECONDS)
+
+
+## La luz crece hasta alumbrar toda la escena.
+func _set_opening(value: float) -> void:
+	(_darkness.material as ShaderMaterial).set_shader_parameter("opening", value)
 
 
 func _move_light(at: Vector2) -> void:

@@ -15,11 +15,14 @@ const MEDAL_IMAGE: Texture2D = preload("res://assets/ui/markers/medal-done.svg")
 
 var _next_step: NextStep = NextStep.LEVEL
 var _stars: StarRow
+var _score_panel: RewardPanel
+var _result: PointResult
 
 
 func show_result(level: LevelData, point_index: int, progress: ExpeditionProgress, next_step: NextStep,
 		result: PointResult = null) -> void:
 	_next_step = next_step
+	_result = result
 	_set_heading("Zona %d · Desafío %d" % [level.number, point_index + 1], "¡Desafío completado!", "Volver a la zona")
 	var art := CelebrationArt.new()
 	art.texture = MEDAL_IMAGE
@@ -47,6 +50,24 @@ func show_result(level: LevelData, point_index: int, progress: ExpeditionProgres
 		_secondary_button.hide()
 
 
+## Las estrellas salen una por una, el puntaje cuenta y cae confeti.
+func play_celebration() -> void:
+	AudioManager.play_sfx(&"point_complete")
+	JuiceFx.confetti_rain(self)
+	JuiceFx.add_sheen(_primary_button)
+	if _result == null:
+		return
+	_stars.play_reveal()
+	_score_panel.play_count(_result.score, "%d puntos", 0.3)
+	if _result.is_record():
+		var tween := _score_panel.create_tween()
+		tween.tween_interval(1.1)
+		tween.tween_callback(func() -> void:
+			AudioManager.play_sfx(&"new_record")
+			JuiceFx.bounce(_score_panel, 0.04)
+			JuiceFx.burst_over(_score_panel, JuiceFx.GOLD, 20))
+
+
 ## Nulo sin puntaje.
 func get_stars() -> StarRow:
 	return _stars
@@ -69,6 +90,7 @@ func _add_score(result: PointResult) -> void:
 			points += "  y  +%d por rapidez" % score.bonus
 		rows.add_child(_make_score_row("Reto %d · %s" % [index + 1, score.describe()], points))
 	panel.add_body(rows)
+	_score_panel = panel
 
 
 static func _make_score_row(title: String, points: String) -> HBoxContainer:

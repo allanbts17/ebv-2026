@@ -24,7 +24,7 @@ echo "Importación correcta"
 
 una() { # escena intento
   local log="$LOGS/$(basename "$1" .tscn)-$2.log"
-  timeout 300 "$G" --path . "res://$1" >"$log" 2>&1
+  timeout 300 "$G" --audio-driver Dummy --path . "res://$1" >"$log" 2>&1
   local codigo=$?
   [ $codigo -eq 0 ] && grep -q 'Resultado: TODO PASA' "$log" && ! grep -qE 'SCRIPT ERROR|Parse Error' "$log"
 }

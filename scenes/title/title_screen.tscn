@@ -19,17 +19,9 @@ width = 8
 height = 256
 fill_to = Vector2(0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.6667, 0.4706, 0.2196, 0.48)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -41,6 +33,7 @@ grow_vertical = 2
 script = ExtResource("1_title")
 
 [node name="Base" type="ColorRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,6 +51,7 @@ texture = ExtResource("2_map")
 expand_mode = 1
 
 [node name="Haze" type="TextureRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,19 +62,22 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_haze")
 expand_mode = 1
 
-[node name="Frame" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+[node name="Dust" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+amount = 16
+lifetime = 7.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(360, 640)
+direction = Vector2(0.3, -1)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_amount_min = 0.15
+scale_amount_max = 0.4
+color = Color(0.9608, 0.7216, 0.2392, 0.75)
+color_ramp = SubResource("Gradient_dust")
 
 [node name="Margins" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -90,39 +87,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 34
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 34
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_bottom = 28
 
 [node name="Layout" type="VBoxContainer" parent="Margins"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 16
 
 [node name="Top" type="HBoxContainer" parent="Margins/Layout"]
 layout_mode = 2
 theme_override_constants/separation = 14
-
-[node name="Rule" type="ColorRect" parent="Margins/Layout/Top"]
-custom_minimum_size = Vector2(38, 3)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.7176, 0.4824, 0.1373, 0.6)
-
-[node name="EbvLabel" type="Label" parent="Margins/Layout/Top"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.4745, 0.3333, 0.1686, 1)
-theme_override_fonts/font = ExtResource("7_baloo")
-theme_override_font_sizes/font_size = 24
-text = "EBV 2026"
+alignment = 2
 
 [node name="SoundButton" type="Button" parent="Margins/Layout/Top"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-focus_mode = 0
-tooltip_text = "Sonido activado"
+focus_mode = 2
+tooltip_text = "Ajustes de audio"
 theme_type_variation = &"IconButton"
 icon = ExtResource("4_audio")
 icon_alignment = 1
@@ -134,7 +117,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Actions" type="VBoxContainer" parent="Margins/Layout"]
-custom_minimum_size = Vector2(540, 0)
+custom_minimum_size = Vector2(580, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 14
@@ -143,7 +126,7 @@ theme_override_constants/separation = 14
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
-focus_mode = 0
+focus_mode = 2
 theme_type_variation = &"GoldButton"
 theme_override_constants/icon_max_width = 66
 theme_override_font_sizes/font_size = 42
@@ -159,7 +142,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
+focus_mode = 2
 theme_type_variation = &"BlueButton"
 theme_override_constants/icon_max_width = 34
 theme_override_fonts/font = ExtResource("7_baloo")
@@ -172,7 +155,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
+focus_mode = 2
 theme_type_variation = &"BlueButton"
 theme_override_constants/icon_max_width = 34
 theme_override_fonts/font = ExtResource("7_baloo")

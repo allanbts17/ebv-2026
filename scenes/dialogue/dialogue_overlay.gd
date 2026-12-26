@@ -11,6 +11,9 @@ signal dialogue_finished(sequence_id: StringName, was_skipped: bool)
 ## Tras cada toque atendido se ignoran los demás un instante, para no saltarse una línea.
 const INPUT_GUARD_SECONDS := 0.25
 const FADE_SECONDS := 0.18
+## Respiro al escribir tras el final de una oración.
+const SENTENCE_PAUSE_SECONDS := 0.12
+const SENTENCE_ENDS := ".!?…"
 const NEXT_TEXT := "Siguiente"
 const LISTEN_TEXT := "Repetir"
 const SPEAKING_TEXT := "Hablando…"
@@ -19,6 +22,9 @@ const PORTRAIT_INSET := 14.0
 ## Lo que la ventana tapa del borde inferior de los retratos.
 const PORTRAIT_OVERLAP := 26.0
 const NAME_INSET := 26.0
+## La capa cubre toda la ventana, pero «Saltar» se queda junto a la columna de juego.
+const COLUMN_WIDTH := 720.0
+const SKIP_MARGIN := 24.0
 
 ## Usado cuando ni la línea ni la escena tienen un estilo propio.
 @export var default_style: DialogueStyle
@@ -37,6 +43,7 @@ var _style: DialogueStyle
 var _voice: AudioStream
 var _typed_chars: float = 0.0
 var _is_typing: bool = false
+var _typing_pause: float = 0.0
 var _ignore_input_until_msec: int = 0
 var _fade: Tween
 var _lip_sync := VoiceLipSync.new()
@@ -64,6 +71,8 @@ func _ready() -> void:
 	_skip_button.pressed.connect(_on_skip_pressed)
 	_listen_button.pressed.connect(_play_voice)
 	_voice_player.finished.connect(_on_voice_finished)
+	for button: Button in [_next_button, _skip_button, _listen_button]:
+		JuiceFx.attach_button_feel(button)
 	for control: Control in [self, _box, _name_plate]:
 		control.resized.connect(_layout)
 	# El texto conoce su alto un instante después de cambiar; la ventana debe seguirlo.
@@ -73,7 +82,7 @@ func _ready() -> void:
 ## Escribe el texto poco a poco y mueve la boca de quien habla al ritmo del audio.
 func _process(delta: float) -> void:
 	if _is_typing:
-		_typed_chars += delta * _style.typewriter_chars_per_sec
+		_type(delta)
 		if int(_typed_chars) >= _text_label.get_total_character_count():
 			_complete_text()
 		else:
@@ -83,6 +92,20 @@ func _process(delta: float) -> void:
 		get_speaker_portrait().set_mouth_frame(mouth_frame)
 	elif not _is_typing:
 		set_process(false)
+
+
+func _type(delta: float) -> void:
+	if _typing_pause > 0.0:
+		_typing_pause -= delta
+		return
+	var before := int(_typed_chars)
+	_typed_chars += delta * _style.typewriter_chars_per_sec
+	var text := _text_label.get_parsed_text()
+	for index in range(before, mini(int(_typed_chars), text.length() - 1)):
+		if SENTENCE_ENDS.contains(text[index]) and text[index + 1] == " ":
+			_typed_chars = index + 1.0
+			_typing_pause = SENTENCE_PAUSE_SECONDS
+			return
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -107,6 +130,7 @@ func play(sequence: DialogueSequence) -> void:
 	_skip_button.visible = sequence.skippable
 	_show_cast()
 	visible = true
+	AudioManager.set_dialogue_open(true)
 	modulate.a = 0.0
 	_fade = create_tween()
 	_fade.tween_property(self, ^"modulate:a", 1.0, FADE_SECONDS)
@@ -119,6 +143,7 @@ func stop() -> void:
 	if _fade != null:
 		_fade.kill()
 	visible = false
+	AudioManager.set_dialogue_open(false)
 	_is_typing = false
 	set_process(false)
 	_voice_player.stop()
@@ -215,6 +240,8 @@ func _show_line(line_index: int) -> void:
 	_show_speaker(line, not is_first)
 	_text_label.text = line.text
 	_typed_chars = 0.0
+	_typing_pause = 0.0
+	JuiceFx.stop_pulse(_next_button)
 	_is_typing = _style.typewriter_chars_per_sec > 0.0
 	_text_label.visible_characters = 0 if _is_typing else -1
 	_next_button.text = _sequence.closing_text if line_index == _sequence.lines.size() - 1 else NEXT_TEXT
@@ -253,6 +280,8 @@ func _show_speaker(line: DialogueLine, animate: bool) -> void:
 func _complete_text() -> void:
 	_is_typing = false
 	_text_label.visible_characters = -1
+	# El texto está completo: invita a seguir.
+	JuiceFx.pulse(_next_button, 0.03)
 	_sync_process_state()
 
 
@@ -379,6 +408,8 @@ func _layout() -> void:
 	_right_portrait.size = portrait_size
 	_right_portrait.position = Vector2(box.end.x - PORTRAIT_INSET - portrait_size.x, portrait_top)
 	_name_plate.size = _name_plate.get_combined_minimum_size()
+	var column_end := (size.x + minf(size.x, COLUMN_WIDTH)) / 2.0
+	_skip_button.position.x = column_end - SKIP_MARGIN - _skip_button.size.x
 	var is_left := _sequence == null or _sequence.lines[_line_index].get_side() == DialogueCharacter.StageSide.LEFT
 	_name_plate.position = Vector2(
 			box.position.x + NAME_INSET if is_left else box.end.x - NAME_INSET - _name_plate.size.x,

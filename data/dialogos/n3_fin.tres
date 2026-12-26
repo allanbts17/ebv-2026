@@ -9,7 +9,7 @@
 script = ExtResource("2")
 speaker = ExtResource("4")
 expression = &"celebrando"
-text = "¡Wuju! ¡Ya tenemos el Sello de [b]Amor y Respeto[/b]! ¡Pasamos la mitad del mapa!"
+text = "¡Genial! ¡Ya tenemos el Sello de [b]Amor y Respeto[/b]! ¡Pasamos la mitad del mapa!"
 
 [sub_resource type="Resource" id="linea_02"]
 script = ExtResource("2")

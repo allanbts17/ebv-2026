@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="5_baloo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_region"]
-bg_color = Color(0.9412, 0.8157, 0.5804, 1)
+bg_color = Color(1, 0.9451, 0.8431, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_camp"]
 content_margin_left = 20.0

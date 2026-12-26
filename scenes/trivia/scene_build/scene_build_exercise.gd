@@ -21,7 +21,10 @@ const MIN_TOUCH_SIZE := Vector2(96.0, 96.0)
 const NONE := OrderSlots.EMPTY
 ## Hasta qué distancia del borde de un lugar se acepta una pieza soltada fuera de él.
 const SNAP_DISTANCE := 90.0
-const RETURN_SECONDS := 0.18
+const RETURN_SECONDS := 0.26
+const LIFT_SCALE := 1.06
+const LIFT_SHADOW := Color(0.2, 0.12, 0.05, 0.28)
+const LIFT_OFFSET := Vector2(6, 10)
 
 var _data: SceneBuildExerciseData
 ## Las fichas de la bandeja se indexan como las piezas de los datos.
@@ -37,6 +40,7 @@ var _hinted_piece: int = NONE
 ## Dibujo de la pieza que sigue al dedo, por encima de todo.
 var _floating := TextureRect.new()
 var _floating_tween: Tween
+var _shadow := TextureRect.new()
 
 @onready var _stage: Control = %Stage
 @onready var _base_image: TextureRect = %BaseImage
@@ -52,6 +56,16 @@ func _ready() -> void:
 	_floating.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_floating.top_level = true
 	_floating.hide()
+	_floating.offset_transform_enabled = true
+	_floating.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	_floating.offset_transform_scale = Vector2.ONE * LIFT_SCALE
+	_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shadow.show_behind_parent = true
+	_shadow.self_modulate = LIFT_SHADOW
+	_shadow.material = _make_shadow_material()
+	_floating.add_child(_shadow)
 	add_child(_floating)
 
 
@@ -69,6 +83,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	for index in _data.get_piece_count():
 		_tiles.append(_create_tile(index))
 	_refresh()
+	JuiceFx.stagger_in(_tiles, 0.05, 0.0, false)
 
 
 func set_interactive(enabled: bool) -> void:
@@ -122,6 +137,12 @@ func confirm() -> void:
 		else:
 			all_correct = false
 	_refresh()
+	if all_correct:
+		JuiceFx.sweep(_stage, Rect2(Vector2.ZERO, _stage.size).intersection(_base_image.get_rect()))
+	else:
+		for slot in _slot_buttons:
+			if slot.state == BuildSlot.State.WRONG:
+				JuiceFx.shake(slot, 0.04)
 	answered.emit(all_correct)
 
 
@@ -165,6 +186,9 @@ func _start_dragging(piece_index: int, at: Vector2) -> void:
 		_floating_tween.kill()
 	_floating.texture = _data.piece_images[piece_index]
 	_floating.size = _shown_piece_size(piece_index)
+	_shadow.texture = _floating.texture
+	_shadow.size = _floating.size
+	_shadow.position = LIFT_OFFSET
 	_floating.show()
 	_move_floating(at)
 	_refresh()
@@ -202,6 +226,7 @@ func _drop(at: Vector2) -> void:
 	else:
 		_floating.hide()
 		_slots.place_at(piece, slot_index)
+		_play_snap(_slot_buttons[slot_index])
 		if _hinted_slot != NONE and _slots.tile_at(_hinted_slot) != NONE:
 			_clear_hint()
 	_refresh()
@@ -228,8 +253,23 @@ func _nearest_slot(point: Vector2) -> int:
 func _return_floating(tile: OrderBox) -> void:
 	_floating_tween = create_tween()
 	_floating_tween.tween_property(_floating, "global_position",
-			tile.get_global_rect().get_center() - _floating.size / 2.0, RETURN_SECONDS).set_ease(Tween.EASE_OUT)
+			tile.get_global_rect().get_center() - _floating.size / 2.0, RETURN_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_floating_tween.tween_callback(_floating.hide)
+
+
+func _play_snap(slot: BuildSlot) -> void:
+	AudioManager.play_sfx(&"piece_snap")
+	JuiceFx.bounce(slot, 0.08)
+	JuiceFx.burst(_slot_layer, slot.get_rect().get_center(), JuiceFx.GOLD, 10)
+
+
+## Silueta de la pieza en un solo color.
+static func _make_shadow_material() -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = "shader_type canvas_item;\nvoid fragment() { COLOR = vec4(COLOR.rgb * 0.0, COLOR.a); }"
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	return material
 
 
 ## Suelta la pieza sin colocarla: sigue en la bandeja.

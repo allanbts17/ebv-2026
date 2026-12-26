@@ -57,6 +57,7 @@ id = &"valle_aguas"
 number = 2
 title = "El Valle de las Aguas"
 theme = "Perdón"
+music_id = &"don_de_dios"
 points = Array[ExtResource("2")]([SubResource("Punto_1_facil"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4"), SubResource("Punto_5_facil")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1_reto"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4"), SubResource("Punto_5_reto")])
 background = ExtResource("21")

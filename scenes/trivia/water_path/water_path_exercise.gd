@@ -104,6 +104,9 @@ func _on_tile_pressed(cell: int) -> void:
 
 
 func _on_goal_reached() -> void:
+	AudioManager.play_sfx(&"plant_bloom")
+	JuiceFx.ripple(_goal, _ends.goal, Color("d8f3fc"), 70.0, 0.5)
+	JuiceFx.burst(_goal, _goal.base - Vector2(0.0, PathGoal.IMAGE_SIZE / 2.0), JuiceFx.GOLD, 24)
 	_bloom_tween = create_tween()
 	_bloom_tween.tween_property(_goal, "bloom", 1.0, PathGoal.BLOOM_SECONDS)
 

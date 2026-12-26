@@ -54,6 +54,7 @@ func _init() -> void:
 	_outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_outline.draw.connect(_draw_outline)
 	add_child(_outline)
+	JuiceFx.attach_button_feel(self, false)
 
 
 func setup(level: LevelData, seal_index: int) -> void:
@@ -87,6 +88,8 @@ func show_state(is_selected: bool, is_hinted: bool, is_placed: bool) -> void:
 
 ## El sello que no encajó vuelve a la bandeja con un rebote suave.
 func play_return() -> void:
+	if JuiceFx.reduce_motion:
+		return
 	_badge.scale = Vector2.ONE * 0.6
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_badge, ^"scale", Vector2.ONE, 0.4)

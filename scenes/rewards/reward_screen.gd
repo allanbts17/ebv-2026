@@ -6,7 +6,7 @@ extends VBoxContainer
 ## adónde ir.
 
 signal back_requested
-signal sound_toggled
+signal audio_settings_requested
 signal secondary_pressed
 signal primary_pressed
 
@@ -17,6 +17,8 @@ const HERO_TEXT_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-600.ttf"
 var _sound_enabled: bool = true
 var _hero_title: Label
 var _hero_text: Label
+var _base_separation := -1
+var _layout_pending := false
 
 @onready var _header: ScreenHeader = %Header
 @onready var _content: VBoxContainer = %Content
@@ -27,7 +29,7 @@ var _hero_text: Label
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver")
 	_header.left_pressed.connect(back_requested.emit)
-	_header.right_pressed.connect(sound_toggled.emit)
+	_header.right_pressed.connect(audio_settings_requested.emit)
 	ScreenSound.style_progress(_header)
 	_header.set_progress("")
 	_secondary_button.set_look(FooterAction.Look.BLUE)
@@ -37,12 +39,50 @@ func _ready() -> void:
 	_primary_button.set_display_title(true)
 	_primary_button.pressed.connect(primary_pressed.emit)
 	set_sound_enabled(_sound_enabled)
+	_content.resized.connect(_schedule_balance)
+	_content.minimum_size_changed.connect(_schedule_balance)
+	_schedule_balance()
+
+
+## Distribuye el espacio disponible entre los bloques sin forzar scroll ni
+## reducir zonas táctiles. En pantallas compactas conserva el espaciado original.
+func _schedule_balance() -> void:
+	if _layout_pending:
+		return
+	_layout_pending = true
+	_balance_content.call_deferred()
+
+
+func _balance_content() -> void:
+	_layout_pending = false
+	if not is_inside_tree():
+		return
+	if _base_separation < 0:
+		_base_separation = _content.get_theme_constant(&"separation")
+	var visible_count := 0
+	var content_height := 0.0
+	for child in _content.get_children():
+		if child is Control and child.visible:
+			visible_count += 1
+			content_height += child.get_combined_minimum_size().y
+	if visible_count < 2:
+		return
+	var room := maxf(0.0, _content.size.y - content_height)
+	var separation := clampi(floori(room / (visible_count + 1)), _base_separation, maxi(_base_separation, 38))
+	if _content.get_theme_constant(&"separation") != separation:
+		_content.add_theme_constant_override(&"separation", separation)
 
 
 func set_sound_enabled(is_enabled: bool) -> void:
 	_sound_enabled = is_enabled
 	if is_node_ready():
 		ScreenSound.show_on_header(_header, is_enabled)
+
+
+## Animaciones de la recompensa. `GameFlow` la llama cuando la pantalla queda a la vista, tras el
+## diálogo si lo hay.
+func play_celebration() -> void:
+	pass
 
 
 func get_header() -> ScreenHeader:

@@ -529,6 +529,10 @@ func _add_blink_track(anim: Animation, overlay_path: String, blink_start: float)
 func set_blink_for_preview(frame: int) -> void:
 	_preview_blink_locked = true
 	_current_blink_frame = clampi(frame, 0, 3)
+	if _expression_sprite != null:
+		_modular_blink_phase = mini(_current_blink_frame, 2)
+		_apply_expression_visuals()
+		return
 	if _blink_sprite == null:
 		return
 	if _current_blink_frame == 0:
@@ -615,6 +619,8 @@ func _apply_mouth_visuals() -> void:
 func advance(delta: float) -> void:
 	if _anim_player != null:
 		_anim_player.advance(delta)
+	if _expression_sprite != null:
+		_process(delta)
 
 
 func get_skeleton() -> Skeleton2D:
@@ -634,6 +640,8 @@ func get_bone(bone_name: String) -> Bone2D:
 
 
 func get_current_blink_frame() -> int:
+	if _expression_sprite != null:
+		return _modular_blink_phase
 	if _blink_sprite == null or not _blink_sprite.visible:
 		return 0
 	return _blink_sprite.frame + 1

@@ -102,7 +102,7 @@ func _walk_separate_progress() -> void:
 	_check_level_layout(_level_view(), "zona 1 en Normal")
 	PromptNarrator.reset_last_request()
 	await _click(_level_view().get_marker(0))
-	_check(PromptNarrator.last_requested_text == "", "en Normal no lee la consigna automáticamente")
+	_check(PromptNarrator.last_requested_text == _session_exercise().prompt, "en Normal también lee la consigna automáticamente")
 	_check(_session_exercise() == _level(0).senior_points[0].exercises[0] and _session().get_exercise_count() == 2,
 		"el desafío 1 juega los retos del modo Normal")
 	_check(not _round().with_clues and not _round().shows_hint, "en Normal no hay apoyos ni pista escrita")

@@ -11,7 +11,10 @@ extends Control
 		_refresh()
 @export_range(0, 10) var filled: int = 0:
 	set(value):
+		var before := filled
 		filled = clampi(value, 0, total)
+		if filled > before:
+			_play_growth()
 		_refresh()
 @export var segment_size := Vector2(32, 14):
 	set(value):
@@ -29,6 +32,25 @@ extends Control
 @export var filled_edge := Color("104b68")
 
 const EDGE_WIDTH := 2.0
+const GROWTH := 5.0
+
+## Cuánto sobresale ahora el último segmento lleno.
+var _growth: float = 0.0
+var _growth_tween: Tween
+
+
+func _play_growth() -> void:
+	if Engine.is_editor_hint() or not is_inside_tree() or JuiceFx.reduce_motion:
+		return
+	if _growth_tween != null:
+		_growth_tween.kill()
+	_growth_tween = create_tween()
+	_growth_tween.tween_method(_set_growth, GROWTH, 0.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _set_growth(value: float) -> void:
+	_growth = value
+	queue_redraw()
 
 
 func _refresh() -> void:
@@ -46,6 +68,8 @@ func _draw() -> void:
 	var origin_y := (size.y - segment_size.y) / 2.0
 	for index in total:
 		var rect := Rect2(Vector2(index * (segment_size.x + gap), origin_y), segment_size)
+		if index == filled - 1:
+			rect = rect.grow(_growth)
 		var box := StyleBoxFlat.new()
 		var is_filled := index < filled
 		box.bg_color = filled_fill if is_filled else empty_fill

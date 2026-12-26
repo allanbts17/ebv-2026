@@ -35,6 +35,8 @@ var hint: Hint = Hint.NONE
 func _ready() -> void:
 	_minus_button.pressed.connect(remove_requested.emit)
 	_plus_button.pressed.connect(add_requested.emit)
+	for button: Button in [_minus_button, _plus_button]:
+		JuiceFx.attach_button_feel(button)
 
 
 func setup(basket_name: String) -> void:
@@ -59,6 +61,17 @@ func show_basket(count: int, new_state: State, is_interactive: bool, can_add: bo
 	var status_text: String = status if not status.is_empty() else look.status
 	_status_label.text = status_text
 	_status_label.visible = not status_text.is_empty()
+
+
+## La canasta recibe o entrega una ficha.
+func play_change() -> void:
+	AudioManager.play_sfx(&"basket_catch")
+	JuiceFx.squash(_tokens)
+
+
+## Centro de las fichas, en la pantalla.
+func get_tokens_center() -> Vector2:
+	return _tokens.get_global_rect().get_center()
 
 
 func get_minus_button() -> Button:

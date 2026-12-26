@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/ui/footer_action.gd" id="4_action"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_region"]
-bg_color = Color(0.9412, 0.8157, 0.5804, 1)
+bg_color = Color(1, 0.9451, 0.8431, 1)
 
 [node name="LevelView" type="VBoxContainer"]
 anchors_preset = 15

@@ -3,7 +3,7 @@ extends Button
 ## Loseta de «Flujo de agua». Un toque la gira un cuarto de vuelta; el canal seco se dibuja sobre
 ## la piedra, que no gira; el agua va encima, en WaterStream.
 
-const TURN_SECONDS := 0.16
+const TURN_SECONDS := 0.2
 const STONE := Color("ebd09b")
 const STONE_LIGHT := Color("f9e6bc")
 const STONE_EDGE := Color("b98f55")
@@ -30,10 +30,11 @@ func _init(tile_kind: int, turns: int) -> void:
 
 ## Gira un cuarto más. Varios toques seguidos se suman sin saltos.
 func turn(total_turns: int) -> void:
+	AudioManager.play_sfx(&"tile_rotate")
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_property(self, "_angle", total_turns * PI / 2.0, TURN_SECONDS).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "_angle", total_turns * PI / 2.0, TURN_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _draw() -> void:

@@ -13,6 +13,7 @@ func _run() -> void:
 	_check_rules()
 	_check_run()
 	_check_saving()
+	await _walk_clock_start()
 	await _walk_clock()
 	await _walk_mistakes_and_exit()
 	await _walk_time_up()
@@ -90,6 +91,42 @@ func _check_saving() -> void:
 		"solo cuentan los puntajes de desafíos completados")
 	_check(loaded.get_point_stars(_level(0), 0) == 2, "las estrellas salen del mejor puntaje")
 	store.clear()
+
+
+## El reloj espera la lectura o el primer toque; sin lectura, solo el toque.
+func _walk_clock_start() -> void:
+	PromptNarrator.is_enabled = true
+	_game.show_level(0)
+	_game.open_point(0)
+	var run := _session().get_run()
+	# Lectura larga simulada: no depende de la voz de cada equipo.
+	_round()._is_narrating = true
+	_round()._narration_msec = Time.get_ticks_msec() + 60000
+	await _wait_shield()
+	await _click(_find(&"PromptLabel") as Control)
+	_check(run.time_left == run.time_limit, "mientras se lee la consigna el reloj espera")
+	await _touch_exercise()
+	await _wait(0.3)
+	_check(_round().is_narrating() and run.time_left < run.time_limit, "tocar el reto lo inicia sin esperar la lectura")
+	PromptNarrator.is_enabled = false
+	_game.show_level(0)
+	_game.open_point(1)
+	run = _session().get_run()
+	await _touch_exercise()
+	_check(run.time_left == run.time_limit, "un toque absorbido al cambiar de pantalla no lo inicia")
+	await _wait_shield()
+	await _wait(1.3)
+	_check(run.time_left == run.time_limit and run.elapsed == 0.0, "sin lectura el reloj espera el primer toque")
+	await _touch_exercise()
+	await _wait(0.3)
+	_check(run.time_left < run.time_limit, "sin lectura empieza al tocar")
+	PromptNarrator.is_enabled = true
+	_game.show_level(0)
+
+
+## Toca una esquina del reto, sin responder.
+func _touch_exercise() -> void:
+	await _click_at((_find(&"ExerciseHolder") as Control).get_global_rect().position + Vector2(3, 3))
 
 
 func _walk_clock() -> void:

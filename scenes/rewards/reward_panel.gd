@@ -21,6 +21,8 @@ var _row: HBoxContainer
 var _image: TextureRect
 var _texts: VBoxContainer
 var _title_label: Label
+## El título completo, aunque la cuenta de `play_count()` aún no llegue.
+var _title: String = ""
 var _text_label: Label
 var _mark: StateBadge
 
@@ -61,10 +63,16 @@ func _init(look: Look = Look.PAPER) -> void:
 
 
 func set_texts(title: String, text: String) -> void:
+	_title = title
 	_title_label.text = title
 	_title_label.visible = not title.is_empty()
 	_text_label.text = text
 	_text_label.visible = not text.is_empty()
+
+
+## Cuenta hasta el número del título. `format` lleva un «%d».
+func play_count(to: int, format: String, delay: float = 0.0) -> void:
+	JuiceFx.count_up(_title_label, 0, to, format, 0.7, delay)
 
 
 func set_image(texture: Texture2D) -> void:
@@ -120,7 +128,7 @@ func set_look(look: Look) -> void:
 
 
 func get_title() -> String:
-	return _title_label.text
+	return _title
 
 
 func get_text() -> String:

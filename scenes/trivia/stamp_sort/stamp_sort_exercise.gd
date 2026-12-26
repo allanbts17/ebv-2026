@@ -9,6 +9,7 @@ const SWIPE_DISTANCE := 110.0
 const CARD_MAX_SIZE := Vector2(430, 460)
 const STAMP_SECONDS := 0.12
 const FLY_SECONDS := 0.26
+const FLY_ARC := 60.0
 ## Tras un acierto, el segundo toque de un doble toque no clasifica la tarjeta que acaba de aparecer.
 const CLASSIFY_GUARD_MSEC := 180
 
@@ -148,10 +149,14 @@ func _send_off(side: StampSortExerciseData.Group) -> void:
 	stamped.rotation = _card.rotation
 	stamped.show_card(_data.cards[_index], _data.get_card_image(_index))
 	stamped.set_state(StampCard.State.STAMPED, _data.get_side_label(side))
+	AudioManager.play_sfx(&"stamp_hit")
+	JuiceFx.ripple(stamped, stamped.size / 2.0, StampCard.STAMP_COLOR, 150.0, 0.3)
+	JuiceFx.burst(stamped, stamped.size / 2.0, StampCard.STAMP_COLOR, 10, JuiceFx.Shape.CIRCLE)
 	var direction := -1.0 if side == StampSortExerciseData.Group.LEFT else 1.0
 	var tween := stamped.create_tween()
 	tween.tween_interval(STAMP_SECONDS)
 	tween.tween_property(stamped, "position:x", stamped.position.x + direction * _stage.size.x, FLY_SECONDS).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(stamped, "position:y", stamped.position.y - FLY_ARC, FLY_SECONDS).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(stamped, "rotation", direction * 0.35, FLY_SECONDS)
 	tween.tween_callback(stamped.queue_free)
 

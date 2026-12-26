@@ -11,6 +11,7 @@ extends VBoxContainer
 
 signal completed(used_help: bool)
 signal back_requested
+signal audio_settings_requested
 ## Cada error y cada «Ver ayuda», para el puntaje. «Reiniciar» no los deshace.
 signal mistake_made
 signal help_used
@@ -47,12 +48,16 @@ var _actions_changed_msec: int = -100000
 ## Lectura automática de la consigna en curso.
 var _is_narrating: bool = false
 var _narration_msec: int = 0
+## Terminó la lectura automática o el niño ya empezó a jugar. «Reiniciar» no lo deshace.
+var _has_started: bool = false
 ## Invalida las esperas pendientes al reiniciar.
 var _generation: int = 0
 var _finish_tween: Tween
 var _caption: String = ""
 var _exercise_index: int = 0
 var _exercise_total: int = 1
+var _sound_enabled: bool = true
+var _shows_audio_action: bool = false
 
 @onready var _header: ScreenHeader = %Header
 @onready var _prompt_label: Label = %PromptLabel
@@ -68,9 +73,14 @@ func _ready() -> void:
 	_header.set_right_action(RESET_ICON, "Reiniciar reto")
 	_header.left_pressed.connect(back_requested.emit)
 	_header.right_pressed.connect(restart)
+	_header.right_extra_pressed.connect(audio_settings_requested.emit)
+	if _shows_audio_action:
+		ScreenSound.show_on_header_extra(_header, _sound_enabled)
 	_help_button.pressed.connect(_on_help_pressed)
 	_primary_button.pressed.connect(_on_primary_pressed)
 	_audio_button.pressed.connect(_on_audio_pressed)
+	for button: Button in [_help_button, _primary_button]:
+		JuiceFx.attach_button_feel(button)
 	refresh_voice()
 
 
@@ -85,6 +95,18 @@ func set_context(caption: String, exercise_index: int, exercise_total: int) -> v
 ## El botón de la cabecera abre la pausa en lugar de salir (sigue avisando `back_requested`).
 func show_pause_action() -> void:
 	_header.set_left_action(PAUSE_ICON, "Pausa")
+
+
+## Muestra el botón de ajustes de audio en la esquina superior derecha de la cabecera.
+func set_sound_enabled(is_enabled: bool) -> void:
+	_sound_enabled = is_enabled
+	_shows_audio_action = true
+	if is_node_ready():
+		ScreenSound.show_on_header_extra(_header, is_enabled)
+
+
+func get_header() -> ScreenHeader:
+	return _header
 
 
 func show_clock(clock: SandClock) -> void:
@@ -118,9 +140,22 @@ func start(data: TriviaExerciseData) -> void:
 	refresh_voice()
 	_show_prompt(data.prompt)
 	restart()
+	JuiceFx.fade_in(_exercise_holder)
 	if auto_narrate:
-		_is_narrating = PromptNarrator.speak(_prompt_label.text)
+		_is_narrating = PromptNarrator.speak(_prompt_label.text, _prompt_clip_id())
 		_narration_msec = Time.get_ticks_msec()
+
+
+## El primer toque sobre el reto cuenta como empezar a jugar, aunque el formato no avise
+## `interacted` en ese momento. Se mira aquí porque cada vista consume sus propios toques.
+func _input(event: InputEvent) -> void:
+	var button := event as InputEventMouseButton
+	if _has_started or _view == null or button == null or not button.pressed \
+			or button.button_index != MOUSE_BUTTON_LEFT or TapShield.is_any_blocking(get_tree()):
+		return
+	var local := _exercise_holder.make_input_local(button) as InputEventMouseButton
+	if Rect2(Vector2.ZERO, _exercise_holder.size).has_point(local.position):
+		_has_started = true
 
 
 func restart() -> void:
@@ -158,12 +193,20 @@ func is_playable() -> bool:
 	return _view != null
 
 
-## Se está leyendo la consigna al empezar: el tiempo aún no corre. Escucharla otra vez con el botón
-## no lo detiene.
+## El tiempo ya puede correr: el niño tocó el reto o terminó la lectura automática, lo que ocurra
+## primero. Sin lectura en voz alta, solo cuenta el toque.
+func has_started() -> bool:
+	is_narrating()
+	return _has_started
+
+
+## Se está leyendo la consigna al empezar. Escucharla otra vez con el botón no cuenta.
 func is_narrating() -> bool:
 	if _is_narrating:
 		var msec := Time.get_ticks_msec() - _narration_msec
 		_is_narrating = msec < NARRATION_START_MSEC or (msec < NARRATION_MAX_MSEC and PromptNarrator.is_speaking())
+		if not _is_narrating and PromptNarrator.is_enabled:
+			_has_started = true
 	return _is_narrating
 
 
@@ -196,11 +239,13 @@ func _replace_view(new_view: TriviaExerciseView) -> void:
 func _on_answered(is_correct: bool) -> void:
 	if _is_solved:
 		return
+	_has_started = true
 	_mark_input_guard()
 	if is_correct:
 		_is_solved = true
 		_view.set_interactive(false)
 		_feedback.show_success(_data.explanation)
+		_celebrate()
 		if _view.finishes_by_itself():
 			# Ligado a la ronda: la pausa también lo detiene.
 			_finish_tween = create_tween()
@@ -210,6 +255,8 @@ func _on_answered(is_correct: bool) -> void:
 		_attempts.register_failure()
 		mistake_made.emit()
 		_feedback.show_error(_data.hint if shows_hint else "", _view.get_error_detail())
+		AudioManager.play_sfx(&"answer_wrong")
+		JuiceFx.shake(_feedback, 0.012)
 		_resume_after_guard()
 	_refresh_actions()
 
@@ -228,6 +275,7 @@ func _resume_after_guard() -> void:
 
 
 func _on_interacted() -> void:
+	_has_started = true
 	if _feedback.state == TriviaFeedback.State.WRONG:
 		_feedback.show_neutral(_view.get_intro_message())
 	_refresh_actions()
@@ -236,7 +284,9 @@ func _on_interacted() -> void:
 func _on_help_pressed() -> void:
 	if _view == null or _is_solved or not _is_help_available() or not is_accepting_input():
 		return
+	_has_started = true
 	_used_help = true
+	AudioManager.play_sfx(&"help_used")
 	help_used.emit()
 	_feedback.show_help(_view.get_help_message())
 	_view.reveal_help()
@@ -270,7 +320,13 @@ func _stop_auto_finish() -> void:
 func _on_audio_pressed() -> void:
 	if _view == null:
 		return
-	PromptNarrator.speak(_prompt_label.text)
+	PromptNarrator.speak(_prompt_label.text, _prompt_clip_id())
+
+
+func _prompt_clip_id() -> String:
+	if _data == null or _data.resource_path.is_empty():
+		return ""
+	return _data.resource_path.get_file().get_basename()
 
 
 func _mark_input_guard() -> void:
@@ -282,7 +338,25 @@ func _refresh_actions() -> void:
 	_primary_button.text = "Listo" if is_confirming else "Continuar"
 	var can_press := _is_solved or (is_confirming and _view.is_ready_to_confirm())
 	_primary_button.disabled = _has_completed or not can_press
-	_help_button.disabled = _is_solved or not _is_help_available()
+	_set_help_enabled(not _is_solved and _is_help_available())
+
+
+## La ayuda late desde que se habilita hasta que se usa.
+func _set_help_enabled(is_enabled: bool) -> void:
+	var was_enabled := not _help_button.disabled
+	_help_button.disabled = not is_enabled
+	if is_enabled and not was_enabled and not _used_help:
+		AudioManager.play_sfx(&"help_ready")
+		JuiceFx.pulse(_help_button)
+	elif was_enabled and (not is_enabled or _used_help):
+		JuiceFx.stop_pulse(_help_button)
+
+
+func _celebrate() -> void:
+	AudioManager.play_sfx(&"answer_correct")
+	JuiceFx.burst_over(_feedback, JuiceFx.GOLD, 18)
+	if not _view.finishes_by_itself():
+		JuiceFx.bounce(_primary_button, 0.08)
 
 
 func _is_help_available() -> bool:

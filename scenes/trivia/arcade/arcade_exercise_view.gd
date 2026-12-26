@@ -12,6 +12,8 @@ const MAX_STEP := 0.1
 
 var _data: ArcadeExerciseData
 var _score: int = 0
+## Aciertos seguidos, para celebrar una racha.
+var _streak: int = 0
 var _items: Array[ArcadeItem] = []
 var _is_running: bool = false
 var _is_interactive: bool = false
@@ -40,6 +42,7 @@ func show_exercise(data: TriviaExerciseData) -> void:
 	assert(_data != null and _data.is_valid(), "Datos de «%s» no válidos." % data.get_format_name())
 	_clear_items()
 	_score = 0
+	_streak = 0
 	_is_running = false
 	_has_clues = with_clues
 	_spawn_wait = 0.0
@@ -149,8 +152,9 @@ func _score_good(item: ArcadeItem) -> void:
 	var at := item.position + item.size / 2.0
 	_remove_item(item)
 	_score += 1
+	_streak += 1
 	_refresh_counter()
-	TouchFx.burst(_field, at)
+	_play_good(at)
 	TouchFx.float_text(_field, at, "+1", true)
 	if _score >= _data.target_count:
 		_is_running = false
@@ -160,7 +164,13 @@ func _score_good(item: ArcadeItem) -> void:
 		interacted.emit()
 
 
+## Efecto de un acierto; cada prueba tiene el suyo.
+func _play_good(at: Vector2) -> void:
+	JuiceFx.burst(_field, at)
+
+
 func _score_bad(item: ArcadeItem, message: String) -> void:
+	_streak = 0
 	var loses_point := _score > 0
 	_score = maxi(_score - 1, 0)
 	_refresh_counter()

@@ -11,12 +11,18 @@ const SAND_SHADOW := Color("cc8e35")
 ## Latidos por segundo y cuánto se aclara el fondo.
 const PULSE_SPEED := 1.0
 const PULSE_AMOUNT := 0.45
+const PULSE_SCALE := 0.12
+## Últimos segundos, en los que suena un tic.
+const TICK_SECONDS := 5
+const GRAINS := 3
+const GRAIN_COLOR := Color("fbe3a6")
 
 var _label: Label
 var _glass: Control
 var _style := StyleBoxFlat.new()
 var _ratio: float = 1.0
 var _is_warning: bool = false
+var _shown_seconds: int = -1
 
 
 func _init() -> void:
@@ -48,7 +54,11 @@ func _init() -> void:
 
 
 func show_time(seconds_left: float, limit: float, warning_seconds: float) -> void:
-	_label.text = "%d s" % ceili(seconds_left)
+	var seconds := ceili(seconds_left)
+	if seconds != _shown_seconds and seconds > 0 and seconds <= TICK_SECONDS and _shown_seconds != -1:
+		AudioManager.play_sfx(&"clock_tick", 0.0)
+	_shown_seconds = seconds
+	_label.text = "%d s" % seconds
 	accessibility_name = "Quedan %d segundos" % ceili(seconds_left)
 	_ratio = clampf(seconds_left / limit, 0.0, 1.0) if limit > 0.0 else 0.0
 	_glass.queue_redraw()
@@ -69,12 +79,15 @@ func _process(_delta: float) -> void:
 	if _is_warning:
 		var wave := (sin(Time.get_ticks_msec() / 1000.0 * TAU * PULSE_SPEED) + 1.0) / 2.0
 		_style.bg_color = (UiPalette.CARDS.wrong.fill as Color).lerp(UiPalette.WHITE, wave * PULSE_AMOUNT)
+		_glass.pivot_offset = _glass.size / 2.0
+		_glass.scale = Vector2.ONE * (1.0 + (0.0 if JuiceFx.reduce_motion else wave * PULSE_SCALE))
 
 
 func _apply_look() -> void:
 	var colors: Dictionary = UiPalette.CARDS.wrong if _is_warning else UiPalette.CARDS.normal
 	_style.bg_color = colors.fill
 	_style.border_color = colors.edge
+	_glass.scale = Vector2.ONE
 	_label.add_theme_color_override(&"font_color", colors.text)
 
 
@@ -98,5 +111,9 @@ func _draw_glass() -> void:
 				Vector2(w / 2.0 + lower_half, lower_y), Vector2(w - 4.0, bottom), Vector2(4.0, bottom)]), SAND_COLOR)
 	if _ratio > 0.02 and _ratio < 0.98:
 		_glass.draw_line(Vector2(w / 2.0, middle), Vector2(w / 2.0, bottom - 2.0), SAND_SHADOW, 1.0, true)
+		if not JuiceFx.reduce_motion:
+			for grain in GRAINS:
+				var fall := fposmod(Time.get_ticks_msec() / 700.0 + float(grain) / GRAINS, 1.0)
+				_glass.draw_circle(Vector2(w / 2.0, lerpf(middle, bottom - 3.0, fall * fall)), 1.3, GRAIN_COLOR)
 	_glass.draw_texture_rect(FRAME, Rect2(Vector2.ZERO, GLASS_SIZE), false)
 

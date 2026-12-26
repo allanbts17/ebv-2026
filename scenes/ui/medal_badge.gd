@@ -15,6 +15,9 @@ const TEXTURES: Dictionary[Look, Texture2D] = {
 const NUMBER_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 ## Resplandor «en curso» (#FFF3A9 del prototipo nivel-1.html).
 const GLOW_COLOR := Color("fff3a9")
+## El resplandor respira en el siguiente paso; uno disponible brilla menos que el que está en curso.
+const BREATH_SPEED := 3.2
+const AVAILABLE_GLOW := 0.6
 const SHADOW_COLOR := Color("5c3b2840")
 ## El número va en el disco del medallón, que empieza al 17 % del alto (prototipo).
 const NUMBER_TOP := 0.17
@@ -24,6 +27,7 @@ var look: Look = Look.AVAILABLE
 var number: int = 1
 
 var _number_label: Label
+var _time: float = 0.0
 
 
 func _init() -> void:
@@ -45,6 +49,12 @@ func show_state(new_look: Look, new_number: int) -> void:
 	_number_label.text = str(number)
 	_number_label.visible = look == Look.AVAILABLE or look == Look.CURRENT
 	_layout_number()
+	set_process(is_number_visible() and not JuiceFx.reduce_motion)
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	_time += delta
 	queue_redraw()
 
 
@@ -70,10 +80,12 @@ func _layout_number() -> void:
 func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
 	var disc_center := Vector2(size.x / 2.0, size.y * 0.38)
-	if look == Look.CURRENT:
+	if is_number_visible():
+		var breath := 0.5 + 0.5 * sin(_time * BREATH_SPEED)
+		var strength := (1.0 if look == Look.CURRENT else AVAILABLE_GLOW) * lerpf(0.7, 1.0, breath)
 		for step in 6:
-			var radius := size.x * (0.62 - step * 0.035)
-			draw_circle(disc_center, radius, Color(GLOW_COLOR, 0.12 + step * 0.05))
+			var radius := size.x * (0.60 + 0.05 * breath - step * 0.035)
+			draw_circle(disc_center, radius, Color(GLOW_COLOR, (0.12 + step * 0.05) * strength))
 	draw_texture_rect(get_texture(), Rect2(rect.position + Vector2(0, 3), rect.size), false, SHADOW_COLOR)
 	draw_texture_rect(get_texture(), rect, false)
 

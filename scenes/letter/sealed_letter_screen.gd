@@ -15,6 +15,9 @@ signal letter_opened
 const PRESS_GUARD_MSEC := 350
 ## Pausa para ver la carta completa antes de desplegarla.
 const OPEN_DELAY_SECONDS := 1.6
+## Ola que recorre las frases durante esa pausa.
+const WAVE_START_SECONDS := 0.45
+const WAVE_STEP_SECONDS := 0.14
 
 var _letter: SealedLetter
 var _tray_order: PackedInt32Array
@@ -116,14 +119,26 @@ func _on_phrase_pressed(index: int) -> void:
 			if _letter.is_help_available():
 				_notice += " También puedes ver la ayuda."
 			get_token(seal).play_return()
+			AudioManager.play_sfx(&"answer_wrong")
+			JuiceFx.shake(_phrases[index], 0.012)
 		SealedLetter.Outcome.CORRECT:
 			_notice = "¡Muy bien! Sigue con otro sello."
 			_phrases[index].play_solved()
 	_refresh()
 	if _letter.is_open():
 		letter_unlocked.emit()
+		_play_wave()
 		# El tween muere con la pantalla: si el niño vuelve al mapa antes, no se abre nada encima.
 		create_tween().tween_callback(letter_opened.emit).set_delay(OPEN_DELAY_SECONDS)
+
+
+func _play_wave() -> void:
+	var wave := create_tween()
+	wave.tween_interval(WAVE_START_SECONDS)
+	wave.tween_callback(AudioManager.play_sfx.bind(&"letter_unlock"))
+	for phrase in _phrases:
+		wave.tween_callback(phrase.play_glow)
+		wave.tween_interval(WAVE_STEP_SECONDS)
 
 
 ## Señala un sello y su frase; el niño los coloca.

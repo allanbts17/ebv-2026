@@ -27,7 +27,7 @@ const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
 @export var expedition: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
 ## Ejemplos ficticios del laboratorio. No es contenido de la EBV.
 @export var samples: Array[TriviaExerciseData] = []
-## Ejemplos de las pruebas dinámicas (docs/PLAN_NUEVAS_PRUEBAS.md), aparte de los 12 formatos.
+## Ejemplos de los 9 formatos dinámicos, aparte de los 12 clásicos.
 @export var new_samples: Array[TriviaExerciseData] = []
 ## Zona ficticia para probar el desafío jugable.
 @export var practice_level: LevelData

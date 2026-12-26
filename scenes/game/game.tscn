@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://scripts/ui/tap_shield.gd" id="4_shield"]
 
 [ext_resource type="PackedScene" path="res://scenes/dialogue/dialogue_overlay.tscn" id="5_dialogue"]
+[ext_resource type="Script" path="res://scenes/game/paper_backdrop.gd" id="6_paper"]
+[ext_resource type="PackedScene" path="res://scenes/auxiliary/audio_settings_modal.tscn" id="7_audio_modal"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand"]
 bg_color = Color(0.976, 0.898, 0.745, 1)
@@ -21,17 +23,19 @@ script = ExtResource("1_flow")
 expedition = ExtResource("2_expedition")
 
 [node name="Letterbox" type="ColorRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.149, 0.247, 0.231, 1)
+color = Color(0.976, 0.898, 0.745, 1)
+mouse_filter = 2
+script = ExtResource("6_paper")
 
 [node name="Column" type="Panel" parent="."]
 unique_name_in_owner = true
-clip_contents = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -52,15 +56,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DialogueOverlay" parent="Column" instance=ExtResource("5_dialogue")]
+[node name="TransitionVeil" type="ColorRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.9647, 0.8706, 1)
+
+[node name="DialogueOverlay" parent="." instance=ExtResource("5_dialogue")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="InfoDialog" parent="Column" instance=ExtResource("3_dialog")]
+[node name="InfoDialog" parent="." instance=ExtResource("3_dialog")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="TapShield" type="Control" parent="Column"]
+[node name="AudioSettingsModal" parent="." instance=ExtResource("7_audio_modal")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="TapShield" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

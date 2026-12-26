@@ -6,10 +6,16 @@ extends Control
 signal play_requested
 signal help_requested
 signal options_requested
-signal sound_toggled
+signal audio_settings_requested
 
+## Motas de polvo por cada ancho de columna: la portada las reparte por toda la ventana.
+const DUST_PER_COLUMN := 16
+const COLUMN_WIDTH := 720.0
 
+@onready var _base: ColorRect = %Base
 @onready var _scenery: TextureRect = %Scenery
+@onready var _haze: TextureRect = %Haze
+@onready var _dust: CPUParticles2D = %Dust
 @onready var _sound_button: Button = %SoundButton
 @onready var _play_button: Button = %PlayButton
 @onready var _help_button: Button = %HelpButton
@@ -19,16 +25,30 @@ signal sound_toggled
 func _ready() -> void:
 	_play_button.pressed.connect(play_requested.emit)
 	_help_button.pressed.connect(help_requested.emit)
-	_sound_button.pressed.connect(sound_toggled.emit)
+	_sound_button.pressed.connect(audio_settings_requested.emit)
 	_options_button.pressed.connect(options_requested.emit)
 	resized.connect(_layout_scenery)
+	get_viewport().size_changed.connect(_layout_scenery)
 	_layout_scenery()
+	var buttons: Array[Button] = [_play_button, _help_button, _options_button]
+	for button in buttons:
+		JuiceFx.attach_button_feel(button)
+	JuiceFx.stagger_in(buttons, 0.08, 0.1)
+	JuiceFx.add_sheen(_play_button)
+	_dust.texture = JuiceFx.get_texture(JuiceFx.Shape.CIRCLE)
+	_dust.emitting = not JuiceFx.reduce_motion
+	_dust.visible = _dust.emitting
 
 
 func set_sound_enabled(is_enabled: bool) -> void:
-	_sound_button.icon = ScreenSound.SOUND_ON_ICON if is_enabled else ScreenSound.SOUND_OFF_ICON
-	_sound_button.tooltip_text = "Sonido activado" if is_enabled else "Sonido desactivado"
-	_sound_button.accessibility_name = _sound_button.tooltip_text
+	ScreenSound.show_on_button(_sound_button, is_enabled)
+
+
+## En ventanas anchas `PaperBackdrop` pinta el paisaje completo detrás de la portada, sin la unión
+## entre la columna y los lados.
+func set_external_landscape(enabled: bool) -> void:
+	for layer: Control in [_base, _scenery, _haze]:
+		layer.visible = not enabled
 
 
 ## El mapa ocupa todo el ancho, apoyado abajo y sin deformarse (background-size: 100% auto).
@@ -37,3 +57,9 @@ func _layout_scenery() -> void:
 	var shown_height := size.x * texture_size.y / texture_size.x
 	_scenery.position = Vector2(0, size.y - shown_height)
 	_scenery.size = Vector2(size.x, shown_height)
+	_dust.position = size / 2.0
+	var dust_width := maxf(size.x, get_viewport_rect().size.x)
+	_dust.emission_rect_extents = Vector2(dust_width, size.y) / 2.0
+	var amount := roundi(DUST_PER_COLUMN * dust_width / COLUMN_WIDTH)
+	if _dust.amount != amount:
+		_dust.amount = amount

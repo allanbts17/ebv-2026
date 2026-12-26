@@ -1,7 +1,7 @@
 class_name TouchFx
 extends RefCounted
 ## Efectos breves de las pruebas dinámicas: rebote, sacudida, polvo o brillo y texto que sube.
-## Son decorativos: nunca deciden el resultado ni reciben toques. Todos terminan solos y se
+## Los tres primeros son los de `JuiceFx`. Son decorativos: nunca deciden el resultado ni reciben toques. Todos terminan solos y se
 ## detienen si se borra el control que los lleva.
 
 const FONT: Font = preload("res://assets/ui/fonts/baloo-2-700.ttf")
@@ -12,38 +12,15 @@ const BAD_TEXT := Color("80301d")
 
 
 static func bounce(control: Control, strength: float = 0.14) -> void:
-	control.pivot_offset = control.size / 2.0
-	control.scale = Vector2.ONE * (1.0 + strength)
-	var tween := control.create_tween()
-	tween.tween_property(control, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	JuiceFx.bounce(control, strength)
 
 
-## Sacude con la rotación, para no pelear con quien mueve la posición del control.
 static func shake(control: Control) -> void:
-	control.pivot_offset = control.size / 2.0
-	var tween := control.create_tween()
-	for angle: float in [0.07, -0.07, 0.045, -0.03, 0.0]:
-		tween.tween_property(control, "rotation", angle, 0.06)
+	JuiceFx.shake(control)
 
 
 static func burst(layer: Control, at: Vector2, color: Color = GOLD, amount: int = 14) -> void:
-	var particles := CPUParticles2D.new()
-	particles.position = at
-	particles.amount = amount
-	particles.one_shot = true
-	particles.explosiveness = 1.0
-	particles.lifetime = 0.55
-	particles.direction = Vector2.UP
-	particles.spread = 180.0
-	particles.gravity = Vector2(0.0, 420.0)
-	particles.initial_velocity_min = 90.0
-	particles.initial_velocity_max = 240.0
-	particles.scale_amount_min = 4.0
-	particles.scale_amount_max = 10.0
-	particles.color = color
-	particles.finished.connect(particles.queue_free)
-	layer.add_child(particles)
-	particles.emitting = true
+	JuiceFx.burst(layer, at, color, amount, JuiceFx.Shape.CIRCLE if color == DUST else JuiceFx.Shape.STAR)
 
 
 static func float_text(layer: Control, at: Vector2, text: String, is_good: bool) -> void:

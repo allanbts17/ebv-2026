@@ -99,6 +99,7 @@ func confirm() -> void:
 	for piece in _pieces:
 		if piece.cell != piece.piece_index:
 			piece.state = JigsawPiece.State.WRONG
+			JuiceFx.shake(piece, 0.04)
 		elif piece.state != JigsawPiece.State.LOCKED:
 			piece.state = JigsawPiece.State.LOCKED
 			# Las fijas quedan detrás de las que aún se mueven.
@@ -106,6 +107,7 @@ func confirm() -> void:
 			TouchFx.burst(_stage, _cell_rect(piece.cell).get_center(), TouchFx.GOLD, 8)
 	var is_complete := locked_count() == _pieces.size()
 	if is_complete:
+		JuiceFx.sweep(_stage, _board_rect)
 		var glow := create_tween()
 		glow.tween_property(_stage, "modulate", Color(1.25, 1.2, 1.05), 0.25)
 		glow.tween_property(_stage, "modulate", Color.WHITE, 0.5)
@@ -168,6 +170,7 @@ func _on_piece_gui_input(event: InputEvent, piece: JigsawPiece) -> void:
 		var at := _to_stage(piece, (event as InputEventMouseMotion).position)
 		if not _has_moved and at.distance_to(_press_point) > TAP_MAX_MOVE:
 			_has_moved = true
+			piece.is_lifted = true
 			clear_marks()
 			# En la mano la pieza ya tiene el tamaño de su casilla.
 			piece.size = _cell_size()
@@ -177,6 +180,7 @@ func _on_piece_gui_input(event: InputEvent, piece: JigsawPiece) -> void:
 
 func _drop(piece: JigsawPiece, at: Vector2) -> void:
 	_dragged = null
+	piece.is_lifted = false
 	if not _has_moved:
 		_tap(piece)
 		return
@@ -223,6 +227,9 @@ func _place(piece: JigsawPiece, cell: int) -> void:
 			_send_home(occupant)
 		piece.cell = cell
 		_has_changed = true
+		if cell != -1:
+			AudioManager.play_sfx(&"piece_snap")
+			JuiceFx.burst(_stage, _cell_rect(cell).get_center(), JuiceFx.GOLD, 6)
 	_send_home(piece)
 	_refresh()
 	interacted.emit()

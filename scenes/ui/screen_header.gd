@@ -5,9 +5,11 @@ extends PanelContainer
 
 signal left_pressed
 signal right_pressed
+signal right_extra_pressed
 
 @onready var _left_button: Button = %LeftButton
 @onready var _right_button: Button = %RightButton
+@onready var _right_extra_button: Button = %RightExtraButton
 @onready var _caption_label: Label = %CaptionLabel
 @onready var _title_label: Label = %TitleLabel
 @onready var _progress_row: Control = %ProgressRow
@@ -18,6 +20,9 @@ signal right_pressed
 func _ready() -> void:
 	_left_button.pressed.connect(left_pressed.emit)
 	_right_button.pressed.connect(right_pressed.emit)
+	_right_extra_button.pressed.connect(right_extra_pressed.emit)
+	for button: Button in [_left_button, _right_button]:
+		JuiceFx.attach_button_feel(button)
 
 
 func set_texts(caption: String, title: String) -> void:
@@ -47,6 +52,17 @@ func set_left_action(icon: Texture2D, description: String) -> void:
 
 func set_right_action(icon: Texture2D, description: String) -> void:
 	_configure_action(_right_button, icon, description)
+
+
+## Botón adicional en la esquina superior derecha (p. ej. audio junto a reiniciar en los retos).
+## Sin ícono no ocupa espacio.
+func set_right_extra_action(icon: Texture2D, description: String) -> void:
+	_right_extra_button.visible = icon != null
+	_configure_action(_right_extra_button, icon, description)
+
+
+func get_right_extra_button() -> Button:
+	return _right_extra_button
 
 
 func get_title() -> String:

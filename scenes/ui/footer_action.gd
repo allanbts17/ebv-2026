@@ -4,13 +4,15 @@ extends Button
 ## título y una línea de detalle («Mi cuaderno · 0 de 5 sellos»). El fondo es una variación de
 ## botón del Theme; el color del texto sigue la regla de contraste de DESIGN.md §3.
 
-enum Look { GOLD, BLUE, GREEN, NEUTRAL }
+enum Look { GOLD, BLUE, GREEN, NEUTRAL, CORAL }
 
 const VARIATIONS: Dictionary[Look, StringName] = {
 	Look.GOLD: &"GoldButton", Look.BLUE: &"BlueButton", Look.GREEN: &"GreenButton", Look.NEUTRAL: &"NeutralButton",
+	Look.CORAL: &"CoralButton",
 }
 const TEXT_COLORS: Dictionary[Look, Color] = {
 	Look.GOLD: UiPalette.INK, Look.BLUE: UiPalette.WHITE, Look.GREEN: UiPalette.WHITE, Look.NEUTRAL: UiPalette.INK,
+	Look.CORAL: UiPalette.WHITE,
 }
 const TITLE_FONT_BOLD: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const TITLE_FONT_DISPLAY: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
@@ -80,6 +82,7 @@ func _init() -> void:
 	_row.add_child(_texts)
 	button_down.connect(_set_sunk.bind(true))
 	button_up.connect(_set_sunk.bind(false))
+	JuiceFx.attach_button_feel(self)
 	set_icon_texture(null)
 	set_look(look)
 

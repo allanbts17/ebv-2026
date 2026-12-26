@@ -46,12 +46,25 @@ func _draw() -> void:
 
 
 func _draw_token(rect: Rect2) -> void:
+	draw_style_box(_make_box(rect.size.y), rect)
+
+
+## Una ficha suelta, para verla volar a la canasta.
+static func make_token() -> Panel:
+	var token := Panel.new()
+	token.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	token.size = TOKEN_SIZE
+	token.add_theme_stylebox_override(&"panel", _make_box(TOKEN_SIZE.y))
+	return token
+
+
+static func _make_box(height: float) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = FILL
 	box.border_color = EDGE
 	box.set_border_width_all(3)
-	box.set_corner_radius_all(int(rect.size.y / 2.0))
+	box.set_corner_radius_all(int(height / 2.0))
 	box.shadow_color = SHADOW
 	box.shadow_size = 1
 	box.shadow_offset = Vector2(0, 3)
-	draw_style_box(box, rect)
+	return box

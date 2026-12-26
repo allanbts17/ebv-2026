@@ -21,4 +21,4 @@ aserciones. La modalidad visual requiere un entorno gráfico y guarda PNGs en el
 directorio de usuario aislado de cada suite; deben revisarse aparte. El resultado
 headless no certifica renderizado, voz audible ni un dispositivo real.
 
-El workflow `Godot QA` ejecuta la misma regresión en main (una vez integrado), las ramas QA/fix y PRs.
+El workflow `Godot QA` ejecuta la misma regresión en main, las ramas `qa/**` y `fix/**`, y los pull requests.

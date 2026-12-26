@@ -4,6 +4,9 @@ extends Node
 ## salida y el aviso de que se acabó la arena. Lo comparten el juego y el laboratorio, para que las
 ## retos se prueben igual que se juegan.
 
+## Cambió la pantalla que se ve: los ajustes de audio o, al cerrarlos, el desafío.
+signal shown_screen_changed(screen: Control)
+
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
 
 ## Texto del botón que sale del desafío y si antes se confirma.
@@ -45,6 +48,7 @@ func close_audio_settings() -> void:
 		_host.remove_child(_audio_settings)
 		_audio_settings.queue_free()
 		_audio_settings = null
+		shown_screen_changed.emit(_session)
 
 
 func _show_pause() -> void:
@@ -89,13 +93,16 @@ func _open_audio_settings() -> void:
 	_audio_settings.show_options(_profile.settings, false)
 	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
 	_audio_settings.sound_toggled.connect(_toggle_sound)
+	_audio_settings.music_toggled.connect(_toggle_music)
 	_audio_settings.voice_toggled.connect(_toggle_voice)
 	_audio_settings.back_requested.connect(_return_to_pause)
 	_audio_settings.primary_pressed.connect(_return_to_pause)
+	shown_screen_changed.emit(_audio_settings)
 
 
 func _return_to_pause() -> void:
 	close_audio_settings()
+	_session.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	_session.get_round().refresh_voice()
 	_tap_shield.block_for()
 	_show_pause()
@@ -104,6 +111,11 @@ func _return_to_pause() -> void:
 func _toggle_sound() -> void:
 	_profile.toggle_sound()
 	_audio_settings.set_sound_enabled(_profile.settings.sound_enabled)
+
+
+func _toggle_music() -> void:
+	_profile.toggle_music()
+	_audio_settings.set_music_enabled(_profile.settings.music_enabled)
 
 
 func _toggle_voice() -> void:

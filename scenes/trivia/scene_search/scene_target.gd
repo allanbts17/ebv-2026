@@ -21,6 +21,9 @@ var target_index: int = SceneSearchProgress.NONE
 var target_name: String = ""
 var state: State = State.HIDDEN
 var _own_area := Rect2()
+## Parte ya trazada del óvalo.
+var _progress: float = 1.0
+var _trace: Tween
 var _all_areas: Array[Rect2] = []
 
 
@@ -36,6 +39,10 @@ func setup(index: int, name_text: String) -> void:
 
 
 func set_state(new_state: State) -> void:
+	if new_state != state:
+		if _trace != null:
+			_trace.kill()
+		_trace = OvalMark.trace(self, _set_progress, MARKS[new_state])
 	state = new_state
 	accessibility_name = "Encontrado: %s" % target_name if new_state == State.FOUND else ""
 	queue_redraw()
@@ -60,4 +67,9 @@ func _has_point(point: Vector2) -> bool:
 
 
 func _draw() -> void:
-	OvalMark.draw_oval(self, get_oval_rect(), MARKS[state])
+	OvalMark.draw_oval(self, get_oval_rect(), MARKS[state], _progress)
+
+
+func _set_progress(value: float) -> void:
+	_progress = value
+	queue_redraw()

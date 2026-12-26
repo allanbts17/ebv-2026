@@ -27,6 +27,10 @@ const PORTRAIT_CARD_HEIGHT := 300.0
 const BADGE_GAP := 4.0
 const PICTURE_MARGIN := 10.0
 
+## Rebote al cambiar de estado: poco, porque la tarjeta ocupa todo el ancho.
+const BOUNCE := 0.04
+const SHAKE := 0.02
+
 var state: State = State.NORMAL
 
 @onready var _content: Control = %Content
@@ -35,6 +39,10 @@ var state: State = State.NORMAL
 @onready var _portrait: TextureRect = %PortraitImage
 @onready var _option_label: Label = %OptionText
 @onready var _badge: StateBadge = %Badge
+
+
+func _ready() -> void:
+	JuiceFx.attach_button_feel(self)
 
 
 ## `image` es opcional; con imagen, el texto funciona como nombre o pie del dibujo.
@@ -79,6 +87,8 @@ func fit_height_to_content() -> void:
 
 
 func set_state(new_state: State) -> void:
+	if new_state != state:
+		_play_change(new_state)
 	state = new_state
 	var look: Dictionary = STATE_LOOKS[new_state]
 	var colors: Dictionary = look.colors
@@ -88,6 +98,17 @@ func set_state(new_state: State) -> void:
 	if _badge.visible:
 		_badge.kind = look.badge
 	_show_letter(new_state)
+
+
+func _play_change(new_state: State) -> void:
+	match new_state:
+		State.CORRECT:
+			JuiceFx.bounce(self, BOUNCE)
+			JuiceFx.burst_over(self)
+		State.WRONG:
+			JuiceFx.shake(self, SHAKE)
+		State.SELECTED, State.HINTED:
+			JuiceFx.bounce(self, BOUNCE)
 
 
 func _show_letter(new_state: State) -> void:

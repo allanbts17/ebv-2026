@@ -52,6 +52,7 @@ id = &"cumbre_piedra"
 number = 3
 title = "La Cumbre de Piedra"
 theme = "Amor y respeto"
+music_id = &"diez_mandamientos"
 points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_facil"), SubResource("Punto_5")])
 senior_points = Array[ExtResource("2")]([SubResource("Punto_1"), SubResource("Punto_2"), SubResource("Punto_3"), SubResource("Punto_4_reto"), SubResource("Punto_5")])
 background = ExtResource("20")

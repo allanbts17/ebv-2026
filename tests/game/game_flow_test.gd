@@ -46,7 +46,7 @@ func _check_data() -> void:
 		_check(String(level.id).begins_with("prueba_"), "la zona %d se identifica como prueba" % level.number)
 	_check(titles == ["El Campamento Base", "El Valle de las Aguas", "La Cumbre de Piedra", "El Oasis Escondido", "El Santuario"],
 		"las zonas siguen el orden aprobado")
-	_check(expedition.get_level(0).point_positions[0] == Vector2(0.54, 0.89), "El Campamento Base usa los centros de DESIGN.md")
+	_check(expedition.get_level(0).point_positions[0] == Vector2(0.54, 0.89), "El Campamento Base usa los centros de la expedición de prueba")
 	var level := LevelData.new()
 	level.id = &"x"
 	level.points = expedition.get_level(0).points.duplicate()
@@ -116,13 +116,15 @@ func _walk_title() -> void:
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el juego empieza en la portada")
 	var logo := _find(&"Logo") as TitleLogoScript
 	_check(logo != null, "la portada usa la composición animada del logo")
-	_check(logo.get_title_art().texture.resource_path.ends_with("logo-titulo.webp"), "la portada muestra el título original")
-	_check(logo.get_ribbon_art().texture.resource_path.ends_with("logo-cinta.webp"), "la portada muestra la cinta del lema")
+	_check(logo.get_title_art().texture.resource_path.ends_with("logo-portada.webp"), "la portada muestra la marca adaptada")
+	_check((logo.get_ribbon_art().get_node("Tagline") as Label).text == "Una promesa de amor para ti", "la portada muestra el lema editable")
+	_check(logo.get_ribbon_art().get_theme_stylebox("panel") is StyleBoxEmpty, "el lema evita la apariencia de botón")
+	_check(logo.get_ribbon_art().get_script().resource_path.ends_with("title_ribbon.gd"), "la portada dibuja una cinta decorativa escalable")
 	var boy := logo.get_boy()
 	var girl := logo.get_girl()
-	_check(boy.base_texture.resource_path.ends_with("explorador-nino-base.webp") and boy.get_bone_count() >= 6 and boy.is_animating(),
+	_check(boy.base_texture.resource_path.ends_with("personajes/mateo/base.webp") and boy.has_modular_face() and boy.get_bone_count() >= 6 and boy.is_animating(),
 		"el niño explorador se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
-	_check(girl.base_texture.resource_path.ends_with("exploradora-nina-base.webp") and girl.get_bone_count() >= 6 and girl.is_animating(),
+	_check(girl.base_texture.resource_path.ends_with("personajes/sofia/base.webp") and girl.has_modular_face() and girl.get_bone_count() >= 6 and girl.is_animating(),
 		"la niña exploradora se anima con Skeleton2D de 6+ huesos y AnimationPlayer")
 	_check(not is_equal_approx(boy.get_animation_player().current_animation_position, girl.get_animation_player().current_animation_position),
 		"los dos exploradores están desfasados")
@@ -130,7 +132,7 @@ func _walk_title() -> void:
 	_check_inside_screen(_find(&"PlayButton") as Control, "portada: «¡A explorar!»")
 	await _screenshot("juego_00_portada")
 
-	# Comprueba que los huesos se mueven realmente y que ambos recorren todos los estados de parpadeo (0..3).
+	# Comprueba que los huesos se mueven realmente y que ambos recorren todos los estados modulares de parpadeo (0..2).
 	var boy_head_start := boy.get_bone("Head").rotation
 	var girl_mag_start := girl.get_bone("Magnifier").rotation
 	var boy_seen := {}
@@ -147,7 +149,7 @@ func _walk_title() -> void:
 		boy.advance(0.035)
 		girl.advance(0.035)
 	_check(boy_moved and girl_moved, "los huesos Head (niño) y Magnifier (niña) se animan en tiempo real")
-	_check(boy_seen.size() == 4 and girl_seen.size() == 4, "ambos exploradores recorren los 4 estados de parpadeo (0..3)")
+	_check(boy_seen.size() == 3 and girl_seen.size() == 3, "ambos exploradores recorren los 3 estados modulares de parpadeo (0..2)")
 
 	# Captura un instante real del AnimationPlayer con gesto intermedio + niño cerrado (2) y niña semicerrada (1).
 	boy.get_animation_player().seek(1.1, true)
@@ -172,9 +174,11 @@ func _walk_title() -> void:
 
 func _check_title_logo_layout(logo: TitleLogoScript, context: String) -> void:
 	var shown := logo.get_shown_rect()
-	var expected_ratio := TitleLogoScript.REFERENCE_SIZE.x / TitleLogoScript.REFERENCE_SIZE.y
-	var actual_ratio := shown.size.x / maxf(shown.size.y, 1.0)
-	_check(absf(actual_ratio - expected_ratio) < 0.01, "%s: el logo conserva su proporción" % context)
+	var centered := shown.get_center().distance_to(logo.size * 0.5) < 1.0
+	var same_ratio := true
+	for rig: ExplorerRig in [logo.get_boy(), logo.get_girl()]:
+		same_ratio = same_ratio and absf(rig.size.x / rig.size.y - float(rig.base_texture.get_width()) / rig.base_texture.get_height()) < 0.01
+	_check(centered and same_ratio and logo.get_title_art().stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "%s: composición centrada y arte sin deformación" % context)
 	_check_inside_screen(logo.get_title_art(), "%s: título" % context)
 	_check_inside_screen(logo.get_boy(), "%s: explorador" % context)
 	_check_inside_screen(logo.get_girl(), "%s: exploradora" % context)
@@ -507,21 +511,44 @@ func _walk_wide() -> void:
 func _walk_sound() -> void:
 	_game.show_title()
 	await _wait_shield()
+	var sfx := AudioServer.get_bus_index(&"SFX")
+	var music := AudioServer.get_bus_index(&"Music")
+	var voice := AudioServer.get_bus_index(&"Voice")
 	var master := AudioServer.get_bus_index(&"Master")
-	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el sonido empieza activado")
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(sfx), "el sonido empieza activado")
 	var sound := _find(&"SoundButton") as Button
 	await _click(sound)
-	_check(not _game.get_settings().sound_enabled and AudioServer.is_bus_mute(master), "el botón de sonido silencia el juego")
-	_check(sound.icon == ScreenSound.SOUND_OFF_ICON, "el botón muestra el sonido desactivado")
+	var modal := _game.get_audio_modal()
+	_check(modal.is_open(), "el botón de bocina abre el modal de ajustes de audio")
+	await _click(modal.get_sound_switch())
+	_check(not _game.get_settings().sound_enabled and AudioServer.is_bus_mute(sfx)
+		and not AudioServer.is_bus_mute(master) and not AudioServer.is_bus_mute(music)
+		and not AudioServer.is_bus_mute(voice), "«Sonidos» silencia solo los efectos de sonido")
+	_check(sound.icon == ScreenSound.SOUND_ON_ICON, "la bocina sigue activa mientras haya música o lectura")
+	await _click(modal.get_music_switch())
+	await _click(modal.get_voice_switch())
+	_check(AudioServer.is_bus_mute(music) and AudioServer.is_bus_mute(voice) and sound.icon == ScreenSound.SOUND_OFF_ICON,
+		"al apagar los tres canales la bocina muestra silencio")
 	_check(not GameSettings.load_from(_settings_path()).sound_enabled, "el ajuste de sonido se guarda")
+	await _wait(AudioSettingsModal.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(modal.get_close_button())
+	_check(not modal.is_open(), "«Listo» cierra el modal de audio")
 	await _click(_find(&"PlayButton") as Control)
 	var right := _map().get_header().find_child("RightButton", true, false) as Button
-	_check(right.icon == ScreenSound.SOUND_OFF_ICON, "el mapa muestra el mismo ajuste de sonido")
+	_check(right.icon == ScreenSound.SOUND_OFF_ICON, "el mapa muestra el mismo estado de audio")
 	await _reopen_game()
 	_check(not _game.get_settings().sound_enabled and (_find(&"SoundButton") as Button).icon == ScreenSound.SOUND_OFF_ICON,
-		"el ajuste de sonido sigue tras cerrar el juego")
+		"el ajuste de audio sigue tras cerrar el juego")
 	await _click(_find(&"SoundButton") as Control)
-	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(master), "el botón vuelve a activar el sonido")
+	modal = _game.get_audio_modal()
+	await _click(modal.get_sound_switch())
+	await _click(modal.get_music_switch())
+	await _click(modal.get_voice_switch())
+	await _wait(AudioSettingsModal.CLOSE_GUARD_MSEC / 1000.0)
+	await _click(modal.get_close_button())
+	_check(_game.get_settings().sound_enabled and not AudioServer.is_bus_mute(sfx)
+		and not AudioServer.is_bus_mute(music) and not AudioServer.is_bus_mute(voice),
+		"el modal vuelve a activar los tres canales de audio")
 
 
 func _row_seals(notebook: NotebookScreen) -> Array:

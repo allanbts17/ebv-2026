@@ -12,6 +12,8 @@ const Look := MedalBadge.Look
 const MIN_TOUCH := 96.0
 
 var _game: GameFlow
+## La configuración inicial se prueba en `setup_reset_test`; las demás empiezan en la portada.
+var _skips_setup: bool = true
 
 
 ## Nombre corto de la prueba, para sus archivos.
@@ -131,6 +133,11 @@ func _none_overlap(controls: Array) -> bool:
 
 
 func _open_game() -> void:
+	if _skips_setup:
+		var settings := GameSettings.load_from(_settings_path())
+		if not settings.setup_done:
+			settings.setup_done = true
+			settings.save()
 	_game = GAME_SCENE.instantiate() as GameFlow
 	_game.expedition = TEST_EXPEDITION
 	_game.progress_path_format = _progress_format()

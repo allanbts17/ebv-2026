@@ -5,7 +5,7 @@
 > - **Sofía** *(niña exploradora — curiosa, entusiasta, lleva la lupa, el mapa y el cuaderno)* · Voz ElevenLabs: `Emma` (`IGmG6mZrUhcmIvTWKzOt`)
 > - **Mateo** *(niño explorador — aventurero, juguetón, gracioso, lleva el sombrero y la mochila)* · Voz ElevenLabs: `Lucca` (`FEfe5XY3TEf192kvoMQ2`)
 >
-> Cada bloque tiene un **ID de escena** pensado para enlazarse directamente con el sistema de diálogos en Godot y con los archivos de audio futuros. Las expresiones entre paréntesis son sugerencias para los retratos.
+> Cada bloque tiene un **ID de escena** que enlaza con `data/dialogos/<id>.tres` y con sus voces en `assets/audio/dialogues/`. Las expresiones entre paréntesis orientan la interpretación; la que se muestra está en el campo `expression`.
 
 ---
 
@@ -49,7 +49,7 @@
 2. **Sofía** *(alegre)*: «¡Y mira estas rocas antiguas! En La Cumbre de Piedra vamos a descubrir las pistas del **Amor y Respeto**. ¡Tú lideras la expedición!»
 
 ### Al terminar la zona (`n3_fin`)
-1. **Mateo** *(celebrando)*: «¡Wuju! ¡Ya tenemos el Sello de **Amor y Respeto**! ¡Pasamos la mitad del mapa!»
+1. **Mateo** *(celebrando)*: «¡Genial! ¡Ya tenemos el Sello de **Amor y Respeto**! ¡Pasamos la mitad del mapa!»
 2. **Sofía** *(emocionada)*: «¡Increíble trabajo! Mira a lo lejos, entre aquellas palmeras… ¡creo que encontramos El Oasis Escondido!»
 
 ---
@@ -95,9 +95,3 @@ Espacio reservado para futuras intervenciones breves si se decide incluirlas:
 - `ayuda_activada` — Mensaje breve de ánimo al pulsar «Ver ayuda».
 - `punto_completado` — 3–4 celebraciones cortas aleatorias al terminar un desafío.
 - `carta_desbloqueada` — Intervención justo antes de armar las 5 frases de la Carta Sellada.
-
----
-
-## Resumen de volumen estimado
-- **Escenas actuales:** 12 escenas (27 líneas de diálogo).
-- **Caracteres totales (solo texto hablado):** ~2,450 caracteres (~1,225 créditos en ElevenLabs con `eleven_flash_v2_5`).

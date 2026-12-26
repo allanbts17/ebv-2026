@@ -90,6 +90,6 @@ focus_mode = 0
 theme_type_variation = &"GoldButton"
 text = "Volver al juego"
 
-[node name="DialogueOverlay" parent="Column" instance=ExtResource("3_overlay")]
+[node name="DialogueOverlay" parent="." instance=ExtResource("3_overlay")]
 unique_name_in_owner = true
 layout_mode = 1

@@ -146,7 +146,7 @@ theme_override_constants/separation = 16
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 26
-text = "Modo Fácil: lectura automática, pistas y más tiempo. En «No» se juega el modo Normal."
+text = "Modo Fácil: pistas y más tiempo. En «No» se juega el modo Normal."
 autowrap_mode = 3
 
 [node name="TimerRow" type="HBoxContainer" parent="Column/Catalog/CatalogBody/Layout/CatalogScroll/CatalogList"]
@@ -233,11 +233,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="InfoDialog" parent="Column" instance=ExtResource("50_dialog")]
+[node name="InfoDialog" parent="." instance=ExtResource("50_dialog")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="LabTapShield" type="Control" parent="Column"]
+[node name="LabTapShield" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

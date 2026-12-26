@@ -84,6 +84,10 @@ func _check_wheel_text() -> void:
 	wheel.size.y = 240.0
 	_check(wheel.get_font_size("Lugar Santísimo") == before and wheel._window.size.y >= LockWheel.FACE_HEIGHT - 4.0
 			and wheel.get_down_button().size.y >= LockWheel.MIN_ARROW_HEIGHT, "con poco alto se encogen las flechas, no el texto")
+	var tallest := wheel.get_tallest_text()
+	wheel.size.y = LockWheel.FACE_HEIGHT + (tallest + LockWheel.GAP + LockWheel.MIN_ARROW_HEIGHT) * 2.0
+	_check((wheel._window.size.y - LockWheel.FACE_HEIGHT) / 2.0 >= tallest - 0.5,
+			"las flechas ceden alto para que se vean las opciones vecinas")
 	wheel.size = full_size
 
 

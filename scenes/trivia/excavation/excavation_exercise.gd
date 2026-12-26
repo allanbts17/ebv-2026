@@ -17,12 +17,15 @@ const PLACES: Dictionary[int, Array] = {
 	4: [Vector2(0.25, 0.26), Vector2(0.74, 0.29), Vector2(0.27, 0.74), Vector2(0.75, 0.73)],
 }
 const PLACE_JITTER := 0.02
+## Frotar suena como mucho una vez cada tanto.
+const BRUSH_MSEC := 140
 const MAX_TILT := 0.22
 
 var _data: ExcavationExerciseData
 var _items: Array[BuriedItem] = []
 ## Centro de cada objeto, en fracciones del terreno.
 var _centers := PackedVector2Array()
+var _last_brush_msec: int = -BRUSH_MSEC
 var _is_rubbing: bool = false
 var _has_moved: bool = false
 var _press_point := Vector2.ZERO
@@ -137,6 +140,9 @@ func _rub_at(at: Vector2) -> void:
 	if _sand.rub(at, RUB_RADIUS) == 0:
 		return
 	TouchFx.burst(_stage, at, TouchFx.DUST, 5)
+	if Time.get_ticks_msec() - _last_brush_msec >= BRUSH_MSEC:
+		_last_brush_msec = Time.get_ticks_msec()
+		AudioManager.play_sfx(&"sand_brush", 0.1)
 	for item in _items:
 		if not item.is_excavated and _sand.get_cleared_ratio(item.get_rect()) >= CLEARED_RATIO:
 			_excavate(item)
@@ -146,7 +152,10 @@ func _excavate(item: BuriedItem) -> void:
 	item.is_excavated = true
 	_sand.clear_area(item.get_rect())
 	_restart_clue_wait()
-	TouchFx.bounce(item, 0.06)
+	AudioManager.play_sfx(&"discovery_found")
+	JuiceFx.bounce(item, 0.1)
+	JuiceFx.ripple(_stage, item.get_rect().get_center(), JuiceFx.GOLD, item.size.x * 0.6, 0.5)
+	JuiceFx.burst(_stage, item.get_rect().get_center())
 	interacted.emit()
 
 

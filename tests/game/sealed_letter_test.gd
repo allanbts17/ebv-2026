@@ -212,8 +212,9 @@ func _walk_message_and_summary() -> void:
 	_check(message.get_listen_button().size.y >= MIN_TOUCH, "«Escuchar mensaje» es cómodo de tocar")
 	await _screenshot("carta_11_mensaje_facil")
 	await _click(message.get_listen_button())
-	_check(PromptNarrator.is_available() != _dialog().is_open(), "«Escuchar mensaje» lee el mensaje o explica que no hay audio")
-	DisplayServer.tts_stop()
+	_check(AudioManager.is_trivia_voice_playing() and not _dialog().is_open(),
+		"«Escuchar mensaje» reproduce el audio grabado de la carta")
+	PromptNarrator.stop()
 	if _dialog().is_open():
 		await _close_dialog()
 	await _click(message.get_primary_button())

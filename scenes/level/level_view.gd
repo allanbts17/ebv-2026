@@ -7,7 +7,7 @@ extends VBoxContainer
 signal back_requested
 signal point_requested(point_index: int)
 signal seal_requested
-signal sound_toggled
+signal audio_settings_requested
 
 const BACK_ICON: Texture2D = preload("res://assets/ui/icons/back.svg")
 const PADLOCK_ICON: Texture2D = preload("res://assets/ui/rewards/padlock.png")
@@ -16,6 +16,7 @@ var _level: LevelData
 var _markers: Array[PointMarker] = []
 var _next_point: int = 0
 var _sound_enabled: bool = true
+var _ambience: ZoneAmbience
 
 @onready var _header: ScreenHeader = %Header
 @onready var _board: ImageBoard = %Board
@@ -26,12 +27,13 @@ var _sound_enabled: bool = true
 func _ready() -> void:
 	_header.set_left_action(BACK_ICON, "Volver al mapa")
 	_header.left_pressed.connect(back_requested.emit)
-	_header.right_pressed.connect(sound_toggled.emit)
+	_header.right_pressed.connect(audio_settings_requested.emit)
 	ScreenSound.style_progress(_header)
 	_seal_button.pressed.connect(seal_requested.emit)
 	_play_button.set_look(FooterAction.Look.GOLD)
 	_play_button.set_display_title(true)
 	_play_button.pressed.connect(_on_play_pressed)
+	_board.resized.connect(_layout_ambience)
 	set_sound_enabled(_sound_enabled)
 
 
@@ -40,6 +42,7 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 		_level = level
 		_board.texture = level.background
 		_rebuild_markers()
+		_rebuild_ambience()
 	var point_count := level.get_point_count()
 	var completed := progress.count_completed_points(level)
 	_header.set_texts(level.get_caption(), level.title)
@@ -50,6 +53,32 @@ func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	_next_point = progress.get_next_point(level)
 	_show_seal(_next_point == -1)
 	_show_play_action(progress)
+
+
+## Entrada de los medallones y, si se acaba de abrir un desafío, su celebración.
+func play_entrance(unlocked_point: int = -1) -> void:
+	JuiceFx.stagger_in(_markers.map(func(marker: PointMarker) -> Control: return marker.get_medal()), 0.06)
+	JuiceFx.add_sheen(_play_button)
+	if unlocked_point != -1:
+		create_tween().tween_callback(_markers[unlocked_point].play_unlock).set_delay(0.6)
+
+
+## Debajo de los medallones, para no taparlos.
+func _rebuild_ambience() -> void:
+	if _ambience != null:
+		_ambience.queue_free()
+		_ambience = null
+	if JuiceFx.reduce_motion:
+		return
+	_ambience = ZoneAmbience.new(_level.number)
+	_board.add_child(_ambience)
+	_board.move_child(_ambience, _markers[0].get_index())
+	_layout_ambience()
+
+
+func _layout_ambience() -> void:
+	if _ambience != null:
+		_ambience.cover(_board.get_shown_rect())
 
 
 func set_sound_enabled(is_enabled: bool) -> void:
