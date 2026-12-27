@@ -159,9 +159,30 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Criterios.** Imágenes, música y voces se recomprimieron; los originales de `assets/branding/` no cambian. Al arrancar se comprueba que los retos existan y cada desafío se valida a fondo al abrirlo. Se descartó compilar un Godot sin 3D: ahorra cerca de 1 MB y exige mucho mantenimiento.
 - **Verificación.** 40 suites (`responsive_test` se ajustó: en vertical el paisaje lateral queda tapado y ya no se carga). PWA exportada y recorrida en Chrome hasta el primer reto, y abierta sin conexión. Recorrido completo en GitHub, ahora automático en las ramas `journey/…`: 1421 comprobaciones en cada modo. Allan aprobó el audio recomprimido y probó la versión en su celular: cargó muy rápido.
 
+## 2026-12-27 · Piezas sin lugar fijo y carta que se lee sola
+
+- **Resultado.** En «Arma la escena», la opción `any_place` acepta cada pieza correcta en cualquier lugar y toda la ilustración recibe piezas; la usan `N4-P5-E3` (vara) y `N5-P5-E3` (interior del Arca). El mensaje de la Carta Sellada se lee solo la primera vez que se abre; después, con «Escuchar mensaje».
+- **Decisiones de Allan.** En esos dos retos solo importa qué piezas se ponen. La lectura automática ocurre únicamente la primera vez.
+- **Criterios.** Los distractores siguen siendo un error. Las zonas 1, 2 y 3 conservan lugares fijos: el Arca y el Propiciatorio tienen una forma concreta, y la consigna de las Tablas pide ponerlas en orden. Con la lectura desactivada, la carta se abre en silencio.
+- **Verificación.** Pruebas de «Arma la escena», contenido de las zonas 4 y 5, carta, diálogos, laboratorio y recorrido del juego, sin sonido, con capturas revisadas. Sin probar en web ni celular.
+
+## 2026-12-27 · Volver a escuchar los diálogos
+
+- **Resultado.** La portada tiene un botón pequeño con un globo que abre una página con las 12 escenas de Sofía y Mateo, agrupadas por zona, para repetirlas con voz y animación. También se abre al tocar a Sofía o Mateo, y «Cómo jugar» lo explica.
+- **Decisión de Allan.** Pidió una página propia en la pantalla inicial, aparte del laboratorio, que las escenas se desbloqueen al avanzar y un botón sutil en lugar del grande. Aprobó el resultado tras verlo en la dirección de prueba.
+- **Criterios.** Solo se repite lo ya visto, en cualquiera de los dos modos; lo demás lleva candado y explica cómo descubrirlo, para no adelantar el final. Repetir no cambia el avance ni quita la presentación pendiente en el otro modo.
+- **Verificación.** Diez suites del juego y la interfaz, sin sonido, con capturas revisadas. El recorrido completo se actualizó para tocar la página, pero no se ejecutó. PWA exportada y publicada en la dirección de prueba.
+
+## 2026-12-27 · Estrellas y rango más exigentes
+
+- **Resultado.** Las estrellas dependen de los errores de todo el desafío y ya no de los puntos: antes, el premio por rapidez permitía 3 estrellas con muchos errores en un reto. «Gran Arqueólogo» exige las 75 estrellas, y «Mis puntos» dice cuántas faltan. Reglas en el GDD, «Tiempo y puntuación». El archivo de avance pasa a la versión 7 y lee los anteriores.
+- **Decisión de Allan.** Pidió más exigencia y que una sola estrella pendiente impida el rango más alto.
+- **Criterios.** Los límites (1 y 3 errores) se ajustan en `data/puntuacion/reglas.tres`. Un avance anterior conserva las estrellas que ya mostraba. Los puntos y el premio por rapidez no cambian.
+- **Verificación.** Ocho suites de puntaje, avance, modos, carta y recorrido del juego, sin sonido. La comprobación de estrellas del recorrido completo se ajustó, pero no se ejecutó. Sin probar en web ni celular.
+
 ## 2026-12-27 · Letra y botones más grandes
 
 - **Resultado.** Ningún texto del juego baja de 28 unidades (14 px en un celular de 360; antes había textos de 9,5 px) y lo que se lee para jugar usa 32 o más, salvo pies de pieza y viñeta y avisos largos, en 28. Los botones de la cabecera se tocan en 96 unidades. Cambiaron de composición «Ordena la historia» (orden y viñetas en dos columnas), «Arma la escena» (fichas más anchas) y la bandeja de la Carta Sellada (dos filas).
 - **Decisión de Allan.** Aprobó los mínimos de 28 y 32 tras revisar una auditoría visual externa, y pidió que las ramas nuevas lleven nombre en inglés.
 - **Criterios.** En «Diferencias» el rótulo sigue al lado: arriba quitaría alto a las imágenes. Muesca, barras y paneles laterales en PC quedan fuera.
-- **Verificación.** Prueba nueva `readable_text_test`: 12 pantallas y todos los retos, con sus avisos más largos, en la ventana de menos alto. Batería completa: 41 de 41 suites. Capturas de antes y después en siete tamaños, de 320 × 568 a 1920 × 1080. Sin probar en web ni celular.
+- **Verificación.** Prueba nueva `readable_text_test`: todas las pantallas, los avisos, los diálogos y los retos, en la ventana de menos alto. Batería completa: 41 de 41 suites. Capturas de antes y después en siete tamaños, de 320 × 568 a 1920 × 1080. Sin probar en web ni celular.

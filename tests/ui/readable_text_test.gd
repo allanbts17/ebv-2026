@@ -34,9 +34,6 @@ func _setup() -> void:
 	_game = (load("res://scenes/game/game.tscn") as PackedScene).instantiate() as GameFlow
 	_game.progress_path_format = "user://readable_text_test_%s.json"
 	_game.settings_path = settings.path
-	var expedition := _game.expedition.duplicate() as ExpeditionData
-	expedition.dialogues = null
-	_game.expedition = expedition
 	add_child(_game)
 	await _frames()
 
@@ -77,10 +74,12 @@ func _check_screens() -> void:
 		"nueva zona": _game.show_level_unlocked.bind(1),
 		"cuaderno": _game.show_notebook, "puntos": _game.show_score, "sellos": _game.show_seals_ready,
 		"carta": _game.show_sealed_letter, "mensaje": _game.show_letter_message, "resumen": _game.show_summary,
+		"diálogos": _game.show_dialogues,
 	}
 	for screen_name in screens:
 		screens[screen_name].call()
 		pending.erase(_game.get_screen_kind())
+		_game._dialogue.stop()
 		await _frames(4)
 		_check_texts(_game.get_screen(), screen_name, MIN_FONT_SIZE)
 		_check_buttons(_game.get_screen(), screen_name, MIN_TOUCH)

@@ -39,7 +39,8 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Zonas"))
 	stats.add_child(_make_stat("%d / %d" % [progress.count_seals(expedition), level_count], "Sellos"))
 	var total := progress.get_total_score(expedition)
-	var score_stat := _make_stat("%d puntos" % total, ScoringRules.load_default().get_rank_name(total))
+	var rank_name := ScoringRules.load_default().get_rank_name(total, progress.count_missing_stars(expedition))
+	var score_stat := _make_stat("%d puntos" % total, rank_name)
 	score_stat.size_flags_stretch_ratio = 1.6
 	stats.add_child(score_stat)
 	_content.add_child(stats)

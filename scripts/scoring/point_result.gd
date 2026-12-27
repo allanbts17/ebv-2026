@@ -12,7 +12,7 @@ func _init(rules: ScoringRules, run: PointRun, best: int) -> void:
 	scores = run.scores.duplicate()
 	score = run.get_score()
 	previous_best = best
-	stars = rules.get_stars(score, scores.size())
+	stars = rules.get_stars(scores)
 
 
 ## Mejora un puntaje anterior; el primero no cuenta como récord.

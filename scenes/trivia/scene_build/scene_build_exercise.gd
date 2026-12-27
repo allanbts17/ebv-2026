@@ -7,7 +7,9 @@ extends TriviaExerciseView
 ## quedan fijas y las demás se marcan en rojo hasta el siguiente toque. Con todo bien, la escena queda
 ## limpia, sin marcas. La ayuda resuelve el siguiente
 ## paso: devuelve las piezas no fijas, señala un lugar libre y una pieza que encaja en él. Las piezas
-## que no van en la escena (distractores) se quedan en la bandeja.
+## que no van en la escena (distractores) se quedan en la bandeja. Si el lugar no importa
+## (`any_place`), soltar una pieza en cualquier parte de la ilustración la lleva al lugar libre más
+## cercano, y solo reemplaza a otra cuando no queda ninguno.
 
 const TILE_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const SLOT_SCENE: PackedScene = preload("res://scenes/trivia/scene_build/build_slot.tscn")
@@ -114,6 +116,8 @@ func get_help_message() -> String:
 
 
 func get_intro_message() -> String:
+	if _data != null and _data.any_place:
+		return "Arrastra a la escena solo las piezas que pertenecen. Puedes ponerlas donde quieras."
 	return "Arrastra cada pieza hasta su lugar en la escena."
 
 
@@ -227,24 +231,28 @@ func _drop(at: Vector2) -> void:
 		_floating.hide()
 		_slots.place_at(piece, slot_index)
 		_play_snap(_slot_buttons[slot_index])
-		if _hinted_slot != NONE and _slots.tile_at(_hinted_slot) != NONE:
+		var used_hint := _data.any_place and piece == _hinted_piece
+		if used_hint or (_hinted_slot != NONE and _slots.tile_at(_hinted_slot) != NONE):
 			_clear_hint()
 	_refresh()
 	interacted.emit()
 
 
 ## El lugar sin pieza fija más cercano al punto, o NONE si todos quedan lejos. Dentro de varios a la
-## vez, el de centro más cercano.
+## vez, el de centro más cercano. Si el lugar no importa, vale toda la ilustración y se prefieren los
+## lugares libres.
 func _nearest_slot(point: Vector2) -> int:
 	var base_rect := get_shown_base_rect()
+	var accepts_anywhere := _data.any_place and base_rect.has_point(point)
+	var only_free := _data.any_place and not _slots.is_full()
 	var nearest := NONE
 	var nearest_distance := Vector2.INF
 	for slot_index in _slots.get_slot_count():
-		if _slots.is_locked(slot_index):
+		if _slots.is_locked(slot_index) or (only_free and _slots.tile_at(slot_index) != NONE):
 			continue
 		var area := ImageFitting.to_shown(_data.slot_areas[slot_index], base_rect)
 		var distance := Vector2(point.distance_to(point.clamp(area.position, area.end)), point.distance_to(area.get_center()))
-		if distance.x <= SNAP_DISTANCE and distance < nearest_distance:
+		if (accepts_anywhere or distance.x <= SNAP_DISTANCE) and distance < nearest_distance:
 			nearest = slot_index
 			nearest_distance = distance
 	return nearest
@@ -279,12 +287,8 @@ func _stop_dragging() -> void:
 
 
 func _shown_piece_size(piece_index: int) -> Vector2:
-	var area := _data.slot_areas[0]
-	for slot_index in _data.get_slot_count():
-		if _data.fits(piece_index, slot_index):
-			area = _data.slot_areas[slot_index]
-			break
-	return ImageFitting.to_shown(area, get_shown_base_rect()).size
+	var own_slot := maxi(_data.slot_kinds.find(_data.piece_kinds[piece_index]), 0)
+	return ImageFitting.to_shown(_data.slot_areas[own_slot], get_shown_base_rect()).size
 
 
 func _free_piece_for(slot_index: int) -> int:
@@ -395,7 +399,9 @@ func _layout() -> void:
 	_base_image.position = base_rect.position
 	_base_image.size = base_rect.size
 	var areas: Array[Rect2] = []
-	for area in _data.slot_areas:
+	for slot_index in _data.get_slot_count():
+		var piece := _slots.tile_at(slot_index)
+		var area := _data.slot_areas[slot_index] if piece == NONE else _data.get_piece_area(piece, slot_index)
 		areas.append(ImageFitting.to_shown(area, base_rect))
 	for slot in _slot_buttons:
 		var piece_rect := areas[slot.slot_index]

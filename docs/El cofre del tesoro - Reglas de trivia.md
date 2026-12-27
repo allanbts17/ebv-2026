@@ -25,9 +25,9 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Normal, 10–14 años) 
 - **Tiempo agotado:** se repite el desafío desde el primer reto, con un 25 % más de tiempo cada vez. Un desafío ya completado no se pierde.
 - **Puntos por reto:** 100 sin errores, 70 con un error, 50 con dos o más y 30 con «Ver ayuda». Sin errores ni ayuda se suma un premio por rapidez de hasta 50.
 - **Sin trucos:** «Reiniciar» no borra los errores, y salir del desafío conserva el tiempo y los errores.
-- **Estrellas por desafío:** 1 al completarlo, 2 desde 210 puntos y 3 desde 300.
-- **Mejor puntaje:** se guarda el mejor de cada desafío, separado por modo. Repetir solo puede mejorarlo.
-- **Rangos:** Ayudante de campo (0), Explorador (1500), Descubridor (3000), Arqueólogo (4500) y Gran Arqueólogo (6500). El máximo es 11 250, o 7500 sin tiempo.
+- **Estrellas por desafío:** dependen de los errores sumados de sus tres retos, no de los puntos ni de la rapidez. 3 con un error como máximo y sin «Ver ayuda»; 2 con hasta tres errores y «Ver ayuda» en un solo reto como máximo; 1 al completarlo de cualquier otra forma.
+- **Mejor resultado:** se guardan los mejores puntos y las mejores estrellas de cada desafío, separados por modo. Repetir solo puede mejorarlos.
+- **Rangos:** Ayudante de campo (0), Explorador (1500), Descubridor (3000), Arqueólogo (4500) y Gran Arqueólogo (6500 y las 75 estrellas: si falta una, se queda en Arqueólogo). El máximo es 11 250, o 7500 sin tiempo.
 - **«Jugar sin tiempo»:** en «Opciones». Quita el reloj y el premio por rapidez.
 - **No bloquea nada:** las zonas, los sellos y la Carta Sellada no dependen del puntaje.
 
@@ -48,7 +48,7 @@ Las zonas usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por zona, 
 
 #### 2. Arma la escena
 - **Cómo se juega:** Arrastra cada pieza hasta la ilustración. Al soltarla, va al espacio más cercano; si queda lejos de todos, regresa a la bandeja. Los espacios no se señalan con contornos ni números. Puede volver a moverla o quitarla antes de pulsar «Listo». Se usa como **reto final (Desafío 5, Reto 3)** de cada zona.
-- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. Puede incluir una pieza distractora.
+- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. Puede incluir una pieza distractora. Cuando el lugar no importa (`any_place`: `N4-P5-E3` y `N5-P5-E3`), basta con poner las piezas que pertenecen: se sueltan en cualquier parte de la ilustración y van al espacio libre más cercano.
 
 #### 3. Escoge la mejor opción
 - **Cómo se juega:** Elige una de dos o tres tarjetas, con texto breve o dibujos. También cubre variantes ágiles como *Semáforo de decisiones* y *Verdadero o Falso*.
@@ -163,4 +163,4 @@ Mapa ilustrado en 2D y en vertical, visto desde arriba como una hoja de cuaderno
 - **Estados de los desafíos:** Bloqueado (candado), Disponible (contorno destacado), En curso (indicador de avance) y Completado (marca de verificación, repetible).
 - **Recompensa por zona:** Completar los 5 desafíos de una zona entrega su **Sello de Valor** (*Reverencia, Perdón, Amor y Respeto, Servicio, Confianza*), que se guarda en el cuaderno de campo.
 - **Desbloqueo de la Carta Sellada:** Al reunir los 5 Sellos de Valor, desde el cuaderno o al terminar **El Santuario** se abre la **Carta Sellada**. En lugar de abrir un cofre físico, la carta presenta 5 frases sobre el carácter de Jesús con espacios sellados. El niño coloca cada Sello de Valor en su frase correspondiente (con contornos guía de los símbolos en Fácil; solo por lectura en Normal).
-- **Revelación del mensaje final:** Al encajar el quinto sello, la carta se despliega y revela el mensaje final —«Una promesa de amor para ti»—, mostrando que el mayor tesoro es Jesús mismo, su amor por el niño y el hogar eterno que le prepara en el cielo. Una vez desbloqueada, la carta puede volver a leerse o escucharse desde el cuaderno y el mapa.
+- **Revelación del mensaje final:** Al encajar el quinto sello, la carta se despliega y revela el mensaje final —«Una promesa de amor para ti»—, leído en voz alta esa primera vez, y muestra que el mayor tesoro es Jesús mismo, su amor por el niño y el hogar eterno que le prepara en el cielo. Una vez desbloqueada, la carta puede volver a leerse o escucharse desde el cuaderno y el mapa.

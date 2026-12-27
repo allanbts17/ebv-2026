@@ -9,12 +9,12 @@ extends Control
 ## PointSession confirma cada reto; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
 ## del desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
-## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
+## encima de su pantalla (`_play_dialogue`) y se repiten desde «Diálogos», en la portada. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
 	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
 	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS, SCORE,
-	LABS, LAB, SETUP,
+	LABS, LAB, SETUP, DIALOGUES,
 }
 
 ## Las pantallas se cargan la primera vez que se abren (`_instantiate`): el juego arranca solo con la portada.
@@ -32,6 +32,7 @@ const MESSAGE_SCENE := "res://scenes/letter/letter_message_screen.tscn"
 const SUMMARY_SCENE := "res://scenes/letter/expedition_summary_screen.tscn"
 const HELP_SCENE := "res://scenes/auxiliary/help_screen.tscn"
 const OPTIONS_SCENE := "res://scenes/auxiliary/options_screen.tscn"
+const DIALOGUES_SCENE := "res://scenes/auxiliary/dialogues_screen.tscn"
 const SCORE_SCENE := "res://scenes/score/score_screen.tscn"
 const LABS_SCENE := "res://scenes/debug/labs_screen.tscn"
 const DEBUG_SKIP_SCENE := "res://scenes/debug/skip_button.tscn"
@@ -116,6 +117,8 @@ func show_title() -> void:
 	title.play_requested.connect(show_map)
 	title.help_requested.connect(show_help)
 	title.options_requested.connect(show_options)
+	title.dialogues_requested.connect(show_dialogues)
+	title.set_dialogues_available(_expedition_valid and expedition.dialogues != null)
 	title.audio_settings_requested.connect(_open_audio_modal)
 
 
@@ -139,9 +142,21 @@ func show_help() -> void:
 		_show_content_error()
 		return
 	var screen := _open_reward(HELP_SCENE, Screen.HELP) as HelpScreen
-	screen.show_steps(expedition.map_background)
+	screen.show_steps(expedition.map_background, expedition.dialogues != null)
 	screen.back_requested.connect(show_title)
 	screen.primary_pressed.connect(show_map)
+
+
+## «Diálogos» desde la portada: repetir las escenas de Sofía y Mateo.
+func show_dialogues() -> void:
+	if not _expedition_valid or expedition.dialogues == null:
+		return
+	var screen := _open_reward(DIALOGUES_SCENE, Screen.DIALOGUES) as DialoguesScreen
+	screen.show_dialogues(expedition, _profile.get_unlocked_dialogues(expedition), _profile.settings.voice_enabled)
+	screen.dialogue_selected.connect(_replay_dialogue)
+	screen.locked_selected.connect(_explain_locked_dialogue)
+	screen.back_requested.connect(show_title)
+	screen.primary_pressed.connect(show_title)
 
 
 ## «Opciones» desde la portada: dificultad y audio.
@@ -506,6 +521,10 @@ func _on_point_completed() -> void:
 func _play_dialogue(id: StringName) -> void:
 	if expedition.dialogues == null or _profile.progress.has_seen_dialogue(id):
 		return
+	_open_dialogue(id)
+
+
+func _open_dialogue(id: StringName) -> void:
 	var sequence := expedition.dialogues.get_sequence(id)
 	if sequence == null:
 		return
@@ -514,9 +533,30 @@ func _play_dialogue(id: StringName) -> void:
 	_dialogue.play(sequence)
 
 
-## Terminada o saltada, no vuelve a salir.
+func _replay_dialogue(id: StringName) -> void:
+	if not _dialogue.is_open():
+		_open_dialogue(id)
+
+
+func _explain_locked_dialogue(id: StringName) -> void:
+	var text := "Empieza la expedición para conocer a Sofía y Mateo."
+	if id == DialogueCatalog.FINALE:
+		text = "Abre la Carta Sellada y termina la expedición para escucharlo."
+	for level in expedition.levels:
+		if id == DialogueCatalog.level_start_id(level):
+			text = "Llega a %s para escucharlo." % level.title
+		elif id == DialogueCatalog.level_end_id(level):
+			text = "Gana el sello de %s para escucharlo." % level.title
+	AudioManager.play_sfx(&"ui_locked")
+	_dialog.open("Diálogo por descubrir", text, "Entendido", PADLOCK_IMAGE)
+
+
+## Terminada o saltada, no vuelve a salir. Repetirla desde «Diálogos» no cambia el avance: pudo verse
+## solo en el otro modo.
 func _on_dialogue_finished(sequence_id: StringName, _was_skipped: bool) -> void:
 	_tap_shield.block_for()
+	if _screen_kind == Screen.DIALOGUES:
+		return
 	_profile.mark_dialogue_seen(sequence_id)
 
 
@@ -557,6 +597,8 @@ func _on_modal_voice_toggled() -> void:
 	_profile.toggle_voice()
 	_audio_modal.sync(_profile.settings)
 	_refresh_screen_sound()
+	if _screen is DialoguesScreen:
+		(_screen as DialoguesScreen).set_voice_enabled(_profile.settings.voice_enabled)
 	if _screen is PointSession:
 		var session := _screen as PointSession
 		if session.get_round() != null:
@@ -700,11 +742,14 @@ func _retry_letter_save() -> void:
 		_reveal_letter_message()
 
 
+## La primera vez que se abre la carta, el mensaje se lee solo. Sin lectura en voz alta o sin voz
+## disponible no avisa nada: el aviso queda para «Escuchar mensaje».
 func _reveal_letter_message() -> void:
 	if _screen_kind != Screen.SEALED_LETTER or not _profile.progress.is_letter_opened():
 		return
 	show_letter_message()
 	(_screen as LetterMessageScreen).play_unfold()
+	_speak_letter_message()
 
 
 ## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
@@ -713,10 +758,14 @@ func _read_message_aloud() -> void:
 		_dialog.open("Escuchar mensaje", "La lectura en voz alta está desactivada. Puedes activarla en «Opciones», desde el inicio.",
 				"Entendido", SCROLL_IMAGE)
 		return
-	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id)):
+	if not _speak_letter_message():
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
+
+
+func _speak_letter_message() -> bool:
+	var letter := expedition.letter
+	return PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id))
 
 
 ## «Sello de la zona» y «¡Ver sello!» de la vista de la zona: sin completar la zona explica qué

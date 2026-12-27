@@ -5,6 +5,7 @@ extends Control
 
 signal play_requested
 signal help_requested
+signal dialogues_requested
 signal options_requested
 signal audio_settings_requested
 
@@ -16,10 +17,12 @@ const COLUMN_WIDTH := 720.0
 @onready var _scenery: TextureRect = %Scenery
 @onready var _haze: TextureRect = %Haze
 @onready var _dust: CPUParticles2D = %Dust
+@onready var _logo: TitleLogo = %Logo
 @onready var _sound_button: Button = %SoundButton
 @onready var _play_button: Button = %PlayButton
 @onready var _help_button: Button = %HelpButton
 @onready var _options_button: Button = %OptionsButton
+@onready var _dialogues_button: Button = %DialoguesButton
 
 
 func _ready() -> void:
@@ -27,13 +30,17 @@ func _ready() -> void:
 	_help_button.pressed.connect(help_requested.emit)
 	_sound_button.pressed.connect(audio_settings_requested.emit)
 	_options_button.pressed.connect(options_requested.emit)
+	_dialogues_button.pressed.connect(dialogues_requested.emit)
+	_dialogues_button.accessibility_name = _dialogues_button.tooltip_text
+	_logo.explorer_greeted.connect(dialogues_requested.emit)
 	resized.connect(_layout_scenery)
 	get_viewport().size_changed.connect(_layout_scenery)
 	_layout_scenery()
-	var buttons: Array[Button] = [_play_button, _help_button, _options_button]
+	var buttons: Array[Button] = [_play_button, _help_button, _options_button, _dialogues_button]
 	for button in buttons:
 		JuiceFx.attach_button_feel(button)
 	JuiceFx.stagger_in(buttons, 0.08, 0.1)
+	JuiceFx.attach_button_feel(_sound_button)
 	JuiceFx.add_sheen(_play_button)
 	_dust.texture = JuiceFx.get_texture(JuiceFx.Shape.CIRCLE)
 	_dust.emitting = not JuiceFx.reduce_motion
@@ -42,6 +49,12 @@ func _ready() -> void:
 
 func set_sound_enabled(is_enabled: bool) -> void:
 	ScreenSound.show_on_button(_sound_button, is_enabled)
+
+
+## Sin escenas de Sofía y Mateo no hay nada que repetir.
+func set_dialogues_available(is_available: bool) -> void:
+	_dialogues_button.visible = is_available
+	_logo.set_explorers_touchable(is_available)
 
 
 ## En ventanas anchas `PaperBackdrop` pinta el paisaje completo detrás de la portada, sin la unión
