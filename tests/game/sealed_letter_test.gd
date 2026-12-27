@@ -200,6 +200,8 @@ func _walk_open_letter() -> void:
 	await _screenshot("carta_10_completa")
 	await _wait_letter_opening()
 	_check(_game.get_screen_kind() == GameFlow.Screen.LETTER_MESSAGE, "la carta se despliega y muestra el mensaje")
+	_check(AudioManager.is_trivia_voice_playing() and not _dialog().is_open(), "el mensaje se escucha solo al abrir la carta por primera vez")
+	PromptNarrator.stop()
 
 
 func _walk_message_and_summary() -> void:
@@ -233,7 +235,11 @@ func _walk_message_and_summary() -> void:
 	_check(_map().get_letter_button().get_detail() == "Abierta", "el mapa recuerda la carta abierta tras cerrar el juego")
 	await _click(_map().get_letter_button())
 	_check(_game.get_screen_kind() == GameFlow.Screen.LETTER_MESSAGE, "la carta abierta muestra su mensaje sin repetir los sellos")
+	_check(not AudioManager.is_trivia_voice_playing(), "al volver a abrirla ya no se lee sola")
+	await _click(_message().get_listen_button())
+	_check(AudioManager.is_trivia_voice_playing(), "«Escuchar mensaje» la vuelve a leer")
 	await _click(_message().get_primary_button())
+	_check(not AudioManager.is_trivia_voice_playing(), "al salir del mensaje la lectura se calla")
 	await _click((_game.get_screen() as ExpeditionSummaryScreen).get_primary_button())
 	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver al inicio» lleva a la portada")
 

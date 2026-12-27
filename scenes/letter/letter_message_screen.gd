@@ -1,7 +1,7 @@
 class_name LetterMessageScreen
 extends RewardScreen
 ## «¡Carta abierta!»: la Carta Sellada desplegada con los cinco sellos y el mensaje final, que se
-## puede escuchar (`listen_requested`). Se abre al colocar el último sello y después desde el
+## lee solo la primera vez (`GameFlow`) y se puede volver a escuchar (`listen_requested`). Se abre al colocar el último sello y después desde el
 ## cuaderno o el mapa. Pie: «Mi cuaderno» y «¡Terminar!».
 
 signal listen_requested

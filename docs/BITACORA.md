@@ -158,3 +158,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Pidió mejorarlo lo más posible, aunque los cambios fueran arriesgados, en una rama aparte (`perf/carga-rapida`).
 - **Criterios.** Imágenes, música y voces se recomprimieron; los originales de `assets/branding/` no cambian. Al arrancar se comprueba que los retos existan y cada desafío se valida a fondo al abrirlo. Se descartó compilar un Godot sin 3D: ahorra cerca de 1 MB y exige mucho mantenimiento.
 - **Verificación.** 40 suites (`responsive_test` se ajustó: en vertical el paisaje lateral queda tapado y ya no se carga). PWA exportada y recorrida en Chrome hasta el primer reto, y abierta sin conexión. Recorrido completo en GitHub, ahora automático en las ramas `journey/…`: 1421 comprobaciones en cada modo. Allan aprobó el audio recomprimido y probó la versión en su celular: cargó muy rápido.
+
+## 2026-12-27 · Piezas sin lugar fijo y carta que se lee sola
+
+- **Resultado.** En «Arma la escena», la opción `any_place` acepta cada pieza correcta en cualquier lugar y toda la ilustración recibe piezas; la usan `N4-P5-E3` (vara) y `N5-P5-E3` (interior del Arca). El mensaje de la Carta Sellada se lee solo la primera vez que se abre; después, con «Escuchar mensaje».
+- **Decisiones de Allan.** En esos dos retos solo importa qué piezas se ponen. La lectura automática ocurre únicamente la primera vez.
+- **Criterios.** Los distractores siguen siendo un error. Las zonas 1, 2 y 3 conservan lugares fijos: el Arca y el Propiciatorio tienen una forma concreta, y la consigna de las Tablas pide ponerlas en orden. Con la lectura desactivada, la carta se abre en silencio.
+- **Verificación.** Pruebas de «Arma la escena», contenido de las zonas 4 y 5, carta, diálogos, laboratorio y recorrido del juego, sin sonido, con capturas revisadas. Sin probar en web ni celular.

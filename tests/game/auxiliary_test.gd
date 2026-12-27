@@ -101,6 +101,7 @@ func _walk_options() -> void:
 	options = _game.get_screen() as OptionsScreen
 	_check(not options.get_voice_switch().is_on, "el ajuste sigue tras cerrar el juego")
 	_game.show_letter_message()
+	_check(not AudioManager.is_trivia_voice_playing() and not _dialog().is_open(), "sin lectura, la carta se abre en silencio y sin avisos")
 	await _click((_game.get_screen() as LetterMessageScreen).get_listen_button())
 	_check(_dialog().is_open() and _dialog().get_text().contains("desactivada"), "la carta explica que la lectura está desactivada")
 	await _close_dialog()

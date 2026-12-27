@@ -700,11 +700,14 @@ func _retry_letter_save() -> void:
 		_reveal_letter_message()
 
 
+## La primera vez que se abre la carta, el mensaje se lee solo. Sin lectura en voz alta o sin voz
+## disponible no avisa nada: el aviso queda para «Escuchar mensaje».
 func _reveal_letter_message() -> void:
 	if _screen_kind != Screen.SEALED_LETTER or not _profile.progress.is_letter_opened():
 		return
 	show_letter_message()
 	(_screen as LetterMessageScreen).play_unfold()
+	_speak_letter_message()
 
 
 ## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
@@ -713,10 +716,14 @@ func _read_message_aloud() -> void:
 		_dialog.open("Escuchar mensaje", "La lectura en voz alta está desactivada. Puedes activarla en «Opciones», desde el inicio.",
 				"Entendido", SCROLL_IMAGE)
 		return
-	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id)):
+	if not _speak_letter_message():
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
+
+
+func _speak_letter_message() -> bool:
+	var letter := expedition.letter
+	return PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id))
 
 
 ## «Sello de la zona» y «¡Ver sello!» de la vista de la zona: sin completar la zona explica qué
