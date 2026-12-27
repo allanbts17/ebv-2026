@@ -19,7 +19,10 @@ extends Resource
 @export var senior_points: Array[PointData] = []
 
 @export_group("Escenario")
-## Ilustración ampliada de la zona. Se muestra completa, sin deformarla.
+## Archivo de la ilustración ampliada de la zona, que se carga al mostrarla (`get_background`). Se ve
+## completa, sin deformarla.
+@export_file("*.webp", "*.png") var background_path: String = ""
+## Ilustración incluida directamente (pruebas), si no hay `background_path`.
 @export var background: Texture2D
 ## Centro del medallón de cada desafío, en fracciones de la ilustración visible (de 0 a 1), en el
 ## orden de `points`.
@@ -62,7 +65,11 @@ func has_seal() -> bool:
 
 
 func has_scenery() -> bool:
-	return background != null
+	return background != null if background_path.is_empty() else ResourceLoader.exists(background_path)
+
+
+func get_background() -> Texture2D:
+	return background if background_path.is_empty() else load(background_path) as Texture2D
 
 
 func is_valid() -> bool:

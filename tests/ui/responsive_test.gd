@@ -36,7 +36,7 @@ func _check_title(tag: String) -> void:
 	var title := _game.get_screen() as TitleScreen
 	var is_wide := _window().size.x > title.size.x + 1.0
 	var landscape := _game.find_child("MapLandscape", true, false) as ColorRect
-	_check((title.get_node("%Scenery") as Control).visible != is_wide and landscape.visible,
+	_check((title.get_node("%Scenery") as Control).visible != is_wide and landscape.visible == is_wide,
 			"%s: la portada muestra un solo paisaje" % tag)
 	_check((_game.get_node("%Column") as Panel).get_theme_stylebox(&"panel") is StyleBoxEmpty,
 			"%s: la columna no tapa el paisaje de la portada" % tag)

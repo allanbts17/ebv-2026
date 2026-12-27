@@ -17,23 +17,24 @@ enum Screen {
 	LABS, LAB, SETUP,
 }
 
-const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
-const MAP_SCENE: PackedScene = preload("res://scenes/map/world_map.tscn")
-const LEVEL_SCENE: PackedScene = preload("res://scenes/level/level_view.tscn")
-const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tscn")
-const POINT_DONE_SCENE: PackedScene = preload("res://scenes/rewards/point_complete_screen.tscn")
-const LEVEL_DONE_SCENE: PackedScene = preload("res://scenes/rewards/level_complete_screen.tscn")
-const LEVEL_UNLOCKED_SCENE: PackedScene = preload("res://scenes/rewards/level_unlocked_screen.tscn")
-const NOTEBOOK_SCENE: PackedScene = preload("res://scenes/rewards/notebook_screen.tscn")
-const SEALS_READY_SCENE: PackedScene = preload("res://scenes/rewards/seals_ready_screen.tscn")
-const LETTER_SCENE: PackedScene = preload("res://scenes/letter/sealed_letter_screen.tscn")
-const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_screen.tscn")
-const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
-const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
-const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
-const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
-const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
-const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
+## Las pantallas se cargan la primera vez que se abren (`_instantiate`): el juego arranca solo con la portada.
+const TITLE_SCENE := "res://scenes/title/title_screen.tscn"
+const MAP_SCENE := "res://scenes/map/world_map.tscn"
+const LEVEL_SCENE := "res://scenes/level/level_view.tscn"
+const SESSION_SCENE := "res://scenes/point/point_session.tscn"
+const POINT_DONE_SCENE := "res://scenes/rewards/point_complete_screen.tscn"
+const LEVEL_DONE_SCENE := "res://scenes/rewards/level_complete_screen.tscn"
+const LEVEL_UNLOCKED_SCENE := "res://scenes/rewards/level_unlocked_screen.tscn"
+const NOTEBOOK_SCENE := "res://scenes/rewards/notebook_screen.tscn"
+const SEALS_READY_SCENE := "res://scenes/rewards/seals_ready_screen.tscn"
+const LETTER_SCENE := "res://scenes/letter/sealed_letter_screen.tscn"
+const MESSAGE_SCENE := "res://scenes/letter/letter_message_screen.tscn"
+const SUMMARY_SCENE := "res://scenes/letter/expedition_summary_screen.tscn"
+const HELP_SCENE := "res://scenes/auxiliary/help_screen.tscn"
+const OPTIONS_SCENE := "res://scenes/auxiliary/options_screen.tscn"
+const SCORE_SCENE := "res://scenes/score/score_screen.tscn"
+const LABS_SCENE := "res://scenes/debug/labs_screen.tscn"
+const DEBUG_SKIP_SCENE := "res://scenes/debug/skip_button.tscn"
 ## Música de cada pantalla; las que no aparecen conservan la que suena.
 ## Las zonas (`LEVEL` y `POINT`) pueden definir su propia música en `LevelData.music_id`.
 const MUSIC: Dictionary[Screen, StringName] = {
@@ -54,6 +55,7 @@ const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 @export var settings_path: String = GameSettings.GAME_PATH
 
 var _expedition_valid: bool = false
+var _scenes: Dictionary[String, PackedScene] = {}
 var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
@@ -65,6 +67,8 @@ var _seen_open_levels: int = -1
 var _seen_next_points: Dictionary[int, int] = {}
 var _level_index: int = -1
 var _point_index: int = -1
+## El último desafío abierto, cuyos retos siguen en memoria.
+var _loaded_point: PointData
 
 @onready var _screen_host: Control = %ScreenHost
 @onready var _column: Panel = %Column
@@ -106,7 +110,7 @@ func _show_content_error() -> void:
 
 
 func show_title() -> void:
-	var title := TITLE_SCENE.instantiate() as TitleScreen
+	var title := _instantiate(TITLE_SCENE) as TitleScreen
 	_replace_screen(title, Screen.TITLE)
 	title.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	title.play_requested.connect(show_map)
@@ -174,7 +178,7 @@ func show_map() -> void:
 	if not _expedition_valid:
 		_show_content_error()
 		return
-	var map := MAP_SCENE.instantiate() as WorldMap
+	var map := _instantiate(MAP_SCENE) as WorldMap
 	_replace_screen(map, Screen.MAP)
 	map.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	map.show_expedition(expedition, _profile.progress)
@@ -194,7 +198,7 @@ func show_level(level_index: int) -> void:
 		_show_content_error()
 		return
 	_level_index = level_index
-	var view := LEVEL_SCENE.instantiate() as LevelView
+	var view := _instantiate(LEVEL_SCENE) as LevelView
 	_replace_screen(view, Screen.LEVEL)
 	view.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	view.show_level(_current_level(), _profile.progress)
@@ -213,8 +217,16 @@ func open_point(point_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
 		return
+	var point := _current_level().get_point_for(point_index, _profile.progress.difficulty)
+	if _loaded_point != null and _loaded_point != point:
+		_loaded_point.release()
+	_loaded_point = point
+	if not point.prepare():
+		push_warning("El desafío %d de la zona «%s» no es válido." % [point_index + 1, _current_level().title])
+		_show_content_error()
+		return
 	_point_index = point_index
-	var session := SESSION_SCENE.instantiate() as PointSession
+	var session := _instantiate(SESSION_SCENE) as PointSession
 	_replace_screen(session, Screen.POINT)
 	session.timer_enabled = _profile.settings.timer_enabled
 	session.enable_audio_action(_profile.settings.is_any_audio_enabled())
@@ -224,7 +236,7 @@ func open_point(point_index: int) -> void:
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _profile.progress, _profile.store)
 	if ExpeditionProgress.unlock_all:
-		session.add_child(DEBUG_SKIP_SCENE.instantiate())
+		session.add_child(_instantiate(DEBUG_SKIP_SCENE))
 
 
 ## «¡Desafío completado!» tras el último reto del desafío abierto, también al repetirlo.
@@ -377,8 +389,15 @@ func _current_level() -> LevelData:
 	return expedition.get_level(_level_index)
 
 
-func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
-	var screen := scene.instantiate() as RewardScreen
+## Una pantalla nueva. Su escena queda en memoria para la próxima vez.
+func _instantiate(path: String) -> Node:
+	if not _scenes.has(path):
+		_scenes[path] = load(path) as PackedScene
+	return _scenes[path].instantiate()
+
+
+func _open_reward(path: String, kind: Screen) -> RewardScreen:
+	var screen := _instantiate(path) as RewardScreen
 	_replace_screen(screen, kind)
 	screen.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	screen.audio_settings_requested.connect(_open_audio_modal)

@@ -3,7 +3,8 @@ extends RewardScreen
 ## «¡Expedición completada!» (recompensas.html, resumen final): el logo, las zonas y los sellos
 ## reunidos, el puntaje con su rango y el tema que se aprendió en cada zona. Pie: «Mi cuaderno» y «Volver al inicio».
 
-const LOGO_IMAGE: Texture2D = preload("res://assets/branding/logo-exploradores.webp")
+## Se carga al abrir la pantalla: con `preload` retrasaría el arranque del juego.
+const LOGO_PATH := "res://assets/branding/logo-exploradores.webp"
 const CHECK_ICON: Texture2D = preload("res://assets/ui/icons/check.svg")
 const STAT_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const LABEL_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
@@ -22,7 +23,7 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	_content.add_theme_constant_override(&"separation", 16)
 	var logo := TextureRect.new()
 	logo.name = "Logo"
-	logo.texture = LOGO_IMAGE
+	logo.texture = load(LOGO_PATH) as Texture2D
 	logo.custom_minimum_size = LOGO_SIZE
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

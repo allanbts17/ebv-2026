@@ -40,7 +40,7 @@ func _run() -> void:
 			await _frames()
 			var view := _game.get_screen() as LevelView
 			var level := _game.expedition.get_level(index)
-			_check_board(view.get_board(), level.background, viewport)
+			_check_board(view.get_board(), level.get_background(), viewport)
 			var aligned := true
 			for i in level.get_point_count():
 				aligned = aligned and view.get_marker(i).get_global_rect().get_center().distance_to(

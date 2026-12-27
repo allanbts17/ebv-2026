@@ -36,6 +36,8 @@ foreach ($name in $names) {
 	if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$folder/index.pck") -or -not (Test-Path "$folder/index.wasm")) {
 		throw "Falló la exportación «$name»."
 	}
+	# Godot vuelve a guardar el logo de carga con más del doble de peso; se deja el archivo ya reducido.
+	Copy-Item (Join-Path $root 'assets/branding/pantalla-carga-web.png') (Join-Path $folder 'index.png') -Force
 	$size = (Get-ChildItem $folder -File | Measure-Object Length -Sum).Sum / 1MB
 	Write-Host ("{0}: {1} ({2:N1} MB)" -f $name, $folder, $size) -ForegroundColor Green
 }

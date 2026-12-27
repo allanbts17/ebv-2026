@@ -42,7 +42,7 @@ func _check_rules() -> void:
 	for level in REAL_EXPEDITION.levels:
 		for point_index in level.get_point_count():
 			for difficulty in Difficulty.ALL:
-				for exercise in level.get_point_for(point_index, difficulty).exercises:
+				for exercise in level.get_point_for(point_index, difficulty).get_exercises():
 					complete = complete and _rules.format_seconds.has((exercise.get_script() as Script).resource_path.get_file())
 					generous = generous and _rules.get_exercise_seconds(exercise, Difficulty.JUNIOR) \
 							> _rules.get_exercise_seconds(exercise, Difficulty.SENIOR)

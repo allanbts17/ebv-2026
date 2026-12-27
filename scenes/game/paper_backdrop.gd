@@ -5,7 +5,9 @@ const SAND := Color(0.976, 0.898, 0.745, 1)
 const MAP_PAPER := Color("fff1d7")
 const TITLE_PAPER := Color("fae5b6")
 const EXTENSION_SHADER = preload("res://scenes/ui/map_extension.gdshader")
-const TITLE_EXTENSION = preload("res://assets/mapa/panoramas/mapa-general.webp")
+## Solo se carga si la ventana es más ancha que la portada.
+const TITLE_EXTENSION_PATH := "res://assets/mapa/panoramas/mapa-general.webp"
+var _title_extension: Texture2D
 var _landscape: ColorRect
 var _landscape_material: ShaderMaterial
 var _haze: TextureRect
@@ -84,7 +86,6 @@ func _update_landscape() -> void:
 	elif _screen is TitleScreen:
 		var scenery := _screen.get_node("%Scenery") as TextureRect
 		art = scenery.texture
-		extension = TITLE_EXTENSION
 		shown = scenery.get_global_rect()
 		bounds = _screen.get_global_rect()
 		_haze.texture = (_screen.get_node("Haze") as TextureRect).texture
@@ -92,6 +93,9 @@ func _update_landscape() -> void:
 		_haze.size = size
 		covers_core = size.x > bounds.size.x + 1.0
 		_haze.visible = covers_core
+		if covers_core and _title_extension == null:
+			_title_extension = load(TITLE_EXTENSION_PATH) as Texture2D
+		extension = _title_extension if covers_core else null
 		(_screen as TitleScreen).set_external_landscape(covers_core)
 	else:
 		_landscape.hide()

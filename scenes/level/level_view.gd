@@ -40,7 +40,7 @@ func _ready() -> void:
 func show_level(level: LevelData, progress: ExpeditionProgress) -> void:
 	if _level != level:
 		_level = level
-		_board.texture = level.background
+		_board.texture = level.get_background()
 		_rebuild_markers()
 		_rebuild_ambience()
 	var point_count := level.get_point_count()

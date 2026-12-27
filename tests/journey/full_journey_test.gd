@@ -514,7 +514,7 @@ func _check_everything_played() -> void:
 		for point_index in level.get_point_count():
 			points_done = points_done and saved.is_point_completed(level, point_index) and saved.get_point_stars(level, point_index) > 0
 			total += saved.get_point_score(level, point_index)
-			for exercise in level.get_point_for(point_index, difficulty).exercises:
+			for exercise in level.get_point_for(point_index, difficulty).get_exercises():
 				expected[exercise.resource_path] = true
 	var missing := expected.keys().filter(func(path: String) -> bool: return not _solved.has(path))
 	_check(expected.size() == EXERCISE_COUNT and _solved.size() == EXERCISE_COUNT and missing.is_empty(),

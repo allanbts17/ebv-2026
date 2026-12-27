@@ -151,3 +151,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Pidió una prueba por modo que juegue todos los retos y toque todos los botones. Solo se ejecuta cuando él pide expresamente el recorrido completo (`--journey`); no forma parte de la batería.
 - **Criterios.** `score_test` fallaba en equipos sin voz del sistema porque esperaba el reloj sin tocar el reto; ahora da ese primer toque.
 - **Verificación.** Los dos recorridos pasan (1421 comprobaciones, 75 retos y 290 botones cada uno). Batería completa: 41 de 42 suites; la restante, `score_test`, pasa tras corregirla (84). Sin ventana: no se revisaron capturas. Sin probar en web ni celular.
+
+## 2026-12-27 · Descarga y arranque más rápidos
+
+- **Resultado.** Un dispositivo nuevo descarga unos 28 MB en lugar de 55. En una simulación de celular lento, abrir el juego ya descargado baja de unos 12 a unos 6,6 s. Al arrancar solo se carga la portada: los retos, los mapas de zona y las pantallas se cargan al abrirlos. La pantalla de carga muestra el porcentaje y después «Abriendo el mapa…». Los laboratorios y las imágenes sin uso ya no se exportan.
+- **Decisión de Allan.** Pidió mejorarlo lo más posible, aunque los cambios fueran arriesgados, en una rama aparte (`perf/carga-rapida`).
+- **Criterios.** Imágenes, música y voces se recomprimieron; los originales de `assets/branding/` no cambian. Al arrancar se comprueba que los retos existan y cada desafío se valida a fondo al abrirlo. Se descartó compilar un Godot sin 3D: ahorra cerca de 1 MB y exige mucho mantenimiento.
+- **Verificación.** 40 suites (`responsive_test` se ajustó: en vertical el paisaje lateral queda tapado y ya no se carga). PWA exportada y recorrida en Chrome hasta el primer reto, y abierta sin conexión. Sin probar en celular real ni escuchar el audio recomprimido.

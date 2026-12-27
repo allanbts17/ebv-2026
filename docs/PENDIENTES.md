@@ -32,7 +32,7 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Revisar en celular las zonas táctiles de mapas, linterna, diferencias y montaje, y el ritmo y la fluidez de las animaciones y del agua.
 - [ ] Opcional: viñetas para las 5 «Ordena la historia» (19 en total), hoy solo texto; borde del manantial y pozo de llegada (`PathEnds`); insignias de rango.
-- [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
+- [ ] Visto bueno de Allan a las imágenes, los cantos y las voces recomprimidos (mapas, logos y «Diferencias» sobre todo).
 
 ## 4. Adaptación a pantallas
 
@@ -70,7 +70,7 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, guardado, uso sin conexión y todos los formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
-- [ ] Excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA): `GameSettings.DEBUG_OPTION` ya está en `false` y no se puede entrar a los laboratorios.
+- [ ] Medir en un celular real cuánto tarda en abrir, la primera vez y las siguientes.
 
 ## Propuestas sin confirmar
 
