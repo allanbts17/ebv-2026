@@ -16,7 +16,7 @@ signal reset_requested
 const COMPASS_IMAGE: Texture2D = preload("res://assets/ui/rewards/compass.png")
 const HERO_SIZE := Vector2(150, 150)
 ## Más junto que en las demás pantallas, para que «Opciones» quepa sin desplazarse.
-const COMPACT_SEPARATION := 16
+const COMPACT_SEPARATION := 10
 
 var _difficulty_selector: DifficultySelector
 var _sound_switch: SettingSwitch
@@ -39,6 +39,7 @@ func _ready() -> void:
 func show_setup(settings: GameSettings) -> void:
 	_header.set_texts("¡TE DAMOS LA BIENVENIDA!", "Prepara tu aventura")
 	_header.set_left_action(null, "")
+	_content.add_theme_constant_override(&"separation", COMPACT_SEPARATION)
 	_add_difficulty_panel(settings, "Elige según tu edad.")
 	_add_sound_row(settings)
 	_add_voice_switch(settings)

@@ -45,7 +45,7 @@ func _init() -> void:
 	row.add_child(_glass)
 	_label = Label.new()
 	_label.add_theme_font_override(&"font", NUMBER_FONT)
-	_label.add_theme_font_size_override(&"font_size", 26)
+	_label.add_theme_font_size_override(&"font_size", 28)
 	# Ancho fijo: la cabecera no se mueve cuando el número pierde una cifra.
 	_label.custom_minimum_size.x = 66
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

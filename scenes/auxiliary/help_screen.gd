@@ -8,7 +8,7 @@ const LOGO_PATH := "res://assets/branding/logo-exploradores.webp"
 const POINT_IMAGE: Texture2D = preload("res://assets/ui/markers/medal-open-blank.svg")
 const BOOK_IMAGE: Texture2D = preload("res://assets/ui/rewards/book.png")
 const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
-const LOGO_SIZE := Vector2(300, 240)
+const LOGO_SIZE := Vector2(300, 180)
 
 
 func show_steps(map_image: Texture2D) -> void:

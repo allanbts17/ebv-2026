@@ -13,7 +13,7 @@ script = ExtResource("1_view")
 
 [node name="Stage" type="Control" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 420)
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_vertical = 3
 

@@ -49,7 +49,7 @@ func _init(look: Look = Look.PAPER) -> void:
 	_texts.add_theme_constant_override(&"separation", 2)
 	_row.add_child(_texts)
 	_title_label = _make_label(TITLE_FONT, 32)
-	_text_label = _make_label(TEXT_FONT, 25)
+	_text_label = _make_label(TEXT_FONT, 28)
 	_texts.add_child(_title_label)
 	_texts.add_child(_text_label)
 

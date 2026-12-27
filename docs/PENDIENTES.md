@@ -39,6 +39,7 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 
 - [ ] Revisión de Allan de la etapa 1 (capas a todo el ancho y portada sin marco).
+- [ ] Revisión de Allan de la letra y los botones más grandes, también en un celular real.
 - [ ] Celulares pequeños, normales y alargados, con muesca y barras del navegador. Decidir qué ocurre en horizontal.
 - [ ] Tableta en vertical y horizontal.
 - [ ] PC (1366×768, 1920×1080 y ultraancha): aprovechar el espacio lateral y evitar controles diminutos o estirados.
@@ -77,7 +78,7 @@ No implementarlas hasta que Allan las apruebe.
 
 - **Prueba con niños:** 2 o 3 de cada rango de edad, observando dónde se atascan, antes del pulido final.
 - **Varios niños por dispositivo:** perfiles con nombre o dibujo; hoy el avance se separa solo por modo.
-- **Accesibilidad:** texto más grande y estados que no dependan solo del color.
+- **Accesibilidad:** estados que no dependan solo del color.
 - **Créditos:** equipo, música, ilustraciones, tipografías y licencias.
 - **Aviso de versión nueva:** hoy hay que abrir la PWA dos veces con internet para actualizarla.
 - **Guía para maestros:** una página con instalación, uso sin conexión y solución de problemas.

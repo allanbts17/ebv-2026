@@ -4,7 +4,7 @@ extends RewardScreen
 ## estrellas de cada zona. Pie: «Mi cuaderno» y «Volver al mapa».
 
 const STAR_IMAGE: Texture2D = preload("res://assets/ui/rewards/star-pickup.png")
-const TEXT_SIZE := 25
+const TEXT_SIZE := 28
 
 var _rank_panel: RewardPanel
 var _level_texts: Array[String] = []

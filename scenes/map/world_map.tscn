@@ -59,7 +59,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_camp")
 [node name="CampLabel" type="Label" parent="MapRegion/Board/Camp"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_baloo")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 text = "Campamento"
 
 [node name="Footer" type="PanelContainer" parent="."]
@@ -68,7 +68,7 @@ theme_type_variation = &"FooterPanel"
 
 [node name="Actions" type="HBoxContainer" parent="Footer"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="NotebookButton" type="Button" parent="Footer/Actions"]
 unique_name_in_owner = true

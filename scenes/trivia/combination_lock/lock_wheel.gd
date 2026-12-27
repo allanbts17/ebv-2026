@@ -27,8 +27,8 @@ var neighbor_height: float = 0.0:
 		neighbor_height = value
 		_layout()
 
-var _up := Button.new()
-var _down := Button.new()
+var _up := IconTouchButton.new()
+var _down := IconTouchButton.new()
 var _window := Control.new()
 ## Desplazamiento animado, en opciones: 0 = quieta.
 var _slide: float = 0.0:

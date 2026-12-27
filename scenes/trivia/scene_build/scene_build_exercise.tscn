@@ -15,7 +15,7 @@ theme_type_variation = &"ScenePanel"
 
 [node name="Stage" type="Control" parent="SceneCard"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -36,24 +36,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TrayLabel" type="Label" parent="."]
-layout_mode = 2
-theme_type_variation = &"CaptionLabel"
-theme_override_font_sizes/font_size = 26
-text = "Piezas disponibles"
-horizontal_alignment = 1
-
 [node name="Tray" type="HFlowContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 9
 alignment = 1
 
 [node name="PlacedLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CaptionLabel"
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 28
 text = "0 de 0 piezas colocadas"
 horizontal_alignment = 1

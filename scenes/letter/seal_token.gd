@@ -1,6 +1,6 @@
 class_name SealToken
 extends Button
-## Un Sello de Valor en la bandeja de la Carta Sellada: su lacre y su nombre. Elegido lleva
+## Un Sello de Valor en la bandeja de la Carta Sellada: su lacre y, al lado, su nombre. Elegido lleva
 ## contorno azul; señalado por la ayuda, contorno punteado; colocado en la carta queda tenue y
 ## deja de tocarse.
 
@@ -9,8 +9,8 @@ const FILL := Color("fff7e5")
 const EDGE := Color("b79560")
 const ACTIVE_EDGE := Color("176c91")
 const SELECTED_FILL := Color("d9f3ff")
-const TOKEN_HEIGHT := 148.0
-const BADGE_SIZE := Vector2(78, 78)
+const TOKEN_HEIGHT := 96.0
+const BADGE_SIZE := Vector2(56, 56)
 const USED_ALPHA := 0.35
 const CORNER_RADIUS := 16
 
@@ -28,27 +28,29 @@ func _init() -> void:
 	focus_mode = Control.FOCUS_NONE
 	custom_minimum_size.y = TOKEN_HEIGHT
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var column := VBoxContainer.new()
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	column.add_theme_constant_override(&"separation", 0)
-	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(column)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override(&"separation", 4)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 6
+	row.offset_right = -6
+	add_child(row)
 	_badge = SealBadge.new()
 	_badge.custom_minimum_size = BADGE_SIZE
-	_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	column.add_child(_badge)
+	_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_badge)
 	_name_label = Label.new()
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_name_label.custom_minimum_size.y = 54
+	_name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_name_label.add_theme_font_override(&"font", NAME_FONT)
-	_name_label.add_theme_font_size_override(&"font_size", 22)
+	_name_label.add_theme_font_size_override(&"font_size", 28)
 	_name_label.add_theme_constant_override(&"line_spacing", -8)
 	_name_label.add_theme_color_override(&"font_color", UiPalette.INK)
-	column.add_child(_name_label)
+	row.add_child(_name_label)
 	_outline = Control.new()
 	_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

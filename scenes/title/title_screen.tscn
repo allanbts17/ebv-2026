@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="2_map"]
 [ext_resource type="PackedScene" path="res://scenes/title/title_logo.tscn" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
+[ext_resource type="Script" path="res://scenes/ui/icon_touch_button.gd" id="touch"]
 [ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="7_baloo"]
@@ -102,7 +103,7 @@ alignment = 2
 
 [node name="SoundButton" type="Button" parent="Margins/Layout/Top"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(84, 84)
 layout_mode = 2
 focus_mode = 2
 tooltip_text = "Ajustes de audio"
@@ -110,6 +111,7 @@ theme_type_variation = &"IconButton"
 icon = ExtResource("4_audio")
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("touch")
 
 [node name="Logo" parent="Margins/Layout" instance=ExtResource("3_logo")]
 unique_name_in_owner = true
@@ -139,7 +141,7 @@ theme_override_constants/separation = 14
 
 [node name="HelpButton" type="Button" parent="Margins/Layout/Actions/Secondary"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
@@ -152,7 +154,7 @@ icon = ExtResource("6_help")
 
 [node name="OptionsButton" type="Button" parent="Margins/Layout/Actions/Secondary"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
@@ -162,4 +164,3 @@ theme_override_fonts/font = ExtResource("7_baloo")
 theme_override_font_sizes/font_size = 30
 text = "Opciones"
 icon = ExtResource("8_options")
-

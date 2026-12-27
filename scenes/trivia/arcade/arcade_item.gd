@@ -8,9 +8,9 @@ enum State { NORMAL, GLOWING, WRONG }
 
 const FONT: Font = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const CARD_SIZE := Vector2(196, 92)
-const IMAGE_CARD_SIZE := Vector2(156, 170)
+const IMAGE_CARD_SIZE := Vector2(176, 176)
 const BUBBLE_SIZE := Vector2(172, 172)
-const MAX_FONT_SIZE := 29
+const MAX_FONT_SIZE := 32
 const MIN_FONT_SIZE := 18
 
 var text: String

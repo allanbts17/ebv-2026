@@ -67,6 +67,7 @@ El juego está completo y publicado en https://ebv-2027.web.app. Usa el skill `a
 
 ## Código y documentación
 
+- **Ramas nuevas:** el nombre va en inglés, en minúsculas y con guiones, tras su prefijo (`feat/readable-text-sizes`, `fix/…`). Las existentes no se renombran.
 - Usa Godot 4.8, GDScript tipado, 2D y renderizador Compatibility. Diseña para retrato en móvil y centra el área de juego en ventana ancha.
 - Aplica POO y SOLID: la escena maneja la interacción, el `Resource` guarda los datos, el controlador gestiona la secuencia y el progreso, y la comunicación usa señales tipadas.
 - Al cerrar un hito, añade una entrada breve al final de `docs/BITACORA.md` (resultado, decisiones de Allan y verificación) y borra de `docs/PENDIENTES.md` lo terminado. Publicar no es un hito: no lleva entrada.

@@ -93,7 +93,7 @@ func _add_summary(seals: int, level_count: int, is_complete: bool) -> void:
 	var hint := Label.new()
 	hint.text = "¡Colección completa!" if is_complete else "Reúne los %s Sellos de Valor." % _count_word(level_count)
 	hint.add_theme_font_override(&"font", TEXT_FONT)
-	hint.add_theme_font_size_override(&"font_size", 26)
+	hint.add_theme_font_size_override(&"font_size", 28)
 	texts.add_child(hint)
 	var steps := StepProgress.new()
 	steps.total = level_count

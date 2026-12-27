@@ -85,7 +85,7 @@ func _make_message_card(title: String, text: String) -> PanelContainer:
 	column.add_theme_constant_override(&"separation", 14)
 	card.add_child(column)
 	_message_title = _make_label(MESSAGE_TITLE_FONT, 42, title)
-	_message_text = _make_label(MESSAGE_TEXT_FONT, 30, text)
+	_message_text = _make_label(MESSAGE_TEXT_FONT, 32, text)
 	column.add_child(_message_title)
 	column.add_child(_message_text)
 	_listen_button = FooterAction.new()

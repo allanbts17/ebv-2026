@@ -47,8 +47,8 @@ func _init() -> void:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
 	texts.add_theme_constant_override(&"separation", -2)
-	_name_label = _make_label(NAME_FONT, 28)
-	_level_label = _make_label(LEVEL_FONT, 21)
+	_name_label = _make_label(NAME_FONT, 32)
+	_level_label = _make_label(LEVEL_FONT, 28)
 	texts.add_child(_name_label)
 	texts.add_child(_level_label)
 	row.add_child(texts)

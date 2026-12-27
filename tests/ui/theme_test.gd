@@ -90,7 +90,12 @@ func _check_header() -> void:
 			"la cabecera muestra subtítulo y título")
 	_check(_header.get_steps().total == 3 and _header.get_steps().filled == 1, "la cabecera muestra los segmentos")
 	var left := _header.find_child("LeftButton") as Button
-	_check(left.size.x >= 72.0 and left.size.y >= 72.0, "los botones de ícono miden al menos 72 unidades")
+	var touch := (left as IconTouchButton).get_touch_rect().size
+	_check(left.size.x >= 84.0 and touch.x >= 96.0 and touch.y >= 96.0, "los botones de ícono se tocan en al menos 96 unidades")
+	var edge_presses := [0]
+	left.pressed.connect(func() -> void: edge_presses[0] += 1)
+	await _click_at(left.global_position - Vector2(4.0, 4.0))
+	_check(edge_presses[0] == 1, "un toque junto al borde del botón de ícono también cuenta")
 	var pressed_count := [0]
 	_header.left_pressed.connect(func() -> void: pressed_count[0] += 1)
 	await _click(left)

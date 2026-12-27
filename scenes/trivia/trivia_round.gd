@@ -23,7 +23,7 @@ const INPUT_GUARD_SECONDS := 0.35
 const AUTO_FINISH_SECONDS := 1.6
 ## Una consigna larga usa letra más pequeña para dejar sitio al reto: desde cuántos
 ## caracteres y con qué tamaño, de más larga a más corta.
-const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 28), Vector2i(55, 32)]
+const LONG_PROMPT_SIZES: Array[Vector2i] = [Vector2i(100, 32), Vector2i(55, 34)]
 ## La voz tarda un poco en empezar, y si se quedara colgada no debe detener el reloj para siempre.
 const NARRATION_START_MSEC := 1000
 const NARRATION_MAX_MSEC := 20000

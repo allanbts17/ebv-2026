@@ -10,7 +10,7 @@ script = ExtResource("1_who")
 
 [node name="Cards" type="Control" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 380)
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2

@@ -11,11 +11,11 @@ extends TriviaExerciseView
 
 const TILE_SCENE: PackedScene = preload("res://scenes/trivia/ordering/order_box.tscn")
 const SLOT_SCENE: PackedScene = preload("res://scenes/trivia/scene_build/build_slot.tscn")
-const TILE_SIZE := Vector2(130, 132)
-## Con cinco piezas, la bandeja sigue en una sola fila.
-const NARROW_TILE_SIZE := Vector2(118, 132)
-const MAX_WIDE_TILES := 4
-const TILE_FONT_SIZE := 20
+const TILE_SIZE := Vector2(162, 156)
+## Con cinco piezas la bandeja pasa a dos filas de fichas bajas, con el dibujo junto al nombre.
+const LOW_TILE_SIZE := Vector2(216, 98)
+const MAX_ROW_TILES := 4
+const TILE_FONT_SIZE := 28
 ## Lado mínimo de una zona táctil, aunque la pieza se vea pequeña.
 const MIN_TOUCH_SIZE := Vector2(96.0, 96.0)
 const NONE := OrderSlots.EMPTY
@@ -312,7 +312,10 @@ func _create_slot(index: int) -> BuildSlot:
 func _create_tile(index: int) -> OrderBox:
 	var tile := TILE_SCENE.instantiate() as OrderBox
 	_tray.add_child(tile)
-	tile.setup(TILE_SIZE if _data.get_piece_count() <= MAX_WIDE_TILES else NARROW_TILE_SIZE, TILE_FONT_SIZE)
+	var fits_in_row := _data.get_piece_count() <= MAX_ROW_TILES
+	tile.setup(TILE_SIZE if fits_in_row else LOW_TILE_SIZE, TILE_FONT_SIZE)
+	if not fits_in_row:
+		tile.set_image_beside_text()
 	tile.gui_input.connect(_on_tile_gui_input.bind(index))
 	return tile
 

@@ -10,7 +10,7 @@ const STAT_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const LABEL_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const STAT_COLOR := Color("22551f")
 const ROW_FILL := Color("fff6de")
-const LOGO_SIZE := Vector2(300, 250)
+const LOGO_SIZE := Vector2(300, 200)
 
 var _stats: Array[Label] = []
 var _themes: Array[String] = []
@@ -89,7 +89,7 @@ func _make_stat(value: String, caption: String) -> PanelContainer:
 	tile.add_child(column)
 	var number := _make_label(STAT_FONT, 40, value, STAT_COLOR)
 	column.add_child(number)
-	column.add_child(_make_label(LABEL_FONT, 24, caption, UiPalette.INK))
+	column.add_child(_make_label(LABEL_FONT, 28, caption, UiPalette.INK))
 	_stats.append(number)
 	return tile
 
@@ -112,7 +112,7 @@ static func _make_theme_row(level: LevelData, is_done: bool) -> PanelContainer:
 	badge.custom_minimum_size = Vector2(50, 50)
 	badge.show_seal(level, is_done)
 	line.add_child(badge)
-	var theme_label := _make_label(LABEL_FONT, 26, level.theme, UiPalette.INK)
+	var theme_label := _make_label(LABEL_FONT, 28, level.theme, UiPalette.INK)
 	theme_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	theme_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(theme_label)

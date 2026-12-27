@@ -15,5 +15,4 @@ Los diálogos, los avisos, la pausa, el velo y el bloqueo de toques cubren la ve
 
 ## Etapa 3 · Computadora y tableta
 
-- **Letra pequeña.** En ventanas de poco alto (1366×768), los textos secundarios de 24 unidades bajan a unos 11 px. Subirlos a 28 o más donde quepan.
 - **Espacio lateral.** Los retos usan solo la columna central. Propuesta: conservarla y no rediseñar los 21 formatos. Si se quiere aprovechar el ancho, empezar por los que ganan con él: diferencias, búsquedas y rompecabezas.

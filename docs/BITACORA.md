@@ -158,3 +158,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Pidió mejorarlo lo más posible, aunque los cambios fueran arriesgados, en una rama aparte (`perf/carga-rapida`).
 - **Criterios.** Imágenes, música y voces se recomprimieron; los originales de `assets/branding/` no cambian. Al arrancar se comprueba que los retos existan y cada desafío se valida a fondo al abrirlo. Se descartó compilar un Godot sin 3D: ahorra cerca de 1 MB y exige mucho mantenimiento.
 - **Verificación.** 40 suites (`responsive_test` se ajustó: en vertical el paisaje lateral queda tapado y ya no se carga). PWA exportada y recorrida en Chrome hasta el primer reto, y abierta sin conexión. Recorrido completo en GitHub, ahora automático en las ramas `journey/…`: 1421 comprobaciones en cada modo. Allan aprobó el audio recomprimido y probó la versión en su celular: cargó muy rápido.
+
+## 2026-12-27 · Letra y botones más grandes
+
+- **Resultado.** Ningún texto del juego baja de 28 unidades (14 px en un celular de 360; antes había textos de 9,5 px) y lo que se lee para jugar usa 32 o más, salvo pies de pieza y viñeta y avisos largos, en 28. Los botones de la cabecera se tocan en 96 unidades. Cambiaron de composición «Ordena la historia» (orden y viñetas en dos columnas), «Arma la escena» (fichas más anchas) y la bandeja de la Carta Sellada (dos filas).
+- **Decisión de Allan.** Aprobó los mínimos de 28 y 32 tras revisar una auditoría visual externa, y pidió que las ramas nuevas lleven nombre en inglés.
+- **Criterios.** En «Diferencias» el rótulo sigue al lado: arriba quitaría alto a las imágenes. Muesca, barras y paneles laterales en PC quedan fuera.
+- **Verificación.** Prueba nueva `readable_text_test`: 12 pantallas y todos los retos, con sus avisos más largos, en la ventana de menos alto. Batería completa: 41 de 41 suites. Capturas de antes y después en siete tamaños, de 320 × 568 a 1920 × 1080. Sin probar en web ni celular.

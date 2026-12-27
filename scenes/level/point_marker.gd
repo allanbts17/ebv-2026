@@ -8,11 +8,11 @@ extends MarkerButton
 const MEDAL_SIZE := Vector2(96, 117)
 const MIN_WIDTH := 164.0
 ## «Desafío N» debe caber en `MIN_WIDTH`: más ancho, tocaría el medallón vecino.
-const TITLE_SIZE := 26
+const TITLE_SIZE := 28
 const SIGN_MARGIN := 8
-const STATUS_SIZE := 20
+const STATUS_SIZE := 28
 ## La fila de estrellas ocupa el mismo alto que el estado al que sustituye.
-const STAR_SIZE := 28.0
+const STAR_SIZE := 32.0
 ## El rótulo sube sobre la base del medallón (margin-top: -10px del prototipo).
 const SIGN_OVERLAP := 18
 const STATE_NAMES: Dictionary[ExpeditionProgress.PointState, String] = {
