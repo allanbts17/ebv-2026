@@ -222,9 +222,9 @@ func get_point_score(level: LevelData, point_index: int) -> int:
 	return scores.get_best(point_key(level, point_index)) if is_point_completed(level, point_index) else 0
 
 
+## Las mejores estrellas del desafío, de 0 a 3.
 func get_point_stars(level: LevelData, point_index: int) -> int:
-	return ScoringRules.load_default().get_stars(get_point_score(level, point_index),
-			level.get_point_for(point_index, difficulty).get_exercise_count())
+	return scores.get_stars(point_key(level, point_index)) if is_point_completed(level, point_index) else 0
 
 
 func get_level_score(level: LevelData) -> int:
@@ -246,6 +246,21 @@ func get_total_score(expedition: ExpeditionData) -> int:
 	for level in expedition.levels:
 		total += get_level_score(level)
 	return total
+
+
+func get_max_stars(expedition: ExpeditionData) -> int:
+	var total := 0
+	for level in expedition.levels:
+		total += level.get_point_count() * ScoringRules.MAX_STARS
+	return total
+
+
+## Las estrellas que faltan en toda la expedición; el rango más alto exige que no falte ninguna.
+func count_missing_stars(expedition: ExpeditionData) -> int:
+	var missing := get_max_stars(expedition)
+	for level in expedition.levels:
+		missing -= get_level_stars(level)
+	return missing
 
 
 ## Los diálogos vistos y los puntajes no cuentan como avance.
@@ -329,12 +344,21 @@ func sanitize_for_levels(levels: Array[LevelData]) -> void:
 				unlocked = false
 				break
 			completed.append(point_key(level, index))
+			_keep_legacy_stars(level, index)
 		if unlocked and _delivered_seals.has(String(level.id)):
 			valid_seals[String(level.id)] = true
 	_points = valid_points
 	scores.keep_only(completed, pending)
 	_delivered_seals = valid_seals
 	_letter_opened = _letter_opened and unlocked and not levels.is_empty()
+
+
+## Un avance anterior a la versión 7 no guardaba las estrellas: conserva las que ya mostraba.
+func _keep_legacy_stars(level: LevelData, point_index: int) -> void:
+	var key := point_key(level, point_index)
+	if scores.get_stars(key) == 0:
+		scores.submit_stars(key, ScoringRules.get_legacy_stars(scores.get_best(key),
+				level.get_point_for(point_index, difficulty).get_exercise_count()))
 
 
 ## También protege a quien usa from_dict sin disponer todavía de la expedición.

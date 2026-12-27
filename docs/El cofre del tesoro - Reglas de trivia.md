@@ -25,9 +25,9 @@ Explorar el mapa → elegir modo (Fácil, 5–9 años, o Normal, 10–14 años) 
 - **Tiempo agotado:** se repite el desafío desde el primer reto, con un 25 % más de tiempo cada vez. Un desafío ya completado no se pierde.
 - **Puntos por reto:** 100 sin errores, 70 con un error, 50 con dos o más y 30 con «Ver ayuda». Sin errores ni ayuda se suma un premio por rapidez de hasta 50.
 - **Sin trucos:** «Reiniciar» no borra los errores, y salir del desafío conserva el tiempo y los errores.
-- **Estrellas por desafío:** 1 al completarlo, 2 desde 210 puntos y 3 desde 300.
-- **Mejor puntaje:** se guarda el mejor de cada desafío, separado por modo. Repetir solo puede mejorarlo.
-- **Rangos:** Ayudante de campo (0), Explorador (1500), Descubridor (3000), Arqueólogo (4500) y Gran Arqueólogo (6500). El máximo es 11 250, o 7500 sin tiempo.
+- **Estrellas por desafío:** dependen de los errores sumados de sus tres retos, no de los puntos ni de la rapidez. 3 con un error como máximo y sin «Ver ayuda»; 2 con hasta tres errores y «Ver ayuda» en un solo reto como máximo; 1 al completarlo de cualquier otra forma.
+- **Mejor resultado:** se guardan los mejores puntos y las mejores estrellas de cada desafío, separados por modo. Repetir solo puede mejorarlos.
+- **Rangos:** Ayudante de campo (0), Explorador (1500), Descubridor (3000), Arqueólogo (4500) y Gran Arqueólogo (6500 y las 75 estrellas: si falta una, se queda en Arqueólogo). El máximo es 11 250, o 7500 sin tiempo.
 - **«Jugar sin tiempo»:** en «Opciones». Quita el reloj y el premio por rapidez.
 - **No bloquea nada:** las zonas, los sellos y la Carta Sellada no dependen del puntaje.
 

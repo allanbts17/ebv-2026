@@ -165,3 +165,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisiones de Allan.** En esos dos retos solo importa qué piezas se ponen. La lectura automática ocurre únicamente la primera vez.
 - **Criterios.** Los distractores siguen siendo un error. Las zonas 1, 2 y 3 conservan lugares fijos: el Arca y el Propiciatorio tienen una forma concreta, y la consigna de las Tablas pide ponerlas en orden. Con la lectura desactivada, la carta se abre en silencio.
 - **Verificación.** Pruebas de «Arma la escena», contenido de las zonas 4 y 5, carta, diálogos, laboratorio y recorrido del juego, sin sonido, con capturas revisadas. Sin probar en web ni celular.
+
+## 2026-12-27 · Estrellas y rango más exigentes
+
+- **Resultado.** Las estrellas dependen de los errores de todo el desafío y ya no de los puntos: antes, el premio por rapidez permitía 3 estrellas con muchos errores en un reto. «Gran Arqueólogo» exige las 75 estrellas, y «Mis puntos» dice cuántas faltan. Reglas en el GDD, «Tiempo y puntuación». El archivo de avance pasa a la versión 7 y lee los anteriores.
+- **Decisión de Allan.** Pidió más exigencia y que una sola estrella pendiente impida el rango más alto.
+- **Criterios.** Los límites (1 y 3 errores) se ajustan en `data/puntuacion/reglas.tres`. Un avance anterior conserva las estrellas que ya mostraba. Los puntos y el premio por rapidez no cambian.
+- **Verificación.** Ocho suites de puntaje, avance, modos, carta y recorrido del juego, sin sonido. La comprobación de estrellas del recorrido completo se ajustó, pero no se ejecutó. Sin probar en web ni celular.

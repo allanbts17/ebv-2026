@@ -1,11 +1,13 @@
 class_name ScoreBook
 extends RefCounted
-## Los puntajes de un modo: el mejor de cada desafío y los intentos a medias. Las claves son las de
+## Los puntajes de un modo: los mejores puntos y estrellas de cada desafío y los intentos a medias. Las claves son las de
 ## `ExpeditionProgress.point_key`. Forma parte del avance y se guarda con él.
 
 const MAX_COUNT := 1_000_000
 
 var _best: Dictionary[String, int] = {}
+## Aparte de los puntos: el intento más rápido puede no ser el de menos errores.
+var _stars: Dictionary[String, int] = {}
 var _runs: Dictionary[String, Dictionary] = {}
 
 
@@ -19,6 +21,19 @@ func submit(key: String, score: int) -> bool:
 	if score <= get_best(key):
 		return false
 	_best[key] = score
+	return true
+
+
+## 0 si el desafío no tiene estrellas.
+func get_stars(key: String) -> int:
+	return _stars.get(key, 0)
+
+
+## Guarda las estrellas solo si mejoran las anteriores. Devuelve si las mejoró.
+func submit_stars(key: String, stars: int) -> bool:
+	if stars <= get_stars(key):
+		return false
+	_stars[key] = stars
 	return true
 
 
@@ -38,6 +53,7 @@ func clear_run(key: String) -> void:
 func copy() -> ScoreBook:
 	var other := ScoreBook.new()
 	other._best = _best.duplicate()
+	other._stars = _stars.duplicate()
 	other._runs = _runs.duplicate(true)
 	return other
 
@@ -47,13 +63,16 @@ func keep_only(completed: Array[String], pending: Array[String]) -> void:
 	for key: String in _best.keys():
 		if not completed.has(key):
 			_best.erase(key)
+	for key: String in _stars.keys():
+		if not completed.has(key):
+			_stars.erase(key)
 	for key: String in _runs.keys():
 		if not pending.has(key):
 			_runs.erase(key)
 
 
 func to_dict() -> Dictionary:
-	return {"best": _best.duplicate(), "runs": _runs.duplicate(true)}
+	return {"best": _best.duplicate(), "stars": _stars.duplicate(), "runs": _runs.duplicate(true)}
 
 
 ## Descarta lo mal formado, como el resto del avance.
@@ -66,6 +85,11 @@ static func from_dict(source: Variant) -> ScoreBook:
 		for key: Variant in best:
 			if key is String and is_count(best[key]):
 				book._best[key] = int(best[key])
+	var stars: Variant = source.get("stars")
+	if stars is Dictionary:
+		for key: Variant in stars:
+			if key is String and is_count(stars[key]) and stars[key] <= ScoringRules.MAX_STARS:
+				book._stars[key] = int(stars[key])
 	var runs: Variant = source.get("runs")
 	if runs is Dictionary:
 		for key: Variant in runs:

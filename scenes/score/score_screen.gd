@@ -13,6 +13,8 @@ var _level_texts: Array[String] = []
 func show_score(expedition: ExpeditionData, progress: ExpeditionProgress) -> void:
 	var rules := ScoringRules.load_default()
 	var total := progress.get_total_score(expedition)
+	var max_stars := progress.get_max_stars(expedition)
+	var missing_stars := progress.count_missing_stars(expedition)
 	_set_heading(Difficulty.get_caption(progress.difficulty), "Mis puntos", "Volver al mapa")
 	var star := TextureRect.new()
 	star.texture = STAR_IMAGE
@@ -21,8 +23,9 @@ func show_score(expedition: ExpeditionData, progress: ExpeditionProgress) -> voi
 	star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_add_hero(star, "%d puntos" % total, "Repite un desafío para mejorar tu puntaje.")
 
-	_rank_panel = _add_panel(RewardPanel.Look.BLUE, rules.get_rank_name(total), _describe_next_rank(rules, total))
-	_rank_panel.add_body(_make_rank_bar(rules, total))
+	_rank_panel = _add_panel(RewardPanel.Look.BLUE, rules.get_rank_name(total, missing_stars),
+			_describe_next_rank(rules, total, missing_stars))
+	_rank_panel.add_body(_make_rank_bar(rules, total, missing_stars, max_stars))
 
 	var levels_panel := _add_panel(RewardPanel.Look.PAPER, "Puntos por zona", "")
 	var rows := VBoxContainer.new()
@@ -42,19 +45,30 @@ func get_level_texts() -> Array[String]:
 	return _level_texts
 
 
-static func _describe_next_rank(rules: ScoringRules, total: int) -> String:
-	if rules.is_top_rank(total):
+static func _describe_next_rank(rules: ScoringRules, total: int, missing_stars: int) -> String:
+	if rules.is_top_rank(total, missing_stars):
 		return "¡Alcanzaste el rango más alto!"
-	var next := rules.get_rank_index(total) + 1
+	var next := rules.get_rank_index(total, missing_stars) + 1
+	if _is_star_goal(rules, next, missing_stars):
+		var amount := "Te falta 1 estrella" if missing_stars == 1 else "Te faltan %d estrellas" % missing_stars
+		return "%s para ser %s." % [amount, rules.rank_names[next]]
 	return "Te faltan %d puntos para ser %s." % [rules.rank_scores[next] - total, rules.rank_names[next]]
 
 
-## Avance entre el rango actual y el siguiente; llena en el más alto.
-static func _make_rank_bar(rules: ScoringRules, total: int) -> RankProgressBar:
+## Al rango más alto se llega reuniendo todas las estrellas; a los demás, con puntos.
+static func _is_star_goal(rules: ScoringRules, next_rank: int, missing_stars: int) -> bool:
+	return missing_stars > 0 and next_rank == rules.rank_names.size() - 1
+
+
+## Avance hacia el siguiente rango, en puntos o, para el más alto, en estrellas; llena al alcanzarlo.
+static func _make_rank_bar(rules: ScoringRules, total: int, missing_stars: int, max_stars: int) -> RankProgressBar:
 	var ratio := 1.0
-	if not rules.is_top_rank(total):
-		var rank := rules.get_rank_index(total)
-		ratio = inverse_lerp(rules.rank_scores[rank], rules.rank_scores[rank + 1], total)
+	if not rules.is_top_rank(total, missing_stars):
+		var rank := rules.get_rank_index(total, missing_stars)
+		if _is_star_goal(rules, rank + 1, missing_stars):
+			ratio = 1.0 - float(missing_stars) / max_stars
+		else:
+			ratio = inverse_lerp(rules.rank_scores[rank], rules.rank_scores[rank + 1], total)
 	return RankProgressBar.new(ratio)
 
 

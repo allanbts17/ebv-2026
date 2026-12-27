@@ -165,6 +165,7 @@ func _record_exercise() -> bool:
 		result = PointResult.new(_rules, run, _progress.get_point_score(_level, _point_index))
 		candidate.scores.clear_run(_key())
 		has_changes = candidate.scores.submit(_key(), result.score) or has_changes
+		has_changes = candidate.scores.submit_stars(_key(), result.stars) or has_changes
 	elif not _is_replay:
 		candidate.scores.set_run(_key(), run)
 	if has_changes and not _commit(candidate):

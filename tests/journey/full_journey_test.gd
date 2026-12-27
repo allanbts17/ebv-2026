@@ -370,7 +370,7 @@ func _finish_point(level_index: int, point_index: int) -> void:
 	var score := _saved(difficulty).get_point_score(level, point_index)
 	_check(_score_ranges.size() == 3 and score >= expected.x and score <= expected.y,
 		"%s: %d puntos, entre %d y %d" % [context, score, expected.x, expected.y])
-	_check(done.get_stars().filled == _rules.get_stars(score, 3), "%s: %d estrellas" % [context, done.get_stars().filled])
+	_check(done.get_stars().filled == _saved(difficulty).get_point_stars(level, point_index), "%s: %d estrellas" % [context, done.get_stars().filled])
 	if level_index == 0 and point_index == 0:
 		await _use_audio_modal(_header_right())
 	var is_last := point_index + 1 == level.get_point_count()
