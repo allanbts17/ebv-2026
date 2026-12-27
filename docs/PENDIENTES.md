@@ -70,7 +70,6 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, guardado, uso sin conexión y todos los formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
-- [ ] Medir en un celular real cuánto tarda en abrir, la primera vez y las siguientes.
 
 ## Propuestas sin confirmar
 
