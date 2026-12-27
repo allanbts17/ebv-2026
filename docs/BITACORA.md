@@ -166,6 +166,13 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Criterios.** Los distractores siguen siendo un error. Las zonas 1, 2 y 3 conservan lugares fijos: el Arca y el Propiciatorio tienen una forma concreta, y la consigna de las Tablas pide ponerlas en orden. Con la lectura desactivada, la carta se abre en silencio.
 - **Verificación.** Pruebas de «Arma la escena», contenido de las zonas 4 y 5, carta, diálogos, laboratorio y recorrido del juego, sin sonido, con capturas revisadas. Sin probar en web ni celular.
 
+## 2026-12-27 · Volver a escuchar los diálogos
+
+- **Resultado.** La portada tiene un botón pequeño con un globo que abre una página con las 12 escenas de Sofía y Mateo, agrupadas por zona, para repetirlas con voz y animación. También se abre al tocar a Sofía o Mateo, y «Cómo jugar» lo explica.
+- **Decisión de Allan.** Pidió una página propia en la pantalla inicial, aparte del laboratorio, que las escenas se desbloqueen al avanzar y un botón sutil en lugar del grande. Aprobó el resultado tras verlo en la dirección de prueba.
+- **Criterios.** Solo se repite lo ya visto, en cualquiera de los dos modos; lo demás lleva candado y explica cómo descubrirlo, para no adelantar el final. Repetir no cambia el avance ni quita la presentación pendiente en el otro modo.
+- **Verificación.** Diez suites del juego y la interfaz, sin sonido, con capturas revisadas. El recorrido completo se actualizó para tocar la página, pero no se ejecutó. PWA exportada y publicada en la dirección de prueba.
+
 ## 2026-12-27 · Estrellas y rango más exigentes
 
 - **Resultado.** Las estrellas dependen de los errores de todo el desafío y ya no de los puntos: antes, el premio por rapidez permitía 3 estrellas con muchos errores en un reto. «Gran Arqueólogo» exige las 75 estrellas, y «Mis puntos» dice cuántas faltan. Reglas en el GDD, «Tiempo y puntuación». El archivo de avance pasa a la versión 7 y lee los anteriores.

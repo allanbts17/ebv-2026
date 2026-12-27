@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="7_baloo"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/options_light.svg" id="8_options"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/dialogue.svg" id="9_dialogue"]
 
 [sub_resource type="Gradient" id="Gradient_haze"]
 offsets = PackedFloat32Array(0, 0.13, 0.39, 0.6, 0.77, 1)
@@ -100,6 +101,22 @@ layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 2
 
+[node name="DialoguesButton" type="Button" parent="Margins/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+focus_mode = 2
+tooltip_text = "Diálogos de Sofía y Mateo"
+theme_type_variation = &"IconButton"
+icon = ExtResource("9_dialogue")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Spacer" type="Control" parent="Margins/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
 [node name="SoundButton" type="Button" parent="Margins/Layout/Top"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 72)
@@ -162,4 +179,3 @@ theme_override_fonts/font = ExtResource("7_baloo")
 theme_override_font_sizes/font_size = 30
 text = "Opciones"
 icon = ExtResource("8_options")
-
