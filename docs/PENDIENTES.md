@@ -32,7 +32,7 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Revisar en celular las zonas táctiles de mapas, linterna, diferencias y montaje, y el ritmo y la fluidez de las animaciones y del agua.
 - [ ] Opcional: viñetas para las 5 «Ordena la historia» (19 en total), hoy solo texto; borde del manantial y pozo de llegada (`PathEnds`); insignias de rango.
-- [ ] Visto bueno de Allan a las imágenes, los cantos y las voces recomprimidos (mapas, logos y «Diferencias» sobre todo).
+- [ ] Visto bueno de Allan a las imágenes recomprimidas (mapas, logos y «Diferencias» sobre todo).
 
 ## 4. Adaptación a pantallas
 

@@ -31,7 +31,15 @@ python3 tools/run_qa.py --journey --suite recorrido_facil_test
 ```
 
 **Solo se ejecuta cuando Allan pide expresamente el recorrido completo.** Sin `--journey`, el runner
-lo deja fuera, igual que el workflow y el skill `fix`.
+lo deja fuera, igual que el workflow `Godot QA` y el skill `fix`.
+
+En GitHub, cada push a una rama `journey/…` juega los dos modos a la vez
+(`full-journey.yml`); el resultado y los registros quedan en la pestaña *Actions*. No publica
+nada. La rama debe contener ese archivo:
+
+```sh
+git push origin HEAD:journey/name
+```
 
 Cada recorrido dura unos 8 minutos. Va de la configuración inicial al mensaje de la Carta Sellada,
 resuelve los 75 retos tocando la pantalla y termina con «Borrar avance». La primera vez que sale
