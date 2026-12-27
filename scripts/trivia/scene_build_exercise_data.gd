@@ -5,7 +5,7 @@ extends TriviaExerciseData
 ## puede salir de ella, como una tapa que va encima. Cada pieza y cada lugar tienen una clase:
 ## una pieza encaja en un lugar de su misma clase, así que dos piezas de la misma clase son
 ## intercambiables. Puede haber piezas de más (distractores): su clase no aparece en ningún lugar,
-## y se quedan en la bandeja.
+## y se quedan en la bandeja. Con `any_place` solo importa qué piezas se ponen, no dónde.
 
 const MIN_PIECES := 1
 const MAX_PIECES := 5
@@ -20,6 +20,8 @@ const UNIT_RECT := Rect2(0.0, 0.0, 1.0, 1.0)
 @export var slot_areas: Array[Rect2] = []
 ## Clase que acepta cada lugar, en el mismo orden que `slot_areas`.
 @export var slot_kinds: PackedStringArray = PackedStringArray()
+## Cada pieza de la escena vale en cualquier lugar; los distractores siguen sin valer en ninguno.
+@export var any_place: bool = false
 
 
 func get_format_name() -> String:
@@ -35,15 +37,31 @@ func get_slot_count() -> int:
 
 
 func fits(piece_index: int, slot_index: int) -> bool:
+	if any_place:
+		return slot_kinds.has(piece_kinds[piece_index])
 	return piece_kinds[piece_index] == slot_kinds[slot_index]
+
+
+## Zona que ocupa una pieza puesta en un lugar. Con `any_place` conserva el tamaño del lugar de su
+## clase, centrada en el que le tocó; si no, llena el lugar.
+func get_piece_area(piece_index: int, slot_index: int) -> Rect2:
+	var area := slot_areas[slot_index]
+	var own_slot := slot_kinds.find(piece_kinds[piece_index])
+	if not any_place or own_slot == -1:
+		return area
+	var own_size := slot_areas[own_slot].size
+	return Rect2(area.get_center() - own_size / 2.0, own_size)
 
 
 ## Rectángulo que abarca la base y todos los lugares, en fracciones de la base. Es lo que se
 ## ajusta a la pantalla para que ninguna pieza quede fuera.
 func get_scene_bounds() -> Rect2:
 	var bounds := UNIT_RECT
-	for area in slot_areas:
-		bounds = bounds.merge(area)
+	for slot_index in get_slot_count():
+		bounds = bounds.merge(slot_areas[slot_index])
+		if any_place:
+			for piece_index in get_piece_count():
+				bounds = bounds.merge(get_piece_area(piece_index, slot_index))
 	return bounds
 
 

@@ -525,7 +525,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 
 #### `N4-P5-E3` · Arma la escena (Reto final de la Zona 4)
 - `prompt`: Haz florecer la vara seca de Aarón colocando las hojas verdes, las flores de almendro y las almendras (deja fuera el adorno que no pertenece).
-- `solution`: Base `base_vara_seca.png` + 3 piezas válidas (`pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`) + 1 distractor (`pieza_corona_oro.png`).
+- `solution`: Base `base_vara_seca.png` + 3 piezas válidas (`pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`) + 1 distractor (`pieza_corona_oro.png`). El lugar de cada pieza no importa.
 - `hint`: Coloca solo los tres elementos naturales de Números 17:8 a lo largo del tallo seco.
 - `explanation`: ¡Misión cumplida! La vara cobró vida y ganaste el **Sello de Servicio** en El Oasis Escondido.
 
@@ -647,7 +647,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 
 #### `N5-P5-E3` · Arma la escena (Reto final de la Zona 5 y cierre del Arca)
 - `prompt`: Completa el interior del Arca del Pacto colocando los 3 tesoros sagrados (Tablas de la Ley, Vara florecida y Vasija de Maná) y deja fuera el distractor.
-- `solution`: Base `base_arca_abierta.png` + 3 piezas válidas (`pieza_tablas_juntas.png`, `pieza_vara_florecida.png`, `pieza_vasija_mana_llena.png`) + 1 distractor (`pieza_candelabro.png`).
+- `solution`: Base `base_arca_abierta.png` + 3 piezas válidas (`pieza_tablas_juntas.png`, `pieza_vara_florecida.png`, `pieza_vasija_mana_llena.png`) + 1 distractor (`pieza_candelabro.png`). El lugar de cada pieza no importa.
 - `hint`: Dentro del cofre sagrado solo se guardaban las Tablas, la Vara de Aarón y la Vasija de Maná.
 - `explanation`: ¡Misión cumplida, Explorador! Reuniste los 5 Sellos de Valor en tu cuaderno. ¡Es hora de abrir la Carta Sellada y descubrir el mensaje final!
 

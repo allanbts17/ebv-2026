@@ -48,7 +48,7 @@ Las zonas usan 9 formatos dinámicos (del 13 al 21), una vez cada uno por zona, 
 
 #### 2. Arma la escena
 - **Cómo se juega:** Arrastra cada pieza hasta la ilustración. Al soltarla, va al espacio más cercano; si queda lejos de todos, regresa a la bandeja. Los espacios no se señalan con contornos ni números. Puede volver a moverla o quitarla antes de pulsar «Listo». Se usa como **reto final (Desafío 5, Reto 3)** de cada zona.
-- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. Puede incluir una pieza distractora.
+- **Regla de acierto:** Todas las piezas requeridas deben ocupar lugares válidos. Si dos piezas son intercambiables, se acepta cualquier colocación equivalente. Puede incluir una pieza distractora. Cuando el lugar no importa (`any_place`: `N4-P5-E3` y `N5-P5-E3`), basta con poner las piezas que pertenecen: se sueltan en cualquier parte de la ilustración y van al espacio libre más cercano.
 
 #### 3. Escoge la mejor opción
 - **Cómo se juega:** Elige una de dos o tres tarjetas, con texto breve o dibujos. También cubre variantes ágiles como *Semáforo de decisiones* y *Verdadero o Falso*.

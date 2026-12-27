@@ -9,6 +9,6 @@ Contenido definitivo de la EBV 2026: 5 zonas × 5 desafíos × 3 retos = **75 re
 - **Zonas** (`target_areas`, `slot_areas`): fracciones de la imagen, de 0 a 1. Si dos objetivos se solapan, gana el más pequeño.
 - **«Flujo de agua».** `tiles` y `rotations` van por filas; `is_valid()` exige que haya camino y que no empiece resuelto. `goal_name` y `goal_image` definen la meta; sin dibujo es un árbol.
 - **«Candado antiguo».** `sentence` es opcional: una frase con un `___` por rueda, que se lee con lo que marca cada una.
-- **«Arma la escena».** Piezas y bases usan recortes (`AtlasTexture`) medidos sobre la imagen importada: 512 px las piezas, 1152 px las bases. Si se cambia el límite de tamaño al importar, hay que recalcularlos. Un distractor es una pieza cuya clase no aparece en `slot_kinds`.
+- **«Arma la escena».** Piezas y bases usan recortes (`AtlasTexture`) medidos sobre la imagen importada: 512 px las piezas, 1152 px las bases. Si se cambia el límite de tamaño al importar, hay que recalcularlos. Un distractor es una pieza cuya clase no aparece en `slot_kinds`. Con `any_place = true`, cada pieza de la escena vale en cualquier lugar.
 
 Prueba: `tests/content/contenido_nivel_1_test.tscn` a `contenido_nivel_5_test.tscn`.
