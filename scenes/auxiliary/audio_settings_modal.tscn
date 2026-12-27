@@ -65,7 +65,7 @@ theme_override_constants/separation = 12
 
 [node name="CloseButton" type="Button" parent="Center/Card/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 92)
+custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0

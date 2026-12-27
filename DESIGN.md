@@ -92,7 +92,7 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - Viewport lógico de 720 × 1280, ventana de 540 × 960, modo `canvas_items` y aspecto `expand`. No cambiarlos sin revisar el efecto en las demás escenas.
 - Diseñar en vertical y centrar el área jugable en ventanas anchas. Respetar áreas seguras, márgenes y barras del dispositivo. No estirar mapas ni ilustraciones. Las etapas pendientes están en [`docs/PLAN_RESPONSIVIDAD.md`](docs/PLAN_RESPONSIVIDAD.md).
 - Usar `Control`, contenedores, anclas, tamaños mínimos y `Theme`; evitar coordenadas rígidas. Los SVG que se redimensionan van con márgenes de nueve partes; revisar su rasterización en distintas densidades.
-- **Zonas táctiles:** amplias y separadas, de al menos 96 unidades lógicas y 48 dp en la pantalla final. Los botones de ícono pueden verse más pequeños si usan `IconTouchButton`, que amplía su zona de toque. Ninguna acción esencial depende de pasar el puntero, de un gesto complejo ni de precisión milimétrica.
+- **Zonas táctiles:** amplias y separadas, de al menos 96 unidades lógicas y 48 dp en la pantalla final. Solo las piezas de una cuadrícula llena (letras y rompecabezas) pueden bajar, hasta 86. Los botones de ícono pueden verse más pequeños si usan `IconTouchButton`, que amplía su zona de toque. Ninguna acción esencial depende de pasar el puntero, de un gesto complejo ni de precisión milimétrica.
 - **Ilustraciones interactivas:** calcular las zonas sobre el rectángulo visible de la imagen, conservando la proporción. Medallones y zonas táctiles se superponen con nodos.
 - Una acción principal clara por pantalla, navegación predecible, textos breves y sin rótulos redundantes. Preferir que todo quepa sin desplazarse.
 
@@ -143,7 +143,7 @@ Los [prototipos HTML](docs/design/prototypes/README.md) son la referencia de com
 - **Opciones.** Modo (dos botones iguales con su rango de edad; el elegido, verde con gancho), sonidos, música, lectura en voz alta, tiempo y «Menos movimiento». «Borrar avance», junto a la dificultad, pregunta el modo y luego advierte: «No, conservarlo» en dorado y «Sí, borrar todo» en coral. Sin rótulo de cabecera, para que quepa sin desplazarse.
 - **Pausa.** Se abre encima del desafío, con el reloj detenido: continuar, «Ajustes de audio» (sin el modo) o volver a la zona, con confirmación y conservando lo completado.
 - **Avisos.** Usan el contexto real de la zona o el reto. Un desafío bloqueado explica qué falta y lleva al disponible; uno completado pregunta antes de repetirse.
-- **Diálogos.** Ventana crema de hasta 660 unidades, borde dorado y sombra, sobre un velo marrón al 45 %. Mateo a la izquierda y Sofía a la derecha, de la cabeza a la cadera (disposición elegida por Allan); quien escucha se atenúa y se encoge un poco. Nombre en cápsula azul (Mateo) o coral (Sofía). Texto Baloo 2 de 30 que se va escribiendo, con cinco líneas reservadas para que la ventana no cambie de alto. «Siguiente» dorado, «Repetir» neutro solo si hay voz y «Saltar» arriba a la derecha. Se ajusta en `data/dialogos/estilo_dialogo_default.tres`.
+- **Diálogos.** Ventana crema de hasta 660 unidades, borde dorado y sombra, sobre un velo marrón al 45 %. Mateo a la izquierda y Sofía a la derecha, de la cabeza a la cadera (disposición elegida por Allan); quien escucha se atenúa y se encoge un poco. Nombre en cápsula azul (Mateo) o coral (Sofía). Texto Baloo 2 de 32 que se va escribiendo, con cinco líneas reservadas para que la ventana no cambie de alto. «Siguiente» dorado, «Repetir» neutro solo si hay voz y «Saltar» arriba a la derecha. Se ajusta en `data/dialogos/estilo_dialogo_default.tres`.
 
 ## 9. Validación
 
@@ -153,4 +153,5 @@ Antes de cerrar una pantalla:
 2. Probarla en vertical pequeño, en la resolución lógica y en ventana ancha: legible, sin recortes, solapamientos ni zonas táctiles desplazadas.
 3. Verificar contraste en el render final, toque, ratón, foco, error, ayuda y ausencia de doble avance.
 4. Comprobar que los recursos se importan y se incluyen en la exportación, y revisarla en un dispositivo real antes de distribuir.
-5. Registrar aquí las decisiones visuales de Allan y, si se cierra un hito, en [`docs/BITACORA.md`](docs/BITACORA.md).
+5. Ejecutar `tests/ui/readable_text_test.tscn`: letra y botones mínimos (secciones 4 y 6), y que todo quepa sin desplazarse. Si falla, se cambia la composición o se acorta el texto; los mínimos y la prueba solo cambian si Allan lo aprueba.
+6. Registrar aquí las decisiones visuales de Allan y, si se cierra un hito, en [`docs/BITACORA.md`](docs/BITACORA.md).

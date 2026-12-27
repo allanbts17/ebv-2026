@@ -21,6 +21,19 @@ aserciones. La modalidad visual requiere un entorno gráfico y guarda PNGs en el
 directorio de usuario aislado de cada suite; deben revisarse aparte. El resultado
 headless no certifica renderizado, voz audible ni un dispositivo real.
 
+## Letra y botones
+
+`tests/ui/readable_text_test.tscn` vigila las reglas visuales de `DESIGN.md` (secciones 4 y 6) en
+todas las pantallas, los avisos, los diálogos y los retos, y revisa los tamaños escritos en el
+código. Entra en la batería y en GitHub; ejecútala en cada cambio de interfaz, textos o retos:
+
+```sh
+python3 tools/run_qa.py --suite readable_text_test
+```
+
+Una pantalla nueva de `GameFlow` la hace fallar hasta agregarla en `_check_screens()`; los avisos
+nuevos se agregan a mano en `_check_overlays()`.
+
 ## Recorrido completo
 
 `tests/journey/` juega la expedición real de principio a fin, una vez en cada modo:
