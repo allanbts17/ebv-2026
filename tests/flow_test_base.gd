@@ -102,6 +102,20 @@ func _push_mouse_button_at(position: Vector2, is_pressed: bool) -> void:
 	get_viewport().push_input(event, true)
 
 
+## Movimiento con el botón pulsado.
+func _push_drag(position: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = position
+	event.global_position = position
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT
+	get_viewport().push_input(event, true)
+
+
+## Espera a que el juego acepte toques. Cada prueba sabe qué lo bloquea.
+func _wait_ready() -> void:
+	await _frames()
+
+
 func _frames(count: int = 3) -> void:
 	for i in count:
 		await get_tree().process_frame

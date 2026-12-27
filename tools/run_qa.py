@@ -11,6 +11,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# Full playthroughs, about 8 minutes each. They only run with --journey, when Allan asks for them.
+JOURNEY_DIR = ROOT / "tests" / "journey"
+JOURNEY_TIMEOUT = 1500
 
 
 def run_logged(command, log_path, timeout, env):
@@ -35,7 +38,8 @@ def run_suite(scene, command, run_dir, timeout):
         env[variable] = str(user_root)
     log = suite_dir / "suite.log"
     code = run_logged([*command, "--path", str(ROOT), str(scene.relative_to(ROOT)),
-                       "--", f"--qa-user-root={user_root}"], log, timeout, env)
+                       "--", f"--qa-user-root={user_root}"], log,
+                      timeout, env)
     output = log.read_text(encoding="utf-8", errors="replace")
     passed = (code == 0 and "Resultado: TODO PASA" in output
               and not re.search(r"^\s*FALLA |SCRIPT ERROR:|Parse Error:", output, re.M))
@@ -49,7 +53,9 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 4), default=3)
     parser.add_argument("--timeout", type=int, default=360, help="seconds per suite")
     parser.add_argument("--visual", action="store_true", help="window + PNGs, sequential")
-    parser.add_argument("--suite", action="append", default=[], help="scene stem(s), default all")
+    parser.add_argument("--suite", action="append", default=[], help="scene stem(s), default all but journeys")
+    parser.add_argument("--journey", action="store_true",
+                        help="run only the full playthroughs; only when explicitly requested")
     parser.add_argument("--results-dir", type=Path, default=ROOT / "build" / "qa")
     args = parser.parse_args()
     if args.timeout <= 0:
@@ -58,6 +64,14 @@ def main():
     if executable is None:
         parser.error(f"Godot executable not found: {args.godot}")
     scenes = sorted((ROOT / "tests").rglob("*_test.tscn"))
+    journeys = [scene for scene in scenes if JOURNEY_DIR in scene.parents]
+    if args.journey:
+        scenes = journeys
+        args.timeout = max(args.timeout, JOURNEY_TIMEOUT)
+    elif set(args.suite) & {scene.stem for scene in journeys}:
+        parser.error("Full playthroughs only run with --journey, when explicitly requested")
+    else:
+        scenes = [scene for scene in scenes if scene not in journeys]
     unknown = set(args.suite) - {scene.stem for scene in scenes}
     if unknown:
         parser.error(f"Unknown suites: {', '.join(sorted(unknown))}")
@@ -87,7 +101,7 @@ def main():
         print(f"Import failed ({code}): {import_log}", file=sys.stderr)
         print("\n".join(output.splitlines()[-80:]), file=sys.stderr)
         return 1
-    command = [executable] if args.visual else [executable, "--headless"]
+    command = [executable, "--audio-driver", "Dummy"] if args.visual else [executable, "--headless"]
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=1 if args.visual else args.workers) as pool:
         pending = [pool.submit(run_suite, scene, command, run_dir, args.timeout) for scene in scenes]

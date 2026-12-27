@@ -132,6 +132,11 @@ func _none_overlap(controls: Array) -> bool:
 	return true
 
 
+## La expedición que abre el juego.
+func _get_expedition_data() -> ExpeditionData:
+	return TEST_EXPEDITION
+
+
 func _open_game() -> void:
 	if _skips_setup:
 		var settings := GameSettings.load_from(_settings_path())
@@ -139,7 +144,7 @@ func _open_game() -> void:
 			settings.setup_done = true
 			settings.save()
 	_game = GAME_SCENE.instantiate() as GameFlow
-	_game.expedition = TEST_EXPEDITION
+	_game.expedition = _get_expedition_data()
 	_game.progress_path_format = _progress_format()
 	_game.settings_path = _settings_path()
 	add_child(_game)
@@ -165,6 +170,10 @@ func _reopen_game() -> void:
 func _click(target: Control) -> void:
 	await _wait_shield()
 	await super(target)
+
+
+func _wait_ready() -> void:
+	await _wait_shield()
 
 
 func _wait_shield() -> void:

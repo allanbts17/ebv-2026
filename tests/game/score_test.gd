@@ -129,12 +129,21 @@ func _touch_exercise() -> void:
 	await _click_at((_find(&"ExerciseHolder") as Control).get_global_rect().position + Vector2(3, 3))
 
 
+## Espera a que el reloj arranque. Los retos de prueba no tienen audio grabado: en un equipo sin voz
+## del sistema (o sin ventana) no hay lectura y hace falta el primer toque.
+func _wait_clock_start() -> void:
+	await _wait_narration()
+	await _wait_shield()
+	if not _round().has_started():
+		await _touch_exercise()
+
+
 func _walk_clock() -> void:
 	_game.show_level(0)
 	_game.open_point(0)
 	var session := _session()
 	_check(session.get_clock() != null and session.get_run().is_timed, "el desafío muestra el reloj")
-	await _wait_narration()
+	await _wait_clock_start()
 	var before := session.get_run().time_left
 	await _wait(0.4)
 	_check(session.get_run().time_left < before, "el reloj corre mientras se juega")
@@ -180,7 +189,7 @@ func _walk_mistakes_and_exit() -> void:
 func _walk_time_up() -> void:
 	var session := _session()
 	var limit := session.get_run().time_limit
-	await _wait_narration()
+	await _wait_clock_start()
 	session.get_run().time_left = 0.01
 	await _frames(4)
 	_check(_dialog().is_open() and _dialog().get_title() == "¡Se acabó la arena!", "avisa que se acabó el tiempo")
@@ -192,7 +201,7 @@ func _walk_time_up() -> void:
 	await _choose(0)
 	_check(session.get_exercise_index() == 0 and session.get_run().scores.is_empty()
 		and is_equal_approx(session.get_run().time_limit, limit * 1.25), "se repite el desafío con más tiempo")
-	await _wait_narration()
+	await _wait_clock_start()
 	session.get_run().time_left = 0.01
 	await _frames(4)
 	await _choose(1)
@@ -221,7 +230,7 @@ func _walk_replay() -> void:
 	_check_level_layout(_level_view(), "zona con estrellas")
 	await _screenshot("puntos_05_nivel")
 	_game.open_point(0)
-	await _wait_narration()
+	await _wait_clock_start()
 	_session().get_run().time_left = 0.01
 	await _frames(4)
 	_check(_dialog().get_text().contains("mejor puntaje") and _saved().is_point_completed(_level(0), 0)

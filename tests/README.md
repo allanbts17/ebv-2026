@@ -21,4 +21,25 @@ aserciones. La modalidad visual requiere un entorno gráfico y guarda PNGs en el
 directorio de usuario aislado de cada suite; deben revisarse aparte. El resultado
 headless no certifica renderizado, voz audible ni un dispositivo real.
 
+## Recorrido completo
+
+`tests/journey/` juega la expedición real de principio a fin, una vez en cada modo:
+
+```sh
+python3 tools/run_qa.py --journey
+python3 tools/run_qa.py --journey --suite recorrido_facil_test
+```
+
+**Solo se ejecuta cuando Allan pide expresamente el recorrido completo.** Sin `--journey`, el runner
+lo deja fuera, igual que el workflow y el skill `fix`.
+
+Cada recorrido dura unos 8 minutos. Va de la configuración inicial al mensaje de la Carta Sellada,
+resuelve los 75 retos tocando la pantalla y termina con «Borrar avance». La primera vez que sale
+cada formato prueba también el error, la ayuda, el reinicio, la pausa y el audio. `ButtonCoverage`
+falla si algún botón que apareció quedó sin tocar; dentro de un reto cuenta el tipo de botón por
+formato, no cada opción. Para no esperar, la prueba adelanta el reloj cuando agota la arena y vuelve
+a abrir las pantallas que salen una sola vez para tocar sus otras salidas. Las soluciones de cada
+formato están en `tests/exercise_player.gd`, que comparte con las pruebas de contenido: un formato
+nuevo se añade ahí.
+
 El workflow `Godot QA` ejecuta la misma regresión en main, las ramas `qa/**` y `fix/**`, y los pull requests.
