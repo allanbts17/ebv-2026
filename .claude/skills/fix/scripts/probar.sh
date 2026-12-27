@@ -31,8 +31,9 @@ una() { # escena intento
 primera() { una "$1" 1 && echo "ok    $1" || { echo "falla $1"; echo "$1" >>"$LOGS/fallas"; }; }
 export -f una primera
 
+# El recorrido completo (tests/journey) solo se ejecuta si Allan lo pide: tools/run_qa.py --journey.
 # Las más largas primero (contenido y flujo completo): así no queda una sola al final.
-mapfile -t escenas < <(find tests -name '*_test.tscn' | sort | grep -E -e "$filtro" \
+mapfile -t escenas < <(find tests -name '*_test.tscn' -not -path 'tests/journey/*' | sort | grep -E -e "$filtro" \
   | awk '{print (/contenido_|game_flow|sealed_letter/ ? 0 : 1), $0}' | sort -s -k1,1n | cut -d' ' -f2-)
 [ ${#escenas[@]} -gt 0 ] || { echo "Ninguna prueba coincide con «$filtro»"; exit 2; }
 printf '%s\n' "${escenas[@]}" | xargs -P3 -I{} bash -c 'primera {}'

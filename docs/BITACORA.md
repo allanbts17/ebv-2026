@@ -144,3 +144,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Resultado.** En cada reto, el reloj arranca al terminar la lectura de la consigna o con el primer toque sobre el reto, lo que ocurra primero. Sin lectura en voz alta, solo arranca con ese toque. El premio por rapidez se mide desde el mismo momento.
 - **Decisión de Allan.** Pidió que empezar a jugar inicie el tiempo aunque la lectura siga.
 - **Verificación.** `score_test` (con comprobaciones nuevas), `lab_game_test`, `new_action_flow_test`, `choice_flow_test` y `difficulty_test`. Sin probar en web ni celular.
+
+## 2026-12-25 · Pruebas del recorrido completo
+
+- **Resultado.** `tests/journey/` juega la expedición real de principio a fin, una vez en Fácil y otra en Normal: los 75 retos, los cinco sellos, la Carta Sellada y «Borrar avance», tocando todos los botones que aparecen. Alcance y atajos en `tests/README.md`. El juego no cambió.
+- **Decisión de Allan.** Pidió una prueba por modo que juegue todos los retos y toque todos los botones. Solo se ejecuta cuando él pide expresamente el recorrido completo (`--journey`); no forma parte de la batería.
+- **Criterios.** `score_test` fallaba en equipos sin voz del sistema porque esperaba el reloj sin tocar el reto; ahora da ese primer toque.
+- **Verificación.** Los dos recorridos pasan (1421 comprobaciones, 75 retos y 290 botones cada uno). Batería completa: 41 de 42 suites; la restante, `score_test`, pasa tras corregirla (84). Sin ventana: no se revisaron capturas. Sin probar en web ni celular.
