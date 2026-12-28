@@ -189,6 +189,6 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 
 ## 2026-12-28 · Ícono de lectura de la carta
 
-- **Resultado.** «Escuchar mensaje» utiliza un altavoz crema de relieve dorado, en SVG, para la cara azul del botón. El ajuste de audio de la cabecera conserva su icono.
-- **Decisión de Allan.** Pidió integrar la propuesta de altavoz con profundidad, sin rediseñar el botón.
+- **Resultado.** «Escuchar mensaje» utiliza un altavoz blanco, plano y discreto, en SVG, para la cara azul del botón. El ajuste de audio de la cabecera conserva su icono.
+- **Decisión de Allan.** Pidió corregir el contraste del altavoz y, tras revisar la primera propuesta, prefirió un icono plano y sutil, sin rediseñar el botón.
 - **Verificación.** `readable_text_test` y `sealed_letter_test`: 484 comprobaciones correctas. Capturas revisadas en Godot a 360 × 735, 720 × 1470 y 1280 × 720, sin audio. Sin verificar en la PWA ni en un dispositivo físico.
