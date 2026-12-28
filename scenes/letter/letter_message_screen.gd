@@ -6,7 +6,7 @@ extends RewardScreen
 
 signal listen_requested
 
-const AUDIO_ICON: Texture2D = preload("res://assets/ui/icons/audio.svg")
+const AUDIO_ICON: Texture2D = preload("res://assets/ui/icons/audio_message.svg")
 const MESSAGE_TITLE_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const MESSAGE_TEXT_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const SEAL_SIZE := Vector2(92, 92)

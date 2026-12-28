@@ -186,3 +186,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Aprobó los mínimos de 28 y 32 tras revisar una auditoría visual externa, y pidió que las ramas nuevas lleven nombre en inglés.
 - **Criterios.** En «Diferencias» el rótulo sigue al lado: arriba quitaría alto a las imágenes. Muesca, barras y paneles laterales en PC quedan fuera.
 - **Verificación.** Prueba nueva `readable_text_test`: todas las pantallas, los avisos, los diálogos y los retos, en la ventana de menos alto. Batería completa: 41 de 41 suites. Capturas de antes y después en siete tamaños, de 320 × 568 a 1920 × 1080. Sin probar en web ni celular.
+
+## 2026-12-28 · Ícono de lectura de la carta
+
+- **Resultado.** «Escuchar mensaje» utiliza un altavoz crema de relieve dorado, en SVG, para la cara azul del botón. El ajuste de audio de la cabecera conserva su icono.
+- **Decisión de Allan.** Pidió integrar la propuesta de altavoz con profundidad, sin rediseñar el botón.
+- **Verificación.** `readable_text_test` y `sealed_letter_test`: 484 comprobaciones correctas. Capturas revisadas en Godot a 360 × 735, 720 × 1470 y 1280 × 720, sin audio. Sin verificar en la PWA ni en un dispositivo físico.
