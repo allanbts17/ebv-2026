@@ -275,10 +275,10 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 - `explanation`: ¡Lo lograste! El Propiciatorio es el símbolo eterno del perdón y la misericordia de Dios.
 
 #### `N2-P5-E2` · Rompecabezas
-- `prompt`: Arma la escena del Arca y descubre los objetos que estaban alrededor de ella.
+- `prompt`: Arma el rompecabezas y observa cuáles objetos están mal ubicados.
 - `solution`: `escena_arca_mal_acomodada.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Ubica primero la caja dorada del Arca en el centro.
-- `explanation`: ¡Armado! Recuerda que el candelabro iba en el Lugar Santo, mientras que las Tablas, la Vara y el Maná iban dentro del Arca.
+- `explanation`: Las Tablas de la Ley, la vara de Aarón y la vasija de maná se guardaban dentro del Arca del Pacto. El candelabro, en cambio, estaba en el Lugar Santo.
 
 #### `N2-P5-E3` · Arma la escena (Reto final de la Zona 2)
 - `prompt`: Completa el Propiciatorio colocando el borde dorado, los dos querubines y el resplandor de Dios (deja fuera el objeto que no pertenece).
@@ -405,7 +405,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 #### `N3-P5-E3` · Arma la escena (Reto final de la Zona 3)
 - `prompt`: Coloca las dos Tablas de la Ley en orden dentro del Arca abierta y deja fuera el objeto que no pertenece.
 - `solution`: Base `base_arca_abierta.png` + 2 piezas válidas (`pieza_tabla_1.png` I–IV izquierda, `pieza_tabla_2.png` V–X derecha) + 1 distractor (`pieza_figura_barro.png`).
-- `hint`: Dentro del cofre solo van las dos tablas de piedra con los Diez Mandamientos.
+- `hint`: Coloca dentro del Arca las dos tablas de piedra que contienen los Diez Mandamientos.
 - `explanation`: ¡Misión cumplida! Guardaste las Tablas de la Ley y ganaste el **Sello de Amor y Respeto** en La Cumbre de Piedra.
 
 ---
@@ -514,7 +514,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
   - Dar órdenes sin mover un dedo → Derecha
   - Ayudar solo si te dan un premio → Derecha
   - Presumir para que todos te aplaudan → Derecha
-- `hint`: Recuerda la oración de Aarón: «Señor, no quiero poder... quiero servir».
+- `hint`: Recuerda que un verdadero líder no busca mandar, sino servir a los demás con humildad.
 - `explanation`: ¡Excelente discernimiento! Jesús es nuestro líder y nos enseñó a servir con humildad.
 
 #### `N4-P5-E2` · Ordena la palabra

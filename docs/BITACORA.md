@@ -192,3 +192,10 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Resultado.** «Escuchar mensaje» utiliza un altavoz blanco, plano y discreto, en SVG, para la cara azul del botón. El ajuste de audio de la cabecera conserva su icono.
 - **Decisión de Allan.** Pidió corregir el contraste del altavoz y, tras revisar la primera propuesta, prefirió un icono plano y sutil, sin rediseñar el botón.
 - **Verificación.** `readable_text_test` y `sealed_letter_test`: 484 comprobaciones correctas. Capturas revisadas en Godot a 360 × 735, 720 × 1470 y 1280 × 720, sin audio. Sin verificar en la PWA ni en un dispositivo físico.
+
+## 2026-12-29 · Fidelidad de tres retos al Manual para Maestros
+
+- **Resultado.** En `N2-P5-E2` se indica que hay objetos mal ubicados y se explica la ubicación correcta de las Tablas de la Ley, la vara, el maná y el candelabro. En `N3-P5-E3` la pista ya no implica que las tablas fueran el único contenido del Arca. En `N4-P5-E1` se enseña el servicio humilde sin atribuirle una oración a Aarón.
+- **Decisión de Allan.** Aprobó las correcciones y pidió conservar la ilustración del rompecabezas, mencionar las tablas en la explicación final y publicar en la dirección oficial después de revisar las capturas.
+- **Criterios.** Ambos modos comparten los textos; no se modifican las ilustraciones, las soluciones ni las mecánicas. Se actualiza también la planificación.
+- **Verificación.** Godot 4.8: rompecabezas resuelto en Fácil y Normal, pistas verificadas ante errores, cuatro capturas a 720 × 1280; `readable_text_test` pasó sus 316 comprobaciones sin errores de script (aviso de recursos al cerrar el motor). Sin probar en un dispositivo físico.
