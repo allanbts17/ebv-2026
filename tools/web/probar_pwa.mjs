@@ -255,7 +255,10 @@ try {
 	const saves = await waitForSolved(page, 1);
 	check(solvedIn(saves) === 1, '1-primera-visita: el primer reto resuelto queda guardado');
 	await page.close();
-	await Promise.all([playOffline(context), published?.then(() => playUpdate(saves))]);
+	const offline = playOffline(context);
+	// Con ventana, Firefox detiene la que queda tapada: una parte después de la otra.
+	if (!headless) await offline;
+	await Promise.all([offline, published?.then(() => playUpdate(saves))]);
 } catch (error) {
 	check(false, `la prueba no pudo terminar: ${error.stack}`);
 } finally {

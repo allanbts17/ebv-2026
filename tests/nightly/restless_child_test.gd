@@ -3,7 +3,7 @@ extends GameFlowTestBase
 ## Un niño inquieto: toca al azar botones y lugares vacíos, toca dos veces, arrastra, hace pausas, sale,
 ## cambia de aplicación y cierra el juego, y de vez en cuando resuelve un reto. Vigila en cada fotograma
 ## que el juego nunca salte un reto ni pierda avance, y cada tanto que se pueda volver a la portada.
-## Nunca toca «Borrar avance». Se detiene en el primer problema y escribe lo último que hizo.
+## Nunca toca «Borrar avance» ni «Biblia360», que abre el navegador. Se detiene en el primer problema y escribe lo último que hizo.
 ##
 ## La semilla repite las mismas decisiones (`--seed` del runner), pero no los mismos milisegundos: un
 ## fallo que dependa del ritmo puede necesitar varios intentos.
@@ -115,6 +115,9 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(_game) or _game.get_screen() == null:
 		return
 	_visited[_game.get_screen_kind()] = true
+	if _game.get_screen_kind() == Kind.TITLE:
+		# Abriría el navegador, y un toque en el fondo también puede caer ahí.
+		(_find(&"Biblia360Navigation") as BaseButton).disabled = true
 	_watch_exercise()
 	_watch_progress()
 
