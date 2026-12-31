@@ -205,3 +205,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Resultado.** `nocturna.yml` prueba el juego cada noche: partidas al azar en ambos modos, memoria, estabilidad, capturas y la PWA en Chromium, Firefox y WebKit (primera visita, sin conexión y actualización). Si algo falla, abre un aviso en GitHub. La batería normal suma pruebas de archivos, contenido, puntaje, guardados dañados y bordes de botones. Ver `tests/README.md`. «Regresar a Biblia360» sube de 27 a 28, el mínimo de letra.
 - **Decisión de Allan.** Pidió pasar a GitHub Actions las pruebas que faltaban, porque la auditoría programada falla a menudo, y aprobó el cambio de letra.
 - **Verificación.** Todas las pruebas nocturnas pasaron en GitHub; `readable_text_test` y `responsive_test`, 398 comprobaciones correctas. La ejecución diaria empieza al integrar la rama en `main`. Capturas de referencia sin aprobar y sin probar en un dispositivo físico.
+
+## 2026-12-31 · Voz de `N2-P5-E2` al día
+
+- **Resultado.** La narración del rompecabezas del Arca dice la consigna corregida el 29 de diciembre; antes repetía la anterior.
+- **Decisión de Allan.** Escuchó la nueva toma y la aprobó.
+- **Verificación.** `content_files_test` comprueba que cada voz corresponda a su texto actual, ya sin excepciones.

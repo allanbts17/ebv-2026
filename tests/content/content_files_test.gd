@@ -60,12 +60,7 @@ func _check_guide(id: String, data: TriviaExerciseData, texts: Dictionary) -> vo
 
 func _check_voice(id: String, text: String) -> void:
 	var recorded: String = _narrated.get(id, "")
-	var description := "%s: la voz dice el texto actual (grabado: «%s»)" % [id, recorded]
-	if id == "n2_p5_e2":
-		# La consigna cambió el 29-12-2026 sin regrabar la voz.
-		_check_known("VOZ", recorded == text, description)
-	else:
-		_check(recorded == text, description)
+	_check(recorded == text, "%s: la voz dice el texto actual (grabado: «%s»)" % [id, recorded])
 
 
 func _check_dialogues() -> void:

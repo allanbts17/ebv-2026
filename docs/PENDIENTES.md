@@ -50,7 +50,6 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 
 `PromptNarrator` es provisional: usa la primera voz en español del sistema y lee solo la consigna y el mensaje de la carta. La calidad varía según el dispositivo y puede no haber voz.
 
-- [ ] Regrabar la consigna de `n2_p5_e2`: el texto cambió el 29-12-2026 y la voz dice el anterior (`python tools/generar_trivias.py n2_p5_e2 --rehacer`).
 - [ ] Escuchar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, regeneradas con «cinco desafíos», y revisar su lip sync.
 - [ ] Comprobar que las voces y el lip sync funcionan en la versión web, sin conexión y en celular.
 - [ ] Confirmar que la licencia del plan de ElevenLabs permite publicar las voces y si pide atribución.
