@@ -12,6 +12,7 @@ signal audio_settings_requested
 ## Motas de polvo por cada ancho de columna: la portada las reparte por toda la ventana.
 const DUST_PER_COLUMN := 16
 const COLUMN_WIDTH := 720.0
+const BIBLIA360_URL := "https://biblia360.org/"
 
 @onready var _base: ColorRect = %Base
 @onready var _scenery: TextureRect = %Scenery
@@ -23,6 +24,7 @@ const COLUMN_WIDTH := 720.0
 @onready var _help_button: Button = %HelpButton
 @onready var _options_button: Button = %OptionsButton
 @onready var _dialogues_button: Button = %DialoguesButton
+@onready var _biblia360_button: Button = %Biblia360Navigation
 
 
 func _ready() -> void:
@@ -31,6 +33,7 @@ func _ready() -> void:
 	_sound_button.pressed.connect(audio_settings_requested.emit)
 	_options_button.pressed.connect(options_requested.emit)
 	_dialogues_button.pressed.connect(dialogues_requested.emit)
+	_biblia360_button.pressed.connect(_return_to_biblia360)
 	_dialogues_button.accessibility_name = _dialogues_button.tooltip_text
 	_logo.explorer_greeted.connect(dialogues_requested.emit)
 	resized.connect(_layout_scenery)
@@ -41,6 +44,7 @@ func _ready() -> void:
 		JuiceFx.attach_button_feel(button)
 	JuiceFx.stagger_in(buttons, 0.08, 0.1)
 	JuiceFx.attach_button_feel(_sound_button)
+	JuiceFx.attach_button_feel(_biblia360_button)
 	JuiceFx.add_sheen(_play_button)
 	_dust.texture = JuiceFx.get_texture(JuiceFx.Shape.CIRCLE)
 	_dust.emitting = not JuiceFx.reduce_motion
@@ -76,3 +80,11 @@ func _layout_scenery() -> void:
 	var amount := roundi(DUST_PER_COLUMN * dust_width / COLUMN_WIDTH)
 	if _dust.amount != amount:
 		_dust.amount = amount
+
+
+## En la web se vuelve al sitio de origen en esta misma pestaña; en la versión nativa se abre el navegador.
+func _return_to_biblia360() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.location.assign(" + JSON.stringify(BIBLIA360_URL) + ");")
+	else:
+		OS.shell_open(BIBLIA360_URL)
