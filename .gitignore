@@ -17,3 +17,6 @@ firebase-debug.log
 # Documentos de referencia locales
 /.sources/
 
+
+# Dependencias de la prueba de la PWA (tools/web)
+node_modules/
