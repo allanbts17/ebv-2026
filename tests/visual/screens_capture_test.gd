@@ -6,6 +6,11 @@ extends GameFlowTestBase
 const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
 const SIZES: Array[Vector2i] = [Vector2i(360, 640), Vector2i(412, 915), Vector2i(768, 1024), Vector2i(1366, 768), Vector2i(1920, 1080)]
 const SETTLE_SECONDS := 0.5
+## Se mueven con el reloj: la foto saldría distinta cada vez.
+const MOVING_SHADERS: Array[Shader] = [
+	preload("res://scenes/trivia/lantern_search/lantern_darkness.gdshader"),
+	preload("res://scenes/trivia/water_path/water_flow.gdshader"),
+]
 const RANDOM_SEED := 2026
 const FORMAT_COUNT := 17
 
@@ -17,6 +22,8 @@ func _get_expedition_data() -> ExpeditionData:
 
 
 func _setup() -> void:
+	for shader in MOVING_SHADERS:
+		shader.code = shader.code.replace("TIME", "0.0")
 	_clear_files()
 	var settings := GameSettings.new(_settings_path())
 	settings.setup_done = true
@@ -96,9 +103,10 @@ func _capture_in_every_size(screen_name: String, open: Callable) -> void:
 		seed(RANDOM_SEED)
 		open.call()
 		_dialog().dismiss()
-		# Las nubes, las aves y el viento salen en lugares al azar.
-		for ambient: Node in _game.find_children("*", "MapAmbientLayer", true, false):
-			(ambient as CanvasItem).hide()
+		# Las nubes, las aves, el viento y las gotas salen en lugares al azar.
+		for type_name: String in ["MapAmbientLayer", "CPUParticles2D"]:
+			for ambient: Node in _game.find_children("*", type_name, true, false):
+				(ambient as CanvasItem).hide()
 		await _wait(SETTLE_SECONDS)
 		var capture_name := "%s_%dx%d" % [screen_name, window_size.x, window_size.y]
 		_names[capture_name] = true
