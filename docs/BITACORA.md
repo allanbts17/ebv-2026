@@ -199,3 +199,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Decisión de Allan.** Aprobó las correcciones y pidió conservar la ilustración del rompecabezas, mencionar las tablas en la explicación final y publicar en la dirección oficial después de revisar las capturas.
 - **Criterios.** Ambos modos comparten los textos; no se modifican las ilustraciones, las soluciones ni las mecánicas. Se actualiza también la planificación.
 - **Verificación.** Godot 4.8: rompecabezas resuelto en Fácil y Normal, pistas verificadas ante errores, cuatro capturas a 720 × 1280; `readable_text_test` pasó sus 316 comprobaciones sin errores de script (aviso de recursos al cerrar el motor). Sin probar en un dispositivo físico.
+
+## 2026-12-30 · Pruebas nocturnas en GitHub
+
+- **Resultado.** `nocturna.yml` prueba el juego cada noche: partidas al azar en ambos modos, memoria, estabilidad, capturas y la PWA en Chromium, Firefox y WebKit (primera visita, sin conexión y actualización). Si algo falla, abre un aviso en GitHub. La batería normal suma pruebas de archivos, contenido, puntaje, guardados dañados y bordes de botones. Ver `tests/README.md`. «Regresar a Biblia360» sube de 27 a 28, el mínimo de letra.
+- **Decisión de Allan.** Pidió pasar a GitHub Actions las pruebas que faltaban, porque la auditoría programada falla a menudo, y aprobó el cambio de letra.
+- **Verificación.** Todas las pruebas nocturnas pasaron en GitHub; `readable_text_test` y `responsive_test`, 398 comprobaciones correctas. La ejecución diaria empieza al integrar la rama en `main`. Capturas de referencia sin aprobar y sin probar en un dispositivo físico.
