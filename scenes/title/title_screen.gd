@@ -13,6 +13,22 @@ signal audio_settings_requested
 const DUST_PER_COLUMN := 16
 const COLUMN_WIDTH := 720.0
 const BIBLIA360_URL := "https://biblia360.org/"
+## Es el mismo tipo de enlace con el que Biblia360 abre el juego.
+const RETURN_SCRIPT := """(function (url) {
+	const isInstalled = navigator.standalone === true
+			|| window.matchMedia('(display-mode: standalone)').matches;
+	if (!isInstalled) {
+		window.location.assign(url);
+		return;
+	}
+	const link = document.createElement('a');
+	link.href = url;
+	link.target = '_blank';
+	link.rel = 'noopener noreferrer';
+	document.body.appendChild(link);
+	link.click();
+	link.remove();
+})(%s);"""
 
 @onready var _base: ColorRect = %Base
 @onready var _scenery: TextureRect = %Scenery
@@ -82,9 +98,11 @@ func _layout_scenery() -> void:
 		_dust.amount = amount
 
 
-## En la web se vuelve al sitio de origen en esta misma pestaña; en la versión nativa se abre el navegador.
+## En la PWA instalada, un enlace a una ventana nueva deja que el sistema abra la PWA de Biblia360;
+## navegar en la misma ventana la mostraría en un navegador dentro del juego. En una pestaña normal
+## se vuelve en esa misma pestaña, y en la versión nativa se abre el navegador.
 func _return_to_biblia360() -> void:
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.location.assign(" + JSON.stringify(BIBLIA360_URL) + ");")
+		JavaScriptBridge.eval(RETURN_SCRIPT % JSON.stringify(BIBLIA360_URL))
 	else:
 		OS.shell_open(BIBLIA360_URL)
