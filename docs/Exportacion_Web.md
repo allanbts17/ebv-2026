@@ -60,6 +60,7 @@ El avance se guarda en cada dispositivo y navegador; borrar los datos del sitio 
 
 ## Peso y arranque
 
+- **Límite:** la descarga de un dispositivo nuevo, comprimida, no pasa de 32 MB (`MAX_DOWNLOAD_MB` en `tools/web/probar_pwa.mjs`); lo comprueban las pruebas nocturnas.
 - **Imágenes:** se importan con pérdida (`compress/mode=1`, calidad 0,9 las grandes). Solo las máscaras de agua van sin pérdida. Una imagen nueva importada con los valores por defecto pesa unas seis veces más.
-- **Audio:** cantos y música en Vorbis de calidad 3; voces en mono, 32 kHz y calidad 1.
+- **Audio:** cantos y música en Vorbis de calidad 3; voces en mono, 32 kHz y calidad 1. `tools/generar_voces.py` y `tools/generar_trivias.py` ya las guardan así.
 - **Arranque:** solo se carga lo que muestra la portada. Los retos (`PointData.exercise_paths`), los mapas de zona (`LevelData.background_path`) y las pantallas (`GameFlow._instantiate`) se cargan al abrirlos. Un `preload` de una imagen grande en un script del juego la devuelve al arranque, aunque su pantalla no se abra.

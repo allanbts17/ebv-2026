@@ -73,8 +73,8 @@ def generate(line, key):
             audio = response.read()
         # Mismo volumen en todas las líneas; mono para que pesen poco.
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "pipe:0",
-                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
-                        "-c:a", "libvorbis", "-q:a", "3", "-f", "ogg", str(partial)],
+                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "32000", "-ac", "1",
+                        "-c:a", "libvorbis", "-q:a", "1", "-f", "ogg", str(partial)],
                        input=audio, check=True)
         partial.replace(target)
     except urllib.error.HTTPError as error:
