@@ -12,7 +12,8 @@ extends GameFlowTestBase
 const REAL_EXPEDITION: ExpeditionData = preload("res://data/expedicion/expedicion.tres")
 const Kind := GameFlow.Screen
 const PLAY_SECONDS := 420.0
-const HOME_SECONDS := 45.0
+## Toques para volver a la portada, uno cada medio segundo. No es un tiempo: la PC puede suspenderse.
+const HOME_TAPS := 90
 const ACTIONS_BEFORE_HOME := 45
 const REMEMBERED_ACTIONS := 40
 ## Peso de cada acción.
@@ -273,11 +274,12 @@ func _solve_exercise() -> void:
 ## Desde cualquier lugar, tocando solo lo que se ve, se llega a la portada.
 func _go_home() -> void:
 	_note("quiere volver a la portada")
-	var end_msec := Time.get_ticks_msec() + int(HOME_SECONDS * 1000.0)
+	var taps := 0
 	while _game.get_screen_kind() != Kind.TITLE or _top_layer() != _game.get_screen():
-		if Time.get_ticks_msec() > end_msec:
-			_report_problem("no se pudo volver a la portada en %d s" % HOME_SECONDS)
+		if taps == HOME_TAPS:
+			_report_problem("no se pudo volver a la portada con %d toques" % HOME_TAPS)
 			return
+		taps += 1
 		var layer := _top_layer()
 		var buttons := _active_buttons(layer)
 		var back := layer.find_child("LeftButton", true, false) as Control
