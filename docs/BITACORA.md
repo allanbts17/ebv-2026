@@ -211,3 +211,9 @@ El 2026-12-25 se resumió todo lo anterior, ya con los nombres actuales (zona, d
 - **Resultado.** La narración del rompecabezas del Arca dice la consigna corregida el 29 de diciembre; antes repetía la anterior.
 - **Decisión de Allan.** Escuchó la nueva toma y la aprobó.
 - **Verificación.** `content_files_test` comprueba que cada voz corresponda a su texto actual, ya sin excepciones.
+
+## 2026-12-31 · Etiquetas centradas en el mapa general
+
+- **Resultado.** El nombre y el estado de cada zona van centrados en su etiqueta, como los de los desafíos. Antes quedaban a la izquierda y, en celulares altos, sobraba espacio a la derecha.
+- **Decisión de Allan.** Lo vio al revisar las capturas y aprobó centrar el texto en lugar de añadir margen, que apretaría los demás tamaños.
+- **Verificación.** Antes y después comparados en cinco tamaños, con zonas bloqueadas, disponibles y completadas; `readable_text_test`, `responsive_test` y `game_flow_test`, 669 comprobaciones correctas. Sin probar en un dispositivo físico.

@@ -43,8 +43,10 @@ func _init(medal_first: bool = true) -> void:
 	_title_label.add_theme_font_size_override(&"font_size", TITLE_SIZE)
 	_status_label.add_theme_font_size_override(&"font_size", STATUS_SIZE)
 	_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texts.add_child(_title_label)
-	texts.add_child(_status_label)
+	# El rótulo se ensancha con el mapa: centrado, el espacio sobrante queda igual a ambos lados.
+	for label: Label in [_title_label, _status_label]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		texts.add_child(label)
 	if medal_first:
 		row.add_child(_medal)
 		row.add_child(_sign)
