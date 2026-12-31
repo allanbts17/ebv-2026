@@ -42,6 +42,16 @@ func _check_title(tag: String) -> void:
 			"%s: la columna no tapa el paisaje de la portada" % tag)
 	var dust := title.get_node("%Dust") as CPUParticles2D
 	_check(absf(dust.emission_rect_extents.x * 2.0 - _window().size.x) < 1.0, "%s: el polvo llega a los lados" % tag)
+	var return_button := title.get_node("%Biblia360Navigation") as Button
+	var back_rect := return_button.get_global_rect()
+	var dialogues_rect := (title.get_node("%DialoguesButton") as Button).get_global_rect()
+	var sound_rect := (title.get_node("%SoundButton") as Button).get_global_rect()
+	_check(return_button.visible and _column().encloses(back_rect) and _is_centered(return_button),
+			"%s: Regresar a Biblia360 queda centrado y dentro de la portada" % tag)
+	_check(not back_rect.intersects(dialogues_rect) and not back_rect.intersects(sound_rect),
+			"%s: Regresar a Biblia360 no se superpone con los botones superiores" % tag)
+	_check(return_button.pressed.is_connected(title._return_to_biblia360) and TitleScreen.BIBLIA360_URL == "https://biblia360.org/",
+			"%s: Regresar a Biblia360 tiene la acción y el destino correctos" % tag)
 	await _screenshot("adaptacion_portada_" + tag)
 
 
