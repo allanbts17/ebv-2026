@@ -80,7 +80,8 @@ jobs:
   pwa:
     name: PWA · ${{ matrix.navegador }}
     needs: exportar
-    runs-on: ubuntu-latest
+    # Playwright no admite todavía la versión más nueva de Ubuntu.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -110,7 +111,8 @@ jobs:
 
   capturas:
     name: Capturas
-    runs-on: ubuntu-latest
+    # Fija, para que una actualización del sistema no cambie el dibujo de las capturas aprobadas.
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
