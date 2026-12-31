@@ -101,7 +101,17 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps ${{ matrix.navegador }}
-      - run: node tools/web/probar_pwa.mjs ${{ matrix.navegador }}
+      - name: Probar en Chromium o WebKit
+        if: matrix.navegador != 'firefox'
+        run: node tools/web/probar_pwa.mjs ${{ matrix.navegador }}
+      # Oculto y sin tarjeta gráfica, Firefox no ofrece WebGL2: usa una pantalla virtual.
+      - name: Probar en Firefox
+        if: matrix.navegador == 'firefox'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+          xvfb-run -a -s "-screen 0 1280x1024x24" node tools/web/probar_pwa.mjs firefox --con-ventana
       - uses: actions/upload-artifact@v4
         if: always()
         with:

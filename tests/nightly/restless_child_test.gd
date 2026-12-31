@@ -279,10 +279,25 @@ func _go_home() -> void:
 		var buttons := _active_buttons(layer)
 		var back := layer.find_child("LeftButton", true, false) as Control
 		if back != null and back.is_visible_in_tree():
+			_note("vuelve con «LeftButton» de %s" % layer.name)
 			await _tap(back.get_global_rect().get_center())
 		elif not buttons.is_empty():
-			await _tap(buttons[_random.randi_range(0, buttons.size() - 1)].get_global_rect().get_center())
+			# En los avisos, salir es la última opción. Casi siempre la elige: solo al azar podría pasar
+			# mucho tiempo entre «Continuar reto» y la pausa sin que el juego falle.
+			var wants_exit := layer is InfoDialog and _random.randf() < 0.8
+			var button: BaseButton = buttons.back() if wants_exit else buttons[_random.randi_range(0, buttons.size() - 1)]
+			_note("sale con «%s» de %s" % [_button_text(button), layer.name])
+			await _tap(button.get_global_rect().get_center())
+		else:
+			_note("no hay botones en %s" % layer.name)
 		await _wait(0.45)
+
+
+func _button_text(button: BaseButton) -> String:
+	for label: Label in button.find_children("*", "Label", true, false):
+		if not label.text.is_empty():
+			return label.text
+	return (button as Button).text if button is Button else String(button.name)
 
 
 ## Entra a un desafío disponible, para no quedarse jugando con los menús. Un toque anterior puede

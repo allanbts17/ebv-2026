@@ -3,7 +3,8 @@
 //   2. sin conexión: con el servidor apagado, vuelve a abrir y sigue donde quedó;
 //   3. actualización: quien tenía la versión publicada recibe la nueva sin perder su avance.
 // Antes: exportar en build/pwa y grabar los toques con `python tools/run_qa.py --group web`.
-// Uso: node tools/web/probar_pwa.mjs [chromium|firefox|webkit] [--sin-publicada]
+// Uso: node tools/web/probar_pwa.mjs [chromium|firefox|webkit] [--sin-publicada] [--con-ventana]
+// Con --con-ventana, el navegador se ve: Firefox en Linux sin tarjeta gráfica solo tiene WebGL2 así.
 // Deja capturas en build/qa/pwa-<navegador>/.
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -18,6 +19,7 @@ const PUBLISHED_URL = 'https://ebv-2027.web.app/';
 const PUBLISHED = join(ROOT, 'build/qa', `pwa-publicada-${process.pid}`);
 const name = process.argv.slice(2).find((option) => !option.startsWith('--')) ?? 'chromium';
 const skipsPublished = process.argv.includes('--sin-publicada');
+const headless = !process.argv.includes('--con-ventana');
 const SHOTS = join(ROOT, 'build/qa', `pwa-${name}`);
 const route = JSON.parse(readFileSync(join(ROOT, 'build/qa/ruta_web.json'), 'utf8'));
 // Lo que descarga un dispositivo nuevo, comprimido. El 27-12-2026 eran unos 28 MB.
@@ -238,6 +240,7 @@ check(download <= MAX_DOWNLOAD_MB, `la descarga pesa ${download.toFixed(1)} MB, 
 const site = await serve(NEW_BUILD);
 // Un navegador para cada parte: frena las pestañas que quedan detrás.
 const launch = () => playwright[name].launch({
+	headless,
 	args: name === 'chromium' ? ['--mute-audio', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
 	firefoxUserPrefs: name === 'firefox' ? { 'media.volume_scale': '0.0', 'webgl.force-enabled': true } : undefined,
 });
