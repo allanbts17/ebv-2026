@@ -152,6 +152,16 @@ func _check(condition: bool, description: String) -> void:
 		_failures.append(description)
 
 
+## Un fallo ya registrado (`id` de `docs/SEGUIMIENTO_QA.md` en `qa/audit`) que aún no se corrige: se
+## anota sin hacer fallar la prueba. Cuando se corrige, la prueba falla hasta cambiar esta llamada por
+## `_check()`, para que desde entonces lo vigile.
+func _check_known(id: String, condition: bool, description: String) -> void:
+	if condition:
+		_check(false, "%s ya no falla: usa _check() en «%s»" % [id, description])
+	else:
+		print("  CONOCIDO %s · %s" % [id, description])
+
+
 func _report() -> void:
 	_check(_run_finished, "el recorrido llega al final")
 	_check(_error_counter.count == 0, "sin errores de script (errores: %d)" % _error_counter.count)

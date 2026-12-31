@@ -18,6 +18,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from textos_narrados import record_texts
+
 ROOT = Path(__file__).resolve().parent.parent
 DIALOGUES = ROOT / "data" / "dialogos"
 OUTPUT = ROOT / "assets" / "audio" / "dialogues"
@@ -109,6 +111,7 @@ def main():
     key = read_key()
     with ThreadPoolExecutor(PARALLEL) as pool:
         results = list(pool.map(lambda line: generate(line, key), lines))
+    record_texts({item[0]: item[2] for item, result in zip(lines, results) if result.startswith("ok")})
     print("\n".join(results))
     sys.exit(any(result.startswith("ERROR") for result in results))
 

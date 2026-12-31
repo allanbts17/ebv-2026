@@ -22,6 +22,7 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 - [ ] Prueba de Allan en celular de los 9 formatos dinámicos: ritmo, tamaño y claridad; ajustar velocidades y tiempos.
 - [ ] Confirmar los tiempos (`data/puntuacion/reglas.tres`) en celular y con niños de ambos rangos.
 - [ ] «¿Qué harías tú?»: decidir si sus 5 retos llevan dibujos; hoy son solo texto.
+- [ ] Botones: un toque en las últimas 2 unidades del borde se pierde, porque el botón se encoge bajo el dedo (`edge_tap_test`). Por eso `theme_test` falla a veces.
 - [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo», «Ordena la palabra» y la búsqueda en la oscuridad de la zona 1.
 
 ## 3. Estética
@@ -49,6 +50,7 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 
 `PromptNarrator` es provisional: usa la primera voz en español del sistema y lee solo la consigna y el mensaje de la carta. La calidad varía según el dispositivo y puede no haber voz.
 
+- [ ] Regrabar la consigna de `n2_p5_e2`: el texto cambió el 29-12-2026 y la voz dice el anterior (`python tools/generar_trivias.py n2_p5_e2 --rehacer`).
 - [ ] Escuchar `n1_inicio_02_sofia` y `n5_inicio_02_sofia`, regeneradas con «cinco desafíos», y revisar su lip sync.
 - [ ] Comprobar que las voces y el lip sync funcionan en la versión web, sin conexión y en celular.
 - [ ] Confirmar que la licencia del plan de ElevenLabs permite publicar las voces y si pide atribución.
