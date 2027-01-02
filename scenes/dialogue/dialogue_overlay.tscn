@@ -100,7 +100,7 @@ layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"NeutralButton"
 theme_override_constants/icon_max_width = 36
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 28
 text = "Repetir"
 icon = ExtResource("4_audio")
 
@@ -141,7 +141,7 @@ offset_bottom = 120.0
 grow_horizontal = 0
 focus_mode = 0
 theme_type_variation = &"NeutralButton"
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 28
 text = "Saltar"
 
 [node name="VoicePlayer" type="AudioStreamPlayer" parent="."]

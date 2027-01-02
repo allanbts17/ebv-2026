@@ -67,7 +67,7 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 
 - Frases cortas, mayúsculas y minúsculas naturales, con tildes, ñ y signos de apertura. Sin fuentes decorativas en textos largos.
 - El texto va en `Label`, `RichTextLabel` o `Button`, nunca dentro de una imagen.
-- **Tamaños de partida** en el viewport de 720 × 1280: títulos 44–56, consigna 34–42, respuestas 30–36 y texto secundario 24–28. Ajustar al contenido real; no resolver un desbordamiento con letra ilegible.
+- **Tamaños** en el viewport de 720 × 1280: títulos 44–56, consigna 32–42, respuestas 30–36 y avisos de los retos 32. **Mínimo 28 para todo el texto** (14 px en un celular de 360), que también usan los pies de pieza y viñeta y los avisos largos. Si algo no cabe, cambiar la composición, no achicar la letra. Los nombres de objetos móviles y cartas se ajustan a su espacio y no deben bajar de 26. Lo comprueba `tests/ui/readable_text_test.tscn`.
 
 ## 5. Componentes reutilizables
 
@@ -92,7 +92,7 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - Viewport lógico de 720 × 1280, ventana de 540 × 960, modo `canvas_items` y aspecto `expand`. No cambiarlos sin revisar el efecto en las demás escenas.
 - Diseñar en vertical y centrar el área jugable en ventanas anchas. Respetar áreas seguras, márgenes y barras del dispositivo. No estirar mapas ni ilustraciones. Las etapas pendientes están en [`docs/PLAN_RESPONSIVIDAD.md`](docs/PLAN_RESPONSIVIDAD.md).
 - Usar `Control`, contenedores, anclas, tamaños mínimos y `Theme`; evitar coordenadas rígidas. Los SVG que se redimensionan van con márgenes de nueve partes; revisar su rasterización en distintas densidades.
-- **Zonas táctiles:** amplias y separadas, de al menos 96 unidades lógicas y 48 dp en la pantalla final. Ninguna acción esencial depende de pasar el puntero, de un gesto complejo ni de precisión milimétrica.
+- **Zonas táctiles:** amplias y separadas, de al menos 96 unidades lógicas y 48 dp en la pantalla final. Solo las piezas de una cuadrícula llena (letras y rompecabezas) pueden bajar, hasta 86. Los botones de ícono pueden verse más pequeños si usan `IconTouchButton`, que amplía su zona de toque. Ninguna acción esencial depende de pasar el puntero, de un gesto complejo ni de precisión milimétrica.
 - **Ilustraciones interactivas:** calcular las zonas sobre el rectángulo visible de la imagen, conservando la proporción. Medallones y zonas táctiles se superponen con nodos.
 - Una acción principal clara por pantalla, navegación predecible, textos breves y sin rótulos redundantes. Preferir que todo quepa sin desplazarse.
 
@@ -121,6 +121,7 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 - Al comprobar, una opción solo cambia a verde con el gancho o a rojo, **sin textos que empujen su contenido**; el mensaje va en el panel inferior. En «Cuenta y reparte» se conserva «faltan / sobran», porque informa.
 - En búsquedas y diferencias, cada hallazgo se rodea con un óvalo ajustado, fino y translúcido, sin gancho, recuadro ni texto (tampoco «Aquí no»). Solo resalta el óvalo azul de la ayuda.
 - «Arma la escena» no señala los espacios con contornos ni números, salvo al pedir ayuda; con todo correcto, la escena queda sin marcas.
+- «Ordena la historia» sin dibujos pone el orden a la izquierda y las viñetas a la derecha, una por renglón. «Arma la escena» usa una fila de hasta 4 piezas; con 5, dos filas con el dibujo junto al nombre.
 - En «Candado antiguo» el texto de las ruedas no cambia de tamaño al comprobar. Si falta alto, las flechas se encogen, iguales en todas las ruedas, para que se vean las opciones vecinas; la que aun así no cabe asoma recortada por el borde.
 - En «Flujo de agua» el agua avanza loseta por loseta, con corriente y gotas.
 - «Excavación de arena» es un solo terreno, con los objetos sin recuadro ni nombre.
@@ -132,17 +133,18 @@ Fuentes locales en `assets/ui/fonts/`; no depender de Google Fonts ni de interne
 Los [prototipos HTML](docs/design/prototypes/README.md) son la referencia de composición, tipografía y estados. **Este documento y el GDD prevalecen** donde difieran.
 
 - **Configuración inicial.** «Prepara tu aventura», solo la primera vez que se abre el juego y antes de la portada: los ajustes de «Opciones», sin volver, sin «Borrar avance» y con «¡Listo!».
-- **Portada.** Logo y guías sobre fondo crema con paisaje, sin marco. Sonido arriba a la derecha, sin el año ni «EBV 2026» (Allan, 2026-12-25). Abajo, «¡A explorar!» en dorado y, en una fila, «Cómo jugar» y «Opciones» en azul. El selector de modo nunca va aquí.
+- **Portada.** Logo y guías sobre fondo crema con paisaje, sin marco. Sonido arriba a la derecha, sin el año ni «EBV 2026» (Allan, 2026-12-25). Abajo, «¡A explorar!» en dorado y, en una fila, «Cómo jugar» y «Opciones» en azul. «Diálogos» es un botón pequeño con un globo, arriba a la izquierda, igual al de sonido (Allan, 2026-12-27); también se abre al tocar a Sofía o Mateo, que ríen con rebote, destellos y sonido durante 0,35 s antes de abrirla. El selector de modo nunca va aquí.
 - **Mapa general.** Cabecera con volver, título, avance de 0 a 5 zonas y sonido. Las zonas suben desde el campamento hasta El Santuario, con medallones y tarjetas alternados a ambos lados. Disponible: azul con número; completada: verde con gancho; bloqueada: neutra con candado. Pie: «Mi cuaderno» con el contador de sellos y «Carta Sellada», neutra hasta reunir los cinco.
 - **Zona.** Cabecera con título, zona, tema, contador y cinco segmentos; ilustración completa con cinco medallones etiquetados. Pie: «Sello de la zona» y acción dorada «¡A explorar!», «¡Continuar!» o «¡Ver sello!».
 - **Reto.** Plantilla común: cabecera con zona, desafío, reto y «Pausa»; consigna con audio; área interactiva; panel de respuesta siempre visible, y pie con «Ver ayuda» y la acción principal. «Listo» confirma los retos de varios pasos y pasa a «Continuar» al acertar. No hay botón «Reintentar»: tras un error se sigue jugando.
 - **Desafío completado.** Solo el logro, las estrellas y el puntaje. «¡Continuar!» vuelve al mapa de la zona, con el siguiente desafío disponible.
 - **Zona completada, zona nueva y cuaderno.** El sello se entrega una sola vez y se puede consultar después en el cuaderno.
-- **Carta Sellada.** Cinco frases con un espacio redondo punteado (símbolo tenue en Fácil, «?» en Normal) y bandeja de sellos. Elegido, azul; error, coral con «!»; ayuda, dorada con contorno azul punteado; acierto, verde con sello y gancho. El mensaje puede volver a leerse desde el mapa y el cuaderno.
+- **Carta Sellada.** Cinco frases con un espacio redondo punteado (símbolo tenue en Fácil, «?» en Normal) y bandeja de sellos en dos filas, con el nombre junto al lacre. Elegido, azul; error, coral con «!»; ayuda, dorada con contorno azul punteado; acierto, verde con sello y gancho. El mensaje puede volver a leerse desde el mapa y el cuaderno.
+- **Diálogos (repetir).** Desde la portada: una fila para la expedición («Inicio» y «Final») y una por zona («Llegada» y «Sello»). Disponible, azul con bocina; por descubrir, neutro con candado y un aviso que explica cómo conseguirlo. Cabe sin desplazarse.
 - **Opciones.** Modo (dos botones iguales con su rango de edad; el elegido, verde con gancho), sonidos, música, lectura en voz alta, tiempo y «Menos movimiento». «Borrar avance», junto a la dificultad, pregunta el modo y luego advierte: «No, conservarlo» en dorado y «Sí, borrar todo» en coral. Sin rótulo de cabecera, para que quepa sin desplazarse.
 - **Pausa.** Se abre encima del desafío, con el reloj detenido: continuar, «Ajustes de audio» (sin el modo) o volver a la zona, con confirmación y conservando lo completado.
 - **Avisos.** Usan el contexto real de la zona o el reto. Un desafío bloqueado explica qué falta y lleva al disponible; uno completado pregunta antes de repetirse.
-- **Diálogos.** Ventana crema de hasta 660 unidades, borde dorado y sombra, sobre un velo marrón al 45 %. Mateo a la izquierda y Sofía a la derecha, de la cabeza a la cadera (disposición elegida por Allan); quien escucha se atenúa y se encoge un poco. Nombre en cápsula azul (Mateo) o coral (Sofía). Texto Baloo 2 de 30 que se va escribiendo, con cinco líneas reservadas para que la ventana no cambie de alto. «Siguiente» dorado, «Repetir» neutro solo si hay voz y «Saltar» arriba a la derecha. Se ajusta en `data/dialogos/estilo_dialogo_default.tres`.
+- **Diálogos.** Ventana crema de hasta 660 unidades, borde dorado y sombra, sobre un velo marrón al 45 %. Mateo a la izquierda y Sofía a la derecha, de la cabeza a la cadera (disposición elegida por Allan); quien escucha se atenúa y se encoge un poco. Nombre en cápsula azul (Mateo) o coral (Sofía). Texto Baloo 2 de 32 que se va escribiendo, con cinco líneas reservadas para que la ventana no cambie de alto. «Siguiente» dorado, «Repetir» neutro solo si hay voz y «Saltar» arriba a la derecha. Se ajusta en `data/dialogos/estilo_dialogo_default.tres`.
 
 ## 9. Validación
 
@@ -152,4 +154,5 @@ Antes de cerrar una pantalla:
 2. Probarla en vertical pequeño, en la resolución lógica y en ventana ancha: legible, sin recortes, solapamientos ni zonas táctiles desplazadas.
 3. Verificar contraste en el render final, toque, ratón, foco, error, ayuda y ausencia de doble avance.
 4. Comprobar que los recursos se importan y se incluyen en la exportación, y revisarla en un dispositivo real antes de distribuir.
-5. Registrar aquí las decisiones visuales de Allan y, si se cierra un hito, en [`docs/BITACORA.md`](docs/BITACORA.md).
+5. Ejecutar `tests/ui/readable_text_test.tscn`: letra y botones mínimos (secciones 4 y 6), y que todo quepa sin desplazarse. Si falla, se cambia la composición o se acorta el texto; los mínimos y la prueba solo cambian si Allan lo aprueba.
+6. Registrar aquí las decisiones visuales de Allan y, si se cierra un hito, en [`docs/BITACORA.md`](docs/BITACORA.md).

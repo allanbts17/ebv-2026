@@ -70,7 +70,7 @@ static func _make_tile(level: LevelData, is_earned: bool) -> PanelContainer:
 		dash.text = "—"
 		dash.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		dash.add_theme_font_override(&"font", DASH_FONT)
-		dash.add_theme_font_size_override(&"font_size", 26)
+		dash.add_theme_font_size_override(&"font_size", 28)
 		column.add_child(dash)
 	return tile
 

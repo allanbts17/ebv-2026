@@ -47,7 +47,7 @@ func _init() -> void:
 	_text_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text_label.add_theme_font_override(&"font", TEXT_FONT)
-	_text_label.add_theme_font_size_override(&"font_size", 27)
+	_text_label.add_theme_font_size_override(&"font_size", 30)
 	_text_label.add_theme_constant_override(&"line_spacing", -8)
 	_row.add_child(_text_label)
 	_badge = SealBadge.new()

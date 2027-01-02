@@ -22,6 +22,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from textos_narrados import record_texts
+
 ROOT = Path(__file__).resolve().parent.parent
 EXPEDITION = ROOT / "data" / "expedicion"
 OUTPUT = ROOT / "assets" / "audio" / "trivias"
@@ -102,8 +104,8 @@ def generate(item, key):
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-i", "pipe:0",
-                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
-                "-c:a", "libvorbis", "-q:a", "3", "-f", "ogg", str(partial),
+                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "32000", "-ac", "1",
+                "-c:a", "libvorbis", "-q:a", "1", "-f", "ogg", str(partial),
             ],
             input=audio,
             check=True,
@@ -147,6 +149,7 @@ def main():
     key = read_key()
     with ThreadPoolExecutor(PARALLEL) as pool:
         results = list(pool.map(lambda item: generate(item, key), items))
+    record_texts({item[0]: item[2] for item, result in zip(items, results) if result.startswith("ok")})
     print("\n".join(results))
     sys.exit(any(result.startswith("ERROR") for result in results))
 

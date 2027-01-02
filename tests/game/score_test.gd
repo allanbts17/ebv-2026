@@ -32,22 +32,43 @@ func _check_rules() -> void:
 	_check(_rules.get_time_bonus(0, 60) == 50 and _rules.get_time_bonus(18, 60) == 50, "resolver pronto da el premio completo")
 	_check(_rules.get_time_bonus(39, 60) == 25 and _rules.get_time_bonus(60, 60) == 0 and _rules.get_time_bonus(90, 60) == 0,
 		"el premio baja hasta cero")
-	_check([0, 90, 209, 210, 299, 300, 450].map(func(score: int) -> int: return _rules.get_stars(score, 3))
-		== [0, 1, 1, 2, 2, 3, 3], "estrellas desde 210 y 300 puntos")
-	_check([0, 1499, 1500, 3000, 4500, 6499, 6500, 11250].map(func(score: int) -> int: return _rules.get_rank_index(score))
+	_check([[0, 0, 0], [0, 1, 0], [1, 1, 0], [0, 2, 0], [1, 1, 1], [0, 3, 0], [2, 1, 1], [0, 0, 9]].map(
+		func(mistakes: Array) -> int: return _rules.get_stars(_scores(mistakes))) == [3, 3, 2, 2, 2, 2, 1, 1],
+		"3 estrellas hasta con 1 error y 2 hasta con 3, sumando los tres retos")
+	_check([_rules.get_stars(_scores([0, 0, 0], 1)), _rules.get_stars(_scores([1, 2, 0], 1)),
+		_rules.get_stars(_scores([0, 0, 0], 2)), _rules.get_stars(_scores([]))] == [2, 2, 1, 0],
+		"con ayuda no hay 3 estrellas, y con dos ayudas queda 1")
+	_check([0, 209, 210, 299, 300].map(func(score: int) -> int: return ScoringRules.get_legacy_stars(score, 3))
+		== [0, 1, 2, 2, 3], "un puntaje antiguo conserva sus estrellas")
+	_check([0, 1499, 1500, 3000, 4500, 6499, 6500, 11250].map(func(score: int) -> int: return _rules.get_rank_index(score, 0))
 		== [0, 0, 1, 2, 3, 3, 4, 4], "cada rango empieza en su puntaje")
+	_check(_rules.get_rank_index(11250, 1) == 3 and _rules.get_rank_index(1500, 1) == 1,
+		"con una estrella menos no se llega al rango más alto")
+	var lowest := (_rules.points_no_mistakes * 2 + _rules.points_one_mistake) * 25
+	_check(_rules.is_top_rank(lowest, 0), "con todas las estrellas siempre se llega, también sin tiempo (%d)" % lowest)
 	_check(_rules.get_max_points(75) == 11250, "el máximo del juego es 11 250")
 	var complete := true
 	var generous := true
 	for level in REAL_EXPEDITION.levels:
 		for point_index in level.get_point_count():
 			for difficulty in Difficulty.ALL:
-				for exercise in level.get_point_for(point_index, difficulty).exercises:
+				for exercise in level.get_point_for(point_index, difficulty).get_exercises():
 					complete = complete and _rules.format_seconds.has((exercise.get_script() as Script).resource_path.get_file())
 					generous = generous and _rules.get_exercise_seconds(exercise, Difficulty.JUNIOR) \
 							> _rules.get_exercise_seconds(exercise, Difficulty.SENIOR)
 	_check(complete, "cada formato del juego tiene su tiempo")
 	_check(generous, "Fácil siempre da más tiempo que Normal")
+
+
+## Un reto por cada cantidad de errores; los primeros `helps`, con ayuda.
+func _scores(mistakes: Array, helps: int = 0) -> Array[ExerciseScore]:
+	var scores: Array[ExerciseScore] = []
+	for count: int in mistakes:
+		var score := ExerciseScore.new()
+		score.mistakes = count
+		score.used_help = scores.size() < helps
+		scores.append(score)
+	return scores
 
 
 func _check_run() -> void:
@@ -89,7 +110,16 @@ func _check_saving() -> void:
 	loaded = store.load_progress(_expedition().levels)
 	_check(loaded.get_total_score(_expedition()) == 280 and loaded.scores.get_best(later) == 0,
 		"solo cuentan los puntajes de desafíos completados")
-	_check(loaded.get_point_stars(_level(0), 0) == 2, "las estrellas salen del mejor puntaje")
+	_check(loaded.get_point_stars(_level(0), 0) == 2, "un avance sin estrellas conserva las que mostraba")
+	for stars: Variant in [1, 3]:
+		old["scores"] = {"best": {key: 280}, "stars": {key: stars}, "runs": {}}
+		_write(store.path, old)
+		_check(store.load_progress(_expedition().levels).get_point_stars(_level(0), 0) == stars, "las estrellas guardadas mandan")
+	for bad: Variant in [-1, 4, 1.5, "3", null, []]:
+		old["scores"] = {"best": {key: 280}, "stars": {key: bad}, "runs": {}}
+		_write(store.path, old)
+		_check(store.load_progress(_expedition().levels).get_point_stars(_level(0), 0) == 2,
+			"unas estrellas dañadas se descartan: %s" % str(bad))
 	store.clear()
 
 
@@ -217,7 +247,7 @@ func _walk_time_up() -> void:
 	_check(done != null and _saved().is_point_completed(_level(0), 0), "el desafío se completa tras repetirla")
 	_check(_saved().get_point_score(_level(0), 0) == 330 and done.get_panels()[0].get_title() == "330 puntos",
 		"guarda y muestra el puntaje (%d)" % _saved().get_point_score(_level(0), 0))
-	_check(done.get_stars().filled == 3, "muestra las estrellas")
+	_check(done.get_stars().filled == 2, "con una ayuda muestra 2 estrellas aunque pase de 300 puntos")
 	_check(_saved().scores.get_run(ExpeditionProgress.point_key(_level(0), 0)) == null, "el intento terminado no queda guardado")
 	_check_reward_layout(done, "desafío con puntaje")
 	await _screenshot("puntos_04_completado")
@@ -226,7 +256,7 @@ func _walk_time_up() -> void:
 func _walk_replay() -> void:
 	_game.show_level(0)
 	await _wait_shield()
-	_check(_level_view().get_marker(0).get_stars() == 3 and _level_view().get_marker(1).get_stars() == 0, "la zona muestra las estrellas")
+	_check(_level_view().get_marker(0).get_stars() == 2 and _level_view().get_marker(1).get_stars() == 0, "la zona muestra las estrellas")
 	_check_level_layout(_level_view(), "zona con estrellas")
 	await _screenshot("puntos_05_nivel")
 	_game.open_point(0)
@@ -247,6 +277,7 @@ func _walk_replay() -> void:
 		await _solve_and_continue()
 	_check(_saved().get_point_score(_level(0), 0) == 450 and _point_done().get_panels()[0].get_text().begins_with("¡Nuevo récord!"),
 		"un puntaje mayor es récord")
+	_check(_point_done().get_stars().filled == 3 and _saved().get_point_stars(_level(0), 0) == 3, "sin errores se ganan y guardan las 3")
 	_check_reward_layout(_point_done(), "récord")
 	await _screenshot("puntos_06_record")
 

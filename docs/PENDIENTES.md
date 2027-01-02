@@ -22,6 +22,7 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 - [ ] Prueba de Allan en celular de los 9 formatos dinámicos: ritmo, tamaño y claridad; ajustar velocidades y tiempos.
 - [ ] Confirmar los tiempos (`data/puntuacion/reglas.tres`) en celular y con niños de ambos rangos.
 - [ ] «¿Qué harías tú?»: decidir si sus 5 retos llevan dibujos; hoy son solo texto.
+- [ ] Botones: un toque en las últimas 2 unidades del borde se pierde, porque el botón se encoge bajo el dedo (`edge_tap_test`). Por eso `theme_test` falla a veces.
 - [ ] Aclarar las fallas esporádicas de las pruebas de «Pareo», «Ordena la palabra» y la búsqueda en la oscuridad de la zona 1.
 
 ## 3. Estética
@@ -32,13 +33,14 @@ Las correcciones se aplican en `data/expedicion/` y en `docs/Planificacion_Trivi
 - [ ] Revisar juntas todas las pantallas: jerarquía, espacios, color, tipografía, iconos y coherencia entre ilustraciones.
 - [ ] Revisar en celular las zonas táctiles de mapas, linterna, diferencias y montaje, y el ritmo y la fluidez de las animaciones y del agua.
 - [ ] Opcional: viñetas para las 5 «Ordena la historia» (19 en total), hoy solo texto; borde del manantial y pozo de llegada (`PathEnds`); insignias de rango.
-- [ ] Vigilar el peso: cada dispositivo nuevo ya descarga unos 30 MB.
+- [ ] Visto bueno de Allan a las imágenes recomprimidas (mapas, logos y «Diferencias» sobre todo).
 
 ## 4. Adaptación a pantallas
 
 Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 
 - [ ] Revisión de Allan de la etapa 1 (capas a todo el ancho y portada sin marco).
+- [ ] Revisión de Allan de la letra y los botones más grandes, también en un celular real.
 - [ ] Celulares pequeños, normales y alargados, con muesca y barras del navegador. Decidir qué ocurre en horizontal.
 - [ ] Tableta en vertical y horizontal.
 - [ ] PC (1366×768, 1920×1080 y ultraancha): aprovechar el espacio lateral y evitar controles diminutos o estirados.
@@ -70,7 +72,6 @@ Decisiones y etapas en [`PLAN_RESPONSIVIDAD.md`](PLAN_RESPONSIVIDAD.md).
 - [ ] Botón «atrás» de Android, hoy sin manejar. Propuesta: abrir la pausa dentro de un desafío y volver de pantalla en el resto.
 - [ ] Android y iPhone reales: instalación, toque, audio, guardado, uso sin conexión y todos los formatos.
 - [ ] Confirmar el límite de descarga de Firebase y elegir el plan antes del evento.
-- [ ] Excluir `scenes/lab/*, data/lab/*, assets/lab/*` en `export_presets.cfg` (Web y PWA): `GameSettings.DEBUG_OPTION` ya está en `false` y no se puede entrar a los laboratorios.
 
 ## Propuestas sin confirmar
 
@@ -78,7 +79,7 @@ No implementarlas hasta que Allan las apruebe.
 
 - **Prueba con niños:** 2 o 3 de cada rango de edad, observando dónde se atascan, antes del pulido final.
 - **Varios niños por dispositivo:** perfiles con nombre o dibujo; hoy el avance se separa solo por modo.
-- **Accesibilidad:** texto más grande y estados que no dependan solo del color.
+- **Accesibilidad:** estados que no dependan solo del color.
 - **Créditos:** equipo, música, ilustraciones, tipografías y licencias.
 - **Aviso de versión nueva:** hoy hay que abrir la PWA dos veces con internet para actualizarla.
 - **Guía para maestros:** una página con instalación, uso sin conexión y solución de problemas.

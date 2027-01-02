@@ -18,6 +18,9 @@ const LOOKS := {
 }
 ## Ánimo que reemplaza a la pista cuando el reto no la lleva.
 const ENCOURAGEMENT := "¡Casi! Piénsalo con calma."
+## Un aviso largo usa letra más pequeña para no quitarle sitio al reto.
+const LONG_MESSAGE_CHARS := 60
+const LONG_MESSAGE_SIZE := 28
 const PANEL_RADIUS := 26
 const PANEL_MARGIN := 18.0
 
@@ -85,6 +88,9 @@ func _show(new_state: State, title: String, message: String) -> void:
 	_badge.kind = look.badge
 	_title_label.text = title
 	_message_label.text = message
+	_message_label.remove_theme_font_size_override("font_size")
+	if message.length() > LONG_MESSAGE_CHARS:
+		_message_label.add_theme_font_size_override("font_size", LONG_MESSAGE_SIZE)
 	for label: Label in [_title_label, _message_label]:
 		label.add_theme_color_override("font_color", look.text)
 

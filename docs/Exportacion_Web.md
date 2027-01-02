@@ -27,7 +27,7 @@ La PWA está en **https://ebv-2027.web.app** (Firebase Hosting, proyecto `ebv-20
 firebase deploy --only hosting
 ```
 
-Cada dispositivo nuevo descarga unos 30 MB. El plan gratuito limita la descarga diaria (unos 360 MB según lo conocido; confirmar en la página de precios de Firebase), es decir, unos 12 dispositivos nuevos al día. Revisa el consumo en la consola y decide el plan de pago por uso antes del evento.
+Cada dispositivo nuevo descarga unos 28 MB (21 de datos y 7 del motor), y cada versión publicada obliga a bajar otra vez los datos. El [plan gratuito](https://firebase.google.com/pricing) limita la descarga a 360 MB diarios, es decir, unos 12 dispositivos nuevos al día. Revisa el consumo en la consola y decide el plan de pago por uso antes del evento.
 
 En otro alojamiento: sube todo el contenido de la carpeta, con **HTTPS** y compresión para `.wasm`.
 
@@ -53,7 +53,14 @@ El avance se guarda en cada dispositivo y navegador; borrar los datos del sitio 
 
 ## Piezas
 
-- `export_presets.cfg`: perfiles «Web» y «PWA», sin hilos. Excluyen pruebas, documentación y expedición de prueba. Los laboratorios aún van incluidos, aunque no se puede entrar a ellos (ver `PENDIENTES.md`).
-- `web/pagina-juego.html`: pantalla de carga. En la PWA guarda el motor y los datos desde la primera visita (Godot lo hace en la segunda).
+- `export_presets.cfg`: perfiles «Web» y «PWA», sin hilos. Excluyen pruebas, documentación, expedición de prueba, laboratorios y las imágenes de `assets/branding/` que el juego no usa. Para exportar con laboratorios hay que quitar `scenes/lab`, `data/lab` y `assets/lab` de `exclude_filter`.
+- `web/pagina-juego.html`: pantalla de carga, con el porcentaje de la descarga y después «Abriendo el mapa…» mientras arranca el motor. En la PWA guarda el motor y los datos desde la primera visita (Godot lo hace en la segunda).
 - `web/sin-conexion.html`: aviso si se abre sin conexión antes de completar la descarga.
-- `web/icono-*.png`, `assets/branding/icono.png`, `assets/branding/pantalla-carga.png`: iconos con el Arca y logo de portada.
+- `web/icono-*.png`, `assets/branding/icono.png`, `assets/branding/pantalla-carga-web.png`: iconos con el Arca y logo de portada. Este último es una copia de `pantalla-carga.png` reducida a 256 colores; el script la repone como `index.png` porque Godot la vuelve a guardar más pesada.
+
+## Peso y arranque
+
+- **Límite:** la descarga de un dispositivo nuevo, comprimida, no pasa de 32 MB (`MAX_DOWNLOAD_MB` en `tools/web/probar_pwa.mjs`); lo comprueban las pruebas nocturnas.
+- **Imágenes:** se importan con pérdida (`compress/mode=1`, calidad 0,9 las grandes). Solo las máscaras de agua van sin pérdida. Una imagen nueva importada con los valores por defecto pesa unas seis veces más.
+- **Audio:** cantos y música en Vorbis de calidad 3; voces en mono, 32 kHz y calidad 1. `tools/generar_voces.py` y `tools/generar_trivias.py` ya las guardan así.
+- **Arranque:** solo se carga lo que muestra la portada. Los retos (`PointData.exercise_paths`), los mapas de zona (`LevelData.background_path`) y las pantallas (`GameFlow._instantiate`) se cargan al abrirlos. Un `preload` de una imagen grande en un script del juego la devuelve al arranque, aunque su pantalla no se abra.

@@ -7,7 +7,7 @@ extends TriviaExerciseView
 const ITEM_SCENE: PackedScene = preload("res://scenes/trivia/pairing/pairing_item.tscn")
 ## Con algún texto más largo que esto, todas las tarjetas usan la letra pequeña.
 const LONG_TEXT_CHARS := 26
-const LONG_TEXT_SIZE := 23
+const LONG_TEXT_SIZE := 28
 ## Con cuatro parejas de textos largos, las tarjetas de una línea ceden altura a las demás.
 const COMPACT_HEIGHT := 100.0
 const COMPACT_PAIRS := 4

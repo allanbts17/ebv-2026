@@ -30,7 +30,7 @@ enum PortraitLayout {
 @export_group("Texto")
 @export var text_font: Font
 @export var text_bold_font: Font
-@export var text_font_size: int = 30
+@export var text_font_size: int = 32
 @export var name_font: Font
 @export var name_font_size: int = 28
 @export var text_color: Color = Color("594332")

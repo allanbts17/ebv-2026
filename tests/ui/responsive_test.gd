@@ -36,12 +36,22 @@ func _check_title(tag: String) -> void:
 	var title := _game.get_screen() as TitleScreen
 	var is_wide := _window().size.x > title.size.x + 1.0
 	var landscape := _game.find_child("MapLandscape", true, false) as ColorRect
-	_check((title.get_node("%Scenery") as Control).visible != is_wide and landscape.visible,
+	_check((title.get_node("%Scenery") as Control).visible != is_wide and landscape.visible == is_wide,
 			"%s: la portada muestra un solo paisaje" % tag)
 	_check((_game.get_node("%Column") as Panel).get_theme_stylebox(&"panel") is StyleBoxEmpty,
 			"%s: la columna no tapa el paisaje de la portada" % tag)
 	var dust := title.get_node("%Dust") as CPUParticles2D
 	_check(absf(dust.emission_rect_extents.x * 2.0 - _window().size.x) < 1.0, "%s: el polvo llega a los lados" % tag)
+	var return_button := title.get_node("%Biblia360Navigation") as Button
+	var back_rect := return_button.get_global_rect()
+	var dialogues_rect := (title.get_node("%DialoguesButton") as Button).get_global_rect()
+	var sound_rect := (title.get_node("%SoundButton") as Button).get_global_rect()
+	_check(return_button.visible and _column().encloses(back_rect) and _is_centered(return_button),
+			"%s: Regresar a Biblia360 queda centrado y dentro de la portada" % tag)
+	_check(not back_rect.intersects(dialogues_rect) and not back_rect.intersects(sound_rect),
+			"%s: Regresar a Biblia360 no se superpone con los botones superiores" % tag)
+	_check(return_button.pressed.is_connected(title._return_to_biblia360) and TitleScreen.BIBLIA360_URL == "https://biblia360.org/",
+			"%s: Regresar a Biblia360 tiene la acción y el destino correctos" % tag)
 	await _screenshot("adaptacion_portada_" + tag)
 
 

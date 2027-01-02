@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/screen_header.tscn" id="2_header"]
 [ext_resource type="PackedScene" path="res://scenes/trivia/trivia_feedback.tscn" id="3_feedback"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/audio_light.svg" id="4_audio"]
+[ext_resource type="Script" path="res://scenes/ui/icon_touch_button.gd" id="touch"]
 
 [node name="TriviaRound" type="VBoxContainer"]
 size_flags_horizontal = 3
@@ -19,13 +20,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 22
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_bottom = 12
 
 [node name="Layout" type="VBoxContainer" parent="Body"]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
 [node name="PromptPanel" type="PanelContainer" parent="Body/Layout"]
 layout_mode = 2
@@ -53,6 +54,7 @@ theme_type_variation = &"BlueButton"
 theme_override_constants/icon_max_width = 40
 icon = ExtResource("4_audio")
 icon_alignment = 1
+script = ExtResource("touch")
 
 [node name="ExerciseHolder" type="MarginContainer" parent="Body/Layout"]
 unique_name_in_owner = true

@@ -195,7 +195,7 @@ func _check_water() -> void:
 		var water := board.get_water_layer()
 		var map_name := map.resource_path.get_file()
 		_check(water != null and water.visible and water.get_mask() != null
-			and water.get_mask() == MapWaterLayer.WATER_MASKS[map_name], "%s: agua animada con su máscara" % map_name)
+			and water.get_mask() == load(MapWaterLayer.WATER_MASKS[map_name]), "%s: agua animada con su máscara" % map_name)
 		_check(water.get_mask().get_size() == map.get_size(), "%s: la máscara mide lo mismo que el mapa" % map_name)
 		_check(water.get_rect().is_equal_approx(board.get_shown_rect()), "%s: el agua cubre justo el mapa visible" % map_name)
 		_check(water.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s: el agua no recibe toques" % map_name)

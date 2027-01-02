@@ -21,8 +21,8 @@ const EMPTY_EDGE := Color("af8c5c")
 const EMPTY_TEXT := Color("79552b")
 const USED_ALPHA := 0.31
 ## Los pies y nombres en letra pequeña llevan los renglones más juntos, para que quepan.
-const SMALL_FONT_SIZE := 22
-const TIGHT_LINE_SPACING := -6
+const SMALL_FONT_SIZE := 28
+const TIGHT_LINE_SPACING := -12
 const BADGE_SIDE := 30.0
 ## Cuánto sobresale la marca de la esquina, para no tapar la letra.
 const BADGE_OVERHANG := 9.0
@@ -35,6 +35,7 @@ var shown_text: String = ""
 var _is_slot: bool = false
 var _badge := StateBadge.new()
 
+@onready var _content: BoxContainer = %Content
 @onready var _image: TextureRect = %ItemImage
 @onready var _text_label: Label = %ItemText
 
@@ -57,6 +58,15 @@ func setup(box_size: Vector2, font_size: int, is_slot: bool = false, use_title_f
 	if font_size <= SMALL_FONT_SIZE:
 		_text_label.add_theme_constant_override("line_spacing", TIGHT_LINE_SPACING)
 	show_state(State.EMPTY)
+
+
+## Pone el dibujo a la izquierda del texto, para una ficha ancha y baja.
+func set_image_beside_text() -> void:
+	_content.vertical = false
+	_image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text_label.size_flags_stretch_ratio = 2.0
+	_text_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 ## En una casilla vacía, `text` es una guía discreta, como el número de la posición.

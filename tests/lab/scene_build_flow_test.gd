@@ -42,6 +42,7 @@ func _run() -> void:
 	await _walk_distinct_pieces_and_layout()
 	await _walk_arca_sample()
 	await _walk_distractor_sample()
+	await _walk_any_place()
 	get_window().size = WIDE_SIZE
 	await _open_sample(TENT_SAMPLE)
 	await _frames(6)
@@ -235,6 +236,30 @@ func _walk_distractor_sample() -> void:
 	await _leave()
 
 
+## El lugar no importa: las mismas banderas valen en cualquier sitio y sobre toda la ilustración, y
+## una pieza soltada sobre otra va al lugar libre más cercano.
+func _walk_any_place() -> void:
+	var data := _sample(FLAGS_SAMPLE)
+	data.any_place = true
+	await _open_sample(FLAGS_SAMPLE)
+	var base := _build().get_shown_base_rect()
+	await _place(0, LEFT)
+	_check(_piece_in(LEFT) == _piece_image(0), "el techo se acepta en un lado")
+	var piece_rect := ImageFitting.to_shown(data.get_piece_area(0, LEFT), base)
+	_check(piece_rect.size.is_equal_approx(ImageFitting.to_shown(data.slot_areas[ROOF], base).size)
+			and Rect2(Vector2.ZERO, _stage().size).grow(0.5).encloses(piece_rect), "la pieza conserva su tamaño y cabe en el escenario")
+	await _place(1, LEFT)
+	_check(_piece_in(LEFT) == _piece_image(0) and _tiles()[1].state == TS.USED, "soltada sobre otra, va a un lugar libre")
+	await _wait_round_guard()
+	await _drag([_center(_tiles()[2]), _stage().get_global_transform() * base.get_center()])
+	_check(_tiles()[2].state == TS.USED, "soltada en cualquier parte de la ilustración, se coloca")
+	await _screenshot("arma_10_sin_lugar_fijo")
+	await _press_primary()
+	_check(_round().is_solved(), "con las piezas correctas se resuelve en cualquier orden")
+	await _leave()
+	data.any_place = false
+
+
 func _check_touch_areas() -> void:
 	var own := Rect2(0, 0, 50, 10)
 	var neighbors: Array[Rect2] = [own, Rect2(0, 12, 50, 10)]
@@ -258,6 +283,11 @@ func _check_data_and_slots() -> void:
 	_check(data.is_valid(), "datos completos son válidos")
 	_check(data.fits(0, 1) and not data.fits(0, 0), "una pieza encaja en un lugar de su clase")
 	_check(data.get_scene_bounds().is_equal_approx(Rect2(0, -0.5, 1.3, 1.5)), "la escena abarca los lugares que salen de la base")
+	data.any_place = true
+	_check(data.is_valid() and data.fits(0, 0) and data.fits(0, 1), "si el lugar no importa, una pieza encaja en todos")
+	data.slot_kinds = PackedStringArray(["y", "z"])
+	_check(not data.fits(0, 0) and not data.fits(0, 1), "un distractor no encaja en ninguno")
+	data.any_place = false
 	data.slot_kinds = PackedStringArray(["x", "x"])
 	_check(not data.is_valid(), "rechaza lugares sin una pieza que encaje")
 	data.slot_areas = [Rect2(0, 0, 1, 1)]

@@ -1,12 +1,12 @@
 class_name LetterMessageScreen
 extends RewardScreen
 ## «¡Carta abierta!»: la Carta Sellada desplegada con los cinco sellos y el mensaje final, que se
-## puede escuchar (`listen_requested`). Se abre al colocar el último sello y después desde el
+## lee solo la primera vez (`GameFlow`) y se puede volver a escuchar (`listen_requested`). Se abre al colocar el último sello y después desde el
 ## cuaderno o el mapa. Pie: «Mi cuaderno» y «¡Terminar!».
 
 signal listen_requested
 
-const AUDIO_ICON: Texture2D = preload("res://assets/ui/icons/audio.svg")
+const AUDIO_ICON: Texture2D = preload("res://assets/ui/icons/audio_message.svg")
 const MESSAGE_TITLE_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const MESSAGE_TEXT_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const SEAL_SIZE := Vector2(92, 92)
@@ -85,7 +85,7 @@ func _make_message_card(title: String, text: String) -> PanelContainer:
 	column.add_theme_constant_override(&"separation", 14)
 	card.add_child(column)
 	_message_title = _make_label(MESSAGE_TITLE_FONT, 42, title)
-	_message_text = _make_label(MESSAGE_TEXT_FONT, 30, text)
+	_message_text = _make_label(MESSAGE_TEXT_FONT, 32, text)
 	column.add_child(_message_title)
 	column.add_child(_message_text)
 	_listen_button = FooterAction.new()

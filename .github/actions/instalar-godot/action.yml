@@ -1,0 +1,17 @@
+name: Instalar Godot
+description: Descarga Godot 4.8 para Linux, comprueba el archivo y deja su ruta en GODOT.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+        engine=Godot_v4.8-stable_linux.x86_64
+        mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
+        for file in "$engine.zip" SHA512-SUMS.txt; do
+          curl --fail --silent --show-error --location --retry 3 --remote-name "$base/$file"
+        done
+        sha512sum --check --ignore-missing --strict SHA512-SUMS.txt
+        unzip -q "$engine.zip"
+        chmod +x "$engine"
+        echo "GODOT=$RUNNER_TEMP/godot/$engine" >> "$GITHUB_ENV"

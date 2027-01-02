@@ -108,7 +108,7 @@ func _solve_build(data: SceneBuildExerciseData) -> void:
 		for piece_index in data.get_piece_count():
 			var tile := children("Tray")[piece_index] as OrderBox
 			if data.fits(piece_index, slot_index) and tile.state != OrderBox.State.USED:
-				var slot := children("Slots")[slot_index] as Control
+				var slot := (exercise_view() as SceneBuildExerciseView)._slot_buttons[slot_index]
 				await _host._wait_ready()
 				await _drag(tile.get_global_rect().get_center(), slot.get_global_rect().get_center())
 				_host._check(tile.state == OrderBox.State.USED, "«%s» queda en la escena" % data.piece_names[piece_index])
@@ -406,7 +406,7 @@ func _fail_build(data: SceneBuildExerciseData) -> void:
 		var wrong := free.filter(func(piece: int) -> bool: return not data.fits(piece, slot_index))
 		var piece: int = wrong[0] if not wrong.is_empty() else free[0]
 		await _host._wait_ready()
-		await _drag(view._tiles[piece].get_global_rect().get_center(), (children("Slots")[slot_index] as Control).get_global_rect().get_center())
+		await _drag(view._tiles[piece].get_global_rect().get_center(), view._slot_buttons[slot_index].get_global_rect().get_center())
 	await _host._click(find("PrimaryButton"))
 
 

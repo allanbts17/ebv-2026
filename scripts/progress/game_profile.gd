@@ -85,11 +85,35 @@ func reload_progress() -> void:
 func count_completed_points(difficulty: StringName) -> int:
 	if _levels.is_empty():
 		return 0
-	var saved := progress if difficulty == settings.difficulty else _load_from(_store_for(difficulty))
+	var saved := _saved_progress(difficulty)
 	var count := 0
 	for level in _levels:
 		count += saved.count_completed_points(level)
 	return count
+
+
+## Las escenas de Sofía y Mateo que ya se pueden repetir: las vistas en cualquiera de los dos modos. Un
+## avance anterior a los diálogos pudo pasar una zona sin verlas; también cuentan. El modo debug las abre todas.
+func get_unlocked_dialogues(expedition: ExpeditionData) -> Array[StringName]:
+	var unlocked: Array[StringName] = []
+	if _levels.is_empty() or expedition.dialogues == null:
+		return unlocked
+	var passed: Dictionary[StringName, bool] = {}
+	for difficulty in Difficulty.ALL:
+		var saved := _saved_progress(difficulty)
+		if not saved.is_empty():
+			passed[DialogueCatalog.INTRO] = true
+		for id in saved.get_seen_dialogues():
+			passed[StringName(id)] = true
+		for level in _levels:
+			if saved.is_level_completed(level):
+				passed[DialogueCatalog.level_start_id(level)] = true
+			if saved.has_seal(level):
+				passed[DialogueCatalog.level_end_id(level)] = true
+	for sequence in expedition.dialogues.sequences:
+		if ExpeditionProgress.unlock_all or passed.has(sequence.id):
+			unlocked.append(sequence.id)
+	return unlocked
 
 
 ## Borra todo el avance de un modo: desafíos, puntajes, sellos, carta y diálogos vistos. El otro modo y
@@ -104,6 +128,10 @@ func reset_progress(difficulty: StringName) -> bool:
 	if difficulty == settings.difficulty:
 		return store.commit(progress, blank)
 	return _store_for(difficulty).save(blank)
+
+
+func _saved_progress(difficulty: StringName) -> ExpeditionProgress:
+	return progress if difficulty == settings.difficulty else _load_from(_store_for(difficulty))
 
 
 func _store_for(difficulty: StringName) -> ProgressStore:

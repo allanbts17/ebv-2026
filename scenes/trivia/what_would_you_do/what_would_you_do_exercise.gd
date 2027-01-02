@@ -3,9 +3,9 @@ extends ChoiceExerciseView
 ## «¿Qué harías tú?»: la viñeta de la situación va sobre las acciones, que se comprueban al
 ## tocarlas como en «Escoge». Las acciones son frases largas: cada tarjeta crece con su texto.
 
-const ACTION_TEXT_SIZE := 26
+const ACTION_TEXT_SIZE := 32
 ## Con dibujo hay la mitad del ancho: el texto más pequeño evita una línea más.
-const ACTION_CAPTION_SIZE := 24
+const ACTION_CAPTION_SIZE := 28
 
 @onready var _situation_card: Control = %SituationCard
 @onready var _situation_image: TextureRect = %SituationImage

@@ -7,11 +7,17 @@ signal left_pressed
 signal right_pressed
 signal right_extra_pressed
 
+## Un título largo baja hasta este tamaño antes de pasar a dos renglones.
+const MIN_TITLE_SIZE := 34
+
+var _fitted_title: String = ""
+
 @onready var _left_button: Button = %LeftButton
 @onready var _right_button: Button = %RightButton
 @onready var _right_extra_button: Button = %RightExtraButton
 @onready var _caption_label: Label = %CaptionLabel
 @onready var _title_label: Label = %TitleLabel
+@onready var _title_size: int = _title_label.get_theme_font_size(&"font_size")
 @onready var _progress_row: Control = %ProgressRow
 @onready var _progress_label: Label = %ProgressLabel
 @onready var _steps: StepProgress = %Steps
@@ -23,12 +29,29 @@ func _ready() -> void:
 	_right_extra_button.pressed.connect(right_extra_pressed.emit)
 	for button: Button in [_left_button, _right_button]:
 		JuiceFx.attach_button_feel(button)
+	_title_label.resized.connect(_fit_title)
 
 
 func set_texts(caption: String, title: String) -> void:
 	_caption_label.text = caption
 	_caption_label.visible = not caption.is_empty()
 	_title_label.text = title
+	_fit_title()
+
+
+## El tamaño solo depende del ancho y del texto: así no se vuelve a calcular cuando cambia el alto.
+func _fit_title() -> void:
+	if not is_node_ready() or _title_label.size.x <= 0.0:
+		return
+	var key := "%s|%d" % [_title_label.text, roundi(_title_label.size.x)]
+	if key == _fitted_title:
+		return
+	_fitted_title = key
+	var font := _title_label.get_theme_font(&"font")
+	var fitted := _title_size
+	while fitted > MIN_TITLE_SIZE and font.get_string_size(_title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted).x > _title_label.size.x:
+		fitted -= 1
+	_title_label.add_theme_font_size_override(&"font_size", fitted)
 
 
 ## Con `total` en 0 solo se muestra el texto; con `text` vacío se oculta toda la línea.

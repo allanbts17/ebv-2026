@@ -393,7 +393,7 @@ func _walk_level_completed() -> void:
 	var unlocked := _game.get_screen() as LevelUnlockedScreen
 	_check(unlocked.get_header().get_title() == "¡Nueva zona!" and unlocked.get_hero_text() == "Ahora puedes explorar El Valle de las Aguas.",
 		"nombra la zona que se abre")
-	_check(unlocked.get_preview().texture == _level(1).background and unlocked.get_badge_text() == "Zona 2 disponible",
+	_check(unlocked.get_preview().texture == _level(1).get_background() and unlocked.get_badge_text() == "Zona 2 disponible",
 		"muestra la ilustración de la zona 2")
 	_check(unlocked.get_panels()[0].get_title() == "1 de 5 sellos", "cuenta los sellos reunidos")
 	_check(unlocked.get_collection().get_earned() == [true, false, false, false, false], "la colección marca el sello de la zona 1")

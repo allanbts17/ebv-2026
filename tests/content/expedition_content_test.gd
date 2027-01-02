@@ -47,7 +47,8 @@ func _check_structure() -> void:
 		var complete := points.size() == POINTS_PER_LEVEL
 		for point in points:
 			complete = complete and point.get_exercise_count() == EXERCISES_PER_POINT
-			for exercise in point.exercises:
+			_check(point.prepare(), "%s: los retos del desafío cargan y son válidos" % difficulty)
+			for exercise in point.get_exercises():
 				_check(not exercise.explanation.is_empty() and not exercise.prompt.contains("[") and not exercise.prompt.contains("___"),
 						"%s: consigna limpia y con explicación" % _player.file_id(exercise))
 		_check(complete, "%s: cinco desafíos de tres retos" % difficulty)

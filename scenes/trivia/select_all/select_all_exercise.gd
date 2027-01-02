@@ -7,10 +7,10 @@ extends TriviaExerciseView
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const CARD_HEIGHT := 112.0
-const CARD_TEXT_SIZE := 28
+const CARD_TEXT_SIZE := 32
 ## Con alguna opción más larga que esto, todas usan la letra pequeña.
 const LONG_TEXT_CHARS := 32
-const LONG_TEXT_SIZE := 24
+const LONG_TEXT_SIZE := 28
 ## Un segundo toque sobre la misma tarjeta dentro de este tiempo se ignora: un doble toque no
 ## debe dejarla como estaba.
 const TOGGLE_GUARD_MSEC := 300

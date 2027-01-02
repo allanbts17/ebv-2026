@@ -56,3 +56,25 @@ theme_override_font_sizes/font_size = 32
 text = "Una promesa de amor para ti"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MateoButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "Mateo: volver a escuchar los diálogos"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ribbon")
+
+[node name="SofiaButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "Sofía: volver a escuchar los diálogos"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ribbon")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ribbon")

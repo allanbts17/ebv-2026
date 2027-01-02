@@ -11,6 +11,7 @@ func _run() -> void:
 	var point := PointData.new()
 	point.exercises = [base]
 	_check(not point.is_valid(), "M03: un desafío con retos inválidos no es válido")
+	_check_lazy_points()
 
 	var choice := ChoiceExerciseData.new()
 	choice.prompt = "Elige"
@@ -103,3 +104,20 @@ func _run() -> void:
 	DirAccess.remove_absolute(game.settings_path)
 	game.queue_free()
 	_run_finished = true
+
+
+## Los retos nombrados por su ruta se comprueban al arrancar sin cargarlos, y a fondo al abrirlos.
+func _check_lazy_points() -> void:
+	const PATH := "res://data/expedicion/nivel_1/n1_p1_e1.tres"
+	var point := PointData.new()
+	point.exercise_paths = PackedStringArray([PATH])
+	_check(point.is_valid() and point._loaded.is_empty() and point.get_exercise_count() == 1,
+		"un desafío por rutas es válido y cuenta sus retos sin cargarlos")
+	_check(point.prepare() and point.get_exercise(0).resource_path == PATH, "al prepararlo carga su reto")
+	point.release()
+	_check(point._loaded.is_empty() and point.get_exercise(0) != null, "tras liberarlo se vuelve a cargar")
+	point.exercise_paths = PackedStringArray([PATH, "res://data/expedicion/no_existe.tres"])
+	_check(not point.is_valid(), "un reto que falta invalida el desafío")
+	point.exercise_paths = PackedStringArray(["res://data/carta/carta_sellada.tres"])
+	_check(point.is_valid() and not point.prepare(), "un archivo que no es un reto se rechaza al abrir el desafío")
+	_check(not PointData.new().is_valid(), "un desafío sin retos no es válido")

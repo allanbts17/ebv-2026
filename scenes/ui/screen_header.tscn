@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/ui/screen_header.gd" id="1_header"]
 [ext_resource type="Script" path="res://scenes/ui/step_progress.gd" id="2_steps"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/back.svg" id="3_back"]
+[ext_resource type="Script" path="res://scenes/ui/icon_touch_button.gd" id="touch"]
 
 [node name="ScreenHeader" type="PanelContainer"]
 theme_type_variation = &"HeaderPanel"
@@ -10,11 +11,11 @@ script = ExtResource("1_header")
 
 [node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="LeftButton" type="Button" parent="Row"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(84, 84)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
@@ -23,12 +24,13 @@ theme_type_variation = &"IconButton"
 icon = ExtResource("3_back")
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("touch")
 
 [node name="Texts" type="VBoxContainer" parent="Row"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/separation = 2
+theme_override_constants/separation = -4
 alignment = 1
 
 [node name="CaptionLabel" type="Label" parent="Row/Texts"]
@@ -65,21 +67,23 @@ script = ExtResource("2_steps")
 
 [node name="RightButton" type="Button" parent="Row"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(84, 84)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
 theme_type_variation = &"IconButton"
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("touch")
 
 [node name="RightExtraButton" type="Button" parent="Row"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(84, 84)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
 theme_type_variation = &"IconButton"
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("touch")

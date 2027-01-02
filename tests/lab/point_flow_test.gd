@@ -29,7 +29,7 @@ func _check_data() -> void:
 	_check(_level().is_valid(), "la zona de práctica es válida")
 	_check(_level().get_point_caption(1) == "Zona 1 · Desafío 2", "el desafío se nombra desde 1")
 	var formats := {}
-	for exercise in _level().get_point_for(0, Difficulty.JUNIOR).exercises:
+	for exercise in _level().get_point_for(0, Difficulty.JUNIOR).get_exercises():
 		formats[exercise.get_format_name()] = true
 	_check(formats.size() == 3, "el primer desafío combina tres formatos distintos")
 	_check(not PointData.new().is_valid(), "un desafío sin retos no es válido")

@@ -1,0 +1,175 @@
+# Cada noche busca fallos que la batería de cada cambio no puede ver (ver tests/README.md). Si algo
+# falla abre un issue, y lo cierra cuando todo vuelve a pasar. No publica nada ni juega el recorrido completo.
+name: Pruebas nocturnas
+on:
+  schedule:
+    - cron: '23 7 * * *' # 2:23 a. m. en Panamá
+  workflow_dispatch:
+    inputs:
+      semilla:
+        description: Semilla del «niño inquieto», para repetir un fallo
+        required: false
+  # Para probar cambios de estas pruebas antes de llevarlos a main.
+  push:
+    branches: ['qa/nightly-*']
+permissions:
+  contents: read
+concurrency:
+  group: nocturna-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  juego:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [restless_easy_test, restless_normal_test, memory_growth_test]
+    env:
+      SEED: ${{ inputs.semilla || github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/instalar-godot
+      - run: python3 tools/run_qa.py --group nightly --suite ${{ matrix.suite }} --seed "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registro-${{ matrix.suite }}
+          path: build/qa/run-*/**/*.log
+          if-no-files-found: warn
+
+  estabilidad:
+    name: Estabilidad · ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Las que han fallado alguna vez sin causa clara (docs/PENDIENTES.md).
+        suite: [pairing_flow_test, word_order_flow_test, contenido_nivel_1_test, theme_test]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/instalar-godot
+      - run: python3 tools/run_qa.py --suite ${{ matrix.suite }} --repeat 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registro-estabilidad-${{ matrix.suite }}
+          path: build/qa/run-*/**/*.log
+          if-no-files-found: warn
+
+  exportar:
+    name: Exportar la PWA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/exportar-pwa
+      - name: Grabar los toques que repetirá el navegador
+        run: python3 tools/run_qa.py --group web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pwa
+          path: |
+            build/pwa/
+            build/qa/ruta_web.json
+          if-no-files-found: error
+          retention-days: 3
+
+  pwa:
+    name: PWA · ${{ matrix.navegador }}
+    needs: exportar
+    # Playwright no admite todavía la versión más nueva de Ubuntu.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pwa
+          path: build
+      - name: Instalar el navegador
+        working-directory: tools/web
+        run: |
+          npm ci
+          npx playwright install --with-deps ${{ matrix.navegador }}
+      - name: Probar en Chromium o WebKit
+        if: matrix.navegador != 'firefox'
+        run: node tools/web/probar_pwa.mjs ${{ matrix.navegador }}
+      # Oculto y sin tarjeta gráfica, Firefox no ofrece WebGL2: usa una pantalla virtual.
+      - name: Probar en Firefox
+        if: matrix.navegador == 'firefox'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+          xvfb-run -a -s "-screen 0 1280x1024x24" node tools/web/probar_pwa.mjs firefox --con-ventana
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-pwa-${{ matrix.navegador }}
+          path: build/qa/pwa-${{ matrix.navegador }}/
+          if-no-files-found: warn
+
+  capturas:
+    name: Capturas
+    # Fija, para que una actualización del sistema no cambie el dibujo de las capturas aprobadas.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/instalar-godot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Preparar una pantalla virtual
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1 libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0
+          pip install --quiet pillow==12.0.0
+      - run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1200x24" python3 tools/run_qa.py --group visual --visual
+      - run: python3 tools/comparar_capturas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-informe
+          path: build/qa/visual/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-originales
+          path: build/qa/run-*/visual/**/test_screenshots/*.png
+          if-no-files-found: warn
+
+  aviso:
+    name: Avisar
+    needs: [juego, estabilidad, exportar, pwa, capturas]
+    if: always() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULTS: ${{ toJSON(needs) }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: 'Pruebas nocturnas: algo falló'
+    steps:
+      - run: |
+          failed=$(jq -r 'to_entries | map(select(.value.result == "failure" or .value.result == "cancelled") | .key) | join(", ")' <<< "$RESULTS")
+          issue=$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.TITLE))[0].number // empty')
+          if [ -n "$failed" ]; then
+            body="Falló: **$failed**. Registros y capturas: $RUN_URL (semilla ${{ github.run_number }} si no se indicó otra)."
+            if [ -n "$issue" ]; then gh issue comment "$issue" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Todo pasa otra vez: $RUN_URL"
+          fi

@@ -101,6 +101,12 @@ func _walk_title() -> void:
 	await _use_audio_modal(_header_right())
 	await _click(_header_back())
 	_check_kind(Kind.TITLE, "y vuelve a la portada")
+	await _visit_dialogues(false)
+	for button_name: StringName in [&"MateoButton", &"SofiaButton"]:
+		await _click(_find(button_name) as Control)
+		await _wait(TitleLogo.GREETING_SECONDS + 0.1)
+		_check_kind(Kind.DIALOGUES, "%s abre «Diálogos»" % button_name)
+		await _click(_header_back())
 	await _click(_find(&"OptionsButton") as Control)
 	_check_kind(Kind.OPTIONS, "«Opciones» se abre")
 	_check_reward_layout(_reward(), "opciones")
@@ -111,6 +117,25 @@ func _walk_title() -> void:
 	await _click(_find(&"HelpButton") as Control)
 	await _click(_reward().get_primary_button())
 	_check_kind(Kind.MAP, "«¡A explorar!» de «Cómo jugar» abre el mapa")
+
+
+## «Diálogos»: todas las escenas con candado al empezar, y todas disponibles al terminar.
+func _visit_dialogues(is_unlocked: bool) -> void:
+	await _click(_find(&"DialoguesButton") as Control)
+	_check_kind(Kind.DIALOGUES, "«Diálogos» se abre")
+	_check_reward_layout(_reward(), "diálogos")
+	if not is_unlocked:
+		await _use_audio_modal(_header_right())
+	var screen := _game.get_screen() as DialoguesScreen
+	for sequence in _expedition().dialogues.sequences:
+		await _click(screen.get_dialogue_button(sequence.id))
+		if is_unlocked:
+			await _watch_dialogue(sequence.id, false)
+		else:
+			_check(_dialog().get_title() == "Diálogo por descubrir", "«%s» está por descubrir" % sequence.id)
+			await _close_dialog()
+	await _click(_header_back() if is_unlocked else screen.get_primary_button())
+	_check_kind(Kind.TITLE, "y vuelve a la portada")
 
 
 func _walk_first_map() -> void:
@@ -370,7 +395,7 @@ func _finish_point(level_index: int, point_index: int) -> void:
 	var score := _saved(difficulty).get_point_score(level, point_index)
 	_check(_score_ranges.size() == 3 and score >= expected.x and score <= expected.y,
 		"%s: %d puntos, entre %d y %d" % [context, score, expected.x, expected.y])
-	_check(done.get_stars().filled == _rules.get_stars(score, 3), "%s: %d estrellas" % [context, done.get_stars().filled])
+	_check(done.get_stars().filled == _saved(difficulty).get_point_stars(level, point_index), "%s: %d estrellas" % [context, done.get_stars().filled])
 	if level_index == 0 and point_index == 0:
 		await _use_audio_modal(_header_right())
 	var is_last := point_index + 1 == level.get_point_count()
@@ -514,7 +539,7 @@ func _check_everything_played() -> void:
 		for point_index in level.get_point_count():
 			points_done = points_done and saved.is_point_completed(level, point_index) and saved.get_point_stars(level, point_index) > 0
 			total += saved.get_point_score(level, point_index)
-			for exercise in level.get_point_for(point_index, difficulty).exercises:
+			for exercise in level.get_point_for(point_index, difficulty).get_exercises():
 				expected[exercise.resource_path] = true
 	var missing := expected.keys().filter(func(path: String) -> bool: return not _solved.has(path))
 	_check(expected.size() == EXERCISE_COUNT and _solved.size() == EXERCISE_COUNT and missing.is_empty(),
@@ -532,6 +557,7 @@ func _walk_after_finishing() -> void:
 	_step("Con la expedición completa")
 	var total := _saved(difficulty).get_total_score(_expedition())
 	await _reopen_game()
+	await _visit_dialogues(true)
 	await _click(_find(&"PlayButton") as Control)
 	_check_map_layout("mapa completo")
 	_check(_map().get_header().get_progress_text() == "5 de 5 zonas" and _map().get_letter_button().get_detail() == "Abierta",

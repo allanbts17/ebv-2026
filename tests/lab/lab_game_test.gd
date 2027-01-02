@@ -154,7 +154,7 @@ func _first_exercise(list: Control) -> TriviaExerciseData:
 	var prompt := (list.get_child(0) as Button).text.get_slice("\n", 1)
 	for level in _lab.expedition.levels:
 		for point in level.points:
-			for data in point.exercises:
+			for data in point.get_exercises():
 				if data.prompt.get_slice("\n", 0) == prompt:
 					return data
 	return null

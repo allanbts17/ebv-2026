@@ -17,11 +17,14 @@ func _open_game() -> void:
 func _run() -> void:
 	_check(REAL_EXPEDITION.dialogues == CATALOG, "la expedición real lleva los diálogos")
 	_check_old_file()
+	await _walk_replay_locked()
 	await _walk_intro()
 	await _walk_interrupted()
 	await _walk_levels()
 	await _walk_finale()
+	await _walk_replay_unlocked()
 	await _walk_difficulty()
+	await _walk_replay_other_mode()
 	await _walk_voice_setting()
 	await _walk_save_failure()
 	await _walk_debug()
@@ -38,6 +41,117 @@ func _check_old_file() -> void:
 		file.close()
 		_check(_saved().get_seen_dialogues().is_empty(), "un avance sin diálogos válidos se lee igual (%s)" % extra)
 	_store().clear()
+
+
+## Sin avance, «Diálogos» muestra las doce escenas con candado y explica cómo descubrirlas.
+func _walk_replay_locked() -> void:
+	_game.show_title()
+	await _wait(0.6)
+	await _screenshot("dialogos_00_portada")
+	var title_buttons: Array = [_find(&"PlayButton"), _find(&"HelpButton"), _find(&"OptionsButton"), _find(&"DialoguesButton")]
+	_check(_none_overlap(title_buttons), "los botones de la portada no se tocan")
+	for button: Control in title_buttons:
+		_check_inside_screen(button, "portada: %s" % button.name)
+	await _wait_shield()
+	_double_click(_find(&"DialoguesButton") as Control)
+	await _frames()
+	var screen := _game.get_screen() as DialoguesScreen
+	_check(screen != null and not _dialogue().is_open(), "«Diálogos» se abre desde la portada, sin reproducir nada")
+	_check(screen.get_dialogue_buttons().size() == CATALOG.sequences.size(), "están todas las escenas")
+	_check_reward_layout(screen, "diálogos")
+	_check(_none_overlap(screen.get_dialogue_buttons()), "diálogos: los botones no se tocan")
+	await _wait(0.4)
+	await _screenshot("dialogos_01_bloqueados")
+	for case: Array in [[&"intro_juego", "Empieza la expedición"], [&"n2_inicio", _level(1).title],
+			[&"n3_fin", "sello de %s" % _level(2).title], [&"final_juego", "Carta Sellada"]]:
+		await _click(screen.get_dialogue_button(case[0]))
+		_check(_dialog().is_open() and _dialog().get_text().contains(case[1]) and not _dialogue().is_open(),
+			"%s: explica cómo descubrirla" % case[0])
+		await _close_dialog()
+	await _click(_header_back())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "«Volver» lleva a la portada")
+	await _walk_explorers()
+	await _walk_help_panel()
+
+
+## Tocar a Sofía o a Mateo reacciona y abre la misma página, una sola vez.
+func _walk_explorers() -> void:
+	for reduces_motion: bool in [false, true]:
+		JuiceFx.reduce_motion = reduces_motion
+		for is_boy: bool in [true, false]:
+			_game.show_title()
+			await _wait_shield()
+			await _wait(0.5)
+			var logo := _find(&"Logo") as TitleLogo
+			var requests := [0]
+			logo.explorer_greeted.connect(func() -> void: requests[0] += 1)
+			var rig: ExplorerRig = logo.get_boy() if is_boy else logo.get_girl()
+			var button := logo.get_boy_button() if is_boy else logo.get_girl_button()
+			var who := String(rig.name)
+			_check(button.get_global_rect().is_equal_approx(rig.get_global_rect()), "%s se toca sobre su figura" % who)
+			_double_click(button)
+			_check(rig.get_expression() == &"risa", "%s ríe al tocarlo" % who)
+			if not reduces_motion:
+				_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "%s: la reacción se alcanza a ver" % who)
+				await _wait(0.12)
+				await _screenshot("dialogos_03_toque_%s" % who)
+				await _wait(TitleLogo.GREETING_SECONDS)
+			await _frames()
+			_check(_game.get_screen_kind() == GameFlow.Screen.DIALOGUES and requests[0] == 1, "%s abre «Diálogos» una vez" % who)
+	JuiceFx.reduce_motion = false
+	# Si se elige otra cosa durante la reacción, no la interrumpe.
+	_game.show_title()
+	await _click((_find(&"Logo") as TitleLogo).get_boy_button())
+	_game.show_options()
+	await _wait(TitleLogo.GREETING_SECONDS + 0.2)
+	_check(_game.get_screen_kind() == GameFlow.Screen.OPTIONS, "salir durante la reacción no abre «Diálogos»")
+
+
+func _walk_help_panel() -> void:
+	_game.show_help()
+	var help := _game.get_screen() as HelpScreen
+	_check(help.get_panels().size() == 5 and help.get_panels()[4].get_title() == "Escucha a Sofía y Mateo", "«Cómo jugar» explica cómo repetirlos")
+	await _wait(0.4)
+	_check_reward_layout(help, "cómo jugar con diálogos")
+	await _screenshot("dialogos_04_como_jugar")
+	_game.show_title()
+
+
+## Con la expedición completa se repite cualquiera, sin guardar nada.
+func _walk_replay_unlocked() -> void:
+	_game.show_title()
+	await _click(_find(&"DialoguesButton") as Control)
+	var screen := _game.get_screen() as DialoguesScreen
+	await _wait(0.4)
+	await _screenshot("dialogos_02_disponibles")
+	for sequence in CATALOG.sequences:
+		await _wait_shield()
+		_double_click(screen.get_dialogue_button(sequence.id))
+		_check(_is_showing(sequence.id) and _dialogue().get_line_index() == 0, "«%s» se repite desde el principio" % sequence.id)
+		await _skip()
+	await _click(screen.get_dialogue_button(&"intro_juego"))
+	await _finish_dialogue()
+	_check(_game.get_screen() == screen, "al terminar sigue en «Diálogos»")
+	_game.call("_on_modal_voice_toggled")
+	_check(screen.get_hero_text() == DialoguesScreen.NO_VOICE_TEXT, "avisa si la lectura en voz alta está desactivada")
+	_check_reward_layout(screen, "diálogos sin voz")
+	await _click(screen.get_dialogue_button(&"intro_juego"))
+	_check(_is_showing(&"intro_juego") and not _dialogue().is_speaking(), "sin lectura en voz alta se puede leer")
+	await _skip()
+	_game.call("_on_modal_voice_toggled")
+	await _click(screen.get_primary_button())
+	_check(_game.get_screen_kind() == GameFlow.Screen.TITLE, "el pie vuelve a la portada")
+
+
+## Lo visto en un modo se repite en el otro, pero allí su presentación sigue pendiente.
+func _walk_replay_other_mode() -> void:
+	_game.show_dialogues()
+	var screen := _game.get_screen() as DialoguesScreen
+	await _click(screen.get_dialogue_button(&"n3_inicio"))
+	_check(_is_showing(&"n3_inicio"), "se repite una escena vista solo en el otro modo")
+	await _skip()
+	_check(not _game.get_progress().has_seen_dialogue(&"n3_inicio")
+		and not _saved(Difficulty.SENIOR).has_seen_dialogue(&"n3_inicio"), "repetirla no la da por vista en este modo")
 
 
 func _walk_intro() -> void:

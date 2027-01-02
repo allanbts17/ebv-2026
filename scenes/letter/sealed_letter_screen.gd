@@ -13,6 +13,8 @@ signal letter_opened
 ## Un segundo toque del mismo control dentro de este tiempo se ignora: un doble toque no suelta el
 ## sello que se acaba de elegir.
 const PRESS_GUARD_MSEC := 350
+## Sellos por fila en la bandeja, para que sus nombres se lean con letra grande.
+const TRAY_ROW_TOKENS := 3
 ## Pausa para ver la carta completa antes de desplegarla.
 const OPEN_DELAY_SECONDS := 1.6
 ## Ola que recorre las frases durante esa pausa.
@@ -38,11 +40,11 @@ func show_letter(expedition: ExpeditionData, with_guides: bool) -> void:
 	_letter = SealedLetter.new(expedition.get_level_count())
 	_tray_order = data.tray_order
 	_set_heading("Expedición final", "La Carta Sellada", "Volver al mapa")
-	_content.add_theme_constant_override(&"separation", 14)
+	_content.add_theme_constant_override(&"separation", 12)
 
 	var phrase_box := VBoxContainer.new()
 	phrase_box.name = "Phrases"
-	phrase_box.add_theme_constant_override(&"separation", 10)
+	phrase_box.add_theme_constant_override(&"separation", 8)
 	for index in expedition.get_level_count():
 		var level := expedition.get_level(index)
 		_seal_names.append(level.seal_name)
@@ -53,14 +55,19 @@ func show_letter(expedition: ExpeditionData, with_guides: bool) -> void:
 		_phrases.append(phrase)
 	_content.add_child(phrase_box)
 
-	var tray := HBoxContainer.new()
+	var tray := VBoxContainer.new()
 	tray.name = "Tray"
 	tray.add_theme_constant_override(&"separation", 8)
+	var row: HBoxContainer
 	for seal in _tray_order:
 		var token := SealToken.new()
 		token.setup(expedition.get_level(seal), seal)
 		token.pressed.connect(_on_seal_pressed.bind(seal))
-		tray.add_child(token)
+		if _tokens.size() % TRAY_ROW_TOKENS == 0:
+			row = HBoxContainer.new()
+			row.add_theme_constant_override(&"separation", 8)
+			tray.add_child(row)
+		row.add_child(token)
 		_tokens.append(token)
 	_content.add_child(tray)
 

@@ -9,5 +9,5 @@ right_label = "Buscar solo poder"
 cards = PackedStringArray("Dar órdenes sin mover un dedo", "Ayudar aunque nadie te esté mirando", "Orar cuando el servicio es difícil", "Ayudar solo si te dan un premio", "Escuchar y animar a un compañero triste", "Presumir para que todos te aplaudan")
 card_sides = PackedInt32Array(1, 0, 0, 1, 0, 1)
 prompt = "Sella cada tarjeta indicando si refleja «Servicio humilde» o «Buscar solo poder»."
-hint = "Recuerda la oración de Aarón: «Señor, no quiero poder... quiero servir»."
+hint = "Recuerda que un verdadero líder no busca mandar, sino servir a los demás con humildad."
 explanation = "¡Excelente discernimiento! Jesús es nuestro líder y nos enseñó a servir con humildad."

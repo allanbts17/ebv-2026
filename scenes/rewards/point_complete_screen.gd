@@ -99,7 +99,7 @@ static func _make_score_row(title: String, points: String) -> HBoxContainer:
 		var label := Label.new()
 		label.text = text
 		label.add_theme_font_override(&"font", RewardPanel.TEXT_FONT)
-		label.add_theme_font_size_override(&"font_size", 23)
+		label.add_theme_font_size_override(&"font_size", 28)
 		label.add_theme_color_override(&"font_color", RewardPanel.LOOKS[RewardPanel.Look.GREEN].ink)
 		row.add_child(label)
 	(row.get_child(0) as Label).size_flags_horizontal = Control.SIZE_EXPAND_FILL

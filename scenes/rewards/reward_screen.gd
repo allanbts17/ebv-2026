@@ -150,7 +150,7 @@ func _add_hero(art: Control, title: String, text: String) -> void:
 	_hero_text = Label.new()
 	_hero_text.text = text
 	_hero_text.add_theme_font_override(&"font", HERO_TEXT_FONT)
-	_hero_text.add_theme_font_size_override(&"font_size", 29)
+	_hero_text.add_theme_font_size_override(&"font_size", 32)
 	for label: Label in [_hero_title, _hero_text]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

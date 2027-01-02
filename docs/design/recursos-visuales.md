@@ -27,6 +27,7 @@ Al sustituir un recurso, conservar su ruta, su `.import`, su medida y lo indicad
 | `assets/theme/icons/clue_*.svg` | 80 × 80 | Símbolos de los cinco sellos. |
 | `assets/ui/dynamics/` | Estrellas 96 × 96; reloj 96 × 136 | La arena y los segundos se dibujan por código. |
 | `assets/ui/buttons/`, `cards/` | viewBox 280 × 64 y 280 × 72 | Márgenes de nueve partes, sin texto. |
+| `assets/ui/icons/audio_message.svg` | 128 × 128 (viewBox 64 × 64) | Altavoz plano y blanco para «Escuchar mensaje», SVG original del proyecto (28-12-2026). Sin relieve, sombras ni recursos de terceros. |
 | `assets/ui/markers/` | 246 × 300 | Número dinámico, gancho o candado. |
 | `assets/ui/rewards/` | 512 × 512 | Transparencia. |
 | `assets/branding/logo-portada.webp` | — | Adaptado de la marca EBV 26 V2 aportada por Allan. |

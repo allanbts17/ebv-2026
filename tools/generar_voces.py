@@ -18,6 +18,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from textos_narrados import record_texts
+
 ROOT = Path(__file__).resolve().parent.parent
 DIALOGUES = ROOT / "data" / "dialogos"
 OUTPUT = ROOT / "assets" / "audio" / "dialogues"
@@ -71,8 +73,8 @@ def generate(line, key):
             audio = response.read()
         # Mismo volumen en todas las líneas; mono para que pesen poco.
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "pipe:0",
-                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
-                        "-c:a", "libvorbis", "-q:a", "3", "-f", "ogg", str(partial)],
+                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "32000", "-ac", "1",
+                        "-c:a", "libvorbis", "-q:a", "1", "-f", "ogg", str(partial)],
                        input=audio, check=True)
         partial.replace(target)
     except urllib.error.HTTPError as error:
@@ -109,6 +111,7 @@ def main():
     key = read_key()
     with ThreadPoolExecutor(PARALLEL) as pool:
         results = list(pool.map(lambda line: generate(line, key), lines))
+    record_texts({item[0]: item[2] for item, result in zip(lines, results) if result.startswith("ok")})
     print("\n".join(results))
     sys.exit(any(result.startswith("ERROR") for result in results))
 

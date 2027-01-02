@@ -76,6 +76,38 @@ body {
 	max-width: 32rem;
 	white-space: pre-line;
 }
+
+/* Solo cambia `transform`: el navegador la sigue moviendo mientras el motor ocupa la página. */
+#status-dots {
+	display: flex;
+	gap: 0.6rem;
+}
+
+#status-dots i {
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 50%;
+	background: #B77B23;
+	animation: status-hop 0.9s ease-in-out infinite alternate;
+	will-change: transform;
+}
+
+#status-dots i:nth-child(2) {
+	animation-delay: -0.6s;
+}
+
+#status-dots i:nth-child(3) {
+	animation-delay: -0.3s;
+}
+
+@keyframes status-hop {
+	from { transform: translateY(0.3rem) scale(0.8); }
+	to { transform: translateY(-0.3rem); }
+}
+
+#status [hidden] {
+	display: none;
+}
 		</style>
 		$GODOT_HEAD_INCLUDE
 	</head>
@@ -87,7 +119,9 @@ body {
 		<div id="status">
 			<img id="status-splash" src="$GODOT_SPLASH" alt="$GODOT_PROJECT_NAME" onerror="this.onerror = null; this.src = 'index.icon.png';">
 			<progress id="status-progress" aria-label="Cargando"></progress>
+			<div id="status-dots" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 			<div id="status-notice" role="status">Preparando la expedición…</div>
+			<div id="status-percent" aria-hidden="true" hidden></div>
 		</div>
 
 		<script src="$GODOT_URL"></script>
@@ -100,11 +134,54 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const statusPercent = document.getElementById('status-percent');
+	const statusDots = document.getElementById('status-dots');
+	const isFirstVisit = 'serviceWorker' in navigator && !navigator.serviceWorker.controller;
+
+	let isOpening = false;
+
+	function showDownload(current, total) {
+		// El último aviso de la descarga puede llegar cuando el juego ya está abriendo.
+		if (isOpening) {
+			return;
+		}
+		if (!(current > 0 && total > 0)) {
+			statusProgress.removeAttribute('value');
+			return;
+		}
+		statusProgress.max = total;
+		statusProgress.value = current;
+		statusPercent.hidden = false;
+		statusPercent.textContent = `${Math.min(100, Math.floor(100 * current / total))} %`;
+		const text = isFirstVisit ? 'Descargando la expedición…\nLa primera vez tarda un poco más.' : 'Preparando la expedición…';
+		if (statusNotice.textContent !== text) {
+			statusNotice.textContent = text;
+		}
+	}
+
+	// Con todo descargado, el arranque ocupa la página: el aviso debe pintarse antes de empezar.
+	function showOpening() {
+		isOpening = true;
+		statusProgress.hidden = true;
+		statusPercent.hidden = true;
+		statusDots.hidden = false;
+		statusNotice.textContent = 'Abriendo el mapa…';
+		return new Promise((resolve) => {
+			requestAnimationFrame(() => requestAnimationFrame(resolve));
+			// En una pestaña oculta no hay fotogramas.
+			setTimeout(resolve, 200);
+		});
+	}
+
+	const startEngine = engine.start;
+	engine.start = (...args) => showOpening().then(() => startEngine.apply(engine, args));
 
 	function showFailure(err) {
 		console.error(err);
 		const detail = err instanceof Error ? err.message : String(err || '');
 		statusProgress.remove();
+		statusPercent.remove();
+		statusDots.remove();
 		statusNotice.textContent = `No se pudo abrir el juego. Revisa la conexión y vuelve a intentarlo.\n${detail}`;
 	}
 
@@ -152,14 +229,7 @@ const engine = new Engine(GODOT_CONFIG);
 	Promise.race([prepareOffline(), timeLimit])
 		.catch((err) => console.warn('Modo sin conexión no disponible:', err))
 		.then(() => engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.max = total;
-					statusProgress.value = current;
-				} else {
-					statusProgress.removeAttribute('value');
-				}
-			},
+			'onProgress': showDownload,
 		}))
 		.then(() => {
 			statusOverlay.remove();

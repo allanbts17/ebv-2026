@@ -20,7 +20,7 @@ func show_unlocked(expedition: ExpeditionData, level_index: int, progress: Exped
 	_add_hero(null, "¡Tu aventura continúa!", "Ahora puedes explorar %s." % level.title)
 
 	_preview = RoundedImage.new()
-	_preview.texture = level.background
+	_preview.texture = level.get_background()
 	_preview.focus = PREVIEW_FOCUS
 	_preview.corner_radius = 32.0
 	_preview.border_width = 0.0

@@ -1,0 +1,39 @@
+# Cada push a journey/** juega la expedición completa en Fácil y en Normal. No publica nada.
+name: Recorrido completo
+on:
+  push:
+    branches: ['journey/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: journey-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  recorrido:
+    name: Recorrido ${{ matrix.modo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      # Si un modo falla, el otro termina igual.
+      fail-fast: false
+      matrix:
+        modo: [facil, normal]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar Godot 4.8
+        run: |
+          curl --fail --show-error --location --retry 3 --output /tmp/godot.zip \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+          echo "/tmp/godot" >> "$GITHUB_PATH"
+      - name: Jugar los 75 retos
+        run: python3 tools/run_qa.py --godot Godot_v4.8-stable_linux.x86_64 --journey --suite recorrido_${{ matrix.modo }}_test
+      - name: Guardar los registros
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorrido-${{ matrix.modo }}
+          path: build/qa/run-*/**/*.log
+          if-no-files-found: warn

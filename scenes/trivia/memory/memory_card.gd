@@ -77,7 +77,7 @@ func _layout() -> void:
 	pivot_offset = size / 2.0
 	var area := Rect2(Vector2.ZERO, size).grow(-14.0)
 	if _picture.texture != null:
-		var text_height := 0.0 if _label.text.is_empty() else minf(62.0, area.size.y * 0.35)
+		var text_height := 0.0 if _label.text.is_empty() else minf(74.0, area.size.y * 0.35)
 		_picture.position = area.position
 		_picture.size = area.size - Vector2(0.0, text_height)
 		area = Rect2(area.position.x, area.end.y - text_height, area.size.x, text_height)

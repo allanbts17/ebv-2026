@@ -275,10 +275,10 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 - `explanation`: ¡Lo lograste! El Propiciatorio es el símbolo eterno del perdón y la misericordia de Dios.
 
 #### `N2-P5-E2` · Rompecabezas
-- `prompt`: Arma la escena del Arca y descubre los objetos que estaban alrededor de ella.
+- `prompt`: Arma el rompecabezas y observa cuáles objetos están mal ubicados.
 - `solution`: `escena_arca_mal_acomodada.png` — Fácil: **2×2** (4 piezas grandes) | Normal: **3×3** (9 piezas). Sin marca de agua.
 - `hint`: Ubica primero la caja dorada del Arca en el centro.
-- `explanation`: ¡Armado! Recuerda que el candelabro iba en el Lugar Santo, mientras que las Tablas, la Vara y el Maná iban dentro del Arca.
+- `explanation`: Las Tablas de la Ley, la vara de Aarón y la vasija de maná se guardaban dentro del Arca del Pacto. El candelabro, en cambio, estaba en el Lugar Santo.
 
 #### `N2-P5-E3` · Arma la escena (Reto final de la Zona 2)
 - `prompt`: Completa el Propiciatorio colocando el borde dorado, los dos querubines y el resplandor de Dios (deja fuera el objeto que no pertenece).
@@ -405,7 +405,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 #### `N3-P5-E3` · Arma la escena (Reto final de la Zona 3)
 - `prompt`: Coloca las dos Tablas de la Ley en orden dentro del Arca abierta y deja fuera el objeto que no pertenece.
 - `solution`: Base `base_arca_abierta.png` + 2 piezas válidas (`pieza_tabla_1.png` I–IV izquierda, `pieza_tabla_2.png` V–X derecha) + 1 distractor (`pieza_figura_barro.png`).
-- `hint`: Dentro del cofre solo van las dos tablas de piedra con los Diez Mandamientos.
+- `hint`: Coloca dentro del Arca las dos tablas de piedra que contienen los Diez Mandamientos.
 - `explanation`: ¡Misión cumplida! Guardaste las Tablas de la Ley y ganaste el **Sello de Amor y Respeto** en La Cumbre de Piedra.
 
 ---
@@ -514,7 +514,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
   - Dar órdenes sin mover un dedo → Derecha
   - Ayudar solo si te dan un premio → Derecha
   - Presumir para que todos te aplaudan → Derecha
-- `hint`: Recuerda la oración de Aarón: «Señor, no quiero poder... quiero servir».
+- `hint`: Recuerda que un verdadero líder no busca mandar, sino servir a los demás con humildad.
 - `explanation`: ¡Excelente discernimiento! Jesús es nuestro líder y nos enseñó a servir con humildad.
 
 #### `N4-P5-E2` · Ordena la palabra
@@ -525,7 +525,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 
 #### `N4-P5-E3` · Arma la escena (Reto final de la Zona 4)
 - `prompt`: Haz florecer la vara seca de Aarón colocando las hojas verdes, las flores de almendro y las almendras (deja fuera el adorno que no pertenece).
-- `solution`: Base `base_vara_seca.png` + 3 piezas válidas (`pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`) + 1 distractor (`pieza_corona_oro.png`).
+- `solution`: Base `base_vara_seca.png` + 3 piezas válidas (`pieza_hojas_verdes.png`, `pieza_flores_almendro.png`, `pieza_almendras.png`) + 1 distractor (`pieza_corona_oro.png`). El lugar de cada pieza no importa.
 - `hint`: Coloca solo los tres elementos naturales de Números 17:8 a lo largo del tallo seco.
 - `explanation`: ¡Misión cumplida! La vara cobró vida y ganaste el **Sello de Servicio** en El Oasis Escondido.
 
@@ -647,7 +647,7 @@ Cada zona corresponde a un día del Manual EBV 2026. Su elemento del Arca, valor
 
 #### `N5-P5-E3` · Arma la escena (Reto final de la Zona 5 y cierre del Arca)
 - `prompt`: Completa el interior del Arca del Pacto colocando los 3 tesoros sagrados (Tablas de la Ley, Vara florecida y Vasija de Maná) y deja fuera el distractor.
-- `solution`: Base `base_arca_abierta.png` + 3 piezas válidas (`pieza_tablas_juntas.png`, `pieza_vara_florecida.png`, `pieza_vasija_mana_llena.png`) + 1 distractor (`pieza_candelabro.png`).
+- `solution`: Base `base_arca_abierta.png` + 3 piezas válidas (`pieza_tablas_juntas.png`, `pieza_vara_florecida.png`, `pieza_vasija_mana_llena.png`) + 1 distractor (`pieza_candelabro.png`). El lugar de cada pieza no importa.
 - `hint`: Dentro del cofre sagrado solo se guardaban las Tablas, la Vara de Aarón y la Vasija de Maná.
 - `explanation`: ¡Misión cumplida, Explorador! Reuniste los 5 Sellos de Valor en tu cuaderno. ¡Es hora de abrir la Carta Sellada y descubrir el mensaje final!
 

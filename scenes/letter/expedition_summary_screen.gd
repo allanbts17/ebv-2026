@@ -3,13 +3,14 @@ extends RewardScreen
 ## «¡Expedición completada!» (recompensas.html, resumen final): el logo, las zonas y los sellos
 ## reunidos, el puntaje con su rango y el tema que se aprendió en cada zona. Pie: «Mi cuaderno» y «Volver al inicio».
 
-const LOGO_IMAGE: Texture2D = preload("res://assets/branding/logo-exploradores.webp")
+## Se carga al abrir la pantalla: con `preload` retrasaría el arranque del juego.
+const LOGO_PATH := "res://assets/branding/logo-exploradores.webp"
 const CHECK_ICON: Texture2D = preload("res://assets/ui/icons/check.svg")
 const STAT_FONT: FontFile = preload("res://assets/ui/fonts/lilita-one-400.ttf")
 const LABEL_FONT: FontFile = preload("res://assets/ui/fonts/baloo-2-700.ttf")
 const STAT_COLOR := Color("22551f")
 const ROW_FILL := Color("fff6de")
-const LOGO_SIZE := Vector2(300, 250)
+const LOGO_SIZE := Vector2(300, 200)
 
 var _stats: Array[Label] = []
 var _themes: Array[String] = []
@@ -22,7 +23,7 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	_content.add_theme_constant_override(&"separation", 16)
 	var logo := TextureRect.new()
 	logo.name = "Logo"
-	logo.texture = LOGO_IMAGE
+	logo.texture = load(LOGO_PATH) as Texture2D
 	logo.custom_minimum_size = LOGO_SIZE
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -38,7 +39,8 @@ func show_summary(expedition: ExpeditionData, progress: ExpeditionProgress) -> v
 	stats.add_child(_make_stat("%d / %d" % [progress.count_completed_levels(expedition), level_count], "Zonas"))
 	stats.add_child(_make_stat("%d / %d" % [progress.count_seals(expedition), level_count], "Sellos"))
 	var total := progress.get_total_score(expedition)
-	var score_stat := _make_stat("%d puntos" % total, ScoringRules.load_default().get_rank_name(total))
+	var rank_name := ScoringRules.load_default().get_rank_name(total, progress.count_missing_stars(expedition))
+	var score_stat := _make_stat("%d puntos" % total, rank_name)
 	score_stat.size_flags_stretch_ratio = 1.6
 	stats.add_child(score_stat)
 	_content.add_child(stats)
@@ -88,7 +90,7 @@ func _make_stat(value: String, caption: String) -> PanelContainer:
 	tile.add_child(column)
 	var number := _make_label(STAT_FONT, 40, value, STAT_COLOR)
 	column.add_child(number)
-	column.add_child(_make_label(LABEL_FONT, 24, caption, UiPalette.INK))
+	column.add_child(_make_label(LABEL_FONT, 28, caption, UiPalette.INK))
 	_stats.append(number)
 	return tile
 
@@ -111,7 +113,7 @@ static func _make_theme_row(level: LevelData, is_done: bool) -> PanelContainer:
 	badge.custom_minimum_size = Vector2(50, 50)
 	badge.show_seal(level, is_done)
 	line.add_child(badge)
-	var theme_label := _make_label(LABEL_FONT, 26, level.theme, UiPalette.INK)
+	var theme_label := _make_label(LABEL_FONT, 28, level.theme, UiPalette.INK)
 	theme_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	theme_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(theme_label)

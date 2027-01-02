@@ -9,31 +9,33 @@ extends Control
 ## PointSession confirma cada reto; GameProfile confirma los sellos y la carta. Cada pantalla solo muestra su
 ## estado y avisa lo que se tocó; aquí se decide adónde ir. La pausa y sus ajustes de audio van encima
 ## del desafío, que conserva el reto como estaba. Las escenas de Sofía y Mateo aparecen una vez
-## encima de su pantalla (`_play_dialogue`). Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
+## encima de su pantalla (`_play_dialogue`) y se repiten desde «Diálogos», en la portada. Tras cada cambio de pantalla se ignoran los toques un instante (`TapShield`).
 
 enum Screen {
 	TITLE, MAP, LEVEL, POINT, POINT_DONE, LEVEL_DONE, LEVEL_UNLOCKED, NOTEBOOK, SEALS_READY,
 	SEALED_LETTER, LETTER_MESSAGE, SUMMARY, HELP, OPTIONS, SCORE,
-	LABS, LAB, SETUP,
+	LABS, LAB, SETUP, DIALOGUES,
 }
 
-const TITLE_SCENE: PackedScene = preload("res://scenes/title/title_screen.tscn")
-const MAP_SCENE: PackedScene = preload("res://scenes/map/world_map.tscn")
-const LEVEL_SCENE: PackedScene = preload("res://scenes/level/level_view.tscn")
-const SESSION_SCENE: PackedScene = preload("res://scenes/point/point_session.tscn")
-const POINT_DONE_SCENE: PackedScene = preload("res://scenes/rewards/point_complete_screen.tscn")
-const LEVEL_DONE_SCENE: PackedScene = preload("res://scenes/rewards/level_complete_screen.tscn")
-const LEVEL_UNLOCKED_SCENE: PackedScene = preload("res://scenes/rewards/level_unlocked_screen.tscn")
-const NOTEBOOK_SCENE: PackedScene = preload("res://scenes/rewards/notebook_screen.tscn")
-const SEALS_READY_SCENE: PackedScene = preload("res://scenes/rewards/seals_ready_screen.tscn")
-const LETTER_SCENE: PackedScene = preload("res://scenes/letter/sealed_letter_screen.tscn")
-const MESSAGE_SCENE: PackedScene = preload("res://scenes/letter/letter_message_screen.tscn")
-const SUMMARY_SCENE: PackedScene = preload("res://scenes/letter/expedition_summary_screen.tscn")
-const HELP_SCENE: PackedScene = preload("res://scenes/auxiliary/help_screen.tscn")
-const OPTIONS_SCENE: PackedScene = preload("res://scenes/auxiliary/options_screen.tscn")
-const SCORE_SCENE: PackedScene = preload("res://scenes/score/score_screen.tscn")
-const LABS_SCENE: PackedScene = preload("res://scenes/debug/labs_screen.tscn")
-const DEBUG_SKIP_SCENE: PackedScene = preload("res://scenes/debug/skip_button.tscn")
+## Las pantallas se cargan la primera vez que se abren (`_instantiate`): el juego arranca solo con la portada.
+const TITLE_SCENE := "res://scenes/title/title_screen.tscn"
+const MAP_SCENE := "res://scenes/map/world_map.tscn"
+const LEVEL_SCENE := "res://scenes/level/level_view.tscn"
+const SESSION_SCENE := "res://scenes/point/point_session.tscn"
+const POINT_DONE_SCENE := "res://scenes/rewards/point_complete_screen.tscn"
+const LEVEL_DONE_SCENE := "res://scenes/rewards/level_complete_screen.tscn"
+const LEVEL_UNLOCKED_SCENE := "res://scenes/rewards/level_unlocked_screen.tscn"
+const NOTEBOOK_SCENE := "res://scenes/rewards/notebook_screen.tscn"
+const SEALS_READY_SCENE := "res://scenes/rewards/seals_ready_screen.tscn"
+const LETTER_SCENE := "res://scenes/letter/sealed_letter_screen.tscn"
+const MESSAGE_SCENE := "res://scenes/letter/letter_message_screen.tscn"
+const SUMMARY_SCENE := "res://scenes/letter/expedition_summary_screen.tscn"
+const HELP_SCENE := "res://scenes/auxiliary/help_screen.tscn"
+const OPTIONS_SCENE := "res://scenes/auxiliary/options_screen.tscn"
+const DIALOGUES_SCENE := "res://scenes/auxiliary/dialogues_screen.tscn"
+const SCORE_SCENE := "res://scenes/score/score_screen.tscn"
+const LABS_SCENE := "res://scenes/debug/labs_screen.tscn"
+const DEBUG_SKIP_SCENE := "res://scenes/debug/skip_button.tscn"
 ## Música de cada pantalla; las que no aparecen conservan la que suena.
 ## Las zonas (`LEVEL` y `POINT`) pueden definir su propia música en `LevelData.music_id`.
 const MUSIC: Dictionary[Screen, StringName] = {
@@ -54,6 +56,7 @@ const SCROLL_IMAGE: Texture2D = preload("res://assets/ui/rewards/scroll.png")
 @export var settings_path: String = GameSettings.GAME_PATH
 
 var _expedition_valid: bool = false
+var _scenes: Dictionary[String, PackedScene] = {}
 var _profile: GameProfile
 var _screen: Control
 var _screen_kind: Screen = Screen.TITLE
@@ -65,6 +68,8 @@ var _seen_open_levels: int = -1
 var _seen_next_points: Dictionary[int, int] = {}
 var _level_index: int = -1
 var _point_index: int = -1
+## El último desafío abierto, cuyos retos siguen en memoria.
+var _loaded_point: PointData
 
 @onready var _screen_host: Control = %ScreenHost
 @onready var _column: Panel = %Column
@@ -106,12 +111,14 @@ func _show_content_error() -> void:
 
 
 func show_title() -> void:
-	var title := TITLE_SCENE.instantiate() as TitleScreen
+	var title := _instantiate(TITLE_SCENE) as TitleScreen
 	_replace_screen(title, Screen.TITLE)
 	title.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	title.play_requested.connect(show_map)
 	title.help_requested.connect(show_help)
 	title.options_requested.connect(show_options)
+	title.dialogues_requested.connect(show_dialogues)
+	title.set_dialogues_available(_expedition_valid and expedition.dialogues != null)
 	title.audio_settings_requested.connect(_open_audio_modal)
 
 
@@ -135,9 +142,21 @@ func show_help() -> void:
 		_show_content_error()
 		return
 	var screen := _open_reward(HELP_SCENE, Screen.HELP) as HelpScreen
-	screen.show_steps(expedition.map_background)
+	screen.show_steps(expedition.map_background, expedition.dialogues != null)
 	screen.back_requested.connect(show_title)
 	screen.primary_pressed.connect(show_map)
+
+
+## «Diálogos» desde la portada: repetir las escenas de Sofía y Mateo.
+func show_dialogues() -> void:
+	if not _expedition_valid or expedition.dialogues == null:
+		return
+	var screen := _open_reward(DIALOGUES_SCENE, Screen.DIALOGUES) as DialoguesScreen
+	screen.show_dialogues(expedition, _profile.get_unlocked_dialogues(expedition), _profile.settings.voice_enabled)
+	screen.dialogue_selected.connect(_replay_dialogue)
+	screen.locked_selected.connect(_explain_locked_dialogue)
+	screen.back_requested.connect(show_title)
+	screen.primary_pressed.connect(show_title)
 
 
 ## «Opciones» desde la portada: dificultad y audio.
@@ -174,7 +193,7 @@ func show_map() -> void:
 	if not _expedition_valid:
 		_show_content_error()
 		return
-	var map := MAP_SCENE.instantiate() as WorldMap
+	var map := _instantiate(MAP_SCENE) as WorldMap
 	_replace_screen(map, Screen.MAP)
 	map.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	map.show_expedition(expedition, _profile.progress)
@@ -194,7 +213,7 @@ func show_level(level_index: int) -> void:
 		_show_content_error()
 		return
 	_level_index = level_index
-	var view := LEVEL_SCENE.instantiate() as LevelView
+	var view := _instantiate(LEVEL_SCENE) as LevelView
 	_replace_screen(view, Screen.LEVEL)
 	view.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	view.show_level(_current_level(), _profile.progress)
@@ -213,8 +232,16 @@ func open_point(point_index: int) -> void:
 	if not _expedition_valid:
 		_show_content_error()
 		return
+	var point := _current_level().get_point_for(point_index, _profile.progress.difficulty)
+	if _loaded_point != null and _loaded_point != point:
+		_loaded_point.release()
+	_loaded_point = point
+	if not point.prepare():
+		push_warning("El desafío %d de la zona «%s» no es válido." % [point_index + 1, _current_level().title])
+		_show_content_error()
+		return
 	_point_index = point_index
-	var session := SESSION_SCENE.instantiate() as PointSession
+	var session := _instantiate(SESSION_SCENE) as PointSession
 	_replace_screen(session, Screen.POINT)
 	session.timer_enabled = _profile.settings.timer_enabled
 	session.enable_audio_action(_profile.settings.is_any_audio_enabled())
@@ -224,7 +251,7 @@ func open_point(point_index: int) -> void:
 	session.exit_requested.connect(show_level.bind(_level_index))
 	session.start(_current_level(), point_index, _profile.progress, _profile.store)
 	if ExpeditionProgress.unlock_all:
-		session.add_child(DEBUG_SKIP_SCENE.instantiate())
+		session.add_child(_instantiate(DEBUG_SKIP_SCENE))
 
 
 ## «¡Desafío completado!» tras el último reto del desafío abierto, también al repetirlo.
@@ -377,8 +404,15 @@ func _current_level() -> LevelData:
 	return expedition.get_level(_level_index)
 
 
-func _open_reward(scene: PackedScene, kind: Screen) -> RewardScreen:
-	var screen := scene.instantiate() as RewardScreen
+## Una pantalla nueva. Su escena queda en memoria para la próxima vez.
+func _instantiate(path: String) -> Node:
+	if not _scenes.has(path):
+		_scenes[path] = load(path) as PackedScene
+	return _scenes[path].instantiate()
+
+
+func _open_reward(path: String, kind: Screen) -> RewardScreen:
+	var screen := _instantiate(path) as RewardScreen
 	_replace_screen(screen, kind)
 	screen.set_sound_enabled(_profile.settings.is_any_audio_enabled())
 	screen.audio_settings_requested.connect(_open_audio_modal)
@@ -487,6 +521,10 @@ func _on_point_completed() -> void:
 func _play_dialogue(id: StringName) -> void:
 	if expedition.dialogues == null or _profile.progress.has_seen_dialogue(id):
 		return
+	_open_dialogue(id)
+
+
+func _open_dialogue(id: StringName) -> void:
 	var sequence := expedition.dialogues.get_sequence(id)
 	if sequence == null:
 		return
@@ -495,9 +533,30 @@ func _play_dialogue(id: StringName) -> void:
 	_dialogue.play(sequence)
 
 
-## Terminada o saltada, no vuelve a salir.
+func _replay_dialogue(id: StringName) -> void:
+	if not _dialogue.is_open():
+		_open_dialogue(id)
+
+
+func _explain_locked_dialogue(id: StringName) -> void:
+	var text := "Empieza la expedición para conocer a Sofía y Mateo."
+	if id == DialogueCatalog.FINALE:
+		text = "Abre la Carta Sellada y termina la expedición para escucharlo."
+	for level in expedition.levels:
+		if id == DialogueCatalog.level_start_id(level):
+			text = "Llega a %s para escucharlo." % level.title
+		elif id == DialogueCatalog.level_end_id(level):
+			text = "Gana el sello de %s para escucharlo." % level.title
+	AudioManager.play_sfx(&"ui_locked")
+	_dialog.open("Diálogo por descubrir", text, "Entendido", PADLOCK_IMAGE)
+
+
+## Terminada o saltada, no vuelve a salir. Repetirla desde «Diálogos» no cambia el avance: pudo verse
+## solo en el otro modo.
 func _on_dialogue_finished(sequence_id: StringName, _was_skipped: bool) -> void:
 	_tap_shield.block_for()
+	if _screen_kind == Screen.DIALOGUES:
+		return
 	_profile.mark_dialogue_seen(sequence_id)
 
 
@@ -538,6 +597,8 @@ func _on_modal_voice_toggled() -> void:
 	_profile.toggle_voice()
 	_audio_modal.sync(_profile.settings)
 	_refresh_screen_sound()
+	if _screen is DialoguesScreen:
+		(_screen as DialoguesScreen).set_voice_enabled(_profile.settings.voice_enabled)
 	if _screen is PointSession:
 		var session := _screen as PointSession
 		if session.get_round() != null:
@@ -681,11 +742,14 @@ func _retry_letter_save() -> void:
 		_reveal_letter_message()
 
 
+## La primera vez que se abre la carta, el mensaje se lee solo. Sin lectura en voz alta o sin voz
+## disponible no avisa nada: el aviso queda para «Escuchar mensaje».
 func _reveal_letter_message() -> void:
 	if _screen_kind != Screen.SEALED_LETTER or not _profile.progress.is_letter_opened():
 		return
 	show_letter_message()
 	(_screen as LetterMessageScreen).play_unfold()
+	_speak_letter_message()
 
 
 ## PROVISIONAL como el resto del audio (`PromptNarrator`): sin voz disponible se puede leer.
@@ -694,10 +758,14 @@ func _read_message_aloud() -> void:
 		_dialog.open("Escuchar mensaje", "La lectura en voz alta está desactivada. Puedes activarla en «Opciones», desde el inicio.",
 				"Entendido", SCROLL_IMAGE)
 		return
-	var letter := expedition.letter
-	if not PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id)):
+	if not _speak_letter_message():
 		_dialog.open("Escuchar mensaje", "El audio no está disponible en este equipo. Puedes leer el mensaje.",
 				"Entendido", SCROLL_IMAGE)
+
+
+func _speak_letter_message() -> bool:
+	var letter := expedition.letter
+	return PromptNarrator.speak("%s. %s" % [letter.message_title, letter.message], String(letter.id))
 
 
 ## «Sello de la zona» y «¡Ver sello!» de la vista de la zona: sin completar la zona explica qué

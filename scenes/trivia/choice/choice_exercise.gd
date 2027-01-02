@@ -8,10 +8,10 @@ extends TriviaExerciseView
 
 const CARD_SCENE: PackedScene = preload("res://scenes/trivia/choice/choice_card.tscn")
 const LETTERS := "ABCDEF"
-const TEXT_SIZE := 32
-const LONG_TEXT_SIZE := 26
+const TEXT_SIZE := 34
+const LONG_TEXT_SIZE := 32
 const LONG_TEXT_CHARS := 45
-const CAPTION_SIZE := 27
+const CAPTION_SIZE := 30
 
 var _data: ChoiceExerciseData
 var _cards: Array[ChoiceCard] = []

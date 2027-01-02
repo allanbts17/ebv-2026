@@ -8,14 +8,14 @@ extends ColorRect
 
 const SHADER = preload("res://scenes/ui/map_water.gdshader")
 ## Máscara de cada mapa, alineada píxel a píxel: R, ríos y lagunas; G, cascadas y espuma.
-const WATER_MASKS: Dictionary[String, Texture2D] = {
-	"mapa-valle-aguas.webp": preload("res://assets/mapa/ambiente/mascara-agua-valle.webp"),
-	"mapa-oasis-escondido.webp": preload("res://assets/mapa/ambiente/mascara-agua-oasis.webp"),
+const WATER_MASKS: Dictionary[String, String] = {
+	"mapa-valle-aguas.webp": "res://assets/mapa/ambiente/mascara-agua-valle.webp",
+	"mapa-oasis-escondido.webp": "res://assets/mapa/ambiente/mascara-agua-oasis.webp",
 }
 ## Lo mismo para cada panorama (`tools/generar_panoramas.py`).
-const PANORAMA_MASKS: Dictionary[String, Texture2D] = {
-	"mapa-valle-aguas.webp": preload("res://assets/mapa/panoramas/mascara-agua-valle.webp"),
-	"mapa-oasis-escondido.webp": preload("res://assets/mapa/panoramas/mascara-agua-oasis.webp"),
+const PANORAMA_MASKS: Dictionary[String, String] = {
+	"mapa-valle-aguas.webp": "res://assets/mapa/panoramas/mascara-agua-valle.webp",
+	"mapa-oasis-escondido.webp": "res://assets/mapa/panoramas/mascara-agua-oasis.webp",
 }
 
 var _material: ShaderMaterial
@@ -40,14 +40,20 @@ func _init() -> void:
 static func mask_for(map: Texture2D) -> Texture2D:
 	if map == null:
 		return null
-	return WATER_MASKS.get(map.resource_path.get_file())
+	return _load_mask(WATER_MASKS, map)
 
 
 ## Máscara de agua del panorama de un mapa; nula si no tiene agua animada.
 static func panorama_mask_for(panorama: Texture2D) -> Texture2D:
 	if panorama == null:
 		return null
-	return PANORAMA_MASKS.get(panorama.resource_path.get_file())
+	return _load_mask(PANORAMA_MASKS, panorama)
+
+
+## Las máscaras se cargan con su mapa, no al arrancar el juego.
+static func _load_mask(masks: Dictionary[String, String], map: Texture2D) -> Texture2D:
+	var path: String = masks.get(map.resource_path.get_file(), "")
+	return null if path.is_empty() else load(path) as Texture2D
 
 
 ## Mueve también el agua de un paisaje lateral (`map_extension.gdshader`).

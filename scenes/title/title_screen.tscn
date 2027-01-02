@@ -4,10 +4,15 @@
 [ext_resource type="Texture2D" path="res://assets/mapa/mapa-general.webp" id="2_map"]
 [ext_resource type="PackedScene" path="res://scenes/title/title_logo.tscn" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/audio.svg" id="4_audio"]
+[ext_resource type="Script" path="res://scenes/ui/icon_touch_button.gd" id="touch"]
 [ext_resource type="Texture2D" path="res://assets/ui/rewards/treasure-chest.png" id="5_chest"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/help_light.svg" id="6_help"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/baloo-2-700.ttf" id="7_baloo"]
 [ext_resource type="Texture2D" path="res://assets/theme/icons/options_light.svg" id="8_options"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/dialogue.svg" id="9_dialogue"]
+
+[ext_resource type="Texture2D" path="res://assets/branding/biblia360.webp" id="10_biblia360"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/back.svg" id="11_back"]
 
 [sub_resource type="Gradient" id="Gradient_haze"]
 offsets = PackedFloat32Array(0, 0.13, 0.39, 0.6, 0.77, 1)
@@ -100,9 +105,26 @@ layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 2
 
+[node name="DialoguesButton" type="Button" parent="Margins/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+focus_mode = 2
+tooltip_text = "Diálogos de Sofía y Mateo"
+theme_type_variation = &"IconButton"
+icon = ExtResource("9_dialogue")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("touch")
+
+[node name="Spacer" type="Control" parent="Margins/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
 [node name="SoundButton" type="Button" parent="Margins/Layout/Top"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 72)
+custom_minimum_size = Vector2(84, 84)
 layout_mode = 2
 focus_mode = 2
 tooltip_text = "Ajustes de audio"
@@ -110,6 +132,7 @@ theme_type_variation = &"IconButton"
 icon = ExtResource("4_audio")
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("touch")
 
 [node name="Logo" parent="Margins/Layout" instance=ExtResource("3_logo")]
 unique_name_in_owner = true
@@ -139,7 +162,7 @@ theme_override_constants/separation = 14
 
 [node name="HelpButton" type="Button" parent="Margins/Layout/Actions/Secondary"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
@@ -152,7 +175,7 @@ icon = ExtResource("6_help")
 
 [node name="OptionsButton" type="Button" parent="Margins/Layout/Actions/Secondary"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
@@ -163,3 +186,57 @@ theme_override_font_sizes/font_size = 30
 text = "Opciones"
 icon = ExtResource("8_options")
 
+[node name="Biblia360Navigation" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 24.0
+offset_right = 190.0
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Regresar a la página principal de Biblia360"
+accessibility_name = "Regresar a la página principal de Biblia360"
+theme_type_variation = &"IconButton"
+script = ExtResource("touch")
+
+[node name="Content" type="HBoxContainer" parent="Biblia360Navigation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Back" type="TextureRect" parent="Biblia360Navigation/Content"]
+custom_minimum_size = Vector2(31, 31)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_back")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Biblia360Navigation/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("7_baloo")
+theme_override_font_sizes/font_size = 28
+text = "Regresar a"
+
+[node name="Brand" type="TextureRect" parent="Biblia360Navigation/Content"]
+texture_filter = 4
+custom_minimum_size = Vector2(184, 55)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_biblia360")
+expand_mode = 1
+stretch_mode = 5

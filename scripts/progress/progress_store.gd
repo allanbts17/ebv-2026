@@ -5,10 +5,10 @@ extends RefCounted
 
 ## Un archivo por dificultad: «progreso_junior.json» y «progreso_senior.json».
 const GAME_PATH_FORMAT := "user://progreso_%s.json"
-## La versión 6 añade los puntajes («scores»). La 5 añade los diálogos vistos («seen_dialogues»). La 4 guarda los sellos entregados («delivered_seals») y la carta abierta
+## La versión 7 guarda las estrellas («scores.stars»), que antes salían del puntaje. La 6 añade los puntajes («scores»). La 5 añade los diálogos vistos («seen_dialogues»). La 4 guarda los sellos entregados («delivered_seals») y la carta abierta
 ## («letter_opened»), que reemplazan a las pistas y al tesoro del desenlace provisional. Un
 ## archivo sin esas claves se lee igual: los sellos ganados quedan por entregar y la carta por abrir.
-const FORMAT_VERSION := 6
+const FORMAT_VERSION := 7
 
 var path: String
 var difficulty: StringName
